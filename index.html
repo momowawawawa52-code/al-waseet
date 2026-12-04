@@ -63,6 +63,15 @@ footer{background:#071827;color:#b9cbd7;margin-top:68px}.footer-main{width:min(1
 @media(max-width:850px){.live-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.account-actions{gap:5px}.account-actions .lang{padding:8px 9px;font-size:10px}.live-wrap{padding:14px}.live-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.modal{padding:18px}}
 
+
+.admin-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin:24px auto;box-shadow:var(--shadow)}
+.admin-panel.open{display:block}.admin-panel h2{margin:0 0 8px;font-size:22px}.admin-intro{color:var(--muted);font-size:13px;margin:0 0 18px}
+.admin-list{display:grid;gap:14px}.admin-item{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfdff}
+.admin-item h3{margin:0 0 8px;font-size:17px}.admin-item p{margin:7px 0;color:#506276;font-size:13px;line-height:1.8;white-space:pre-wrap}
+.admin-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;color:#52677a;font-size:12px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.admin-actions button{border:0;border-radius:9px;padding:9px 14px;font-weight:700}
+.admin-approve{background:#0c8b78;color:#fff}.admin-reject{background:#fff0ed;color:#a53d2d}.admin-status{font-size:13px;color:var(--muted);padding:10px 0}
+
 </style>
 </head>
 <body>
@@ -125,6 +134,11 @@ footer{background:#071827;color:#b9cbd7;margin-top:68px}.footer-main{width:min(1
   <div id="liveCount" class="hero-note" style="color:#718196;margin-top:14px"></div>
  </div>
 </div></section>
+<section class="container admin-panel" id="adminReview" aria-live="polite">
+ <h2>لوحة مراجعة الفرص</h2>
+ <p class="admin-intro">هذه اللوحة مخصصة لمسؤول المنصة المعتمد. راجع بيانات الفرصة ومصدرها قبل اتخاذ قرار النشر.</p>
+ <div class="admin-list" id="adminList"><div class="admin-status">جارٍ التحقق من صلاحيات المسؤول…</div></div>
+</section>
 <section class="section discovery"><div class="container">
  <div class="section-head"><div><span class="section-kicker" data-ar="مصمم لطبيعة السوق" data-en="BUILT FOR THE MARKET">مصمم لطبيعة السوق</span><h2 class="section-title" data-ar="مش مجرد إعلانات… تفاصيل تساعدك تقرر." data-en="More than listings. Details that help you decide.">مش مجرد إعلانات… تفاصيل تساعدك تقرر.</h2><p class="section-desc" data-ar="الفرصة الجيدة تبدأ بمعلومة واضحة ومنظمة." data-en="A good opportunity starts with clear, structured information.">الفرصة الجيدة تبدأ بمعلومة واضحة ومنظمة.</p></div></div>
  <div class="discovery-grid">
@@ -230,6 +244,45 @@ footer{background:#071827;color:#b9cbd7;margin-top:68px}.footer-main{width:min(1
   $("liveGrid").innerHTML=list.map(x=>{const place=[x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، ");const category=x.categories?.name_ar||sectionName(x.listing_type);return '<article class="live-card"><div class="live-meta"><span class="live-chip">'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml((x.description||"").slice(0,230))+(x.description?.length>230?"…":"")+'</p><div class="live-meta">'+(place?'<span>⌖ '+place+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+" "+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+'</div><button class="btn btn-dark inquiry-btn" data-id="'+x.id+'" type="button">اطلب التفاصيل</button></article>';}).join("");
   document.querySelectorAll(".inquiry-btn").forEach(b=>b.addEventListener("click",()=>{selectedInquiry=b.dataset.id;if(!currentUser){setAuthMode("login");showModal("authModal");return;}$("inquiryMessage").value="";$("inquiryStatus").textContent="";showModal("inquiryModal");}));
  }
+
+ async function refreshAdminPanel(){
+  const panel=$("adminReview"),list=$("adminList");
+  if(!db||!currentUser){panel.classList.remove("open");return;}
+  const {data,error}=await db.rpc("is_current_user_platform_admin");
+  if(error||data!==true){panel.classList.remove("open");return;}
+  panel.classList.add("open");
+  await loadPendingReviews();
+ }
+ async function loadPendingReviews(){
+  const list=$("adminList");
+  list.innerHTML='<div class="admin-status">جارٍ تحميل الفرص المنتظرة…</div>';
+  const {data,error}=await db.from("opportunities").select("id,title,description,listing_type,governorate,city,district,address_public,quantity,quantity_unit,budget_min,budget_max,currency,payment_terms,site_visit_available,created_at,categories(name_ar)").eq("status","pending").order("created_at",{ascending:true}).limit(50);
+  if(error){list.innerHTML='<div class="admin-status">تعذر تحميل قائمة المراجعة: '+escapeHtml(error.message)+'</div>';return;}
+  if(!data?.length){list.innerHTML='<div class="admin-status">لا توجد فرص جديدة تنتظر المراجعة.</div>';return;}
+  list.innerHTML=data.map(x=>{
+   const place=[x.district,x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، ");
+   const budget=x.budget_min==null&&x.budget_max==null?"غير محددة":(x.budget_min??"—")+" إلى "+(x.budget_max??"—")+" "+escapeHtml(x.currency||"EGP");
+   return '<article class="admin-item" data-review-id="'+x.id+'"><h3>'+escapeHtml(x.title)+'</h3><div class="admin-meta"><span>'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(x.categories?.name_ar||"")+'</span><span>'+place+'</span><span>'+escapeHtml(x.quantity??"—")+' '+escapeHtml(x.quantity_unit||"")+'</span><span>الميزانية: '+budget+'</span></div><p>'+escapeHtml(x.description)+'</p><p>شروط الدفع: '+escapeHtml(x.payment_terms||"غير مذكورة")+'</p><p>المعاينة: '+(x.site_visit_available?"متاحة":"غير محددة")+'</p><div class="admin-actions"><button type="button" class="admin-approve" data-review-action="approve" data-id="'+x.id+'">اعتماد ونشر</button><button type="button" class="admin-reject" data-review-action="reject" data-id="'+x.id+'">رفض مع توضيح السبب</button></div></article>';
+  }).join("");
+  list.querySelectorAll("[data-review-action]").forEach(btn=>btn.addEventListener("click",async()=>{
+   if(btn.dataset.reviewAction==="approve"){
+    if(!confirm("هل راجعت بيانات الفرصة ومصدرها وتريد اعتماد نشرها؟"))return;
+    btn.disabled=true;
+    const now=new Date().toISOString();
+    const {error:saveError}=await db.from("opportunities").update({status:"approved",approved_by:currentUser.id,approved_at:now,published_at:now}).eq("id",btn.dataset.id);
+    if(saveError){btn.disabled=false;alert("تعذر الاعتماد: "+saveError.message);return;}
+   }else{
+    const reason=prompt("اكتب سبب الرفض ليظهر لصاحب الفرصة:");
+    if(reason===null)return;
+    if(!reason.trim()){alert("اكتب سببًا واضحًا قبل الرفض.");return;}
+    btn.disabled=true;
+    const {error:saveError}=await db.from("opportunities").update({status:"rejected",rejection_reason:reason.trim()}).eq("id",btn.dataset.id);
+    if(saveError){btn.disabled=false;alert("تعذر حفظ الرفض: "+saveError.message);return;}
+   }
+   await loadPendingReviews();await loadListings();
+  }));
+ }
+
  async function loadListings(){if(!db){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">مكتبة الاتصال غير متاحة في هذا المتصفح.</div>';return;}const {data,error}=await db.from("opportunities").select("id,title,description,listing_type,governorate,city,quantity,quantity_unit,budget_min,budget_max,currency,created_at,categories(name_ar)").eq("status","approved").or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("created_at",{ascending:false}).limit(30);if(error){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">تعذر تحميل الفرص حاليًا. '+escapeHtml(error.message)+'</div>';return;}allListings=data||[];renderListings();}
  $("liveSearch").addEventListener("input",renderListings);$("liveType").addEventListener("change",renderListings);
  $("publishBtn").addEventListener("click",async()=>{if(!currentUser){setAuthMode("login");showModal("authModal");return;}fillCategoryOptions();$("publishMessage").textContent="";showModal("publishModal");});
@@ -238,7 +291,7 @@ footer{background:#071827;color:#b9cbd7;margin-top:68px}.footer-main{width:min(1
   $("publishSubmit").disabled=true;const {error}=await db.from("opportunities").insert(payload);$("publishSubmit").disabled=false;if(error){$("publishMessage").textContent="لم يتم إرسال الفرصة: "+error.message;return;}$("publishMessage").textContent="وصلت الفرصة بنجاح وهي الآن قيد المراجعة. ستظهر للعامة بعد اعتمادها."; $("publishForm").reset();fillCategoryOptions();setTimeout(()=>hideModal("publishModal"),1800);
  });
  $("inquiryForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser||!selectedInquiry)return;const {error}=await db.from("inquiries").insert({opportunity_id:selectedInquiry,sender_user_id:currentUser.id,message:$("inquiryMessage").value.trim()});$("inquiryStatus").textContent=error?"تعذر إرسال الطلب: "+error.message:"تم إرسال طلب التفاصيل إلى صاحب الفرصة.";if(!error){$("inquiryForm").reset();setTimeout(()=>hideModal("inquiryModal"),1200);}});
- if(db){db.auth.getSession().then(async({data})=>{currentUser=data.session?.user||null;if(currentUser)await ensureProfile(currentUser);updateAccountButton();});db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccountButton();});loadCategories();loadListings();}
+ if(db){db.auth.getSession().then(async({data})=>{currentUser=data.session?.user||null;if(currentUser)await ensureProfile(currentUser);updateAccountButton();await refreshAdminPanel();});db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccountButton();refreshAdminPanel();});loadCategories();loadListings();}
  else{$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">تعذر تحميل مكتبة الاتصال. حدّث الصفحة وحاول مرة أخرى.</div>';}
 
  const nav=document.getElementById("mainNav"), search=document.getElementById("marketSearch");
