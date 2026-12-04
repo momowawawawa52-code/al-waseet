@@ -78,6 +78,20 @@ footer{background:#071827;color:#b9cbd7;margin-top:68px}.footer-main{width:min(1
 .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.admin-actions button{border:0;border-radius:9px;padding:9px 14px;font-weight:700}
 .admin-approve{background:#0c8b78;color:#fff}.admin-reject{background:#fff0ed;color:#a53d2d}.admin-status{font-size:13px;color:var(--muted);padding:10px 0}
 
+
+/* Mobile viewport guard: prevent horizontal overflow and keep RTL layout inside the screen. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{position:relative}
+main,header,footer,.topbar,.trust-strip{max-width:100%;overflow-x:clip}
+img,video,iframe,svg{max-width:100%}
+@media(max-width:650px){
+  .topbar-inner,.nav-inner,.container,.hero-inner,.trust-inner,.footer-main{
+    width:calc(100% - 28px);max-width:100%;margin-left:auto;margin-right:auto
+  }
+  .hero,.section,.discovery,.trust-strip{max-width:100%;overflow-x:clip}
+  .nav-inner,.hero-inner,.live-wrap,.modal{min-width:0}
+}
+
 </style>
 </head>
 <body>
