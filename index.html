@@ -581,7 +581,7 @@ footer{background:#102a39}
   if(result.data.user&&result.data.session){currentUser=result.data.user;await ensureProfile(currentUser);updateAccountButton();$("authMessage").textContent="تم تسجيل الدخول بنجاح.";setTimeout(()=>hideModal("authModal"),650);}
   else{$("authMessage").textContent="تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول.";}
  });
- async function loadCategories(){if(!db)return;const {data,error}=await db.from("categories").select("id,name_ar,name_en,section,parent_id").eq("is_active",true).order("sort_order").order("name_ar");if(error){console.warn(error);return;}allCategories=data||[];buildClosedShowcaseListings();fillCategoryOptions();renderSpecialties();renderDirectoryRoute();}
+ async function loadCategories(){if(!db){useFallbackCategories();buildClosedShowcaseListings();renderSpecialties();renderDirectoryRoute();return;}const {data,error}=await db.from("categories").select("id,name_ar,name_en,section,parent_id").eq("is_active",true).order("sort_order").order("name_ar");if(error){console.warn("Categories unavailable; using local showcase categories:",error);useFallbackCategories();}else{allCategories=data||[];if(!allCategories.length)useFallbackCategories();}buildClosedShowcaseListings();fillCategoryOptions();renderSpecialties();renderDirectoryRoute();}
  function renderSpecialties(){
   const grid=$("specialtyGrid");if(!grid)return;
   const groups=Object.entries(sectionLabels);
@@ -593,6 +593,11 @@ footer{background:#102a39}
  function fillCategoryOptions(){const type=$("listingType").value;const items=allCategories.filter(c=>c.section===type);$("listingCategory").innerHTML='<option value="">اختر التخصص (اختياري)</option>'+items.map(c=>'<option value="'+c.id+'">'+escapeHtml(c.name_ar)+'</option>').join("");}
  $("listingType").addEventListener("change",fillCategoryOptions);
  const sectionLabels={contracting:"المقاولات والتشطيبات",real_estate:"العقارات والأراضي",supplies:"التوريدات والمستلزمات",investment:"الفرص الاستثمارية",vehicles:"السيارات والمركبات",electronics:"الموبايلات والإلكترونيات",home_furniture:"المنزل والأثاث",jobs_services:"الوظائف والخدمات",business_trade:"التجارة والأعمال"};
+ const FALLBACK_CATEGORIES=[
+ [1,"فيلات","real_estate"],[2,"مقاولات عامة","contracting"],[3,"بيع","real_estate"],[4,"أراضي","real_estate"],[5,"معدات وآلات","supplies"],[6,"سيراميك ورخام","contracting"],[7,"مكاتب إدارية","real_estate"],[8,"مواد بناء","supplies"],[9,"تشطيبات","contracting"],[10,"حديد وأسمنت","supplies"],[11,"إيجار","real_estate"],[12,"هدم وإزالة","contracting"],[13,"ألوميتال وواجهات","contracting"],[14,"أدوات صحية","supplies"],[15,"سباكة وصحي","contracting"],[16,"أعمال الحفر والردم","contracting"],[17,"شقق سكنية","real_estate"],[18,"محلات تجارية","real_estate"],[19,"أعمال الخرسانة","contracting"],[20,"تكييف وحريق","contracting"],[21,"أدوات كهربائية","supplies"],[22,"مخازن ومستودعات","real_estate"],[23,"مباني ومحارة","contracting"],[24,"أخشاب وألومنيوم","supplies"],[25,"كهرباء","contracting"],[26,"فرص استثمار عقاري","investment"],[27,"شراكات تجارية","investment"],[28,"مشروعات صناعية","investment"],[29,"تطوير مشروعات","investment"],[30,"فرص تمويل واستثمار","investment"],[31,"منتجات وتجارة جملة","business_trade"],[32,"كمبيوتر ولابتوب","electronics"],[33,"سيارات تجارية ونقل","vehicles"],[34,"ديكور وحدائق","home_furniture"],[35,"وظائف","jobs_services"],[36,"محلات ومشروعات للبيع","business_trade"],[37,"سيارات ملاكي","vehicles"],[38,"معدات تجارية","business_trade"],[39,"خدمات مهنية","jobs_services"],[40,"أجهزة كهربائية","electronics"],[41,"أثاث منزلي","home_furniture"],[42,"موبايلات وتابلت","electronics"],[43,"دراجات نارية","vehicles"],[44,"أجهزة منزلية","home_furniture"],[45,"صيانة وخدمات منزلية","jobs_services"]
+ ].map(([id,name_ar,section])=>({id,name_ar,name_en:"",section,parent_id:null,is_active:true}));
+ function useFallbackCategories(){if(!allCategories.length)allCategories=FALLBACK_CATEGORIES;}
+
 
   function routeTo(path){const next="#"+String(path||"home").replace(/^#/,"");if(location.hash===next){renderDirectoryRoute();return;}location.hash=next;}
   function directoryBack(){const raw=decodeURIComponent(location.hash.slice(1));if(raw.startsWith("listing/")){const x=allListings.find(r=>String(r.id)===raw.split("/")[1]);routeTo(x&&x.category_id?"specialty/"+x.category_id:"home");}else if(raw.startsWith("specialty/")){const cat=allCategories.find(r=>String(r.id)===raw.split("/")[1]);routeTo(cat?"sector/"+cat.section:"home");}else routeTo("home");}
@@ -633,6 +638,8 @@ footer{background:#102a39}
    renderDirectoryRoute();
   }
   function renderDirectoryRoute(){
+   if(!allCategories.length)useFallbackCategories();
+   if(allCategories.length)buildClosedShowcaseListings();
    const page=$("directoryPage"),content=$("directoryContent"),main=$("home"),raw=decodeURIComponent(location.hash.replace(/^#/,""));
    const isDirectory=/^(sector|specialty|listing)\//.test(raw);
    if(!isDirectory){page.hidden=true;[...main.children].forEach(el=>{el.hidden=false;});document.title="الوسيط | AL WASEET";return;}
@@ -840,7 +847,7 @@ function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return 
  $("inquiryForm").addEventListener("submit",async e=>{e.preventDefault();if(!$("inquirySafetyAck")?.checked){$("inquiryStatus").textContent="يرجى تأكيد قراءة تنبيه الأمان قبل إرسال الطلب.";return;}if(!currentUser||!selectedInquiry)return;const message=$("inquiryMessage").value.trim();if(containsContactOrPaymentData(message)){$("inquiryStatus").textContent="لا ترسل أرقام هاتف أو روابط أو بيانات تحويل مالي. استخدم قنوات الوسيط الرسمية لحماية عمولتك وبياناتك.";return;}const {error}=await db.from("inquiries").insert({opportunity_id:selectedInquiry,sender_user_id:currentUser.id,message});$("inquiryStatus").textContent=error?"تعذر إرسال الطلب: "+error.message:"تم إرسال طلب التفاصيل إلى صاحب الفرصة.";if(!error){$("inquiryForm").reset();setTimeout(()=>hideModal("inquiryModal"),1200);}});
  if(db){db.auth.getSession().then(async({data})=>{currentUser=data.session?.user||null;if(currentUser)await ensureProfile(currentUser);updateAccountButton();await refreshAdminPanel();});db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccountButton();refreshAdminPanel();});loadCategories();
  renderDirectoryRoute();loadListings();}
- else{$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">تعذر تحميل مكتبة الاتصال. حدّث الصفحة وحاول مرة أخرى.</div>';}
+ else{useFallbackCategories();buildClosedShowcaseListings();renderSpecialties();renderDirectoryRoute();$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">تعذر الاتصال بقاعدة البيانات الآن؛ يمكنك تصفح إعلانات العرض المغلقة والأقسام.</div>';}
 
  const nav=document.getElementById("mainNav"), search=document.getElementById("marketSearch");
  const tabs=[...document.querySelectorAll(".search-tab")], cards=[...document.querySelectorAll(".market-card")], empty=document.getElementById("emptyState");
