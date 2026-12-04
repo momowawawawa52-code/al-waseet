@@ -546,6 +546,36 @@ footer{background:#040e1b;color:#b7cadb;border-top:1px solid #244767}.footer-bra
 }
 @media(max-width:390px){.future-side-link{font-size:10px;padding:6px 8px}.hero h1{font-size:30px}.market-card,.market-card:nth-child(-n+2){min-height:185px}}
 
+
+/* Marketplace-first home: compact discovery, not a long brochure */
+#specialties,#payments,#how,#adminReview,
+main>section.discovery:not(#specialties),
+main>section:has(.feature-band),
+main>section:has(.cta){display:none!important}
+#liveListings{display:block!important;padding-top:28px;padding-bottom:44px}
+#sections{display:block!important;padding-top:28px;padding-bottom:30px}
+.trust-strip{display:none!important}
+.safety-banner{padding:10px 0}
+.safety-banner p{display:none}
+#liveGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#liveGrid>*:nth-child(n+7){display:none!important}
+#liveListings .opportunity-filters{margin-bottom:16px}
+#liveListings .section-head{margin-bottom:18px}
+#liveListings .section-desc{max-width:620px}
+.future-market-layout{align-items:start}
+.future-sidebar{position:sticky;top:88px;max-height:calc(100vh - 110px);overflow-y:auto}
+.future-main{min-width:0}
+@media(max-width:900px){#liveGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ #sections{padding-top:18px;padding-bottom:18px}
+ #liveListings{padding-top:18px}
+ #liveGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #liveGrid>*:nth-child(n+5){display:none!important}
+ .safety-banner{padding:8px 0}
+ .future-sidebar{position:relative;max-height:none}
+}
+@media(max-width:430px){#liveGrid{grid-template-columns:1fr}#liveGrid>*:nth-child(n+4){display:none!important}}
+
 </style>
 </head>
 <body>
