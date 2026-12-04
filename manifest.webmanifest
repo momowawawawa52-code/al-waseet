@@ -7,7 +7,7 @@
   "dir": "rtl",
   "start_url": "/al-waseet/",
   "scope": "/al-waseet/",
-  "display": "standalone",
+  "display": "browser",
   "orientation": "portrait-primary",
   "background_color": "#0b1f33",
   "theme_color": "#0b1f33",
