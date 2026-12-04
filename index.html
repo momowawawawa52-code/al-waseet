@@ -171,6 +171,18 @@ img,video,iframe,svg{max-width:100%}
 .directory-opportunities .live-card:hover{transform:translateY(-3px);box-shadow:0 15px 34px #0b1f3317}
 .directory-opportunities .live-card-image{height:175px}
 @media(max-width:650px){#directoryPage{padding:20px 0 48px}#directoryPage:before{height:185px}.directory-top{padding:9px}.directory-title{font-size:29px}.directory-subtitle{font-size:12px}.directory-specialty{min-height:104px;padding:15px 12px}.directory-specialty strong{font-size:14px}.directory-specialty span{font-size:11px}.directory-opportunities .live-card-image{height:155px}}
+
+/* Platform safety notices */
+.safety-banner{background:#fff8e9;border-block:1px solid #f1d7a6;color:#684516;padding:17px 0}
+.safety-banner-inner{width:min(1180px,calc(100% - 40px));margin:auto;display:flex;gap:13px;align-items:flex-start}
+.safety-symbol{font-size:24px;line-height:1.3;flex:none}
+.safety-banner strong{display:block;font-size:14px;margin-bottom:3px;color:#684516}
+.safety-banner p{margin:0;font-size:12px;line-height:1.9}
+.safety-card{background:#fff8e9;border:1px solid #f0d6a4;border-radius:15px;padding:17px 19px;color:#684516;line-height:1.95;font-size:12px;margin:18px 0}
+.safety-card strong{display:block;font-size:14px;margin-bottom:5px}
+.safety-check{display:flex;gap:9px;align-items:flex-start;margin:13px 0 16px;padding:12px;background:#fff8e9;border:1px solid #f0d6a4;border-radius:11px;color:#684516;font-size:11px;line-height:1.8}
+.safety-check input{margin-top:5px;flex:none}
+@media(max-width:650px){.safety-banner-inner{width:calc(100% - 28px)}.safety-banner{padding:13px 0}.safety-banner p{font-size:11px}}
 </style>
 </head>
 <body>
@@ -216,6 +228,7 @@ img,video,iframe,svg{max-width:100%}
  <div class="trust-item"><span class="trust-icon">⇄</span><span data-ar="ربط أصحاب الفرص بالتنفيذ" data-en="Connecting opportunities to execution">ربط أصحاب الفرص بالتنفيذ</span></div>
  <div class="trust-item"><span class="trust-icon">◇</span><span data-ar="وضوح التفاصيل قبل التواصل" data-en="Clear details before contact">وضوح التفاصيل قبل التواصل</span></div>
 </div></div>
+<div class="safety-banner" role="note" aria-label="تحذير أمني"><div class="safety-banner-inner"><span class="safety-symbol">⚠️</span><div><strong data-ar="تحذير مالي مهم: لا تحوّل أموالًا لأي مستخدم أو وسيط." data-en="Important payment warning: Never transfer money to a user or intermediary.">تحذير مالي مهم: لا تحوّل أموالًا لأي مستخدم أو وسيط.</strong><p data-ar="لا توجد حاليًا مدفوعات مفعّلة داخل الوسيط. لا ترسل أموالًا إلا عبر وسيلة دفع رسمية تُعلنها المنصة صراحةً داخل هذا الموقع. أي رقم أو محفظة أو حساب يرسله مستخدم على أنه تابع لنا ليس وسيلة دفع معتمدة." data-en="Payments are not currently enabled on Al Waseet. Only use a payment method explicitly published by the platform on this website. Any number, wallet or account sent by a user is not an approved platform payment method.">لا توجد حاليًا مدفوعات مفعّلة داخل الوسيط. لا ترسل أموالًا إلا عبر وسيلة دفع رسمية تُعلنها المنصة صراحةً داخل هذا الموقع. أي رقم أو محفظة أو حساب يرسله مستخدم على أنه تابع لنا ليس وسيلة دفع معتمدة.</p></div></div></div>
 <section class="section" id="sections"><div class="container">
  <div class="section-head"><div><span class="section-kicker" data-ar="اكتشف الوسيط" data-en="DISCOVER AL WASEET">اكتشف الوسيط</span><h2 class="section-title" data-ar="أربعة أسواق رئيسية. وجهة واحدة." data-en="Four key markets. One destination.">أربعة أسواق رئيسية. وجهة واحدة.</h2><p class="section-desc" data-ar="ابدأ من المجال الذي يهمك، ثم انتقل إلى التخصص المناسب." data-en="Choose the market that matters to you, then narrow down to the right specialty.">ابدأ من المجال الذي يهمك، ثم انتقل إلى التخصص المناسب.</p></div><a class="text-link" href="#how" data-ar="تعرف على طريقة العمل ←" data-en="See how it works →">تعرف على طريقة العمل ←</a></div>
  <div class="market-grid" id="marketGrid">
@@ -278,7 +291,9 @@ img,video,iframe,svg{max-width:100%}
   <article class="discovery-card"><span class="discovery-icon">⇄</span><div><h3 data-ar="التحويل البنكي" data-en="Bank transfer">التحويل البنكي</h3><p data-ar="تسجيل التحويلات ومراجعتها وربطها بالاتفاق أو العمولة." data-en="Record and verify transfers against the relevant agreement or commission.">تسجيل التحويلات ومراجعتها وربطها بالاتفاق أو العمولة.</p></div></article>
   <article class="discovery-card"><span class="discovery-icon">✓</span><div><h3 data-ar="إيصالات وسجل مدفوعات" data-en="Receipts & payment history">إيصالات وسجل مدفوعات</h3><p data-ar="سجل واضح لحالة كل دفعة: معلقة أو مؤكدة أو مستردة، دون تخزين بيانات البطاقات." data-en="Clear payment states—pending, confirmed or refunded—without storing card details.">سجل واضح لحالة كل دفعة: معلقة أو مؤكدة أو مستردة، دون تخزين بيانات البطاقات.</p></div></article>
  </div>
- <p class="form-note" style="margin-top:16px">حالة الربط الحالية: بوابة الدفع لم تُفعّل بعد. لن يظهر زر تحصيل أموال قبل إتمام الربط والاختبار.</p>
+ <div class="safety-card" id="security" role="note"><strong>⚠️ تحذير أمني ومالي – اقرأ قبل أي تحويل</strong>يُحظر تمامًا إرسال أو تحويل أي مبالغ مالية إلى أي مستخدم أو وسيط أو طرف ثالث يدّعي تمثيل منصة «الوسيط»، إلا من خلال وسائل الدفع الرسمية المعتمدة والمعلنة صراحةً داخل المنصة. لا تعتمد على أرقام هواتف أو محافظ إلكترونية أو حسابات بنكية شخصية يرسلها لك أي مستخدم، حتى لو ادّعى أنه موظف أو مندوب أو ممثل للمنصة. لا توجد حاليًا خدمة تحصيل أو تحويل أموال مفعّلة داخل الوسيط؛ لذلك لا تحول أي مبالغ باسم المنصة في الوقت الحالي. عند الشك، أوقف التعامل وأبلغ الإدارة من خلال قنوات الدعم الرسمية.</div>
+ <p class="form-note" style="margin-top:16px">حدود المسؤولية: لا تتحمل المنصة مسؤولية التحويلات التي ينفذها المستخدم خارج وسائل الدفع الرسمية المعلنة، أو التحويلات الخاطئة الناتجة عن إدخال بيانات دفع غير صحيحة أو مخالفة التعليمات، وذلك دون إخلال بأي حقوق أو التزامات يقررها القانون. على المستخدم مراجعة اسم المستفيد وبيانات الدفع والمبلغ قبل التأكيد والاحتفاظ بإثبات العملية.</p>
+ <p class="form-note" style="margin-top:10px">حالة الربط الحالية: لا توجد بوابة دفع مفعّلة ولا توجد أرقام أو حسابات تحصيل تابعة للمنصة منشورة حاليًا. لن نطلب منك تحويل أموال إلى حساب شخصي.</p>
 </div></section>
 <section class="section" id="how"><div class="container">
  <div class="section-head"><div><span class="section-kicker" data-ar="ببساطة" data-en="SIMPLE BY DESIGN">ببساطة</span><h2 class="section-title" data-ar="رحلتك داخل الوسيط" data-en="Your journey on Al Waseet">رحلتك داخل الوسيط</h2><p class="section-desc" data-ar="تجربة مباشرة تبدأ من البحث وتنتهي بالتواصل المنظم." data-en="A straightforward journey from discovery to organized contact.">تجربة مباشرة تبدأ من البحث وتنتهي بالتواصل المنظم.</p></div></div>
@@ -337,6 +352,7 @@ img,video,iframe,svg{max-width:100%}
     <div class="field"><label for="listingDocuments">مستندات داعمة (حتى 5 ملفات PDF)</label><input id="listingDocuments" type="file" accept="application/pdf" multiple></div>
    </div>
    <p class="form-note">الحد الأقصى لكل ملف 20 ميجابايت. الصور لا تظهر للعامة إلا بعد اعتماد الفرصة.</p>
+   <label class="safety-check"><input id="publishSafetyAck" type="checkbox" required><span>أقرّ بأنني لن أطلب من أي مستخدم تحويل أموال إلى رقم أو محفظة أو حساب شخصي، وأن أي بيانات دفع يجب أن تكون معتمدة ومعلنة رسميًا داخل المنصة.</span></label>
    <label style="display:flex;gap:9px;align-items:center;font-size:12px;margin:8px 0 16px"><input id="listingVisit" type="checkbox"> المعاينة بالموقع متاحة</label>
    <button class="btn btn-primary" id="publishSubmit" type="submit" style="width:100%">إرسال للمراجعة</button>
    <p class="form-message" id="publishMessage"></p>
@@ -345,10 +361,10 @@ img,video,iframe,svg{max-width:100%}
 </div>
 <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
  <div class="modal"><div class="modal-head"><h2 id="inquiryTitle">طلب تفاصيل الفرصة</h2><button class="modal-close" data-close="inquiryModal" aria-label="إغلاق">×</button></div>
-  <form id="inquiryForm"><div class="field"><label for="inquiryMessage">رسالتك</label><textarea id="inquiryMessage" required maxlength="1500" placeholder="اكتب استفسارك عن الفرصة…"></textarea></div><button class="btn btn-primary" type="submit" style="width:100%">إرسال طلب التفاصيل</button><p class="form-message" id="inquiryStatus"></p></form>
+  <form id="inquiryForm"><div class="safety-card" style="margin-top:0"><strong>تنبيه قبل التواصل</strong>لا ترسل أو تستقبل أموالًا أو بيانات محافظ/حسابات شخصية عبر المحادثات. لا توجد مدفوعات مفعّلة حاليًا داخل المنصة.</div><div class="field"><label for="inquiryMessage">رسالتك</label><textarea id="inquiryMessage" required maxlength="1500" placeholder="اكتب استفسارك عن الفرصة…"></textarea></div><label class="safety-check"><input id="inquirySafetyAck" type="checkbox" required><span>أفهم أن أي تحويل خارج وسيلة دفع رسمية معلنة داخل المنصة يتم على مسؤوليتي، وسأبلغ عن أي طلب تحويل مشبوه.</span></label><button class="btn btn-primary" type="submit" style="width:100%">إرسال طلب التفاصيل</button><p class="form-message" id="inquiryStatus"></p></form>
  </div>
 </div>
-<footer><div class="footer-main"><div><div class="footer-brand">الوسيط | AL WASEET</div><p data-ar="منصة تجمع الفرص وأصحاب الأعمال في تجربة واحدة منظمة، لتسهيل الوصول إلى الشريك المناسب." data-en="A unified marketplace connecting opportunities and businesses through a more organized experience.">منصة تجمع الفرص وأصحاب الأعمال في تجربة واحدة منظمة، لتسهيل الوصول إلى الشريك المناسب.</p></div><div class="footer-col"><h4 data-ar="الأقسام" data-en="Sectors">الأقسام</h4><a href="#contracting" data-ar="المقاولات والتشطيبات" data-en="Contracting & Finishing">المقاولات والتشطيبات</a><a href="#realestate" data-ar="العقارات والأراضي" data-en="Real Estate & Land">العقارات والأراضي</a><a href="#supplies" data-ar="التوريدات والمستلزمات" data-en="Supplies & Materials">التوريدات والمستلزمات</a><a href="#investment" data-ar="الفرص الاستثمارية" data-en="Investment">الفرص الاستثمارية</a></div><div class="footer-col"><h4 data-ar="عن المنصة" data-en="Platform">عن المنصة</h4><a href="#how" data-ar="كيف يعمل الوسيط؟" data-en="How it works">كيف يعمل الوسيط؟</a><a href="#sections" data-ar="استكشف المجالات" data-en="Explore sectors">استكشف المجالات</a></div></div><div class="footer-bottom">© 2026 AL WASEET — <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved">جميع الحقوق محفوظة</span></div></footer>
+<footer><div class="footer-main"><div><div class="footer-brand">الوسيط | AL WASEET</div><p data-ar="منصة تجمع الفرص وأصحاب الأعمال في تجربة واحدة منظمة، لتسهيل الوصول إلى الشريك المناسب." data-en="A unified marketplace connecting opportunities and businesses through a more organized experience.">منصة تجمع الفرص وأصحاب الأعمال في تجربة واحدة منظمة، لتسهيل الوصول إلى الشريك المناسب.</p></div><div class="footer-col"><h4 data-ar="الأقسام" data-en="Sectors">الأقسام</h4><a href="#contracting" data-ar="المقاولات والتشطيبات" data-en="Contracting & Finishing">المقاولات والتشطيبات</a><a href="#realestate" data-ar="العقارات والأراضي" data-en="Real Estate & Land">العقارات والأراضي</a><a href="#supplies" data-ar="التوريدات والمستلزمات" data-en="Supplies & Materials">التوريدات والمستلزمات</a><a href="#investment" data-ar="الفرص الاستثمارية" data-en="Investment">الفرص الاستثمارية</a></div><div class="footer-col"><h4 data-ar="عن المنصة" data-en="Platform">عن المنصة</h4><a href="#how" data-ar="كيف يعمل الوسيط؟" data-en="How it works">كيف يعمل الوسيط؟</a><a href="#sections" data-ar="استكشف المجالات" data-en="Explore sectors">استكشف المجالات</a><a href="#security" data-ar="الأمان والحماية من الاحتيال" data-en="Safety & fraud prevention">الأمان والحماية من الاحتيال</a><a href="#payments" data-ar="سياسة الدفع والتحويلات" data-en="Payments & transfers policy">سياسة الدفع والتحويلات</a></div></div><div class="footer-bottom">© 2026 AL WASEET — <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved">جميع الحقوق محفوظة</span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script>
 (function(){
@@ -572,6 +588,7 @@ img,video,iframe,svg{max-width:100%}
  $("publishBtn").addEventListener("click",async()=>{if(!currentUser){setAuthMode("login");showModal("authModal");return;}fillCategoryOptions();$("publishMessage").textContent="";showModal("publishModal");});
  $("publishForm").addEventListener("submit",async e=>{
   e.preventDefault();
+  if(!$("publishSafetyAck")?.checked){$("publishMessage").textContent="يجب قراءة إقرار الأمان والموافقة عليه قبل إرسال الفرصة.";return;}
   if(!currentUser){$("publishMessage").textContent="سجّل الدخول أولًا.";return;}
   const min=$("listingBudgetMin").value,max=$("listingBudgetMax").value;
   if(min&&max&&Number(min)>Number(max)){$("publishMessage").textContent="الميزانية الدنيا لا يمكن أن تكون أكبر من العليا.";return;}
@@ -609,7 +626,7 @@ img,video,iframe,svg{max-width:100%}
   $("publishMessage").textContent=uploadWarnings.length?"تم إرسال الفرصة للمراجعة، لكن تعذر رفع بعض المرفقات: "+uploadWarnings.join("؛ "):"وصلت الفرصة بنجاح وهي الآن قيد المراجعة. ستظهر للعامة بعد اعتمادها.";
   $("publishForm").reset();fillCategoryOptions();setTimeout(()=>hideModal("publishModal"),uploadWarnings.length?4500:1800);
  });
- $("inquiryForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser||!selectedInquiry)return;const message=$("inquiryMessage").value.trim();if(containsContactOrPaymentData(message)){$("inquiryStatus").textContent="لا ترسل أرقام هاتف أو روابط أو بيانات تحويل مالي. استخدم قنوات الوسيط الرسمية لحماية عمولتك وبياناتك.";return;}const {error}=await db.from("inquiries").insert({opportunity_id:selectedInquiry,sender_user_id:currentUser.id,message});$("inquiryStatus").textContent=error?"تعذر إرسال الطلب: "+error.message:"تم إرسال طلب التفاصيل إلى صاحب الفرصة.";if(!error){$("inquiryForm").reset();setTimeout(()=>hideModal("inquiryModal"),1200);}});
+ $("inquiryForm").addEventListener("submit",async e=>{e.preventDefault();if(!$("inquirySafetyAck")?.checked){$("inquiryStatus").textContent="يرجى تأكيد قراءة تنبيه الأمان قبل إرسال الطلب.";return;}if(!currentUser||!selectedInquiry)return;const message=$("inquiryMessage").value.trim();if(containsContactOrPaymentData(message)){$("inquiryStatus").textContent="لا ترسل أرقام هاتف أو روابط أو بيانات تحويل مالي. استخدم قنوات الوسيط الرسمية لحماية عمولتك وبياناتك.";return;}const {error}=await db.from("inquiries").insert({opportunity_id:selectedInquiry,sender_user_id:currentUser.id,message});$("inquiryStatus").textContent=error?"تعذر إرسال الطلب: "+error.message:"تم إرسال طلب التفاصيل إلى صاحب الفرصة.";if(!error){$("inquiryForm").reset();setTimeout(()=>hideModal("inquiryModal"),1200);}});
  if(db){db.auth.getSession().then(async({data})=>{currentUser=data.session?.user||null;if(currentUser)await ensureProfile(currentUser);updateAccountButton();await refreshAdminPanel();});db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccountButton();refreshAdminPanel();});loadCategories();
  renderDirectoryRoute();loadListings();}
  else{$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">تعذر تحميل مكتبة الاتصال. حدّث الصفحة وحاول مرة أخرى.</div>';}
