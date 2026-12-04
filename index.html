@@ -544,7 +544,7 @@ img,video,iframe,svg{max-width:100%}
 
  async function loadListings(){
   if(!db){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">مكتبة الاتصال غير متاحة في هذا المتصفح.</div>';return;}
-  const {data,error}=await db.from("opportunities").select("id,title,description,listing_type,category_id,governorate,city,quantity,quantity_unit,budget_min,budget_max,currency,created_at,categories(name_ar)").eq("status","approved").or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("created_at",{ascending:false}).limit(30);
+  const {data,error}=await db.from("opportunities").select("id,title,description,listing_type,category_id,governorate,city,district,quantity,quantity_unit,budget_min,budget_max,price,currency,payment_terms,site_visit_available,created_at,categories(name_ar)").eq("status","approved").or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("created_at",{ascending:false}).limit(30);
   if(error){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">تعذر تحميل الفرص حاليًا. '+escapeHtml(error.message)+'</div>';return;}
   const rows=data||[],mediaById={};
   if(rows.length){
