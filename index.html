@@ -927,8 +927,9 @@ nav a{color:#c5d6e4}nav a:hover{color:var(--teal)}.nav-actions .lang,.menu-btn{b
  function useFallbackCategories(){if(!allCategories.length)allCategories=FALLBACK_CATEGORIES;}
 
 
+  const routeHistory=[location.hash||"#home"];
   function routeTo(path){const next="#"+String(path||"home").replace(/^#/,"");if(location.hash===next){renderDirectoryRoute();return;}location.hash=next;}
-  function directoryBack(){const raw=decodeURIComponent(location.hash.slice(1));if(raw.startsWith("listing/")){const x=allListings.find(r=>String(r.id)===raw.split("/")[1]);routeTo(x&&x.category_id?"specialty/"+x.category_id:"home");}else if(raw.startsWith("specialty/")){const cat=allCategories.find(r=>String(r.id)===raw.split("/")[1]);routeTo(cat?"sector/"+cat.section:"home");}else routeTo("home");}
+  function directoryBack(){if(routeHistory.length>1){history.back();return;}routeTo("home");}
   const sectionCovers={contracting:"https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=85",real_estate:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85",supplies:"https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=85",investment:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85",vehicles:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",electronics:"https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1800&q=85",home_furniture:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85",jobs_services:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85",business_trade:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=85"};
   const categoryIcons=["▦","⌂","◈","✦","▤","⚙","◇","↗"];
  function buildClosedShowcaseListings(){
@@ -1007,7 +1008,7 @@ nav a{color:#c5d6e4}nav a:hover{color:var(--teal)}.nav-actions .lang,.menu-btn{b
    window.scrollTo({top:0,behavior:"instant"});
   }
   document.addEventListener("click",e=>{const card=e.target.closest(".market-card");if(card){e.preventDefault();routeTo("sector/"+card.dataset.sector);}});
-  window.addEventListener("hashchange",()=>{$("mainNav")?.classList.remove("open");renderDirectoryRoute();});
+  window.addEventListener("hashchange",()=>{const current=location.hash||"#home";if(routeHistory.length>1&&routeHistory[routeHistory.length-2]===current){routeHistory.pop();}else if(routeHistory[routeHistory.length-1]!==current){routeHistory.push(current);} $("mainNav")?.classList.remove("open");renderDirectoryRoute();});
 function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return "";const fmt=n=>Number(n).toLocaleString("ar-EG");if(row.budget_min!=null&&row.budget_max!=null)return fmt(row.budget_min)+" – "+fmt(row.budget_max)+" "+(row.currency||"EGP");return (row.budget_min!=null?"من ":"حتى ")+fmt(row.budget_min??row.budget_max)+" "+(row.currency||"EGP");}
  function bindInquiryButtons(){document.querySelectorAll(".inquiry-btn").forEach(b=>{if(b.dataset.bound)return;b.dataset.bound="1";b.addEventListener("click",()=>{selectedInquiry=b.dataset.id;if(String(selectedInquiry).startsWith("showcase-")){alert("هذا الإعلان مغلق.");return;}if(!currentUser){setAuthMode("login");showModal("authModal");return;}$("inquiryMessage").value="";$("inquiryStatus").textContent="";showModal("inquiryModal");});});}
  function populateGovernorateFilter(){
