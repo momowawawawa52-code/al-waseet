@@ -92,6 +92,43 @@ img,video,iframe,svg{max-width:100%}
   .nav-inner,.hero-inner,.live-wrap,.modal{min-width:0}
 }
 
+
+/* Compatibility fallback for older Android Chrome and narrow screens. */
+@media screen and (max-width: 700px) {
+  html, body {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+  }
+  body, main, header, footer, section, .topbar, .trust-strip {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .topbar-inner, .nav-inner, .container, .hero-inner, .trust-inner, .footer-main {
+    width: calc(100% - 28px) !important;
+    max-width: calc(100% - 28px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .market-grid, .trust-inner, .discovery-grid, .steps-grid, .feature-band,
+  .footer-main, .live-grid, .form-grid {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .market-card, .discovery-card, .step, .feature-band > *, .footer-main > *,
+  .live-card, .live-wrap, .search-panel, .cta {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .live-toolbar input, .live-toolbar select {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
 </style>
 </head>
 <body>
