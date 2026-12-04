@@ -654,6 +654,12 @@ nav a{color:#c5d6e4}nav a:hover{color:var(--teal)}.nav-actions .lang,.menu-btn{b
 }
 @media(max-width:390px){.market-grid{grid-template-columns:1fr}.market-card{min-height:155px}.hero h1{font-size:28px}}
 
+
+/* ROUTING VISIBILITY FIX: hidden pages must never remain in document flow */
+#home>[hidden],#directoryPage[hidden]{display:none!important;visibility:hidden!important}
+#directoryPage:not([hidden]){display:block!important;visibility:visible!important;width:100%;min-height:80vh}
+#home>section#directoryPage:not([hidden]){display:block!important}
+
 </style>
 </head>
 <body>
