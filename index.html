@@ -966,6 +966,7 @@ nav a{color:#c5d6e4}nav a:hover{color:var(--teal)}.nav-actions .lang,.menu-btn{b
    renderDirectoryRoute();
   }
   function renderDirectoryRoute(){
+   try{
    if(!allCategories.length)useFallbackCategories();
    if(allCategories.length)buildClosedShowcaseListings();
    const page=$("directoryPage"),content=$("directoryContent"),main=$("home"),raw=decodeURIComponent(location.hash.replace(/^#/,""));
@@ -997,6 +998,12 @@ nav a{color:#c5d6e4}nav a:hover{color:var(--teal)}.nav-actions .lang,.menu-btn{b
    }
    $("directoryBack")?.addEventListener("click",directoryBack);
    const search=$("directorySearch");if(search)search.addEventListener("input",()=>{const q=search.value.trim().toLocaleLowerCase("ar");content.querySelectorAll(".directory-specialty,.directory-opportunities .live-card").forEach(el=>{el.hidden=!!q&&!el.textContent.toLocaleLowerCase("ar").includes(q);});});
+   }catch(routeError){
+    console.error("Directory page render error",routeError);
+    const p=document.getElementById("directoryPage"),c=document.getElementById("directoryContent"),m=document.getElementById("home");
+    if(m&&p){Array.from(m.children).forEach(el=>{if(el!==p)el.hidden=true;});p.hidden=false;}
+    if(c)c.innerHTML='<div style="max-width:900px;margin:40px auto;padding:28px;border-radius:18px;background:#10283d;color:#eef7ff;text-align:center"><h2>القسم لم يُحمّل بالشكل الصحيح</h2><p>ارجع للرئيسية وحاول فتح القسم مرة أخرى.</p><a href="#home" style="display:inline-block;margin-top:12px;padding:11px 22px;border-radius:10px;background:#1b7187;color:white;text-decoration:none">العودة للرئيسية</a></div>';
+   }
    window.scrollTo({top:0,behavior:"instant"});
   }
   document.addEventListener("click",e=>{const card=e.target.closest(".market-card");if(card){e.preventDefault();routeTo("sector/"+card.dataset.sector);}});
