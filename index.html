@@ -302,6 +302,7 @@ img,video,iframe,svg{max-width:100%}
  $("signOutBtn").addEventListener("click",async()=>{if(db){await db.auth.signOut();}hideModal("authModal");});
  async function ensureProfile(user){if(!user)return;const {error}=await db.from("profiles").upsert({user_id:user.id,display_name:user.user_metadata?.display_name||user.email?.split("@")[0]||"عضو الوسيط"},{onConflict:"user_id",ignoreDuplicates:true});if(error)console.warn("profile setup",error.message);}
  $("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db){$("authMessage").textContent="تعذر تهيئة الاتصال بقاعدة البيانات.";return;}const email=$("authEmail").value.trim(),password=$("authPassword").value;let result;
+  if(authMode==="signup"&&password.length<8){$("authMessage").textContent="اجعل كلمة المرور 8 أحرف على الأقل لحماية حسابك.";return;}
   $("authSubmit").disabled=true;
   if(authMode==="signup"){result=await db.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname,data:{display_name:$("authName").value.trim()}}});}
   else{result=await db.auth.signInWithPassword({email,password});}
