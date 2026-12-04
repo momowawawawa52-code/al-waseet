@@ -1,57 +1,62 @@
 # AL WASEET — Project Status
 
 ## Product direction
-A bilingual Arabic/English marketplace for four areas:
-- Contracting and finishing opportunities
-- Real estate and land
-- Supplies and project materials
-- Investment and partnerships
+A bilingual Arabic/English marketplace for contracting and finishing opportunities, real estate and land, supplies and project materials, and investment and partnerships.
 
-The platform helps users discover structured opportunities. It is not a substitute for due diligence, legal review, or independently verifying project owners and payment terms.
+The platform helps users discover structured opportunities. It is not a substitute for due diligence, legal review, or independent verification of project owners and payment terms.
 
 ## Implemented
 - Responsive Arabic-first landing page with English language toggle.
-- Opportunity discovery filters: keyword, sector, governorate, city/district, payment-terms text, site-visit availability, budget range, and sorting by date/budget; clear-all control. Filter fields are loaded from the existing opportunities schema.
-- Sector navigation and basic sector search.
-- Supabase browser client using a publishable key only.
-- Email sign-up and sign-in UI.
-- Profile bootstrap after sign-in.
-- Live listing feed for approved, unexpired opportunities only.
-- Authenticated opportunity submission with pending-review status.
-- Authenticated inquiry submission.
-- Admin-only opportunity moderation dashboard (pending queue, approve/publish, reject with reason); visibility and writes are gated by the database admin check and RLS.
-- Public listing cards do not expose private contact records.
-- RLS is enabled on the existing public tables.
-- Security review: all existing public tables have RLS enabled; `private.admin_users` has no direct anon/authenticated table privileges; a random non-admin identity test returned `false` from the admin check. This is a defensive configuration check, not a penetration test.
+- Sector and multi-level specialty navigation.
+- Opportunity discovery filters: keyword, sector, governorate, city/district, payment-terms text, site-visit availability, budget range, and sorting by date/budget.
+- Supabase browser client uses a publishable key only; no service-role key is intended in frontend code.
+- Email sign-up and sign-in UI, profile bootstrap, approved/unexpired listing feed, authenticated opportunity submission with pending-review status, and authenticated inquiry submission.
+- Admin moderation panel is shown only when the database admin RPC returns true; moderation writes are also protected by RLS.
+- Public listing cards do not expose private contact records. All existing public tables have RLS enabled.
 
-## Database currently present
-Core tables include profiles, categories, company_profiles, company_members, opportunities, opportunity_contacts, opportunity_media, inquiries, offers, favorites, commission_agreements, commission_payments, reports, notifications, and audit_logs.
+## Security hardening completed
+- private.admin_users has no direct anon/authenticated table privileges. A random non-admin identity returned false from the admin check.
+- The frontend hides the admin panel unless the admin RPC returns true; the database remains the actual access-control boundary.
+- Database triggers block Egyptian mobile numbers (including Arabic numerals), phone-like number strings, email addresses, URLs, and instructions to send money to named personal wallets in opportunities, company profiles, profiles, inquiries, offers, and media captions.
+- Listing and inquiry forms also provide client-side warnings and block common contact/payment patterns. Database triggers remain the server-side backstop.
+- Uploaded file names supplied by users are no longer embedded in storage object paths.
+- Authenticated users cannot directly update inquiry or offer rows. Broker-created commission agreements are restricted to unsigned drafts with no payer assigned.
+- The unused opportunity-media bucket was changed from public to private after confirming it contained zero objects and was not referenced by the frontend.
+- opportunity-documents remains private. Uploaded images/documents are associated with an opportunity and are not publicly served as raw bucket objects.
+- The payment section states that no platform payment collection is active and warns users not to transfer money to personal accounts claiming to represent Al Waseet.
 
-Storage buckets already exist:
-- `opportunity-media`: changed to private; verified empty and not referenced by the current frontend.
-- `opportunity-documents`: private bucket, 20 MiB limit, PDF/JPEG/PNG.
+## Verification performed
+- All three JavaScript blocks in the current homepage pass syntax compilation.
+- Database content-guard tests: normal Arabic description and legitimate monthly interim-payment terms are allowed; Egyptian mobile numbers in Western and Arabic numerals, email, URLs, and personal-wallet transfer instructions are detected.
+- A test update containing a phone number was rejected by the database trigger; the existing pending test opportunity remained unchanged.
+- Permission checks confirmed anon/authenticated cannot read or modify private.admin_users; authenticated users cannot update inquiries or offers; the unused media bucket is private and empty.
+- Supabase security advisor still reports leaked-password protection disabled. The INFO notice for private.admin_users having RLS but no direct policies is expected for this private admin lookup table; do not add public policies to it.
 
-## Current verified blockers
-- Browser end-to-end verification of the new opportunity filters remains outstanding; static JavaScript syntax and required-control checks pass.
-- Security advisor currently reports leaked-password protection disabled; enable it in Auth settings before public launch.
-- The public `opportunity-media` bucket still needs a private/published-media access design before allowing uploads for pending opportunities.
-- `private.admin_users` now contains the project owner's confirmed account, and the owner profile exists. The moderation dashboard should be checked in the live session to confirm the admin RPC and RLS path; do not add any other account as administrator without explicit authorization.
-- There is currently one opportunity in `pending` status and no approved opportunity was found during the latest status check.
-- The media bucket is public-read. The current storage policies allow owners to upload to opportunity folders, but public bucket reads are not restricted by opportunity approval status. Therefore, do not wire uploads for pending listings until public media access is redesigned (for example, private storage plus a controlled publishing/signing flow). The documents bucket remains private.
-- The public GitHub Pages site has now been opened successfully by the project owner after authentication; the homepage is visibly loading. Full end-to-end deployment and feature testing remain outstanding.
-- Front-end end-to-end testing of authentication, listing submission, inquiries, moderation actions, and RLS boundaries remains outstanding.
+## Current launch blockers
+- Enable leaked-password protection in Supabase Auth before public launch: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection
+- Browser end-to-end tests are still required for signup/login, normal-user attempts to access the admin panel, direct API/RLS attempts, listing submission, inquiry submission, and admin approval/rejection.
+- Text filters cannot detect phone numbers or payment instructions embedded visually inside uploaded images or PDFs. Review every attachment before approval; automated OCR/content moderation is a future step.
+- No payment gateway is connected. Do not accept or advertise payments until an official provider is selected and server-side verification, settlement reconciliation, receipts, refunds, and support procedures are implemented.
+- One opportunity is currently pending review; no approved opportunity was found in the latest status check.
+- The current security review is not a penetration test and does not guarantee complete protection.
+
+## Storage buckets
+- opportunity-media: private, empty, unused by current frontend.
+- opportunity-documents: private, 20 MiB limit, PDF/JPEG/PNG.
 
 ## Security principles
 - Never put a Supabase service-role or secret key in browser code.
-- Use the publishable key only; enforce access through RLS.
-- Keep opportunity contact details and documents private.
-- Keep new listings pending until an authorized reviewer approves them.
-- Do not publish fabricated or unverified opportunities.
-- Do not expose pending-listing media through a public bucket.
+- Keep access control in RLS and server-side authorization, not merely hidden buttons.
+- Keep private contact details and documents private.
+- Keep every new opportunity pending until an authorized reviewer approves it.
+- Inspect images and PDFs for phone numbers, off-platform links, and personal payment requests.
+- Never ask users to transfer money to an individual's wallet or bank account as a platform payment.
+- Never publish fabricated or unverified opportunities.
 
 ## Next development sequence
-1. Establish adult-owned administrator onboarding; moderation interface and admin-check RPC are now in place.
-2. Add image/PDF content moderation (OCR plus human review) so phone numbers and payment instructions cannot be hidden inside attachments; retain manual approval.
-3. Connect company profiles and contractor/supplier verification.
-4. Connect saved opportunities, offers, and commission tracking with appropriate safeguards.
-5. Enable leaked-password protection in Supabase Auth, review rate limits/session controls, then run end-to-end security tests and verify GitHub Pages deployment before launch.\n6. Connect an official payment provider only after compliance review and end-to-end payment/refund/reconciliation testing.
+1. Enable leaked-password protection and review Auth rate limits/session controls.
+2. Complete browser end-to-end security tests, including direct API attempts by a normal account.
+3. Add attachment moderation (OCR plus mandatory human review).
+4. Complete company and contractor verification workflows.
+5. Complete controlled opportunity details, inquiries, offers, and commission workflows.
+6. Connect an official payment provider only after compliance review and end-to-end payment/refund/reconciliation testing.
