@@ -186,7 +186,7 @@ img,video,iframe,svg{max-width:100%}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="topbar-inner"><span><strong>الوسيط</strong> — الفرصة المناسبة تبدأ بخطوة واضحة</span><span>منصة واحدة للمقاولات والعقارات والتوريدات والاستثمار</span></div></div>
+<div class="topbar"><div class="topbar-inner"><span><strong>الوسيط</strong> — الفرصة المناسبة تبدأ بخطوة واضحة</span><span>سوق متكامل للعقارات والمقاولات وكل احتياجاتك</span></div></div>
 <header>
  <div class="nav-inner">
   <a class="brand" href="#home" aria-label="الوسيط الرئيسية"><span class="brand-mark">و</span><span class="brand-name">الوسيط<small>AL WASEET MARKETPLACE</small></span></a>
@@ -327,7 +327,7 @@ img,video,iframe,svg{max-width:100%}
  <div class="modal"><div class="modal-head"><h2 id="publishTitle">إضافة فرصة جديدة</h2><button class="modal-close" data-close="publishModal" aria-label="إغلاق">×</button></div>
   <div class="form-note">كل فرصة تمر بالمراجعة قبل النشر. يُمنع وضع أرقام الهاتف أو البريد أو الروابط أو طلب تحويل الأموال لمحافظ وحسابات شخصية في أي نص عام. بيانات التواصل الخاصة تُحفظ منفصلة ولا تظهر للزوار.</div>
   <form id="publishForm">
-   <div class="field"><label for="listingType">المجال</label><select id="listingType" required><option value="contracting">مقاولات وتشطيبات</option><option value="real_estate">عقارات وأراضي</option><option value="supplies">توريدات ومستلزمات</option><option value="investment">استثمار وشراكات</option></select></div>
+   <div class="field"><label for="listingType">المجال</label><select id="listingType" required><option value="contracting">مقاولات وتشطيبات</option><option value="real_estate">عقارات وأراضي</option><option value="supplies">توريدات ومستلزمات</option><option value="investment">استثمار وشراكات</option><option value="vehicles">سيارات ومركبات</option><option value="electronics">موبايلات وإلكترونيات</option><option value="home_furniture">المنزل والأثاث</option><option value="jobs_services">وظائف وخدمات</option><option value="business_trade">التجارة والأعمال</option></select></div>
    <div class="field"><label for="listingCategory">التخصص</label><select id="listingCategory"><option value="">اختياري</option></select></div>
    <div class="field"><label for="listingTitle">عنوان الفرصة</label><input id="listingTitle" maxlength="120" required placeholder="مثال: أعمال محارة بمشروع سكني"></div>
    <div class="field"><label for="listingDescription">وصف واضح للأعمال أو العقار</label><textarea id="listingDescription" maxlength="3000" required placeholder="اكتب نطاق العمل والمواصفات الأساسية…"></textarea></div>
@@ -398,7 +398,7 @@ img,video,iframe,svg{max-width:100%}
   return phone||email||url||wallet;
  }
  function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
- function sectionName(t){return ({contracting:"مقاولات",real_estate:"عقارات",supplies:"توريدات",investment:"استثمار"})[t]||"فرصة";}
+ function sectionName(t){return ({contracting:"مقاولات",real_estate:"عقارات",supplies:"توريدات",investment:"استثمار",vehicles:"سيارات ومركبات",electronics:"موبايلات وإلكترونيات",home_furniture:"المنزل والأثاث",jobs_services:"وظائف وخدمات",business_trade:"التجارة والأعمال"})[t]||"فرصة";}
  function updateAccountButton(){ $("accountBtn").textContent=currentUser?(currentUser.email||"حسابي"):"دخول / حساب جديد"; $("signOutBtn").style.display=currentUser?"inline-block":"none"; }
  function setAuthMode(mode){authMode=mode;$("authTitle").textContent=mode==="signup"?"إنشاء حساب جديد":"تسجيل الدخول";$("authSubmit").textContent=mode==="signup"?"إنشاء حساب":"دخول";$("nameField").style.display=mode==="signup"?"flex":"none";$("authMode").textContent=mode==="signup"?"لديك حساب بالفعل؟ تسجيل الدخول":"ليس لديك حساب؟ إنشاء حساب";$("authMessage").textContent="";}
  $("accountBtn").addEventListener("click",()=>{setAuthMode(currentUser?"login":authMode);showModal("authModal");});
