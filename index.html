@@ -581,7 +581,7 @@ footer{background:#102a39}
   if(result.data.user&&result.data.session){currentUser=result.data.user;await ensureProfile(currentUser);updateAccountButton();$("authMessage").textContent="تم تسجيل الدخول بنجاح.";setTimeout(()=>hideModal("authModal"),650);}
   else{$("authMessage").textContent="تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول.";}
  });
- async function loadCategories(){if(!db)return;const {data,error}=await db.from("categories").select("id,name_ar,name_en,section,parent_id").eq("is_active",true).order("sort_order").order("name_ar");if(error){console.warn(error);return;}allCategories=data||[];fillCategoryOptions();renderSpecialties();renderDirectoryRoute();}
+ async function loadCategories(){if(!db)return;const {data,error}=await db.from("categories").select("id,name_ar,name_en,section,parent_id").eq("is_active",true).order("sort_order").order("name_ar");if(error){console.warn(error);return;}allCategories=data||[];buildClosedShowcaseListings();fillCategoryOptions();renderSpecialties();renderDirectoryRoute();}
  function renderSpecialties(){
   const grid=$("specialtyGrid");if(!grid)return;
   const groups=Object.entries(sectionLabels);
@@ -598,6 +598,23 @@ footer{background:#102a39}
   function directoryBack(){const raw=decodeURIComponent(location.hash.slice(1));if(raw.startsWith("listing/")){const x=allListings.find(r=>String(r.id)===raw.split("/")[1]);routeTo(x&&x.category_id?"specialty/"+x.category_id:"home");}else if(raw.startsWith("specialty/")){const cat=allCategories.find(r=>String(r.id)===raw.split("/")[1]);routeTo(cat?"sector/"+cat.section:"home");}else routeTo("home");}
   const sectionCovers={contracting:"https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=85",real_estate:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85",supplies:"https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=85",investment:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85",vehicles:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",electronics:"https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1800&q=85",home_furniture:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85",jobs_services:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85",business_trade:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=85"};
   const categoryIcons=["▦","⌂","◈","✦","▤","⚙","◇","↗"];
+ function buildClosedShowcaseListings(){
+  const live=allListings.filter(x=>!x.is_showcase);
+  const samples=allCategories.map((cat,i)=>({
+   id:"showcase-"+cat.id,title:"فرصة "+cat.name_ar+" — إعلان مغلق",
+   description:"مثال عرض يوضح طريقة تصفح إعلانات "+cat.name_ar+" داخل الوسيط. هذه بيانات افتراضية للعرض فقط، والإعلان مغلق ولا يمثل فرصة متاحة.",
+   listing_type:cat.section,category_id:cat.id,categories:{name_ar:cat.name_ar},
+   governorate:["الجيزة","القاهرة","الإسكندرية","الشرقية","المنوفية"][i%5],
+   city:["الشيخ زايد","مدينة نصر","الإسكندرية","العاشر من رمضان","شبين الكوم"][i%5],
+   quantity:null,quantity_unit:"",budget_min:null,budget_max:null,price:null,
+   currency:"EGP",payment_terms:"غير متاح — إعلان مغلق",site_visit_available:false,
+   created_at:"2026-01-01T00:00:00.000Z",
+   images:[{url:sectionCovers[cat.section]||sectionCovers.contracting}],
+   is_showcase:true,status:"closed"
+  }));
+  allListings=live.concat(samples);
+ }
+
   function directoryCrumb(parts){return '<div class="directory-breadcrumb"><a href="#home">الرئيسية</a>'+parts.map(p=>'<span>‹</span>'+(p.href?'<a href="'+p.href+'">'+escapeHtml(p.label)+'</a>':'<strong>'+escapeHtml(p.label)+'</strong>')).join("")+'</div>';}
   function directoryHero(title,desc,image,stats){return '<section class="directory-hero" style="background-image:linear-gradient(105deg,#071d30f2,#0e5065d9),url(&quot;'+escapeHtml(image||sectionCovers.contracting)+'&quot;)"><span class="section-kicker">اكتشف سوق الوسيط</span><h1 class="directory-title">'+escapeHtml(title)+'</h1><p class="directory-subtitle">'+escapeHtml(desc)+'</p><div class="directory-stats">'+stats.map(s=>'<span class="directory-stat">'+escapeHtml(s)+'</span>').join("")+'</div></section>';}
   function renderDirectoryCard(x,cat){const place=[x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، "),image=x.images?.[0]?.url;return '<article class="live-card">'+(image?'<a href="#listing/'+encodeURIComponent(x.id)+'"><img class="live-card-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(x.title)+'" loading="lazy"></a>':'<a href="#listing/'+encodeURIComponent(x.id)+'" class="live-card-image" style="height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#e4f3f1,#eaf0f6);color:#168d87;font-size:38px">و</a>')+'<div class="directory-card-body"><div class="live-meta"><span class="live-chip">'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(cat||x.categories?.name_ar||"")+'</span></div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml((x.description||"").slice(0,150))+'</p><div class="live-meta">'+(place?'<span>⌖ '+place+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+" "+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+'</div><a class="directory-card-link" href="#listing/'+encodeURIComponent(x.id)+'"><span>عرض التفاصيل</span><span>←</span></a></div></article>';}
@@ -650,7 +667,7 @@ footer{background:#102a39}
   document.addEventListener("click",e=>{const card=e.target.closest(".market-card");if(card){e.preventDefault();routeTo("sector/"+card.dataset.sector);}});
   window.addEventListener("hashchange",()=>{$("mainNav")?.classList.remove("open");renderDirectoryRoute();});
 function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return "";const fmt=n=>Number(n).toLocaleString("ar-EG");if(row.budget_min!=null&&row.budget_max!=null)return fmt(row.budget_min)+" – "+fmt(row.budget_max)+" "+(row.currency||"EGP");return (row.budget_min!=null?"من ":"حتى ")+fmt(row.budget_min??row.budget_max)+" "+(row.currency||"EGP");}
- function bindInquiryButtons(){document.querySelectorAll(".inquiry-btn").forEach(b=>{if(b.dataset.bound)return;b.dataset.bound="1";b.addEventListener("click",()=>{selectedInquiry=b.dataset.id;if(!currentUser){setAuthMode("login");showModal("authModal");return;}$("inquiryMessage").value="";$("inquiryStatus").textContent="";showModal("inquiryModal");});});}
+ function bindInquiryButtons(){document.querySelectorAll(".inquiry-btn").forEach(b=>{if(b.dataset.bound)return;b.dataset.bound="1";b.addEventListener("click",()=>{selectedInquiry=b.dataset.id;if(String(selectedInquiry).startsWith("showcase-")){alert("هذا الإعلان مغلق.");return;}if(!currentUser){setAuthMode("login");showModal("authModal");return;}$("inquiryMessage").value="";$("inquiryStatus").textContent="";showModal("inquiryModal");});});}
  function populateGovernorateFilter(){
   const select=$("liveGovernorate");if(!select)return;
   const selected=select.value;
@@ -775,7 +792,7 @@ function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return 
     signedMedia.forEach(m=>{if(m.url)(mediaById[m.opportunity_id]||(mediaById[m.opportunity_id]=[])).push(m);});
    }
   }
-  allListings=rows.map(x=>({...x,images:mediaById[x.id]||[]}));populateGovernorateFilter();renderListings();renderDirectoryRoute();
+  allListings=rows.map(x=>({...x,images:mediaById[x.id]||[]}));buildClosedShowcaseListings();populateGovernorateFilter();renderListings();renderDirectoryRoute();
  }
  ["liveSearch","liveType","liveGovernorate","liveCity","livePayment","liveVisit","liveBudgetMin","liveBudgetMax","liveSort"].forEach(id=>{const el=$(id);if(el)el.addEventListener(el.tagName==="INPUT"?"input":"change",renderListings);});
  $("liveClear").addEventListener("click",()=>{["liveSearch","liveCity","livePayment","liveBudgetMin","liveBudgetMax"].forEach(id=>$(id).value="");["liveType","liveVisit","liveSort"].forEach(id=>$(id).selectedIndex=0);$("liveGovernorate").value="";renderListings();});
