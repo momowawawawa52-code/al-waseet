@@ -482,6 +482,70 @@ footer{background:#202a32}
  .listing-detail-side{position:static}
 }
 
+
+/* FUTURE MARKET — unified cinematic identity */
+:root{--ink:#eaf2fb;--ink2:#b9cadb;--blue:#102c4a;--teal:#39b9e8;--gold:#f3b84f;--paper:#071321;--muted:#9aadc0;--line:rgba(145,190,225,.2);--white:#10243a;--shadow:0 18px 50px rgba(0,0,0,.35)}
+html,body{background:#071321;color:#edf4fb}body{font-family:"Tajawal","Cairo",Tahoma,sans-serif;background:radial-gradient(ellipse at 80% 0%,#12365a 0,transparent 42%),#071321}
+.topbar{background:#040d19;color:#a9c1d8;border-bottom:1px solid #1b4264}.topbar strong{color:#f4bd58}
+header{background:rgba(5,18,33,.94);border-bottom:1px solid rgba(88,165,220,.25);box-shadow:0 8px 35px #0005}
+.brand-name{color:#f6f8fc}.brand-name small{color:#91abc4}.brand-mark{background:linear-gradient(145deg,#f7c65c,#a75d20);color:#17283b;box-shadow:0 0 24px #e8a93c55}
+nav a{color:#d0dfed}nav a:hover{color:#f6c35b}.nav-actions .lang,.menu-btn{background:#102740;border-color:#315574;color:#e6f0f9}
+.btn-primary{background:linear-gradient(120deg,#ffd36b,#c47b27);color:#17283a;box-shadow:0 8px 26px #e4a83c45}.btn-primary:hover{background:linear-gradient(120deg,#ffe18b,#d18a32)}
+.future-market-layout{width:min(1480px,calc(100% - 42px));margin:20px auto 0;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start;direction:rtl}
+.future-sidebar{position:sticky;top:98px;z-index:8;padding:15px;border:1px solid #2b5275;border-radius:20px;background:linear-gradient(165deg,rgba(15,43,70,.97),rgba(5,19,35,.98));box-shadow:0 18px 45px #0006,inset 0 1px #ffffff12;backdrop-filter:blur(16px)}
+.future-sidebar-heading{display:flex;align-items:center;gap:9px;padding:5px 8px 14px;color:#f5c55d;font-size:13px;font-weight:900}.future-live-dot{width:8px;height:8px;border-radius:50%;background:#52d4e8;box-shadow:0 0 0 5px #52d4e822,0 0 16px #52d4e8}
+.future-side-link{min-height:49px;display:flex;align-items:center;gap:10px;padding:9px 10px;margin:5px 0;border:1px solid transparent;border-radius:12px;color:#dce9f5;font-size:13px;font-weight:800;background:linear-gradient(100deg,#ffffff08,#ffffff02);transition:.22s}
+.future-side-link:hover{transform:translateX(-3px);border-color:#4b9ed0;background:#164269;box-shadow:0 0 22px #2d9bdb22}
+.future-side-link.is-featured{background:linear-gradient(105deg,#9b5d20,#f0b84b 55%,#9b5d20);color:#172638;border-color:#ffdc83;box-shadow:0 8px 24px #e5a83b35}
+.future-side-link b{margin-right:auto;color:#f4c65e;font-size:19px}.future-side-link.is-featured b{color:#26384a}
+.future-side-icon{width:29px;height:29px;display:grid;place-items:center;flex:none;border-radius:9px;background:#ffffff12;color:#76d9f4;font-size:17px}.is-featured .future-side-icon{background:#ffffff35;color:#fff}
+.future-sidebar-all{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 3px;padding:12px 10px;border-top:1px solid #ffffff1a;color:#f5c55d;font-size:12px;font-weight:900}
+.future-sidebar-promo{margin-top:12px;padding:15px;border-radius:14px;background:linear-gradient(135deg,#12395c,#071728);border:1px solid #3976a1;position:relative;overflow:hidden}
+.future-sidebar-promo:after{content:"";position:absolute;width:100px;height:100px;border:1px solid #5bc9ee55;border-radius:50%;left:-30px;bottom:-52px;box-shadow:0 0 0 15px #54bde515,0 0 0 30px #54bde50b}
+.future-sidebar-promo span{display:block;color:#70d6f0;font-size:8px;letter-spacing:1.5px;direction:ltr;text-align:right}.future-sidebar-promo strong{display:block;margin:10px 0;color:#fff;font-size:20px;line-height:1.45}.future-sidebar-promo small{color:#a9c3d8;font-size:10px}
+.future-main{min-width:0;overflow:hidden;border:1px solid #214565;border-radius:22px;background:#0a1b2d;box-shadow:0 20px 60px #0005}
+.hero{min-height:500px;background:linear-gradient(90deg,rgba(3,15,29,.92),rgba(5,27,48,.72) 52%,rgba(7,29,49,.28)),url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2200&q=88") center 48%/cover;border-radius:0;isolation:isolate}
+.hero:before{border-color:#70c8ef28;box-shadow:0 0 0 65px #70c8ef0c,0 0 0 130px #70c8ef08}.hero-inner{width:min(1180px,calc(100% - 58px));padding:68px 0 48px}
+.eyebrow{background:#071b2d9c;border-color:#73c9ec66;color:#b9eaff}.eyebrow i{background:#f4bd58;box-shadow:0 0 0 6px #f4bd5828,0 0 18px #f4bd58}
+.hero h1{color:#fff;text-shadow:0 5px 25px #0009}.hero h1 em{color:#ffd16b}.hero-copy{color:#d9e9f6}.hero-cta .btn-outline{background:#ffffff12;border-color:#9bc8e455;color:#fff}
+.search-panel{background:rgba(239,247,255,.96);border:1px solid #fff;border-radius:16px;box-shadow:0 18px 45px #0007,0 0 24px #6ecbf333;color:#14283c}
+.search-tab{color:#516b83}.search-tab.active{background:#173c5d;color:#ffd16b}.search-row input{background:#eaf1f7!important;color:#122b42!important}.search-row .btn-primary{color:#182b3d}.hero-note{color:#d5e7f5}
+.trust-strip{background:#0b2035;border-block:1px solid #254867}.trust-inner{width:calc(100% - 46px)}.trust-item{color:#c3d4e4}.trust-icon{background:#143653;color:#66d4f0;border:1px solid #32658b}
+.safety-banner{background:#302513;border-block-color:#86612c;color:#ffe1a4}.safety-banner strong,.safety-banner p{color:#ffe1a4}
+#sections{background:linear-gradient(180deg,#0a1c2e,#0b2035);padding:48px 0 55px}#sections .container{width:calc(100% - 44px)}
+.section-kicker{color:#72d8f2}.section-title{color:#f2f6fb}.section-desc{color:#a9bed0}.text-link{color:#f2c35e}
+.market-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.market-card{min-height:235px;border:1px solid #3a6382;border-radius:15px;box-shadow:0 13px 32px #0006;background:#102b46}
+.market-card:nth-child(-n+2){grid-column:span 2;min-height:300px}.market-card:after{background:linear-gradient(0deg,#041426f5,#061b2e88 52%,#061b2e0a)}
+.market-card img{filter:saturate(.88) contrast(1.06)}.market-card:hover{border-color:#f2c15d;box-shadow:0 0 28px #e8ae4433,0 18px 36px #0008}
+.market-symbol{background:#0c2a45bd;border:1px solid #f1c15c99;color:#ffd16b}.market-content h3{color:#fff}.market-content p{color:#d2e4f1}.market-link{color:#ffd16b}
+#directoryPage{background:#071727;color:#edf4fb}.directory-top{background:transparent;border:0}.directory-back{background:#112d49;border-color:#315a7b;color:#f4c45e}
+.directory-breadcrumb{color:#9fb5c9}.directory-breadcrumb a{color:#73d8f2}.directory-hero{border:1px solid #386386;box-shadow:0 18px 42px #0007}
+.directory-title,.directory-section-head h2{color:#f3f7fb}.directory-subtitle,.directory-section-head p{color:#c1d3e2}
+.directory-specialty{background:linear-gradient(145deg,#112f4b,#0b2035);border-color:#2d5575;color:#eef5fb;box-shadow:0 10px 24px #0004}
+.directory-specialty:hover{border-color:#eab44e;box-shadow:0 0 22px #eab44e24}.directory-specialty strong{color:#fff}.directory-specialty span{color:#a9c0d4}.directory-specialty-icon{background:#173d5d;color:#71d8f4}
+.directory-opportunities .live-card,.live-card{background:#102a43;border-color:#315675;color:#eff6fc}.live-card h3{color:#fff}.live-card p{color:#b6cadd}.live-chip{background:#173e5c;color:#80def2}
+.directory-empty,.live-status{background:#102a43;border-color:#42627e;color:#bfd0df}.listing-detail-main,.listing-detail-side{background:#102a43;border-color:#315675;color:#eef5fb}
+.listing-detail h1,.listing-fact strong{color:#fff}.listing-detail-description,.listing-fact span,.listing-side-note{color:#b7cadb}.listing-detail-side .btn-outline{color:#fff!important;border-color:#42637f!important}
+.live-wrap{background:#0d243b;border-color:#315675}.live-toolbar input,.live-toolbar select,.field input,.field select,.field textarea,.opportunity-filters input,.opportunity-filters select{background:#102b45;border-color:#355b79;color:#eff6fc}
+.modal{background:#0d243b;color:#eff6fc;border:1px solid #345c7a}.modal-head h2,.field label{color:#f1f6fb}.modal-close{background:#183a58;color:#fff}
+.form-note,.safety-card,.safety-check{background:#2b2418;border-color:#74562d;color:#f5dca7}.admin-panel,.admin-item{background:#102a43;border-color:#315675;color:#eff6fc}
+.admin-panel h2,.admin-item h3{color:#fff}.admin-intro,.admin-item p{color:#c1d2e0}
+footer{background:#040e1b;color:#b7cadb;border-top:1px solid #244767}.footer-brand,.footer-col h4{color:#fff}.footer-main p,.footer-col a{color:#9fb6ca}
+@media(max-width:1050px){.future-market-layout{grid-template-columns:215px minmax(0,1fr);width:calc(100% - 28px);gap:12px}.future-sidebar{padding:11px}.future-side-link{font-size:11px;padding:8px}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-card:nth-child(-n+2){grid-column:span 1;min-height:245px}}
+@media(max-width:700px){
+.future-market-layout{display:flex;flex-direction:column;width:calc(100% - 18px);margin:10px auto 0;gap:10px}
+.future-sidebar{position:relative;top:auto;width:100%;padding:10px;border-radius:15px;display:flex;gap:7px;overflow-x:auto;align-items:center;scrollbar-width:thin}
+.future-sidebar-heading,.future-sidebar-promo,.future-sidebar-all{display:none}
+.future-side-link{flex:0 0 auto;min-height:42px;margin:0;padding:7px 10px;font-size:11px;white-space:nowrap;border-color:#294e6e}
+.future-side-icon{width:25px;height:25px}.future-side-link b{display:none}
+.future-main{width:100%;border-radius:17px}.hero{min-height:unset;background-position:58% center}
+.hero-inner{width:calc(100% - 30px);padding:48px 0 36px}.hero h1{font-size:34px}
+#sections .container{width:calc(100% - 24px)}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.market-card,.market-card:nth-child(-n+2){min-height:205px;grid-column:span 1}.market-content{inset:auto 12px 13px}.market-content h3{font-size:14px}
+.trust-inner{width:calc(100% - 24px)}.safety-banner-inner{width:calc(100% - 24px)}
+}
+@media(max-width:390px){.future-side-link{font-size:10px;padding:6px 8px}.hero h1{font-size:30px}.market-card,.market-card:nth-child(-n+2){min-height:185px}}
+
 </style>
 </head>
 <body>
@@ -502,6 +566,22 @@ footer{background:#202a32}
  </div>
 </header>
 <main id="home">
+<div class="future-market-layout">
+ <aside class="future-sidebar" aria-label="أقسام السوق">
+  <div class="future-sidebar-heading"><span class="future-live-dot"></span><span>استكشف السوق</span></div>
+  <a class="future-side-link is-featured" href="#sector/contracting"><span class="future-side-icon">⌂</span><span>المقاولات والإنشاءات</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/real_estate"><span class="future-side-icon">⌂</span><span>العقارات والأراضي</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/supplies"><span class="future-side-icon">▤</span><span>التوريدات والمعدات</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/investment"><span class="future-side-icon">↗</span><span>الاستثمار والشراكات</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/vehicles"><span class="future-side-icon">◇</span><span>السيارات والمركبات</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/electronics"><span class="future-side-icon">▣</span><span>الإلكترونيات</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/home_furniture"><span class="future-side-icon">⌂</span><span>المنزل والأثاث</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/jobs_services"><span class="future-side-icon">✦</span><span>الوظائف والخدمات</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/business_trade"><span class="future-side-icon">▥</span><span>التجارة والأعمال</span><b>‹</b></a>
+  <a class="future-sidebar-all" href="#sections">عرض جميع الأقسام <span>←</span></a>
+  <div class="future-sidebar-promo"><span>AL WASEET / MARKET</span><strong>فرص أوضح.<br>قرارات أذكى.</strong><small>منصة واحدة تجمع مجالات السوق.</small></div>
+ </aside>
+ <div class="future-main">
 <section class="hero">
  <div class="hero-inner">
   <span class="eyebrow"><i></i><span data-ar="سوق الفرص والأعمال" data-en="The marketplace for business opportunities">سوق الفرص والأعمال</span></span>
@@ -543,6 +623,8 @@ footer{background:#202a32}
  </div>
  <div class="empty-state" id="emptyState" data-ar="لا توجد أقسام مطابقة. جرّب كلمة بحث أخرى." data-en="No matching sectors. Try another search.">لا توجد أقسام مطابقة. جرّب كلمة بحث أخرى.</div>
 </div></section>
+ </div>
+</div>
 
 <section class="section discovery" id="specialties"><div class="container">
  <div class="section-head"><div><span class="section-kicker" data-ar="كل مجال بتخصصاته" data-en="EXPLORE SPECIALTIES">كل مجال بتخصصاته</span><h2 class="section-title" data-ar="تصفح التخصص المناسب لعملك" data-en="Find the specialty that fits your work">تصفح التخصص المناسب لعملك</h2><p class="section-desc" data-ar="التخصصات المسجلة في المنصة، وتتحدث تلقائيًا من قاعدة البيانات." data-en="Specialties registered on the platform, loaded directly from the database.">التخصصات المسجلة في المنصة، وتتحدث تلقائيًا من قاعدة البيانات.</p></div></div>
