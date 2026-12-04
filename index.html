@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1f33">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الوسيط">
 <meta name="description" content="الوسيط — منصة تجمع فرص المقاولات والعقارات والتوريدات والاستثمار في مكان واحد.">
 <title>الوسيط | AL WASEET</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -315,6 +321,13 @@ footer{background:#071827;color:#b9cbd7;margin-top:68px}.footer-main{width:min(1
   applyFilter();
  });
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("PWA setup:", err));
+  });
+}
 </script>
 </body>
 </html>
