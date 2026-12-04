@@ -252,7 +252,15 @@ img,video,iframe,svg{max-width:100%}
     <div class="field"><label for="listingSourceName">جهة / مصدر الفرصة (اختياري)</label><input id="listingSourceName" maxlength="180" placeholder="اسم الشركة أو الجهة المالكة"></div>
     <div class="field"><label for="listingSourceUrl">رابط المصدر الرسمي (اختياري)</label><input id="listingSourceUrl" type="url" maxlength="500" placeholder="https://example.com"></div>
    </div>
-   <p class="form-note">إضافة مصدر موثوق وبيانات اتصال صحيحة تساعد فريق الوسيط على مراجعة الفرصة قبل نشرها.</p>
+   <p class="form-note">بيانات الاتصال التالية سرية، وتظهر لصاحب الفرصة وإدارة الوسيط فقط. أدخل رقم هاتف أو واتساب صحيحًا حتى نستطيع التحقق.</p>
+   <div class="form-grid">
+    <div class="field"><label for="listingContactName">اسم مسؤول التواصل</label><input id="listingContactName" maxlength="120" placeholder="الاسم"></div>
+    <div class="field"><label for="listingContactPhone">رقم الهاتف</label><input id="listingContactPhone" type="tel" maxlength="30" placeholder="رقم للتواصل"></div>
+    <div class="field"><label for="listingContactWhatsapp">رقم واتساب</label><input id="listingContactWhatsapp" type="tel" maxlength="30" placeholder="رقم واتساب إن وجد"></div>
+    <div class="field"><label for="listingContactEmail">البريد الإلكتروني</label><input id="listingContactEmail" type="email" maxlength="180" placeholder="name@example.com"></div>
+   </div>
+   <div class="field"><label for="listingExactAddress">العنوان الدقيق للموقع (سري)</label><input id="listingExactAddress" maxlength="250" placeholder="العنوان أو نقطة المعاينة"></div>
+   <div class="field"><label for="listingInternalNotes">ملاحظات داخلية لفريق المراجعة</label><textarea id="listingInternalNotes" maxlength="1200" placeholder="اسم المسؤول، طريقة الوصول، أي تفاصيل تساعد على التحقق…"></textarea></div>
    <div class="form-grid">
     <div class="field"><label for="listingImages">صور الفرصة (حتى 5 صور، JPEG أو PNG)</label><input id="listingImages" type="file" accept="image/jpeg,image/png" multiple></div>
     <div class="field"><label for="listingDocuments">مستندات داعمة (حتى 5 ملفات PDF)</label><input id="listingDocuments" type="file" accept="application/pdf" multiple></div>
@@ -349,7 +357,7 @@ img,video,iframe,svg{max-width:100%}
    const owner=profilesById[x.owner_user_id]||{},contact=contactsById[x.id]||{},company=companiesById[x.company_id]||{};
    const sourceLink=contact.source_url&&/^https?:\/\//i.test(contact.source_url)?'<a href="'+escapeHtml(contact.source_url)+'" target="_blank" rel="noopener noreferrer">فتح رابط المصدر</a>':"لا يوجد رابط مصدر";
    const deadline=x.deadline_at?new Date(x.deadline_at).toLocaleString("ar-EG"):"غير محدد";
-   const contactSummary=[contact.contact_name,contact.phone,contact.whatsapp,contact.email,contact.exact_address,contact.internal_notes].filter(Boolean).map(escapeHtml).join(" | ");
+   const contactSummary=[contact.contact_name&&"الاسم: "+contact.contact_name,contact.phone&&"هاتف: "+contact.phone,contact.whatsapp&&"واتساب: "+contact.whatsapp,contact.email&&"بريد: "+contact.email,contact.exact_address&&"العنوان: "+contact.exact_address,contact.internal_notes&&"ملاحظات: "+contact.internal_notes].filter(Boolean).map(escapeHtml).join(" | ");
    const attachmentLinks=(mediaById[x.id]||[]).map(m=>m.signedUrl?'<a href="'+escapeHtml(m.signedUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(m.caption||"فتح مرفق")+'</a>':escapeHtml(m.caption||"مرفق")).join(" | ")||"لا توجد مرفقات";
    return '<article class="admin-item" data-review-id="'+x.id+'"><h3>'+escapeHtml(x.title)+'</h3><div class="admin-meta"><span>'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(x.categories?.name_ar||"")+'</span><span>'+place+'</span><span>'+escapeHtml(x.quantity??"—")+' '+escapeHtml(x.quantity_unit||"")+'</span><span>الميزانية: '+budget+'</span></div><p>'+escapeHtml(x.description)+'</p><p><b>مقدم الفرصة:</b> '+escapeHtml(owner.display_name||"اسم غير مسجل")+' — '+escapeHtml(owner.company_name||"لا توجد شركة مسجلة")+'</p><p><b>بيانات الشركة:</b> '+escapeHtml(company.company_name||"غير مرتبطة بشركة")+' ('+escapeHtml(company.verification_status||"غير متاح") +')</p><p><b>بيانات التواصل الداخلية:</b> '+(contactSummary||"لم تُسجل بيانات اتصال خاصة بعد")+'</p><p><b>المصدر:</b> '+escapeHtml(contact.source_name||"غير محدد")+' — '+sourceLink+'</p><p><b>المرفقات:</b> '+attachmentLinks+'</p><label class="review-confirm-row"><input type="checkbox" class="review-confirm"> أؤكد أنني تحققت من وجود الفرصة وصحة مصدرها ووسيلة الاتصال وإمكانية المعاينة.</label><p>شروط الدفع: '+escapeHtml(x.payment_terms||"غير مذكورة")+'</p><p>المعاينة: '+(x.site_visit_available?"متاحة":"غير محددة")+' | آخر موعد: '+escapeHtml(deadline)+'</p><div class="admin-actions"><button type="button" class="admin-approve" data-review-action="approve" data-id="'+x.id+'">اعتماد ونشر</button><button type="button" class="admin-reject" data-review-action="reject" data-id="'+x.id+'">رفض مع توضيح السبب</button></div></article>';
   }).join("");
@@ -401,6 +409,8 @@ img,video,iframe,svg{max-width:100%}
   const min=$("listingBudgetMin").value,max=$("listingBudgetMax").value;
   if(min&&max&&Number(min)>Number(max)){$("publishMessage").textContent="الميزانية الدنيا لا يمكن أن تكون أكبر من العليا.";return;}
   const sourceName=$("listingSourceName").value.trim(),sourceUrl=$("listingSourceUrl").value.trim();
+  const contactName=$("listingContactName").value.trim(),contactPhone=$("listingContactPhone").value.trim(),contactWhatsapp=$("listingContactWhatsapp").value.trim(),contactEmail=$("listingContactEmail").value.trim(),exactAddress=$("listingExactAddress").value.trim(),internalNotes=$("listingInternalNotes").value.trim();
+  if(!contactPhone&&!contactWhatsapp){$("publishMessage").textContent="أدخل رقم هاتف أو واتساب للتواصل معك أثناء مراجعة الفرصة. هذه البيانات لا تظهر للعامة.";return;}
   if(sourceUrl&&!/^https?:\/\//i.test(sourceUrl)){$("publishMessage").textContent="رابط المصدر يجب أن يبدأ بـ https:// أو http://.";return;}
   const imageFiles=Array.from($("listingImages").files||[]),documentFiles=Array.from($("listingDocuments").files||[]);
   if(imageFiles.length>5||documentFiles.length>5){$("publishMessage").textContent="الحد الأقصى 5 صور و5 مستندات لكل فرصة.";return;}
@@ -413,7 +423,9 @@ img,video,iframe,svg{max-width:100%}
   const {data:created,error}=await db.from("opportunities").insert(payload).select("id").single();
   if(error){$("publishSubmit").disabled=false;$("publishMessage").textContent="لم يتم إرسال الفرصة: "+error.message;return;}
   const files=[...imageFiles.map(file=>({file,kind:"image"})),...documentFiles.map(file=>({file,kind:"document"}))],uploadWarnings=[];
-  if(sourceName||sourceUrl){const {error:sourceError}=await db.from("opportunity_contacts").insert({opportunity_id:created.id,source_name:sourceName||null,source_url:sourceUrl||null});if(sourceError)uploadWarnings.push("بيانات المصدر: "+sourceError.message);}
+  const privateContact={opportunity_id:created.id,contact_name:contactName||null,phone:contactPhone||null,whatsapp:contactWhatsapp||null,email:contactEmail||null,exact_address:exactAddress||null,internal_notes:internalNotes||null,source_name:sourceName||null,source_url:sourceUrl||null};
+  const {error:contactError}=await db.from("opportunity_contacts").insert(privateContact);
+  if(contactError)uploadWarnings.push("بيانات التواصل الخاصة: "+contactError.message);
   for(const item of files){
    const safeName=item.file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,80);
    const path=created.id+"/"+currentUser.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"-"+safeName;
