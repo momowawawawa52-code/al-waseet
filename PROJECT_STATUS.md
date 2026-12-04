@@ -22,13 +22,13 @@ The platform helps users discover structured opportunities. It is not a substitu
 - Admin-only opportunity moderation dashboard (pending queue, approve/publish, reject with reason); visibility and writes are gated by the database admin check and RLS.
 - Public listing cards do not expose private contact records.
 - RLS is enabled on the existing public tables.
-- Supabase security, performance, and health issue checks previously reported no findings; this is not a penetration test.
+- Security review: all existing public tables have RLS enabled; `private.admin_users` has no direct anon/authenticated table privileges; a random non-admin identity test returned `false` from the admin check. This is a defensive configuration check, not a penetration test.
 
 ## Database currently present
 Core tables include profiles, categories, company_profiles, company_members, opportunities, opportunity_contacts, opportunity_media, inquiries, offers, favorites, commission_agreements, commission_payments, reports, notifications, and audit_logs.
 
 Storage buckets already exist:
-- `opportunity-media`: public bucket, 10 MiB limit, JPEG/PNG/WebP/MP4.
+- `opportunity-media`: changed to private; verified empty and not referenced by the current frontend.
 - `opportunity-documents`: private bucket, 20 MiB limit, PDF/JPEG/PNG.
 
 ## Current verified blockers
@@ -36,7 +36,7 @@ Storage buckets already exist:
 - Security advisor currently reports leaked-password protection disabled; enable it in Auth settings before public launch.
 - The public `opportunity-media` bucket still needs a private/published-media access design before allowing uploads for pending opportunities.
 - `private.admin_users` now contains the project owner's confirmed account, and the owner profile exists. The moderation dashboard should be checked in the live session to confirm the admin RPC and RLS path; do not add any other account as administrator without explicit authorization.
-- There are currently zero approved opportunities.
+- There is currently one opportunity in `pending` status and no approved opportunity was found during the latest status check.
 - The media bucket is public-read. The current storage policies allow owners to upload to opportunity folders, but public bucket reads are not restricted by opportunity approval status. Therefore, do not wire uploads for pending listings until public media access is redesigned (for example, private storage plus a controlled publishing/signing flow). The documents bucket remains private.
 - The public GitHub Pages site has now been opened successfully by the project owner after authentication; the homepage is visibly loading. Full end-to-end deployment and feature testing remain outstanding.
 - Front-end end-to-end testing of authentication, listing submission, inquiries, moderation actions, and RLS boundaries remains outstanding.
@@ -51,7 +51,7 @@ Storage buckets already exist:
 
 ## Next development sequence
 1. Establish adult-owned administrator onboarding; moderation interface and admin-check RPC are now in place.
-2. Redesign media access so pending images cannot be fetched publicly; then wire image uploads.
+2. Add image/PDF content moderation (OCR plus human review) so phone numbers and payment instructions cannot be hidden inside attachments; retain manual approval.
 3. Connect company profiles and contractor/supplier verification.
 4. Connect saved opportunities, offers, and commission tracking with appropriate safeguards.
-5. Run end-to-end tests and verify GitHub Pages deployment before launch.
+5. Enable leaked-password protection in Supabase Auth, review rate limits/session controls, then run end-to-end security tests and verify GitHub Pages deployment before launch.\n6. Connect an official payment provider only after compliance review and end-to-end payment/refund/reconciliation testing.
