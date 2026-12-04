@@ -304,7 +304,7 @@ img,video,iframe,svg{max-width:100%}
 </div>
 <div class="modal-backdrop" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="publishTitle">
  <div class="modal"><div class="modal-head"><h2 id="publishTitle">إضافة فرصة جديدة</h2><button class="modal-close" data-close="publishModal" aria-label="إغلاق">×</button></div>
-  <div class="form-note">كل فرصة جديدة تمر بالمراجعة قبل نشرها. لا تضع أرقام الهاتف أو العناوين الخاصة في الوصف العام.</div>
+  <div class="form-note">كل فرصة تمر بالمراجعة قبل النشر. يُمنع وضع أرقام الهاتف أو البريد أو الروابط أو طلب تحويل الأموال لمحافظ وحسابات شخصية في أي نص عام. بيانات التواصل الخاصة تُحفظ منفصلة ولا تظهر للزوار.</div>
   <form id="publishForm">
    <div class="field"><label for="listingType">المجال</label><select id="listingType" required><option value="contracting">مقاولات وتشطيبات</option><option value="real_estate">عقارات وأراضي</option><option value="supplies">توريدات ومستلزمات</option><option value="investment">استثمار وشراكات</option></select></div>
    <div class="field"><label for="listingCategory">التخصص</label><select id="listingCategory"><option value="">اختياري</option></select></div>
@@ -364,6 +364,17 @@ img,video,iframe,svg{max-width:100%}
  const hideModal=id=>$(id).classList.remove("open");
  document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>hideModal(b.dataset.close)));
  document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+ function containsContactOrPaymentData(value){
+  const digits="٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹",ascii="01234567890123456789";
+  const normalized=String(value||"").replace(/[٠-٩۰-۹]/g,ch=>ascii[digits.indexOf(ch)]);
+  const phone=/(^|[^0-9])([+]?20[\s()./-]*)?0?1[0125]([\s()./-]*[0-9]){8}([^0-9]|$)/.test(normalized)
+    ||/(^|[^0-9])[+]?[0-9][0-9\s()./-]{8,}[0-9]([^0-9]|$)/.test(normalized);
+  const email=/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(normalized);
+  const url=/(https?:\/\/|www\.)/i.test(normalized);
+  const wallet=/(فودافون\s*كاش|اتصالات\s*كاش|اورنج\s*كاش|أورنج\s*كاش|انستا\s*باي|إنستا\s*باي|instapay|vodafone\s*cash|wallet|محفظة)/i.test(normalized)
+    &&/(حول|تحويل|ابعت|ارسل|أرسل|ادفع|الدفع|حساب|رقم)/i.test(normalized);
+  return phone||email||url||wallet;
+ }
  function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
  function sectionName(t){return ({contracting:"مقاولات",real_estate:"عقارات",supplies:"توريدات",investment:"استثمار"})[t]||"فرصة";}
  function updateAccountButton(){ $("accountBtn").textContent=currentUser?(currentUser.email||"حسابي"):"دخول / حساب جديد"; $("signOutBtn").style.display=currentUser?"inline-block":"none"; }
@@ -564,6 +575,8 @@ img,video,iframe,svg{max-width:100%}
   if(!currentUser){$("publishMessage").textContent="سجّل الدخول أولًا.";return;}
   const min=$("listingBudgetMin").value,max=$("listingBudgetMax").value;
   if(min&&max&&Number(min)>Number(max)){$("publishMessage").textContent="الميزانية الدنيا لا يمكن أن تكون أكبر من العليا.";return;}
+  const publicListingText=[$("listingTitle").value,$("listingDescription").value,$("listingGovernorate").value,$("listingCity").value,$("listingPayment").value].join(" ");
+  if(containsContactOrPaymentData(publicListingText)){$("publishMessage").textContent="لا تضع أرقام هاتف أو بريدًا أو روابط أو بيانات محفظة/حساب شخصي في الإعلان. استخدم بيانات التواصل الخاصة التي لا تظهر للعامة، وسيتم التواصل عبر الوسيط.";return;}
   const sourceName=$("listingSourceName").value.trim(),sourceUrl=$("listingSourceUrl").value.trim();
   const contactName=$("listingContactName").value.trim(),contactPhone=$("listingContactPhone").value.trim(),contactWhatsapp=$("listingContactWhatsapp").value.trim(),contactEmail=$("listingContactEmail").value.trim(),exactAddress=$("listingExactAddress").value.trim(),internalNotes=$("listingInternalNotes").value.trim();
   if(!contactPhone&&!contactWhatsapp){$("publishMessage").textContent="أدخل رقم هاتف أو واتساب للتواصل معك أثناء مراجعة الفرصة. هذه البيانات لا تظهر للعامة.";return;}
