@@ -248,6 +248,11 @@ img,video,iframe,svg{max-width:100%}
     <div class="field"><label for="listingBudgetMax">الميزانية إلى (جنيه)</label><input id="listingBudgetMax" type="number" min="0" step="0.01"></div>
    </div>
    <div class="field"><label for="listingPayment">شروط الدفع والمستخلصات</label><textarea id="listingPayment" maxlength="1000" placeholder="مثال: مستخلصات شهرية بعد اعتماد الأعمال"></textarea></div>
+   <div class="form-grid">
+    <div class="field"><label for="listingSourceName">جهة / مصدر الفرصة (اختياري)</label><input id="listingSourceName" maxlength="180" placeholder="اسم الشركة أو الجهة المالكة"></div>
+    <div class="field"><label for="listingSourceUrl">رابط المصدر الرسمي (اختياري)</label><input id="listingSourceUrl" type="url" maxlength="500" placeholder="https://example.com"></div>
+   </div>
+   <p class="form-note">إضافة مصدر موثوق وبيانات اتصال صحيحة تساعد فريق الوسيط على مراجعة الفرصة قبل نشرها.</p>
    <label style="display:flex;gap:9px;align-items:center;font-size:12px;margin:8px 0 16px"><input id="listingVisit" type="checkbox"> المعاينة بالموقع متاحة</label>
    <button class="btn btn-primary" id="publishSubmit" type="submit" style="width:100%">إرسال للمراجعة</button>
    <p class="form-message" id="publishMessage"></p>
@@ -313,13 +318,30 @@ img,video,iframe,svg{max-width:100%}
  async function loadPendingReviews(){
   const list=$("adminList");
   list.innerHTML='<div class="admin-status">جارٍ تحميل الفرص المنتظرة…</div>';
-  const {data,error}=await db.from("opportunities").select("id,title,description,listing_type,governorate,city,district,address_public,quantity,quantity_unit,budget_min,budget_max,currency,payment_terms,site_visit_available,created_at,categories(name_ar)").eq("status","pending").order("created_at",{ascending:true}).limit(50);
+  const {data,error}=await db.from("opportunities").select("id,owner_user_id,company_id,title,description,listing_type,transaction_type,governorate,city,district,address_public,quantity,quantity_unit,budget_min,budget_max,currency,payment_terms,source_name,source_url,site_visit_available,deadline_at,created_at,categories(name_ar)").eq("status","pending").order("created_at",{ascending:true}).limit(50);
   if(error){list.innerHTML='<div class="admin-status">تعذر تحميل قائمة المراجعة: '+escapeHtml(error.message)+'</div>';return;}
   if(!data?.length){list.innerHTML='<div class="admin-status">لا توجد فرص جديدة تنتظر المراجعة.</div>';return;}
+  const ownerIds=[...new Set(data.map(x=>x.owner_user_id).filter(Boolean))];
+  const companyIds=[...new Set(data.map(x=>x.company_id).filter(Boolean))];
+  const opportunityIds=data.map(x=>x.id);
+  const [profilesResult,contactsResult,companiesResult]=await Promise.all([
+   ownerIds.length?db.from("profiles").select("user_id,display_name,company_name").in("user_id",ownerIds):Promise.resolve({data:[],error:null}),
+   opportunityIds.length?db.from("opportunity_contacts").select("opportunity_id,contact_name,phone,email,whatsapp,exact_address,internal_notes").in("opportunity_id",opportunityIds):Promise.resolve({data:[],error:null}),
+   companyIds.length?db.from("company_profiles").select("id,company_name,company_type,verification_status").in("id",companyIds):Promise.resolve({data:[],error:null})
+  ]);
+  const extraError=profilesResult.error||contactsResult.error||companiesResult.error;
+  if(extraError){list.innerHTML='<div class="admin-status">تعذر تحميل بيانات التحقق الإضافية: '+escapeHtml(extraError.message)+'</div>';return;}
+  const profilesById=Object.fromEntries((profilesResult.data||[]).map(x=>[x.user_id,x]));
+  const contactsById=Object.fromEntries((contactsResult.data||[]).map(x=>[x.opportunity_id,x]));
+  const companiesById=Object.fromEntries((companiesResult.data||[]).map(x=>[x.id,x]));
   list.innerHTML=data.map(x=>{
    const place=[x.district,x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، ");
    const budget=x.budget_min==null&&x.budget_max==null?"غير محددة":(x.budget_min??"—")+" إلى "+(x.budget_max??"—")+" "+escapeHtml(x.currency||"EGP");
-   return '<article class="admin-item" data-review-id="'+x.id+'"><h3>'+escapeHtml(x.title)+'</h3><div class="admin-meta"><span>'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(x.categories?.name_ar||"")+'</span><span>'+place+'</span><span>'+escapeHtml(x.quantity??"—")+' '+escapeHtml(x.quantity_unit||"")+'</span><span>الميزانية: '+budget+'</span></div><p>'+escapeHtml(x.description)+'</p><p>شروط الدفع: '+escapeHtml(x.payment_terms||"غير مذكورة")+'</p><p>المعاينة: '+(x.site_visit_available?"متاحة":"غير محددة")+'</p><div class="admin-actions"><button type="button" class="admin-approve" data-review-action="approve" data-id="'+x.id+'">اعتماد ونشر</button><button type="button" class="admin-reject" data-review-action="reject" data-id="'+x.id+'">رفض مع توضيح السبب</button></div></article>';
+   const owner=profilesById[x.owner_user_id]||{},contact=contactsById[x.id]||{},company=companiesById[x.company_id]||{};
+   const sourceLink=x.source_url&&/^https?:\/\//i.test(x.source_url)?'<a href="'+escapeHtml(x.source_url)+'" target="_blank" rel="noopener noreferrer">فتح رابط المصدر</a>':"لا يوجد رابط مصدر";
+   const deadline=x.deadline_at?new Date(x.deadline_at).toLocaleString("ar-EG"):"غير محدد";
+   const contactSummary=[contact.contact_name,contact.phone,contact.whatsapp,contact.email,contact.exact_address,contact.internal_notes].filter(Boolean).map(escapeHtml).join(" | ");
+   return '<article class="admin-item" data-review-id="'+x.id+'"><h3>'+escapeHtml(x.title)+'</h3><div class="admin-meta"><span>'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(x.categories?.name_ar||"")+'</span><span>'+place+'</span><span>'+escapeHtml(x.quantity??"—")+' '+escapeHtml(x.quantity_unit||"")+'</span><span>الميزانية: '+budget+'</span></div><p>'+escapeHtml(x.description)+'</p><p><b>مقدم الفرصة:</b> '+escapeHtml(owner.display_name||"اسم غير مسجل")+' — '+escapeHtml(owner.company_name||"لا توجد شركة مسجلة")+'</p><p><b>بيانات الشركة:</b> '+escapeHtml(company.company_name||"غير مرتبطة بشركة")+' ('+escapeHtml(company.verification_status||"غير متاح") +')</p><p><b>بيانات التواصل الداخلية:</b> '+(contactSummary||"لم تُسجل بيانات اتصال خاصة بعد")+'</p><p><b>المصدر:</b> '+escapeHtml(x.source_name||"غير محدد")+' — '+sourceLink+'</p><p>شروط الدفع: '+escapeHtml(x.payment_terms||"غير مذكورة")+'</p><p>المعاينة: '+(x.site_visit_available?"متاحة":"غير محددة")+' | آخر موعد: '+escapeHtml(deadline)+'</p><div class="admin-actions"><button type="button" class="admin-approve" data-review-action="approve" data-id="'+x.id+'">اعتماد ونشر</button><button type="button" class="admin-reject" data-review-action="reject" data-id="'+x.id+'">رفض مع توضيح السبب</button></div></article>';
   }).join("");
   list.querySelectorAll("[data-review-action]").forEach(btn=>btn.addEventListener("click",async()=>{
    if(btn.dataset.reviewAction==="approve"){
@@ -344,7 +366,7 @@ img,video,iframe,svg{max-width:100%}
  $("liveSearch").addEventListener("input",renderListings);$("liveType").addEventListener("change",renderListings);
  $("publishBtn").addEventListener("click",async()=>{if(!currentUser){setAuthMode("login");showModal("authModal");return;}fillCategoryOptions();$("publishMessage").textContent="";showModal("publishModal");});
  $("publishForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser){$("publishMessage").textContent="سجّل الدخول أولًا.";return;}const min=$("listingBudgetMin").value,max=$("listingBudgetMax").value;if(min&&max&&Number(min)>Number(max)){$("publishMessage").textContent="الميزانية الدنيا لا يمكن أن تكون أكبر من العليا.";return;}
-  const payload={owner_user_id:currentUser.id,listing_type:$("listingType").value,category_id:$("listingCategory").value?Number($("listingCategory").value):null,title:$("listingTitle").value.trim(),description:$("listingDescription").value.trim(),governorate:$("listingGovernorate").value.trim()||null,city:$("listingCity").value.trim()||null,quantity:$("listingQuantity").value?Number($("listingQuantity").value):null,quantity_unit:$("listingUnit").value.trim()||null,budget_min:min?Number(min):null,budget_max:max?Number(max):null,currency:"EGP",payment_terms:$("listingPayment").value.trim()||null,site_visit_available:$("listingVisit").checked,status:"pending"};
+  const sourceUrl=$("listingSourceUrl").value.trim();if(sourceUrl&&!/^https?:\/\//i.test(sourceUrl)){$("publishMessage").textContent="رابط المصدر يجب أن يبدأ بـ https:// أو http://.";return;}const payload={owner_user_id:currentUser.id,listing_type:$("listingType").value,category_id:$("listingCategory").value?Number($("listingCategory").value):null,title:$("listingTitle").value.trim(),description:$("listingDescription").value.trim(),governorate:$("listingGovernorate").value.trim()||null,city:$("listingCity").value.trim()||null,quantity:$("listingQuantity").value?Number($("listingQuantity").value):null,quantity_unit:$("listingUnit").value.trim()||null,budget_min:min?Number(min):null,budget_max:max?Number(max):null,currency:"EGP",payment_terms:$("listingPayment").value.trim()||null,source_name:$("listingSourceName").value.trim()||null,source_url:sourceUrl||null,site_visit_available:$("listingVisit").checked,status:"pending"};
   $("publishSubmit").disabled=true;const {error}=await db.from("opportunities").insert(payload);$("publishSubmit").disabled=false;if(error){$("publishMessage").textContent="لم يتم إرسال الفرصة: "+error.message;return;}$("publishMessage").textContent="وصلت الفرصة بنجاح وهي الآن قيد المراجعة. ستظهر للعامة بعد اعتمادها."; $("publishForm").reset();fillCategoryOptions();setTimeout(()=>hideModal("publishModal"),1800);
  });
  $("inquiryForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser||!selectedInquiry)return;const {error}=await db.from("inquiries").insert({opportunity_id:selectedInquiry,sender_user_id:currentUser.id,message:$("inquiryMessage").value.trim()});$("inquiryStatus").textContent=error?"تعذر إرسال الطلب: "+error.message:"تم إرسال طلب التفاصيل إلى صاحب الفرصة.";if(!error){$("inquiryForm").reset();setTimeout(()=>hideModal("inquiryModal"),1200);}});
