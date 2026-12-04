@@ -856,7 +856,18 @@ function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return 
   cards.forEach(card=>{const matchesSector=activeFilter==="all"||card.dataset.sector===activeFilter;const hay=(card.dataset.search+" "+card.innerText).toLowerCase();const matchesText=!q||hay.includes(q);const visible=matchesSector&&matchesText;card.style.display=visible?"":"none";if(visible)shown++;});
   empty.style.display=shown?"none":"block";
  }
- tabs.forEach(tab=>tab.addEventListener("click",()=>{activeFilter=tab.dataset.filter;tabs.forEach(t=>t.classList.toggle("active",t===tab));applyFilter();}));
+ tabs.forEach(tab=>tab.addEventListener("click",()=>{
+  const target=tab.dataset.filter;
+  if(target==="all"){
+   activeFilter="all";
+   tabs.forEach(t=>t.classList.toggle("active",t===tab));
+   applyFilter();
+   document.getElementById("sections").scrollIntoView({behavior:"smooth"});
+   return;
+  }
+  const sector=target==="realestate"?"real_estate":target;
+  routeTo("sector/"+sector);
+ }));
  document.getElementById("searchBtn").addEventListener("click",()=>{document.getElementById("sections").scrollIntoView({behavior:"smooth"});applyFilter();});
  search.addEventListener("keydown",e=>{if(e.key==="Enter"){document.getElementById("sections").scrollIntoView({behavior:"smooth"});applyFilter();}});
  search.addEventListener("input",applyFilter);
