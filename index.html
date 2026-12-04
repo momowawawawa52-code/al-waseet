@@ -14,7 +14,7 @@
 <title>الوسيط | AL WASEET</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0b1f33;--ink2:#12334c;--blue:#176b87;--teal:#12a89d;--gold:#f3ad54;--paper:#f5f8fb;--muted:#738397;--line:#e5edf3;--white:#fff;--shadow:0 18px 50px #0b1f3312}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
@@ -240,6 +240,115 @@ img,video,iframe,svg{max-width:100%}
 @media(min-width:901px) and (max-width:1180px){nav{gap:9px}nav a{font-size:11px}.nav-inner{gap:12px}.nav-actions{gap:5px}.nav-actions .lang{padding:8px 9px;font-size:10px}}
 @media(max-width:900px){.nav-inner{position:relative}nav{display:none;position:absolute;top:100%;right:0;left:0;background:#fff;padding:15px 20px 19px;border:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:2px;max-height:75vh;overflow:auto}nav.open{display:flex}nav a{padding:9px 4px;border-bottom:1px solid #f0f3f6}.menu-btn{display:inline-flex}}
 
+
+/* ===== AL WASEET VISUAL REDESIGN — homepage ===== */
+:root{--ink:#13283a;--ink2:#1d3c50;--blue:#176b78;--teal:#078f87;--gold:#f2a65a;--paper:#f5f7f6;--muted:#71818d;--line:#e4eae8;--white:#fff;--shadow:0 16px 44px #122d3d12}
+html{scroll-padding-top:90px}
+body{font-family:"Tajawal","Cairo",Tahoma,sans-serif;background:#f6f8f7;color:#172f40}
+.topbar{background:#102a39;color:#c9d8dc;font-size:11px}
+.topbar strong{color:#f4b36d}
+header{background:rgba(255,255,255,.96);border-bottom:1px solid #e7eeeb;box-shadow:0 5px 22px #102a3908}
+.nav-inner{min-height:82px;width:min(1320px,calc(100% - 54px));gap:25px}
+.brand{gap:12px}
+.brand-mark{width:47px;height:47px;border-radius:16px;background:linear-gradient(145deg,#0d9b8f,#155c70);box-shadow:0 9px 22px #0d9b8f35;font-size:24px}
+.brand-name{font-size:23px;letter-spacing:-.5px;color:#142f40}
+.brand-name small{font-size:8px;letter-spacing:1.7px;color:#82949c}
+nav{gap:17px}
+nav a{font-size:12px;font-weight:800;color:#405969;transition:color .2s}
+nav a:hover{color:#078f87}
+.nav-actions{gap:9px}
+.nav-actions .lang{border:1px solid #dce7e3;background:#fff;color:#315365;border-radius:12px;padding:10px 13px;font-size:11px;font-weight:800}
+.btn{border-radius:12px;font-weight:800;letter-spacing:0}
+.btn-primary{background:linear-gradient(120deg,#078f87,#176b78);box-shadow:0 8px 20px #078f872b}
+.btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-outline{border:1px solid #d8e5e0;background:#fff;color:#24485a}
+.menu-btn{border-radius:11px;border:1px solid #dce7e3;color:#234759;background:#fff}
+.hero{background:linear-gradient(90deg,rgba(8,29,42,.96) 0%,rgba(8,39,53,.88) 48%,rgba(8,39,53,.38) 100%),url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=90") center 44%/cover;min-height:560px}
+.hero:before{width:650px;height:650px;left:-210px;top:-310px;border-color:#ffffff20;box-shadow:0 0 0 65px #ffffff09,0 0 0 130px #ffffff06}
+.hero-inner{width:min(1320px,calc(100% - 54px));padding:86px 0 70px;max-width:1320px}
+.eyebrow{background:#ffffff12;border-color:#ffffff30;color:#d5f2ec;padding:9px 15px;font-size:12px;backdrop-filter:blur(8px)}
+.eyebrow i{background:#f5b46d;box-shadow:0 0 0 6px #f5b46d25}
+.hero h1{font-size:clamp(39px,5.2vw,68px);line-height:1.23;max-width:790px;letter-spacing:-1.7px;margin:24px 0 17px}
+.hero h1 em{color:#f4b36d}
+.hero-copy{max-width:650px;color:#d3e0e2;font-size:16px;line-height:2.05}
+.hero-cta{gap:12px;margin-top:29px}
+.hero-cta .btn{padding:13px 21px}
+.search-panel{max-width:760px;margin-top:34px;background:#fff;padding:12px;border:1px solid #ffffff70;border-radius:18px;box-shadow:0 20px 50px #061a2a40}
+.search-tabs{gap:5px}
+.search-tab{border-radius:10px;padding:9px 13px;font-size:11px;font-weight:800}
+.search-tab.active{background:#e5f5f1;color:#087e76}
+.search-row{gap:9px}
+.search-row input{border:0!important;background:#f4f7f6!important;border-radius:12px!important;padding:14px 16px!important;font-family:inherit;font-size:13px}
+.search-row .btn{padding:12px 22px}
+.hero-note{font-size:11px;color:#c5d8d9;margin-top:14px}
+.trust-strip{background:#fff;border-bottom:1px solid #e7eeeb}
+.trust-inner{width:min(1320px,calc(100% - 54px));padding:22px 0;gap:18px}
+.trust-item{font-size:13px;color:#48616d}
+.trust-icon{width:42px;height:42px;border-radius:14px;background:#e8f5f1;color:#078f87;font-size:19px}
+.section{padding:78px 0}
+.section-head{margin-bottom:29px}
+.section-kicker{color:#078f87;font-size:11px;letter-spacing:1.3px}
+.section-title{font-size:clamp(27px,3.1vw,39px);color:#142f40;letter-spacing:-.7px}
+.section-desc{font-size:14px;color:#788b91}
+.text-link{color:#087f78}
+#sections{background:linear-gradient(180deg,#f6f8f7,#eef4f1)}
+#sections .section-head{align-items:center}
+.market-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.market-card{min-height:300px;border-radius:21px;box-shadow:0 13px 34px #122d3d17;background:#17394b}
+.market-card:after{background:linear-gradient(0deg,#071c2bf2 0%,#071c2b88 48%,#071c2b0a 100%)}
+.market-card img{filter:saturate(.88);transition:transform .7s,filter .7s}
+.market-card:hover img{transform:scale(1.075);filter:saturate(1.12)}
+.market-content{inset:auto 22px 21px}
+.market-symbol{width:45px;height:45px;border-radius:15px;background:#ffffff22;border-color:#ffffff55;backdrop-filter:blur(8px);font-size:21px}
+.market-content h3{font-size:21px;font-weight:900}
+.market-content p{font-size:12px;line-height:1.9;color:#e0e9e9}
+.market-link{color:#ffc27f;font-size:12px}
+.discovery{background:#fff}
+.discovery-grid{gap:15px}
+.discovery-card{border:1px solid #e5ece9;border-radius:19px;padding:23px;background:linear-gradient(145deg,#fff,#f7faf8);box-shadow:0 8px 24px #102a3907;transition:transform .2s,box-shadow .2s}
+.discovery-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px #102a3912}
+.discovery-icon{border-radius:15px;background:#e6f5f0;color:#078f87}
+.discovery-card h3{font-size:16px}
+.discovery-card p{font-size:13px}
+#specialties{background:#f3f7f5}
+#specialtyGrid .discovery-card{background:#fff;border-radius:17px}
+#liveListings{background:#fff}
+.live-wrap{background:#f7faf8;border:1px solid #e4ece8;border-radius:22px;padding:25px}
+.live-toolbar input,.live-toolbar select{border-radius:12px;border-color:#dce7e2;font-family:inherit}
+.live-grid{gap:17px}
+.live-card{border:1px solid #e5ece8;border-radius:18px;padding:16px;box-shadow:0 8px 24px #102a3908;transition:transform .2s,box-shadow .2s}
+.live-card:hover{transform:translateY(-4px);box-shadow:0 15px 30px #102a3913}
+.live-card-image{height:185px;border-radius:13px}
+.live-card h3{font-size:17px}
+.live-card p{font-size:13px}
+.live-chip{background:#e6f5f0;color:#087f78}
+.feature-band{background:linear-gradient(115deg,#102c3c,#176273);border-radius:26px;padding:46px;box-shadow:0 20px 45px #102a3918}
+.feature-band h2{font-size:31px}
+.feature-point{border-radius:15px;background:#ffffff12;border-color:#ffffff24}
+.steps-grid{gap:16px}
+.step{border-radius:19px;padding:25px;box-shadow:0 8px 24px #102a3908}
+.step-num{background:#e6f5f0;color:#078f87;border-radius:13px}
+.cta{border-radius:23px;background:linear-gradient(115deg,#e2f3ed,#e8f0ee);border:1px solid #d9eae3;padding:34px}
+.cta h2{color:#17384a}
+.cta p{color:#637b80}
+footer{background:#102a39}
+.footer-main{width:min(1320px,calc(100% - 54px))}
+@media(min-width:901px){.market-card:nth-child(1),.market-card:nth-child(2){min-height:340px}}
+@media(max-width:1100px){nav{gap:10px}nav a{font-size:10px}.nav-inner{gap:12px}.brand-name{font-size:20px}}
+@media(max-width:900px){.nav-inner{width:calc(100% - 30px)}nav{background:#fff;border-color:#e3ece7}.nav-actions .btn{display:none}.hero{min-height:unset}.hero-inner{width:calc(100% - 38px);padding:65px 0}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trust-inner{width:calc(100% - 34px)}}
+@media(max-width:650px){
+ .topbar-inner,.nav-inner,.container,.hero-inner,.trust-inner,.footer-main{width:calc(100% - 28px)}
+ .nav-inner{min-height:68px}.brand-mark{width:41px;height:41px}.brand-name{font-size:19px}
+ .hero{background-position:58% center}.hero-inner{padding:53px 0 45px}.hero h1{font-size:36px;line-height:1.32;letter-spacing:-.7px}.hero-copy{font-size:13px;line-height:1.95}
+ .hero-cta .btn{padding:11px 14px;font-size:11px}.search-panel{margin-top:25px;padding:10px;border-radius:15px}.search-tabs{overflow-x:auto;white-space:nowrap}.search-tab{flex:none}.search-row{flex-direction:column}.search-row input,.search-row .btn{width:100%}
+ .trust-inner{gap:12px;padding:16px 0}.trust-item{font-size:10px;gap:8px}.trust-icon{width:34px;height:34px;font-size:15px}
+ .section{padding:51px 0}.section-head{gap:10px;margin-bottom:20px}.section-title{font-size:26px}.section-desc{font-size:12px}
+ .market-grid{grid-template-columns:1fr 1fr;gap:10px}.market-card{min-height:205px;border-radius:16px}.market-content{inset:auto 12px 13px}.market-symbol{width:34px;height:34px;border-radius:11px;margin-bottom:9px;font-size:16px}.market-content h3{font-size:14px;line-height:1.5}.market-content p{font-size:10px;line-height:1.65;margin-bottom:8px}.market-link{font-size:10px}
+ .discovery-grid{grid-template-columns:1fr;gap:10px}.discovery-card{padding:17px;border-radius:15px}.discovery-icon{width:41px;height:41px}.feature-band{padding:25px 19px;border-radius:19px}.feature-band h2{font-size:23px}
+ .live-wrap{padding:12px;border-radius:16px}.live-grid{grid-template-columns:1fr}.live-card{padding:13px}.live-card-image{height:175px}
+ .cta{padding:22px;border-radius:17px}.footer-main{grid-template-columns:1fr;gap:15px;padding:32px 0}
+}
+
 </style>
 </head>
 <body>
@@ -288,7 +397,7 @@ img,video,iframe,svg{max-width:100%}
 </div></div>
 <div class="safety-banner" role="note" aria-label="تحذير أمني"><div class="safety-banner-inner"><span class="safety-symbol">⚠️</span><div><strong data-ar="تحذير مالي مهم: لا تحوّل أموالًا لأي مستخدم أو وسيط." data-en="Important payment warning: Never transfer money to a user or intermediary.">تحذير مالي مهم: لا تحوّل أموالًا لأي مستخدم أو وسيط.</strong><p data-ar="لا توجد حاليًا مدفوعات مفعّلة داخل الوسيط. لا ترسل أموالًا إلا عبر وسيلة دفع رسمية تُعلنها المنصة صراحةً داخل هذا الموقع. أي رقم أو محفظة أو حساب يرسله مستخدم على أنه تابع لنا ليس وسيلة دفع معتمدة." data-en="Payments are not currently enabled on Al Waseet. Only use a payment method explicitly published by the platform on this website. Any number, wallet or account sent by a user is not an approved platform payment method.">لا توجد حاليًا مدفوعات مفعّلة داخل الوسيط. لا ترسل أموالًا إلا عبر وسيلة دفع رسمية تُعلنها المنصة صراحةً داخل هذا الموقع. أي رقم أو محفظة أو حساب يرسله مستخدم على أنه تابع لنا ليس وسيلة دفع معتمدة.</p></div></div></div>
 <section class="section" id="sections"><div class="container">
- <div class="section-head"><div><span class="section-kicker" data-ar="اكتشف الوسيط" data-en="DISCOVER AL WASEET">اكتشف الوسيط</span><h2 class="section-title" data-ar="كل احتياجات السوق في مكان واحد." data-en="Four key markets. One destination.">أربعة أسواق رئيسية. وجهة واحدة.</h2><p class="section-desc" data-ar="ابدأ من المجال الذي يهمك، ثم انتقل إلى التخصص المناسب." data-en="Choose the market that matters to you, then narrow down to the right specialty.">ابدأ من المجال الذي يهمك، ثم انتقل إلى التخصص المناسب.</p></div><a class="text-link" href="#how" data-ar="تعرف على طريقة العمل ←" data-en="See how it works →">تعرف على طريقة العمل ←</a></div>
+ <div class="section-head"><div><span class="section-kicker" data-ar="اكتشف الوسيط" data-en="DISCOVER AL WASEET">اكتشف الوسيط</span><h2 class="section-title" data-ar="كل احتياجات السوق في مكان واحد." data-en="Every market. One destination.">كل احتياجات السوق في مكان واحد.</h2><p class="section-desc" data-ar="ابدأ من المجال الذي يهمك، ثم انتقل إلى التخصص المناسب." data-en="Choose the market that matters to you, then narrow down to the right specialty.">ابدأ من المجال الذي يهمك، ثم انتقل إلى التخصص المناسب.</p></div><a class="text-link" href="#how" data-ar="تعرف على طريقة العمل ←" data-en="See how it works →">تعرف على طريقة العمل ←</a></div>
  <div class="market-grid" id="marketGrid">
   <a id="contracting" class="market-card" href="#sector/contracting" data-sector="contracting" data-search="مقاولات تشطيبات إنشاءات محارة سيراميك هدم كهرباء سباكة طرق contracting finishing construction plaster ceramic demolition electrical plumbing roads"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=82" alt="مشروعات مقاولات وإنشاءات" loading="lazy"><div class="market-content"><span class="market-symbol">⌂</span><h3 data-ar="المقاولات والتشطيبات" data-en="Contracting & Finishing">المقاولات والتشطيبات</h3><p data-ar="فرص تنفيذ، تشطيبات، هدم، بنية تحتية وأعمال متخصصة." data-en="Execution, finishing, demolition, infrastructure and specialist works.">فرص تنفيذ، تشطيبات، هدم، بنية تحتية وأعمال متخصصة.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
   <a id="realestate" class="market-card" href="#sector/real_estate" data-sector="real_estate" data-search="عقارات شقق فيلات اراضي محلات مكاتب بيع ايجار real estate apartments villas land shops offices sale rent"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=82" alt="عقارات ومنازل" loading="lazy"><div class="market-content"><span class="market-symbol">⌂</span><h3 data-ar="العقارات والأراضي" data-en="Real Estate & Land">العقارات والأراضي</h3><p data-ar="وحدات سكنية وتجارية، أراضٍ، بيع وإيجار وفرص تطوير." data-en="Residential and commercial units, land, sales, rentals and development.">وحدات سكنية وتجارية، أراضٍ، بيع وإيجار وفرص تطوير.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
