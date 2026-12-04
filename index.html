@@ -129,6 +129,23 @@ img,video,iframe,svg{max-width:100%}
   }
 }
 
+
+/* Dedicated sector and specialty pages */
+#directoryPage{min-height:70vh;padding:38px 0 70px;background:var(--bg,#f7f8fa)}
+.directory-inner{width:min(1160px,92%);margin:auto}
+.directory-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.directory-back{border:1px solid #d8dee8;border-radius:12px;padding:10px 16px;background:#fff;color:#182536;font-weight:700;cursor:pointer}
+.directory-title{font-size:clamp(27px,4vw,40px);margin:10px 0;color:#152235}
+.directory-subtitle{color:#65758a;line-height:1.8;margin:0 0 26px}
+.directory-specialties{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0 34px}
+.directory-specialty{display:block;text-align:right;text-decoration:none;background:#fff;border:1px solid #e3e8ef;border-radius:16px;padding:18px;color:#182536;box-shadow:0 8px 24px rgba(20,35,55,.05);transition:transform .18s,border-color .18s}
+.directory-specialty:hover{transform:translateY(-3px);border-color:#c49a48}
+.directory-specialty strong{display:block;font-size:17px;margin-bottom:7px}
+.directory-specialty span{font-size:13px;color:#758397}
+.directory-opportunities{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.directory-empty{background:#fff;border:1px dashed #cbd4df;padding:26px;border-radius:16px;color:#66758a;text-align:center;grid-column:1/-1}
+@media(max-width:600px){#directoryPage{padding-top:24px}.directory-specialties{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.directory-specialty{padding:14px}.directory-opportunities{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -138,10 +155,10 @@ img,video,iframe,svg{max-width:100%}
   <a class="brand" href="#home" aria-label="الوسيط الرئيسية"><span class="brand-mark">و</span><span class="brand-name">الوسيط<small>AL WASEET MARKETPLACE</small></span></a>
   <nav id="mainNav">
    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-   <a href="#contracting" data-ar="المقاولات" data-en="Contracting">المقاولات</a>
-   <a href="#realestate" data-ar="العقارات" data-en="Real Estate">العقارات</a>
-   <a href="#supplies" data-ar="التوريدات" data-en="Supplies">التوريدات</a>
-   <a href="#investment" data-ar="الاستثمار" data-en="Investment">الاستثمار</a>
+   <a href="#sector/contracting" data-ar="المقاولات" data-en="Contracting">المقاولات</a>
+   <a href="#sector/real_estate" data-ar="العقارات" data-en="Real Estate">العقارات</a>
+   <a href="#sector/supplies" data-ar="التوريدات" data-en="Supplies">التوريدات</a>
+   <a href="#sector/investment" data-ar="الاستثمار" data-en="Investment">الاستثمار</a>
    <a href="#specialties" data-ar="التخصصات" data-en="Specialties">التخصصات</a>
    <a href="#payments" data-ar="الدفع" data-en="Payments">الدفع</a>
   </nav>
@@ -177,10 +194,10 @@ img,video,iframe,svg{max-width:100%}
 <section class="section" id="sections"><div class="container">
  <div class="section-head"><div><span class="section-kicker" data-ar="اكتشف الوسيط" data-en="DISCOVER AL WASEET">اكتشف الوسيط</span><h2 class="section-title" data-ar="أربعة أسواق رئيسية. وجهة واحدة." data-en="Four key markets. One destination.">أربعة أسواق رئيسية. وجهة واحدة.</h2><p class="section-desc" data-ar="ابدأ من المجال الذي يهمك، ثم انتقل إلى التخصص المناسب." data-en="Choose the market that matters to you, then narrow down to the right specialty.">ابدأ من المجال الذي يهمك، ثم انتقل إلى التخصص المناسب.</p></div><a class="text-link" href="#how" data-ar="تعرف على طريقة العمل ←" data-en="See how it works →">تعرف على طريقة العمل ←</a></div>
  <div class="market-grid" id="marketGrid">
-  <a id="contracting" class="market-card" href="#contracting" data-sector="contracting" data-search="مقاولات تشطيبات إنشاءات محارة سيراميك هدم كهرباء سباكة طرق contracting finishing construction plaster ceramic demolition electrical plumbing roads"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=82" alt="مشروعات مقاولات وإنشاءات" loading="lazy"><div class="market-content"><span class="market-symbol">⌂</span><h3 data-ar="المقاولات والتشطيبات" data-en="Contracting & Finishing">المقاولات والتشطيبات</h3><p data-ar="فرص تنفيذ، تشطيبات، هدم، بنية تحتية وأعمال متخصصة." data-en="Execution, finishing, demolition, infrastructure and specialist works.">فرص تنفيذ، تشطيبات، هدم، بنية تحتية وأعمال متخصصة.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
-  <a id="realestate" class="market-card" href="#realestate" data-sector="realestate" data-search="عقارات شقق فيلات اراضي محلات مكاتب بيع ايجار real estate apartments villas land shops offices sale rent"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=82" alt="عقارات ومنازل" loading="lazy"><div class="market-content"><span class="market-symbol">⌂</span><h3 data-ar="العقارات والأراضي" data-en="Real Estate & Land">العقارات والأراضي</h3><p data-ar="وحدات سكنية وتجارية، أراضٍ، بيع وإيجار وفرص تطوير." data-en="Residential and commercial units, land, sales, rentals and development.">وحدات سكنية وتجارية، أراضٍ، بيع وإيجار وفرص تطوير.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
-  <a id="supplies" class="market-card" href="#supplies" data-sector="supplies" data-search="توريدات مواد بناء حديد اسمنت معدات كابلات خامات مستلزمات supplies building materials steel cement equipment cables"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=82" alt="توريدات ومخازن" loading="lazy"><div class="market-content"><span class="market-symbol">▤</span><h3 data-ar="التوريدات والمستلزمات" data-en="Supplies & Materials">التوريدات والمستلزمات</h3><p data-ar="مواد بناء، معدات، خامات ومستلزمات للمشروعات." data-en="Building materials, equipment and project supplies.">مواد بناء، معدات، خامات ومستلزمات للمشروعات.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
-  <a id="investment" class="market-card" href="#investment" data-sector="investment" data-search="استثمار شراكات مشروعات فرص تجارية توسع investment partnerships projects business growth"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=82" alt="مشروعات وفرص استثمارية" loading="lazy"><div class="market-content"><span class="market-symbol">↗</span><h3 data-ar="الفرص الاستثمارية" data-en="Investment Opportunities">الفرص الاستثمارية</h3><p data-ar="مشروعات جديدة، شراكات وفرص نمو وتوسع." data-en="New projects, partnerships and growth opportunities.">مشروعات جديدة، شراكات وفرص نمو وتوسع.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
+  <a id="contracting" class="market-card" href="#sector/contracting" data-sector="contracting" data-search="مقاولات تشطيبات إنشاءات محارة سيراميك هدم كهرباء سباكة طرق contracting finishing construction plaster ceramic demolition electrical plumbing roads"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=82" alt="مشروعات مقاولات وإنشاءات" loading="lazy"><div class="market-content"><span class="market-symbol">⌂</span><h3 data-ar="المقاولات والتشطيبات" data-en="Contracting & Finishing">المقاولات والتشطيبات</h3><p data-ar="فرص تنفيذ، تشطيبات، هدم، بنية تحتية وأعمال متخصصة." data-en="Execution, finishing, demolition, infrastructure and specialist works.">فرص تنفيذ، تشطيبات، هدم، بنية تحتية وأعمال متخصصة.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
+  <a id="realestate" class="market-card" href="#sector/real_estate" data-sector="realestate" data-search="عقارات شقق فيلات اراضي محلات مكاتب بيع ايجار real estate apartments villas land shops offices sale rent"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=82" alt="عقارات ومنازل" loading="lazy"><div class="market-content"><span class="market-symbol">⌂</span><h3 data-ar="العقارات والأراضي" data-en="Real Estate & Land">العقارات والأراضي</h3><p data-ar="وحدات سكنية وتجارية، أراضٍ، بيع وإيجار وفرص تطوير." data-en="Residential and commercial units, land, sales, rentals and development.">وحدات سكنية وتجارية، أراضٍ، بيع وإيجار وفرص تطوير.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
+  <a id="supplies" class="market-card" href="#sector/supplies" data-sector="supplies" data-search="توريدات مواد بناء حديد اسمنت معدات كابلات خامات مستلزمات supplies building materials steel cement equipment cables"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=82" alt="توريدات ومخازن" loading="lazy"><div class="market-content"><span class="market-symbol">▤</span><h3 data-ar="التوريدات والمستلزمات" data-en="Supplies & Materials">التوريدات والمستلزمات</h3><p data-ar="مواد بناء، معدات، خامات ومستلزمات للمشروعات." data-en="Building materials, equipment and project supplies.">مواد بناء، معدات، خامات ومستلزمات للمشروعات.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
+  <a id="investment" class="market-card" href="#sector/investment" data-sector="investment" data-search="استثمار شراكات مشروعات فرص تجارية توسع investment partnerships projects business growth"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=82" alt="مشروعات وفرص استثمارية" loading="lazy"><div class="market-content"><span class="market-symbol">↗</span><h3 data-ar="الفرص الاستثمارية" data-en="Investment Opportunities">الفرص الاستثمارية</h3><p data-ar="مشروعات جديدة، شراكات وفرص نمو وتوسع." data-en="New projects, partnerships and growth opportunities.">مشروعات جديدة، شراكات وفرص نمو وتوسع.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
  </div>
  <div class="empty-state" id="emptyState" data-ar="لا توجد أقسام مطابقة. جرّب كلمة بحث أخرى." data-en="No matching sectors. Try another search.">لا توجد أقسام مطابقة. جرّب كلمة بحث أخرى.</div>
 </div></section>
@@ -232,6 +249,7 @@ img,video,iframe,svg{max-width:100%}
  <div class="steps-grid"><article class="step"><span class="step-num">01</span><h3 data-ar="حدد المجال" data-en="Choose a sector">حدد المجال</h3><p data-ar="اختر المقاولات أو العقارات أو التوريدات أو الاستثمار." data-en="Select contracting, real estate, supplies or investment.">اختر المقاولات أو العقارات أو التوريدات أو الاستثمار.</p></article><article class="step"><span class="step-num">02</span><h3 data-ar="راجع التفاصيل" data-en="Review details">راجع التفاصيل</h3><p data-ar="ابحث بالتخصص والموقع ونوع الفرصة والبيانات الأساسية." data-en="Filter by specialty, location, opportunity type and key details.">ابحث بالتخصص والموقع ونوع الفرصة والبيانات الأساسية.</p></article><article class="step"><span class="step-num">03</span><h3 data-ar="ابدأ التواصل" data-en="Start connecting">ابدأ التواصل</h3><p data-ar="انتقل إلى طلب التواصل وفق آلية المنصة المنظمة." data-en="Proceed with an inquiry through the platform's organized process.">انتقل إلى طلب التواصل وفق آلية المنصة المنظمة.</p></article></div>
 </div></section>
 <section class="section" style="padding-top:0"><div class="container"><div class="cta"><div><h2 data-ar="عندك فرصة أو بتدور على شغل؟" data-en="Have an opportunity or looking for work?">عندك فرصة أو بتدور على شغل؟</h2><p data-ar="الوسيط بيتجهز ليكون نقطة تجمع لأصحاب الفرص والمنفذين والموردين." data-en="Al Waseet is being built as a meeting point for opportunity owners, contractors and suppliers.">الوسيط بيتجهز ليكون نقطة تجمع لأصحاب الفرص والمنفذين والموردين.</p></div><a class="btn btn-dark" href="#sections" data-ar="ابدأ من الأقسام ←" data-en="Start exploring →">ابدأ من الأقسام ←</a></div></div></section>
+<section id="directoryPage" hidden aria-live="polite"><div class="directory-inner" id="directoryContent"></div></section>
 </main>
 
 <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
@@ -339,11 +357,41 @@ img,video,iframe,svg{max-width:100%}
  }
  function fillCategoryOptions(){const type=$("listingType").value;const items=allCategories.filter(c=>c.section===type);$("listingCategory").innerHTML='<option value="">اختر التخصص (اختياري)</option>'+items.map(c=>'<option value="'+c.id+'">'+escapeHtml(c.name_ar)+'</option>').join("");}
  $("listingType").addEventListener("change",fillCategoryOptions);
+ const sectionLabels={contracting:"المقاولات والتشطيبات",real_estate:"العقارات والأراضي",supplies:"التوريدات والمستلزمات",investment:"الفرص الاستثمارية"};
+ function routeTo(path){location.hash=path;}
+ function directoryBack(){if(history.length>1)history.back();else routeTo("home");}
+ function renderDirectoryRoute(){
+  const page=$("directoryPage"),content=$("directoryContent"),main=$("home");
+  const raw=decodeURIComponent(location.hash.replace(/^#/, ""));
+  const isDirectory=raw.startsWith("sector/")||raw.startsWith("specialty/");
+  if(!isDirectory){page.hidden=true;[...main.children].forEach(el=>{el.hidden=false;});return;}
+  [...main.children].forEach(el=>{if(el!==page)el.hidden=true;});
+  page.hidden=false;
+  const back='<div class="directory-top"><button class="directory-back" type="button" id="directoryBack">← رجوع</button><a class="text-link" href="#home">الصفحة الرئيسية</a></div>';
+  if(raw.startsWith("sector/")){
+   const key=raw.split("/")[1],label=sectionLabels[key];
+   if(!label){content.innerHTML=back+'<div class="directory-empty">القسم غير موجود.</div>';return;}
+   const items=allCategories.filter(c=>c.section===key);
+   content.innerHTML=back+'<span class="section-kicker">تصفح المجال</span><h1 class="directory-title">'+escapeHtml(label)+'</h1><p class="directory-subtitle">اختر التخصص الذي تبحث عنه لفتح صفحته المستقلة ومشاهدة الفرص المرتبطة به.</p><div class="directory-specialties">'+(items.length?items.map(c=>'<a class="directory-specialty" href="#specialty/'+encodeURIComponent(c.id)+'"><strong>'+escapeHtml(c.name_ar)+'</strong><span>عرض التخصص والفرص المتاحة ←</span></a>').join(""):'<div class="directory-empty">سيتم عرض التخصصات عند توفرها.</div>')+'</div>';
+  }else{
+   const id=raw.split("/")[1],cat=allCategories.find(c=>c.id===id);
+   if(!cat){content.innerHTML=back+'<div class="directory-empty">التخصص غير موجود أو لم يتم تحميل بياناته بعد.</div>';return;}
+   const label=sectionLabels[cat.section]||"الفرص";
+   const rows=allListings.filter(x=>x.category_id===cat.id);
+   content.innerHTML=back+'<span class="section-kicker">'+escapeHtml(label)+'</span><h1 class="directory-title">'+escapeHtml(cat.name_ar)+'</h1><p class="directory-subtitle">الفرص المنشورة والمعتمدة في تخصص '+escapeHtml(cat.name_ar)+' فقط.</p><div class="directory-opportunities">'+(rows.length?rows.map(x=>'<article class="live-card">'+(x.images?.[0]?.url?'<img class="live-card-image" src="'+escapeHtml(x.images[0].url)+'" alt="'+escapeHtml(x.title)+'" loading="lazy">':"")+'<div class="live-meta"><span class="live-chip">'+escapeHtml(label)+'</span><span>'+escapeHtml(cat.name_ar)+'</span></div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml((x.description||"").slice(0,230))+'</p><div class="live-meta">'+(x.city?'<span>⌖ '+escapeHtml(x.city)+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+' '+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+'</div><button class="btn btn-dark inquiry-btn" data-id="'+x.id+'" type="button">اطلب التفاصيل</button></article>').join(""):'<div class="directory-empty">لا توجد فرص منشورة ومعتمدة في هذا التخصص حاليًا. ستظهر الفرص الجديدة هنا تلقائيًا بعد اعتمادها.</div>')+'</div>';
+   bindInquiryButtons();
+  }
+  $("directoryBack")?.addEventListener("click",directoryBack);
+  window.scrollTo({top:0,behavior:"instant"});
+ }
+ document.addEventListener("click",e=>{const card=e.target.closest(".market-card");if(card){e.preventDefault();routeTo("sector/"+card.dataset.sector);}});
+ window.addEventListener("hashchange",renderDirectoryRoute);
  function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return "";const fmt=n=>Number(n).toLocaleString("ar-EG");if(row.budget_min!=null&&row.budget_max!=null)return fmt(row.budget_min)+" – "+fmt(row.budget_max)+" "+(row.currency||"EGP");return (row.budget_min!=null?"من ":"حتى ")+fmt(row.budget_min??row.budget_max)+" "+(row.currency||"EGP");}
+ function bindInquiryButtons(){document.querySelectorAll(".inquiry-btn").forEach(b=>{if(b.dataset.bound)return;b.dataset.bound="1";b.addEventListener("click",()=>{selectedInquiry=b.dataset.id;if(!currentUser){setAuthMode("login");showModal("authModal");return;}$("inquiryMessage").value="";$("inquiryStatus").textContent="";showModal("inquiryModal");});});}
  function renderListings(){const q=$("liveSearch").value.trim().toLowerCase(),type=$("liveType").value;const list=allListings.filter(x=>(type==="all"||x.listing_type===type)&&(!q||(x.title+" "+x.description+" "+(x.governorate||"")+" "+(x.city||"")).toLowerCase().includes(q)));$("liveCount").textContent="عدد الفرص المعروضة: "+list.length;
   if(!list.length){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">'+(allListings.length?"لا توجد نتائج مطابقة للبحث.":"لا توجد فرص معتمدة منشورة حتى الآن. كن أول من يتابع الفرص الجديدة.")+'</div>';return;}
   $("liveGrid").innerHTML=list.map(x=>{const place=[x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، ");const category=x.categories?.name_ar||sectionName(x.listing_type);return '<article class="live-card">'+(x.images?.[0]?.url?'<img class="live-card-image" src="'+escapeHtml(x.images[0].url)+'" alt="'+escapeHtml(x.title)+'" loading="lazy">':"")+'<div class="live-meta"><span class="live-chip">'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml((x.description||"").slice(0,230))+(x.description?.length>230?"…":"")+'</p><div class="live-meta">'+(place?'<span>⌖ '+place+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+" "+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+'</div><button class="btn btn-dark inquiry-btn" data-id="'+x.id+'" type="button">اطلب التفاصيل</button></article>';}).join("");
-  document.querySelectorAll(".inquiry-btn").forEach(b=>b.addEventListener("click",()=>{selectedInquiry=b.dataset.id;if(!currentUser){setAuthMode("login");showModal("authModal");return;}$("inquiryMessage").value="";$("inquiryStatus").textContent="";showModal("inquiryModal");}));
+  bindInquiryButtons();
  }
 
  async function refreshAdminPanel(){
@@ -415,7 +463,7 @@ img,video,iframe,svg{max-width:100%}
 
  async function loadListings(){
   if(!db){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">مكتبة الاتصال غير متاحة في هذا المتصفح.</div>';return;}
-  const {data,error}=await db.from("opportunities").select("id,title,description,listing_type,governorate,city,quantity,quantity_unit,budget_min,budget_max,currency,created_at,categories(name_ar)").eq("status","approved").or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("created_at",{ascending:false}).limit(30);
+  const {data,error}=await db.from("opportunities").select("id,title,description,listing_type,category_id,governorate,city,quantity,quantity_unit,budget_min,budget_max,currency,created_at,categories(name_ar)").eq("status","approved").or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("created_at",{ascending:false}).limit(30);
   if(error){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">تعذر تحميل الفرص حاليًا. '+escapeHtml(error.message)+'</div>';return;}
   const rows=data||[],mediaById={};
   if(rows.length){
@@ -466,7 +514,8 @@ img,video,iframe,svg{max-width:100%}
   $("publishForm").reset();fillCategoryOptions();setTimeout(()=>hideModal("publishModal"),uploadWarnings.length?4500:1800);
  });
  $("inquiryForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser||!selectedInquiry)return;const {error}=await db.from("inquiries").insert({opportunity_id:selectedInquiry,sender_user_id:currentUser.id,message:$("inquiryMessage").value.trim()});$("inquiryStatus").textContent=error?"تعذر إرسال الطلب: "+error.message:"تم إرسال طلب التفاصيل إلى صاحب الفرصة.";if(!error){$("inquiryForm").reset();setTimeout(()=>hideModal("inquiryModal"),1200);}});
- if(db){db.auth.getSession().then(async({data})=>{currentUser=data.session?.user||null;if(currentUser)await ensureProfile(currentUser);updateAccountButton();await refreshAdminPanel();});db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccountButton();refreshAdminPanel();});loadCategories();loadListings();}
+ if(db){db.auth.getSession().then(async({data})=>{currentUser=data.session?.user||null;if(currentUser)await ensureProfile(currentUser);updateAccountButton();await refreshAdminPanel();});db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccountButton();refreshAdminPanel();});loadCategories();
+ renderDirectoryRoute();loadListings();}
  else{$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">تعذر تحميل مكتبة الاتصال. حدّث الصفحة وحاول مرة أخرى.</div>';}
 
  const nav=document.getElementById("mainNav"), search=document.getElementById("marketSearch");
