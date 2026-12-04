@@ -346,7 +346,7 @@ img,video,iframe,svg{max-width:100%}
   if(result.data.user&&result.data.session){currentUser=result.data.user;await ensureProfile(currentUser);updateAccountButton();$("authMessage").textContent="تم تسجيل الدخول بنجاح.";setTimeout(()=>hideModal("authModal"),650);}
   else{$("authMessage").textContent="تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول.";}
  });
- async function loadCategories(){if(!db)return;const {data,error}=await db.from("categories").select("id,name_ar,name_en,section").eq("is_active",true).order("sort_order").order("name_ar");if(error){console.warn(error);return;}allCategories=data||[];fillCategoryOptions();renderSpecialties();}
+ async function loadCategories(){if(!db)return;const {data,error}=await db.from("categories").select("id,name_ar,name_en,section").eq("is_active",true).order("sort_order").order("name_ar");if(error){console.warn(error);return;}allCategories=data||[];fillCategoryOptions();renderSpecialties();renderDirectoryRoute();}
  function renderSpecialties(){
   const grid=$("specialtyGrid");if(!grid)return;
   const groups=[["contracting","المقاولات"],["real_estate","العقارات"],["supplies","التوريدات"],["investment","الاستثمار"]];
@@ -473,7 +473,7 @@ img,video,iframe,svg{max-width:100%}
     signedMedia.forEach(m=>{if(m.url)(mediaById[m.opportunity_id]||(mediaById[m.opportunity_id]=[])).push(m);});
    }
   }
-  allListings=rows.map(x=>({...x,images:mediaById[x.id]||[]}));renderListings();
+  allListings=rows.map(x=>({...x,images:mediaById[x.id]||[]}));renderListings();renderDirectoryRoute();
  }
  $("liveSearch").addEventListener("input",renderListings);$("liveType").addEventListener("change",renderListings);
  $("publishBtn").addEventListener("click",async()=>{if(!currentUser){setAuthMode("login");showModal("authModal");return;}fillCategoryOptions();$("publishMessage").textContent="";showModal("publishModal");});
