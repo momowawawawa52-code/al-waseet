@@ -31,10 +31,10 @@ Storage buckets already exist:
 - `opportunity-documents`: private bucket, 20 MiB limit, PDF/JPEG/PNG.
 
 ## Current verified blockers
-- `private.admin_users` currently contains zero administrator accounts. The moderation dashboard is implemented but remains hidden until a responsible adult project owner is explicitly designated and onboarded. Never add an unknown account as administrator.
+- `private.admin_users` now contains the project owner's confirmed account, and the owner profile exists. The moderation dashboard should be checked in the live session to confirm the admin RPC and RLS path; do not add any other account as administrator without explicit authorization.
 - There are currently zero approved opportunities.
 - The media bucket is public-read. The current storage policies allow owners to upload to opportunity folders, but public bucket reads are not restricted by opportunity approval status. Therefore, do not wire uploads for pending listings until public media access is redesigned (for example, private storage plus a controlled publishing/signing flow). The documents bucket remains private.
-- GitHub Pages deployment and the public website URL still need independent verification.
+- The public GitHub Pages site has now been opened successfully by the project owner after authentication; the homepage is visibly loading. Full end-to-end deployment and feature testing remain outstanding.
 - Front-end end-to-end testing of authentication, listing submission, inquiries, moderation actions, and RLS boundaries remains outstanding.
 
 ## Security principles
