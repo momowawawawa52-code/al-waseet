@@ -11,6 +11,7 @@ The platform helps users discover structured opportunities. It is not a substitu
 
 ## Implemented
 - Responsive Arabic-first landing page with English language toggle.
+- Opportunity discovery filters: keyword, sector, governorate, city/district, payment-terms text, site-visit availability, budget range, and sorting by date/budget; clear-all control. Filter fields are loaded from the existing opportunities schema.
 - Sector navigation and basic sector search.
 - Supabase browser client using a publishable key only.
 - Email sign-up and sign-in UI.
@@ -31,6 +32,9 @@ Storage buckets already exist:
 - `opportunity-documents`: private bucket, 20 MiB limit, PDF/JPEG/PNG.
 
 ## Current verified blockers
+- Browser end-to-end verification of the new opportunity filters remains outstanding; static JavaScript syntax and required-control checks pass.
+- Security advisor currently reports leaked-password protection disabled; enable it in Auth settings before public launch.
+- The public `opportunity-media` bucket still needs a private/published-media access design before allowing uploads for pending opportunities.
 - `private.admin_users` now contains the project owner's confirmed account, and the owner profile exists. The moderation dashboard should be checked in the live session to confirm the admin RPC and RLS path; do not add any other account as administrator without explicit authorization.
 - There are currently zero approved opportunities.
 - The media bucket is public-read. The current storage policies allow owners to upload to opportunity folders, but public bucket reads are not restricted by opportunity approval status. Therefore, do not wire uploads for pending listings until public media access is redesigned (for example, private storage plus a controlled publishing/signing flow). The documents bucket remains private.
