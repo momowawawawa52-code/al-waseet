@@ -146,6 +146,26 @@ img,video,iframe,svg{max-width:100%}
 .directory-empty{background:#fff;border:1px dashed #cbd4df;padding:26px;border-radius:16px;color:#66758a;text-align:center;grid-column:1/-1}
 @media(max-width:600px){#directoryPage{padding-top:24px}.directory-specialties{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.directory-specialty{padding:14px}.directory-opportunities{grid-template-columns:1fr}}
 
+
+/* Marketplace-inspired directory experience */
+#directoryPage{min-height:72vh;padding:34px 0 70px;background:linear-gradient(180deg,#eaf3f8 0,#f7f9fb 280px,#f5f8fb 100%);position:relative;overflow:hidden}
+#directoryPage:before{content:"";display:block;position:absolute;inset:0 0 auto;height:210px;background:radial-gradient(circle at 12% 18%,#ffffff70 0 2px,transparent 3px),linear-gradient(115deg,#0b1f33,#15506a 65%,#168d91);background-size:26px 26px,auto;opacity:.98}
+.directory-inner{position:relative;z-index:1}
+.directory-top{background:#ffffffed;border:1px solid #ffffff80;border-radius:15px;padding:11px 14px;box-shadow:0 8px 28px #07182712}
+.directory-back{transition:.2s}
+.directory-back:hover{background:#edf7f6;border-color:#9ddbd4;color:#087f78}
+.directory-inner .section-kicker{display:inline-flex;background:#e7f7f4;border:1px solid #cdeee8;border-radius:30px;padding:6px 12px}
+.directory-title{color:#102a40;margin-top:14px;text-shadow:0 1px #ffffff70}
+.directory-subtitle{max-width:760px;color:#536a7d;font-size:14px}
+.directory-specialty{position:relative;min-height:112px;padding:20px 18px;border-radius:17px;border:1px solid #e4ebf0;box-shadow:0 9px 24px #0b1f330a;transition:transform .2s,box-shadow .2s,border-color .2s}
+.directory-specialty:after{content:"↗";position:absolute;left:16px;top:17px;color:#159b91;font-size:17px;font-weight:900}
+.directory-specialty:hover{transform:translateY(-4px);border-color:#9edbd4;box-shadow:0 15px 30px #0b1f3318}
+.directory-specialty strong{padding-left:24px;color:#12334c}
+.directory-specialty span{display:block;margin-top:7px;line-height:1.7}
+.directory-opportunities .live-card{border-radius:17px;box-shadow:0 10px 28px #0b1f330c;transition:transform .2s,box-shadow .2s}
+.directory-opportunities .live-card:hover{transform:translateY(-3px);box-shadow:0 15px 34px #0b1f3317}
+.directory-opportunities .live-card-image{height:175px}
+@media(max-width:650px){#directoryPage{padding:20px 0 48px}#directoryPage:before{height:185px}.directory-top{padding:9px}.directory-title{font-size:29px}.directory-subtitle{font-size:12px}.directory-specialty{min-height:104px;padding:15px 12px}.directory-specialty strong{font-size:14px}.directory-specialty span{font-size:11px}.directory-opportunities .live-card-image{height:155px}}
 </style>
 </head>
 <body>
