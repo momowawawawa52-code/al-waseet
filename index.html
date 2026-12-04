@@ -31,6 +31,38 @@ footer{background:#071827;color:#b9cbd7;margin-top:68px}.footer-main{width:min(1
 .empty-state{display:none;padding:25px;text-align:center;background:#fff;border:1px dashed #cbd9e3;border-radius:14px;color:var(--muted);font-size:13px}
 @media(max-width:900px){nav{gap:12px}.market-grid{grid-template-columns:repeat(2,1fr)}.trust-inner{grid-template-columns:repeat(2,1fr)}.feature-band{grid-template-columns:1fr}.footer-main{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.topbar-inner{justify-content:center;text-align:center}.topbar-inner span:last-child{display:none}.nav-inner{min-height:66px}.brand-name{font-size:18px}nav{display:none;position:absolute;top:66px;right:0;left:0;background:#fff;padding:15px 22px 20px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);flex-direction:column;align-items:stretch}nav.open{display:flex}nav a{padding:8px 0}.menu-btn{display:inline-flex}.nav-actions .btn{display:none}.hero-inner{padding:62px 0 62px}.hero h1{font-size:37px}.hero-copy{font-size:13px}.search-panel{margin-top:30px}.search-row{flex-direction:column}.search-row button{width:100%}.search-tabs{overflow:auto}.trust-inner{gap:12px}.trust-item{font-size:10px}.section{padding:49px 0}.section-head{align-items:flex-start;flex-direction:column}.market-grid{gap:11px}.market-card{min-height:225px}.market-content{inset:auto 13px 14px}.market-content h3{font-size:16px}.market-content p{font-size:10px}.discovery-grid{grid-template-columns:1fr}.feature-band{padding:25px 20px}.feature-band h2{font-size:23px}.feature-points{gap:8px}.feature-point{padding:12px;font-size:10px}.steps-grid{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column;padding:24px}.footer-main{grid-template-columns:1fr;gap:17px;padding:33px 0}}
+
+/* Live marketplace and account tools */
+.account-actions{display:flex;gap:8px;align-items:center}
+.live-wrap{background:#f8fbfd;border:1px solid var(--line);border-radius:20px;padding:24px}
+.live-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.live-toolbar input,.live-toolbar select,.field input,.field select,.field textarea{border:1px solid #dce6ed;background:#fff;border-radius:11px;padding:12px 13px;color:var(--ink);font:inherit;min-width:0}
+.live-toolbar input{flex:1;min-width:180px}
+.live-toolbar select{min-width:150px}
+.live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.live-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;flex-direction:column;gap:9px;min-height:210px}
+.live-card h3{font-size:15px;margin:0;line-height:1.6}
+.live-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0;white-space:pre-line}
+.live-meta{display:flex;gap:7px;flex-wrap:wrap;font-size:10px;color:#587083}
+.live-chip{background:#edf7f6;color:#087f78;border-radius:20px;padding:5px 9px;font-weight:800}
+.live-card .btn{margin-top:auto;align-self:flex-start}
+.live-status{padding:18px;border:1px dashed #c9d8e2;border-radius:13px;color:var(--muted);text-align:center;font-size:12px;background:#fff}
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:200;background:#061522b8;backdrop-filter:blur(5px);padding:18px;overflow:auto;align-items:center;justify-content:center}
+.modal-backdrop.open{display:flex}
+.modal{width:min(560px,100%);background:#fff;border-radius:20px;padding:23px;box-shadow:0 24px 80px #0004;max-height:92vh;overflow:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.modal-head h2{font-size:21px;margin:0}
+.modal-close{border:0;background:#edf2f5;border-radius:10px;width:36px;height:36px;font-size:20px;color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.field label{font-size:12px;font-weight:800;color:#455b6f}
+.field input,.field select,.field textarea{width:100%}
+.field textarea{min-height:90px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-note{background:#f3f8fb;border-radius:11px;padding:11px;font-size:11px;line-height:1.8;color:#61788b;margin:10px 0 15px}
+.form-message{font-size:12px;line-height:1.7;margin:10px 0;color:#087f78}
+@media(max-width:850px){.live-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.account-actions{gap:5px}.account-actions .lang{padding:8px 9px;font-size:10px}.live-wrap{padding:14px}.live-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.modal{padding:18px}}
+
 </style>
 </head>
 <body>
@@ -45,7 +77,7 @@ footer{background:#071827;color:#b9cbd7;margin-top:68px}.footer-main{width:min(1
    <a href="#supplies" data-ar="التوريدات" data-en="Supplies">التوريدات</a>
    <a href="#investment" data-ar="الاستثمار" data-en="Investment">الاستثمار</a>
   </nav>
-  <div class="nav-actions"><button class="lang" id="langBtn" type="button">English</button><a class="btn btn-primary" href="#sections" data-ar="استكشف الفرص" data-en="Explore">استكشف الفرص</a><button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div>
+  <div class="nav-actions account-actions"><button class="lang" id="accountBtn" type="button">دخول / حساب جديد</button><button class="lang" id="langBtn" type="button">English</button><a class="btn btn-primary" href="#liveListings">الفرص المنشورة</a><button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div>
  </div>
 </header>
 <main id="home">
@@ -84,6 +116,15 @@ footer{background:#071827;color:#b9cbd7;margin-top:68px}.footer-main{width:min(1
  </div>
  <div class="empty-state" id="emptyState" data-ar="لا توجد أقسام مطابقة. جرّب كلمة بحث أخرى." data-en="No matching sectors. Try another search.">لا توجد أقسام مطابقة. جرّب كلمة بحث أخرى.</div>
 </div></section>
+
+<section class="section" id="liveListings"><div class="container">
+ <div class="section-head"><div><span class="section-kicker">فرص فعلية من قاعدة البيانات</span><h2 class="section-title">الفرص المنشورة على الوسيط</h2><p class="section-desc">الفرص المعتمدة فقط تظهر هنا. بيانات الاتصال الخاصة لا تُعرض للعامة.</p></div><button class="btn btn-primary" id="publishBtn" type="button">＋ أضف فرصة</button></div>
+ <div class="live-wrap">
+  <div class="live-toolbar"><input id="liveSearch" type="search" placeholder="ابحث بالعنوان أو الوصف أو المنطقة"><select id="liveType"><option value="all">كل المجالات</option><option value="contracting">المقاولات</option><option value="real_estate">العقارات</option><option value="supplies">التوريدات</option><option value="investment">الاستثمار</option></select></div>
+  <div id="liveGrid" class="live-grid"><div class="live-status">جارٍ تحميل الفرص…</div></div>
+  <div id="liveCount" class="hero-note" style="color:#718196;margin-top:14px"></div>
+ </div>
+</div></section>
 <section class="section discovery"><div class="container">
  <div class="section-head"><div><span class="section-kicker" data-ar="مصمم لطبيعة السوق" data-en="BUILT FOR THE MARKET">مصمم لطبيعة السوق</span><h2 class="section-title" data-ar="مش مجرد إعلانات… تفاصيل تساعدك تقرر." data-en="More than listings. Details that help you decide.">مش مجرد إعلانات… تفاصيل تساعدك تقرر.</h2><p class="section-desc" data-ar="الفرصة الجيدة تبدأ بمعلومة واضحة ومنظمة." data-en="A good opportunity starts with clear, structured information.">الفرصة الجيدة تبدأ بمعلومة واضحة ومنظمة.</p></div></div>
  <div class="discovery-grid">
@@ -104,10 +145,102 @@ footer{background:#071827;color:#b9cbd7;margin-top:68px}.footer-main{width:min(1
 </div></section>
 <section class="section" style="padding-top:0"><div class="container"><div class="cta"><div><h2 data-ar="عندك فرصة أو بتدور على شغل؟" data-en="Have an opportunity or looking for work?">عندك فرصة أو بتدور على شغل؟</h2><p data-ar="الوسيط بيتجهز ليكون نقطة تجمع لأصحاب الفرص والمنفذين والموردين." data-en="Al Waseet is being built as a meeting point for opportunity owners, contractors and suppliers.">الوسيط بيتجهز ليكون نقطة تجمع لأصحاب الفرص والمنفذين والموردين.</p></div><a class="btn btn-dark" href="#sections" data-ar="ابدأ من الأقسام ←" data-en="Start exploring →">ابدأ من الأقسام ←</a></div></div></section>
 </main>
+
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="modal"><div class="modal-head"><h2 id="authTitle">حساب الوسيط</h2><button class="modal-close" data-close="authModal" aria-label="إغلاق">×</button></div>
+  <div class="form-note">إنشاء الحساب وتسجيل الدخول يتيحان حفظ الفرص وإرسال طلبات التواصل. لا تشارك كلمة المرور مع أي شخص.</div>
+  <form id="authForm">
+   <div class="field" id="nameField"><label for="authName">الاسم</label><input id="authName" autocomplete="name" placeholder="اسم المستخدم"></div>
+   <div class="field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+   <div class="field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="8 أحرف على الأقل"></div>
+   <button class="btn btn-primary" id="authSubmit" type="submit" style="width:100%">إنشاء حساب</button>
+   <p class="form-message" id="authMessage"></p>
+  </form>
+  <button class="text-link" id="authMode" type="button">لديك حساب بالفعل؟ تسجيل الدخول</button>
+  <button class="text-link" id="signOutBtn" type="button" style="display:none;margin-inline-start:16px">تسجيل الخروج</button>
+ </div>
+</div>
+<div class="modal-backdrop" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="publishTitle">
+ <div class="modal"><div class="modal-head"><h2 id="publishTitle">إضافة فرصة جديدة</h2><button class="modal-close" data-close="publishModal" aria-label="إغلاق">×</button></div>
+  <div class="form-note">كل فرصة جديدة تمر بالمراجعة قبل نشرها. لا تضع أرقام الهاتف أو العناوين الخاصة في الوصف العام.</div>
+  <form id="publishForm">
+   <div class="field"><label for="listingType">المجال</label><select id="listingType" required><option value="contracting">مقاولات وتشطيبات</option><option value="real_estate">عقارات وأراضي</option><option value="supplies">توريدات ومستلزمات</option><option value="investment">استثمار وشراكات</option></select></div>
+   <div class="field"><label for="listingCategory">التخصص</label><select id="listingCategory"><option value="">اختياري</option></select></div>
+   <div class="field"><label for="listingTitle">عنوان الفرصة</label><input id="listingTitle" maxlength="120" required placeholder="مثال: أعمال محارة بمشروع سكني"></div>
+   <div class="field"><label for="listingDescription">وصف واضح للأعمال أو العقار</label><textarea id="listingDescription" maxlength="3000" required placeholder="اكتب نطاق العمل والمواصفات الأساسية…"></textarea></div>
+   <div class="form-grid">
+    <div class="field"><label for="listingGovernorate">المحافظة</label><input id="listingGovernorate" maxlength="80" placeholder="الجيزة"></div>
+    <div class="field"><label for="listingCity">المدينة / المنطقة</label><input id="listingCity" maxlength="100" placeholder="الشيخ زايد"></div>
+    <div class="field"><label for="listingQuantity">الكمية</label><input id="listingQuantity" type="number" min="0" step="0.01" placeholder="اختياري"></div>
+    <div class="field"><label for="listingUnit">وحدة القياس</label><input id="listingUnit" maxlength="40" placeholder="متر مربع / قطعة"></div>
+    <div class="field"><label for="listingBudgetMin">الميزانية من (جنيه)</label><input id="listingBudgetMin" type="number" min="0" step="0.01"></div>
+    <div class="field"><label for="listingBudgetMax">الميزانية إلى (جنيه)</label><input id="listingBudgetMax" type="number" min="0" step="0.01"></div>
+   </div>
+   <div class="field"><label for="listingPayment">شروط الدفع والمستخلصات</label><textarea id="listingPayment" maxlength="1000" placeholder="مثال: مستخلصات شهرية بعد اعتماد الأعمال"></textarea></div>
+   <label style="display:flex;gap:9px;align-items:center;font-size:12px;margin:8px 0 16px"><input id="listingVisit" type="checkbox"> المعاينة بالموقع متاحة</label>
+   <button class="btn btn-primary" id="publishSubmit" type="submit" style="width:100%">إرسال للمراجعة</button>
+   <p class="form-message" id="publishMessage"></p>
+  </form>
+ </div>
+</div>
+<div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+ <div class="modal"><div class="modal-head"><h2 id="inquiryTitle">طلب تفاصيل الفرصة</h2><button class="modal-close" data-close="inquiryModal" aria-label="إغلاق">×</button></div>
+  <form id="inquiryForm"><div class="field"><label for="inquiryMessage">رسالتك</label><textarea id="inquiryMessage" required maxlength="1500" placeholder="اكتب استفسارك عن الفرصة…"></textarea></div><button class="btn btn-primary" type="submit" style="width:100%">إرسال طلب التفاصيل</button><p class="form-message" id="inquiryStatus"></p></form>
+ </div>
+</div>
 <footer><div class="footer-main"><div><div class="footer-brand">الوسيط | AL WASEET</div><p data-ar="منصة تجمع الفرص وأصحاب الأعمال في تجربة واحدة منظمة، لتسهيل الوصول إلى الشريك المناسب." data-en="A unified marketplace connecting opportunities and businesses through a more organized experience.">منصة تجمع الفرص وأصحاب الأعمال في تجربة واحدة منظمة، لتسهيل الوصول إلى الشريك المناسب.</p></div><div class="footer-col"><h4 data-ar="الأقسام" data-en="Sectors">الأقسام</h4><a href="#contracting" data-ar="المقاولات والتشطيبات" data-en="Contracting & Finishing">المقاولات والتشطيبات</a><a href="#realestate" data-ar="العقارات والأراضي" data-en="Real Estate & Land">العقارات والأراضي</a><a href="#supplies" data-ar="التوريدات والمستلزمات" data-en="Supplies & Materials">التوريدات والمستلزمات</a><a href="#investment" data-ar="الفرص الاستثمارية" data-en="Investment">الفرص الاستثمارية</a></div><div class="footer-col"><h4 data-ar="عن المنصة" data-en="Platform">عن المنصة</h4><a href="#how" data-ar="كيف يعمل الوسيط؟" data-en="How it works">كيف يعمل الوسيط؟</a><a href="#sections" data-ar="استكشف المجالات" data-en="Explore sectors">استكشف المجالات</a></div></div><div class="footer-bottom">© 2026 AL WASEET — <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved">جميع الحقوق محفوظة</span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script>
 (function(){
  let english=false, activeFilter="all";
+
+ // Supabase public client: publishable key only. Never place service_role keys in a browser.
+ const SUPABASE_URL="https://geyojkuacyjjiylzvlft.supabase.co";
+ const SUPABASE_KEY="sb_publishable_n4hDNFlZRtYFUL4jKys1dA_CNmxQSm0";
+ const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ let authMode="signup",currentUser=null,selectedInquiry=null,allListings=[],allCategories=[];
+ const $=id=>document.getElementById(id);
+ const showModal=id=>$(id).classList.add("open");
+ const hideModal=id=>$(id).classList.remove("open");
+ document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>hideModal(b.dataset.close)));
+ document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+ function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ function sectionName(t){return ({contracting:"مقاولات",real_estate:"عقارات",supplies:"توريدات",investment:"استثمار"})[t]||"فرصة";}
+ function updateAccountButton(){ $("accountBtn").textContent=currentUser?(currentUser.email||"حسابي"):"دخول / حساب جديد"; $("signOutBtn").style.display=currentUser?"inline-block":"none"; }
+ function setAuthMode(mode){authMode=mode;$("authTitle").textContent=mode==="signup"?"إنشاء حساب جديد":"تسجيل الدخول";$("authSubmit").textContent=mode==="signup"?"إنشاء حساب":"دخول";$("nameField").style.display=mode==="signup"?"flex":"none";$("authMode").textContent=mode==="signup"?"لديك حساب بالفعل؟ تسجيل الدخول":"ليس لديك حساب؟ إنشاء حساب";$("authMessage").textContent="";}
+ $("accountBtn").addEventListener("click",()=>{setAuthMode(currentUser?"login":authMode);showModal("authModal");});
+ $("authMode").addEventListener("click",()=>setAuthMode(authMode==="signup"?"login":"signup"));
+ $("signOutBtn").addEventListener("click",async()=>{if(db){await db.auth.signOut();}hideModal("authModal");});
+ async function ensureProfile(user){if(!user)return;const {error}=await db.from("profiles").upsert({user_id:user.id,display_name:user.user_metadata?.display_name||user.email?.split("@")[0]||"عضو الوسيط"},{onConflict:"user_id",ignoreDuplicates:true});if(error)console.warn("profile setup",error.message);}
+ $("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db){$("authMessage").textContent="تعذر تهيئة الاتصال بقاعدة البيانات.";return;}const email=$("authEmail").value.trim(),password=$("authPassword").value;let result;
+  $("authSubmit").disabled=true;
+  if(authMode==="signup"){result=await db.auth.signUp({email,password,options:{data:{display_name:$("authName").value.trim()}}});}
+  else{result=await db.auth.signInWithPassword({email,password});}
+  $("authSubmit").disabled=false;
+  if(result.error){$("authMessage").textContent="تعذر إتمام العملية: "+result.error.message;return;}
+  if(result.data.user&&result.data.session){currentUser=result.data.user;await ensureProfile(currentUser);updateAccountButton();$("authMessage").textContent="تم تسجيل الدخول بنجاح.";setTimeout(()=>hideModal("authModal"),650);}
+  else{$("authMessage").textContent="تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول.";}
+ });
+ async function loadCategories(){if(!db)return;const {data,error}=await db.from("categories").select("id,name_ar,name_en,section").eq("is_active",true).order("sort_order").order("name_ar");if(error){console.warn(error);return;}allCategories=data||[];fillCategoryOptions();}
+ function fillCategoryOptions(){const type=$("listingType").value;const items=allCategories.filter(c=>c.section===type);$("listingCategory").innerHTML='<option value="">اختر التخصص (اختياري)</option>'+items.map(c=>'<option value="'+c.id+'">'+escapeHtml(c.name_ar)+'</option>').join("");}
+ $("listingType").addEventListener("change",fillCategoryOptions);
+ function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return "";const fmt=n=>Number(n).toLocaleString("ar-EG");if(row.budget_min!=null&&row.budget_max!=null)return fmt(row.budget_min)+" – "+fmt(row.budget_max)+" "+(row.currency||"EGP");return (row.budget_min!=null?"من ":"حتى ")+fmt(row.budget_min??row.budget_max)+" "+(row.currency||"EGP");}
+ function renderListings(){const q=$("liveSearch").value.trim().toLowerCase(),type=$("liveType").value;const list=allListings.filter(x=>(type==="all"||x.listing_type===type)&&(!q||(x.title+" "+x.description+" "+(x.governorate||"")+" "+(x.city||"")).toLowerCase().includes(q)));$("liveCount").textContent="عدد الفرص المعروضة: "+list.length;
+  if(!list.length){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">'+(allListings.length?"لا توجد نتائج مطابقة للبحث.":"لا توجد فرص معتمدة منشورة حتى الآن. كن أول من يتابع الفرص الجديدة.")+'</div>';return;}
+  $("liveGrid").innerHTML=list.map(x=>{const place=[x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، ");const category=x.categories?.name_ar||sectionName(x.listing_type);return '<article class="live-card"><div class="live-meta"><span class="live-chip">'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml((x.description||"").slice(0,230))+(x.description?.length>230?"…":"")+'</p><div class="live-meta">'+(place?'<span>⌖ '+place+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+" "+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+'</div><button class="btn btn-dark inquiry-btn" data-id="'+x.id+'" type="button">اطلب التفاصيل</button></article>';}).join("");
+  document.querySelectorAll(".inquiry-btn").forEach(b=>b.addEventListener("click",()=>{selectedInquiry=b.dataset.id;if(!currentUser){setAuthMode("login");showModal("authModal");return;}$("inquiryMessage").value="";$("inquiryStatus").textContent="";showModal("inquiryModal");}));
+ }
+ async function loadListings(){if(!db){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">مكتبة الاتصال غير متاحة في هذا المتصفح.</div>';return;}const {data,error}=await db.from("opportunities").select("id,title,description,listing_type,governorate,city,quantity,quantity_unit,budget_min,budget_max,currency,created_at,categories(name_ar)").eq("status","approved").or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("created_at",{ascending:false}).limit(30);if(error){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">تعذر تحميل الفرص حاليًا. '+escapeHtml(error.message)+'</div>';return;}allListings=data||[];renderListings();}
+ $("liveSearch").addEventListener("input",renderListings);$("liveType").addEventListener("change",renderListings);
+ $("publishBtn").addEventListener("click",async()=>{if(!currentUser){setAuthMode("login");showModal("authModal");return;}fillCategoryOptions();$("publishMessage").textContent="";showModal("publishModal");});
+ $("publishForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser){$("publishMessage").textContent="سجّل الدخول أولًا.";return;}const min=$("listingBudgetMin").value,max=$("listingBudgetMax").value;if(min&&max&&Number(min)>Number(max)){$("publishMessage").textContent="الميزانية الدنيا لا يمكن أن تكون أكبر من العليا.";return;}
+  const payload={owner_user_id:currentUser.id,listing_type:$("listingType").value,category_id:$("listingCategory").value?Number($("listingCategory").value):null,title:$("listingTitle").value.trim(),description:$("listingDescription").value.trim(),governorate:$("listingGovernorate").value.trim()||null,city:$("listingCity").value.trim()||null,quantity:$("listingQuantity").value?Number($("listingQuantity").value):null,quantity_unit:$("listingUnit").value.trim()||null,budget_min:min?Number(min):null,budget_max:max?Number(max):null,currency:"EGP",payment_terms:$("listingPayment").value.trim()||null,site_visit_available:$("listingVisit").checked,status:"pending"};
+  $("publishSubmit").disabled=true;const {error}=await db.from("opportunities").insert(payload);$("publishSubmit").disabled=false;if(error){$("publishMessage").textContent="لم يتم إرسال الفرصة: "+error.message;return;}$("publishMessage").textContent="وصلت الفرصة بنجاح وهي الآن قيد المراجعة. ستظهر للعامة بعد اعتمادها."; $("publishForm").reset();fillCategoryOptions();setTimeout(()=>hideModal("publishModal"),1800);
+ });
+ $("inquiryForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser||!selectedInquiry)return;const {error}=await db.from("inquiries").insert({opportunity_id:selectedInquiry,sender_user_id:currentUser.id,message:$("inquiryMessage").value.trim()});$("inquiryStatus").textContent=error?"تعذر إرسال الطلب: "+error.message:"تم إرسال طلب التفاصيل إلى صاحب الفرصة.";if(!error){$("inquiryForm").reset();setTimeout(()=>hideModal("inquiryModal"),1200);}});
+ if(db){db.auth.getSession().then(async({data})=>{currentUser=data.session?.user||null;if(currentUser)await ensureProfile(currentUser);updateAccountButton();});db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccountButton();});loadCategories();loadListings();}
+ else{$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">تعذر تحميل مكتبة الاتصال. حدّث الصفحة وحاول مرة أخرى.</div>';}
+
  const nav=document.getElementById("mainNav"), search=document.getElementById("marketSearch");
  const tabs=[...document.querySelectorAll(".search-tab")], cards=[...document.querySelectorAll(".market-card")], empty=document.getElementById("emptyState");
  function applyFilter(){
