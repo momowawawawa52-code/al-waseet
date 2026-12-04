@@ -18,6 +18,7 @@ The platform helps users discover structured opportunities. It is not a substitu
 - Live listing feed for approved, unexpired opportunities only.
 - Authenticated opportunity submission with pending-review status.
 - Authenticated inquiry submission.
+- Admin-only opportunity moderation dashboard (pending queue, approve/publish, reject with reason); visibility and writes are gated by the database admin check and RLS.
 - Public listing cards do not expose private contact records.
 - RLS is enabled on the existing public tables.
 - Supabase security, performance, and health issue checks previously reported no findings; this is not a penetration test.
@@ -30,11 +31,11 @@ Storage buckets already exist:
 - `opportunity-documents`: private bucket, 20 MiB limit, PDF/JPEG/PNG.
 
 ## Current verified blockers
-- `private.admin_users` currently contains zero administrator accounts. A responsible adult project owner must be explicitly designated and onboarded before moderation can be activated. Never add an unknown account as administrator.
+- `private.admin_users` currently contains zero administrator accounts. The moderation dashboard is implemented but remains hidden until a responsible adult project owner is explicitly designated and onboarded. Never add an unknown account as administrator.
 - There are currently zero approved opportunities.
 - The media bucket is public-read. The current storage policies allow owners to upload to opportunity folders, but public bucket reads are not restricted by opportunity approval status. Therefore, do not wire uploads for pending listings until public media access is redesigned (for example, private storage plus a controlled publishing/signing flow). The documents bucket remains private.
 - GitHub Pages deployment and the public website URL still need independent verification.
-- Front-end end-to-end testing of authentication, listing submission, inquiries, and RLS boundaries remains outstanding.
+- Front-end end-to-end testing of authentication, listing submission, inquiries, moderation actions, and RLS boundaries remains outstanding.
 
 ## Security principles
 - Never put a Supabase service-role or secret key in browser code.
@@ -45,7 +46,7 @@ Storage buckets already exist:
 - Do not expose pending-listing media through a public bucket.
 
 ## Next development sequence
-1. Establish adult-owned administrator onboarding and moderation.
+1. Establish adult-owned administrator onboarding; moderation interface and admin-check RPC are now in place.
 2. Redesign media access so pending images cannot be fetched publicly; then wire image uploads.
 3. Connect company profiles and contractor/supplier verification.
 4. Connect saved opportunities, offers, and commission tracking with appropriate safeguards.
