@@ -66,7 +66,12 @@ footer{background:#071827;color:#b9cbd7;margin-top:68px}.footer-main{width:min(1
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .form-note{background:#f3f8fb;border-radius:11px;padding:11px;font-size:11px;line-height:1.8;color:#61788b;margin:10px 0 15px}
 .form-message{font-size:12px;line-height:1.7;margin:10px 0;color:#087f78}
-@media(max-width:850px){.live-grid{grid-template-columns:repeat(2,1fr)}}
+.opportunity-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opportunity-filters input,.opportunity-filters select{width:100%;min-width:0}
+.filter-clear{border:1px solid #dce6ed;background:#fff;color:#37536a;border-radius:11px;padding:11px 14px;font:inherit;font-size:12px;font-weight:800}
+.filter-clear:hover{background:#edf7f6;border-color:#b9dfda}
+@media(max-width:850px){.live-grid{grid-template-columns:repeat(2,1fr)}.opportunity-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.opportunity-filters{grid-template-columns:1fr 1fr}.opportunity-filters input,.opportunity-filters select{font-size:12px;padding:11px 9px}.filter-clear{grid-column:1/-1}}
 @media(max-width:650px){.account-actions{gap:5px}.account-actions .lang{padding:8px 9px;font-size:10px}.live-wrap{padding:14px}.live-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.modal{padding:18px}}
 
 
@@ -230,7 +235,18 @@ img,video,iframe,svg{max-width:100%}
 <section class="section" id="liveListings"><div class="container">
  <div class="section-head"><div><span class="section-kicker">فرص فعلية من قاعدة البيانات</span><h2 class="section-title">الفرص المنشورة على الوسيط</h2><p class="section-desc">الفرص المعتمدة فقط تظهر هنا. بيانات الاتصال الخاصة لا تُعرض للعامة.</p></div><button class="btn btn-primary" id="publishBtn" type="button">＋ أضف فرصة</button></div>
  <div class="live-wrap">
-  <div class="live-toolbar"><input id="liveSearch" type="search" placeholder="ابحث بالعنوان أو الوصف أو المنطقة"><select id="liveType"><option value="all">كل المجالات</option><option value="contracting">المقاولات</option><option value="real_estate">العقارات</option><option value="supplies">التوريدات</option><option value="investment">الاستثمار</option></select></div>
+  <div class="live-toolbar opportunity-filters" aria-label="فلاتر البحث عن الفرص">
+  <input id="liveSearch" type="search" placeholder="ابحث بالعنوان أو الوصف أو التخصص">
+  <select id="liveType"><option value="all">كل المجالات</option><option value="contracting">المقاولات</option><option value="real_estate">العقارات</option><option value="supplies">التوريدات</option><option value="investment">الاستثمار</option></select>
+  <select id="liveGovernorate"><option value="">كل المحافظات</option></select>
+  <input id="liveCity" type="search" placeholder="المدينة أو المنطقة">
+  <input id="livePayment" type="search" placeholder="طريقة الدفع">
+  <select id="liveVisit"><option value="all">المعاينة: الكل</option><option value="yes">معاينة متاحة</option><option value="no">بدون معاينة محددة</option></select>
+  <input id="liveBudgetMin" type="number" min="0" step="any" inputmode="decimal" placeholder="أقل ميزانية">
+  <input id="liveBudgetMax" type="number" min="0" step="any" inputmode="decimal" placeholder="أعلى ميزانية">
+  <select id="liveSort"><option value="newest">الأحدث أولًا</option><option value="oldest">الأقدم أولًا</option><option value="budget_low">الأقل ميزانية</option><option value="budget_high">الأعلى ميزانية</option></select>
+  <button id="liveClear" class="filter-clear" type="button">مسح الفلاتر</button>
+ </div>
   <div id="liveGrid" class="live-grid"><div class="live-status">جارٍ تحميل الفرص…</div></div>
   <div id="liveCount" class="hero-note" style="color:#718196;margin-top:14px"></div>
  </div>
@@ -413,9 +429,49 @@ img,video,iframe,svg{max-width:100%}
  window.addEventListener("hashchange",renderDirectoryRoute);
  function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return "";const fmt=n=>Number(n).toLocaleString("ar-EG");if(row.budget_min!=null&&row.budget_max!=null)return fmt(row.budget_min)+" – "+fmt(row.budget_max)+" "+(row.currency||"EGP");return (row.budget_min!=null?"من ":"حتى ")+fmt(row.budget_min??row.budget_max)+" "+(row.currency||"EGP");}
  function bindInquiryButtons(){document.querySelectorAll(".inquiry-btn").forEach(b=>{if(b.dataset.bound)return;b.dataset.bound="1";b.addEventListener("click",()=>{selectedInquiry=b.dataset.id;if(!currentUser){setAuthMode("login");showModal("authModal");return;}$("inquiryMessage").value="";$("inquiryStatus").textContent="";showModal("inquiryModal");});});}
- function renderListings(){const q=$("liveSearch").value.trim().toLowerCase(),type=$("liveType").value;const list=allListings.filter(x=>(type==="all"||x.listing_type===type)&&(!q||(x.title+" "+x.description+" "+(x.governorate||"")+" "+(x.city||"")).toLowerCase().includes(q)));$("liveCount").textContent="عدد الفرص المعروضة: "+list.length;
-  if(!list.length){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">'+(allListings.length?"لا توجد نتائج مطابقة للبحث.":"لا توجد فرص معتمدة منشورة حتى الآن. كن أول من يتابع الفرص الجديدة.")+'</div>';return;}
-  $("liveGrid").innerHTML=list.map(x=>{const place=[x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، ");const category=x.categories?.name_ar||sectionName(x.listing_type);return '<article class="live-card">'+(x.images?.[0]?.url?'<img class="live-card-image" src="'+escapeHtml(x.images[0].url)+'" alt="'+escapeHtml(x.title)+'" loading="lazy">':"")+'<div class="live-meta"><span class="live-chip">'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml((x.description||"").slice(0,230))+(x.description?.length>230?"…":"")+'</p><div class="live-meta">'+(place?'<span>⌖ '+place+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+" "+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+'</div><button class="btn btn-dark inquiry-btn" data-id="'+x.id+'" type="button">اطلب التفاصيل</button></article>';}).join("");
+ function populateGovernorateFilter(){
+  const select=$("liveGovernorate");if(!select)return;
+  const selected=select.value;
+  const values=[...new Set(allListings.map(x=>(x.governorate||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ar"));
+  select.innerHTML='<option value="">كل المحافظات</option>'+values.map(v=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>').join("");
+  select.value=selected;
+ }
+ function renderListings(){
+  const q=$("liveSearch").value.trim().toLocaleLowerCase("ar");
+  const type=$("liveType").value,governorate=$("liveGovernorate").value;
+  const city=$("liveCity").value.trim().toLocaleLowerCase("ar");
+  const payment=$("livePayment").value.trim().toLocaleLowerCase("ar");
+  const visit=$("liveVisit").value,sort=$("liveSort").value;
+  const minRaw=$("liveBudgetMin").value,maxRaw=$("liveBudgetMax").value;
+  const minBudget=minRaw===""?null:Number(minRaw),maxBudget=maxRaw===""?null:Number(maxRaw);
+  if(minBudget!==null&&maxBudget!==null&&minBudget>maxBudget){
+   $("liveCount").textContent="راجع نطاق الميزانية: الحد الأدنى أكبر من الحد الأعلى.";
+   $("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">من فضلك عدّل حدود الميزانية حتى تظهر النتائج.</div>';return;
+  }
+  const list=allListings.filter(x=>{
+   const hay=[x.title,x.description,x.governorate,x.city,x.district,x.categories?.name_ar,x.payment_terms].filter(Boolean).join(" ").toLocaleLowerCase("ar");
+   if(type!=="all"&&x.listing_type!==type)return false;
+   if(q&&!hay.includes(q))return false;
+   if(governorate&&x.governorate!==governorate)return false;
+   if(city&&!([x.city,x.district,x.governorate].filter(Boolean).join(" ").toLocaleLowerCase("ar").includes(city)))return false;
+   if(payment&&!(x.payment_terms||"").toLocaleLowerCase("ar").includes(payment))return false;
+   if(visit==="yes"&&!x.site_visit_available)return false;
+   if(visit==="no"&&x.site_visit_available)return false;
+   const rowMin=Number(x.budget_min??x.budget_max??x.price??0);
+   const rowMax=Number(x.budget_max??x.budget_min??x.price??0);
+   if(minBudget!==null&&(x.budget_min==null&&x.budget_max==null&&x.price==null||rowMax<minBudget))return false;
+   if(maxBudget!==null&&(x.budget_min==null&&x.budget_max==null&&x.price==null||rowMin>maxBudget))return false;
+   return true;
+  });
+  list.sort((a,b)=>{
+   if(sort==="oldest")return new Date(a.created_at)-new Date(b.created_at);
+   if(sort==="budget_low")return Number(a.budget_min??a.price??Infinity)-Number(b.budget_min??b.price??Infinity);
+   if(sort==="budget_high")return Number(b.budget_max??b.price??-Infinity)-Number(a.budget_max??a.price??-Infinity);
+   return new Date(b.created_at)-new Date(a.created_at);
+  });
+  $("liveCount").textContent="عدد النتائج: "+list.length+" من "+allListings.length+" فرصة محمّلة";
+  if(!list.length){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">'+(allListings.length?"لا توجد نتائج مطابقة للفلاتر المختارة. جرّب توسيع البحث أو مسح بعض الفلاتر.":"لا توجد فرص معتمدة منشورة حتى الآن. ستظهر الفرص بعد مراجعتها واعتمادها.")+'</div>';return;}
+  $("liveGrid").innerHTML=list.map(x=>{const place=[x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، ");const category=x.categories?.name_ar||sectionName(x.listing_type);return '<article class="live-card">'+(x.images?.[0]?.url?'<img class="live-card-image" src="'+escapeHtml(x.images[0].url)+'" alt="'+escapeHtml(x.title)+'" loading="lazy">':"")+'<div class="live-meta"><span class="live-chip">'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(category)+'</span></div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml((x.description||"").slice(0,230))+(x.description?.length>230?"…":"")+'</p><div class="live-meta">'+(place?'<span>⌖ '+place+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+" "+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+(x.site_visit_available?'<span>معاينة متاحة</span>':"")+'</div><button class="btn btn-dark inquiry-btn" data-id="'+x.id+'" type="button">اطلب التفاصيل</button></article>';}).join("");
   bindInquiryButtons();
  }
 
@@ -498,9 +554,10 @@ img,video,iframe,svg{max-width:100%}
     signedMedia.forEach(m=>{if(m.url)(mediaById[m.opportunity_id]||(mediaById[m.opportunity_id]=[])).push(m);});
    }
   }
-  allListings=rows.map(x=>({...x,images:mediaById[x.id]||[]}));renderListings();renderDirectoryRoute();
+  allListings=rows.map(x=>({...x,images:mediaById[x.id]||[]}));populateGovernorateFilter();renderListings();renderDirectoryRoute();
  }
- $("liveSearch").addEventListener("input",renderListings);$("liveType").addEventListener("change",renderListings);
+ ["liveSearch","liveType","liveGovernorate","liveCity","livePayment","liveVisit","liveBudgetMin","liveBudgetMax","liveSort"].forEach(id=>{const el=$(id);if(el)el.addEventListener(el.tagName==="INPUT"?"input":"change",renderListings);});
+ $("liveClear").addEventListener("click",()=>{["liveSearch","liveCity","livePayment","liveBudgetMin","liveBudgetMax"].forEach(id=>$(id).value="");["liveType","liveVisit","liveSort"].forEach(id=>$(id).selectedIndex=0);$("liveGovernorate").value="";renderListings();});
  $("publishBtn").addEventListener("click",async()=>{if(!currentUser){setAuthMode("login");showModal("authModal");return;}fillCategoryOptions();$("publishMessage").textContent="";showModal("publishModal");});
  $("publishForm").addEventListener("submit",async e=>{
   e.preventDefault();
