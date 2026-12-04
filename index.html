@@ -331,9 +331,10 @@ img,video,iframe,svg{max-width:100%}
   ]);
   const extraError=profilesResult.error||contactsResult.error||companiesResult.error;
   if(extraError){list.innerHTML='<div class="admin-status">تعذر تحميل بيانات التحقق الإضافية: '+escapeHtml(extraError.message)+'</div>';return;}
-  const profilesById=Object.fromEntries((profilesResult.data||[]).map(x=>[x.user_id,x]));
-  const contactsById=Object.fromEntries((contactsResult.data||[]).map(x=>[x.opportunity_id,x]));
-  const companiesById=Object.fromEntries((companiesResult.data||[]).map(x=>[x.id,x]));
+  const profilesById={},contactsById={},companiesById={};
+  (profilesResult.data||[]).forEach(x=>{profilesById[x.user_id]=x;});
+  (contactsResult.data||[]).forEach(x=>{contactsById[x.opportunity_id]=x;});
+  (companiesResult.data||[]).forEach(x=>{companiesById[x.id]=x;});
   list.innerHTML=data.map(x=>{
    const place=[x.district,x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، ");
    const budget=x.budget_min==null&&x.budget_max==null?"غير محددة":(x.budget_min??"—")+" إلى "+(x.budget_max??"—")+" "+escapeHtml(x.currency||"EGP");
