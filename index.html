@@ -615,7 +615,8 @@ nav a{color:#c5d6e4}nav a:hover{color:var(--teal)}.nav-actions .lang,.menu-btn{b
 .live-card{background:linear-gradient(155deg,#17364d,#0d263a);border:1px solid #31556e;border-radius:16px;color:#f0f6fa;box-shadow:0 12px 28px #0003}
 .live-card h3{color:#f5f9fc}.live-card p{color:#b1c5d3}.live-meta{color:#a8bfce}.live-chip{background:#103f49;color:#72e7df}
 .live-status{background:#0d263a;border-color:#31556e;color:#b5c9d7}#liveCount{color:#a6bfce!important}
-#home>section:not(#liveListings):not(#directoryPage),#home>.trust-strip,#home>.admin-panel{display:none!important}
+#home>section:not(#liveListings):not(#directoryPage):not(#adminReview.open),#home>.trust-strip{display:none!important}
+#home>section#adminReview.open{display:block!important}
 #specialties,.trust-strip,.feature-band,.steps-grid,.cta,footer{display:none!important}
 #directoryPage{display:block;min-height:80vh;padding:26px 0 70px;background:radial-gradient(ellipse at 80% 0,#174a64 0,transparent 38%),linear-gradient(180deg,#081d2e,#071827)}
 .directory-inner{width:min(1280px,calc(100% - 42px))}.directory-top{margin-bottom:17px}
