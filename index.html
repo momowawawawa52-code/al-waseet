@@ -488,6 +488,20 @@ img,video,iframe,svg{max-width:100%}
   function directoryCrumb(parts){return '<div class="directory-breadcrumb"><a href="#home">الرئيسية</a>'+parts.map(p=>'<span>‹</span>'+(p.href?'<a href="'+p.href+'">'+escapeHtml(p.label)+'</a>':'<strong>'+escapeHtml(p.label)+'</strong>')).join("")+'</div>';}
   function directoryHero(title,desc,image,stats){return '<section class="directory-hero" style="background-image:linear-gradient(105deg,#071d30f2,#0e5065d9),url(&quot;'+escapeHtml(image||sectionCovers.contracting)+'&quot;)"><span class="section-kicker">اكتشف سوق الوسيط</span><h1 class="directory-title">'+escapeHtml(title)+'</h1><p class="directory-subtitle">'+escapeHtml(desc)+'</p><div class="directory-stats">'+stats.map(s=>'<span class="directory-stat">'+escapeHtml(s)+'</span>').join("")+'</div></section>';}
   function renderDirectoryCard(x,cat){const place=[x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، "),image=x.images?.[0]?.url;return '<article class="live-card">'+(image?'<a href="#listing/'+encodeURIComponent(x.id)+'"><img class="live-card-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(x.title)+'" loading="lazy"></a>':'<a href="#listing/'+encodeURIComponent(x.id)+'" class="live-card-image" style="height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#e4f3f1,#eaf0f6);color:#168d87;font-size:38px">و</a>')+'<div class="directory-card-body"><div class="live-meta"><span class="live-chip">'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(cat||x.categories?.name_ar||"")+'</span></div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml((x.description||"").slice(0,150))+'</p><div class="live-meta">'+(place?'<span>⌖ '+place+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+" "+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+'</div><a class="directory-card-link" href="#listing/'+encodeURIComponent(x.id)+'"><span>عرض التفاصيل</span><span>←</span></a></div></article>';}
+  let listingFetchInProgress=null;
+  async function fetchListingForRoute(id){
+   if(!db||listingFetchInProgress===id)return;
+   listingFetchInProgress=id;
+   $("directoryContent").innerHTML='<div class="directory-empty">جارٍ تحميل الإعلان...</div>';
+   const {data,error}=await db.from("opportunities").select("id,title,description,listing_type,category_id,governorate,city,district,quantity,quantity_unit,budget_min,budget_max,price,currency,payment_terms,site_visit_available,created_at,categories(name_ar)").eq("id",id).eq("status","approved").or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).maybeSingle();
+   if(listingFetchInProgress!==id)return;
+   listingFetchInProgress=null;
+   if(error||!data){$("directoryContent").innerHTML='<div class="directory-empty">الإعلان غير متاح أو لم يعد منشورًا.</div>';return;}
+   const {data:mediaRows}=await db.from("opportunity_media").select("opportunity_id,file_url,caption,sort_order").eq("opportunity_id",id).eq("media_type","image").order("sort_order",{ascending:true});
+   const images=await Promise.all((mediaRows||[]).map(async m=>{const {data:signData}=await db.storage.from("opportunity-documents").createSignedUrl(m.file_url,3600);return signData?.signedUrl?{...m,url:signData.signedUrl}:null;}));
+   allListings.unshift({...data,images:images.filter(Boolean)});
+   renderDirectoryRoute();
+  }
   function renderDirectoryRoute(){
    const page=$("directoryPage"),content=$("directoryContent"),main=$("home"),raw=decodeURIComponent(location.hash.replace(/^#/,""));
    const isDirectory=/^(sector|specialty|listing)\//.test(raw);
@@ -508,7 +522,7 @@ img,video,iframe,svg{max-width:100%}
     const childHtml=children.map((x,i)=>'<a class="directory-specialty" href="#specialty/'+encodeURIComponent(x.id)+'"><span class="directory-specialty-icon">'+categoryIcons[i%categoryIcons.length]+'</span><span><strong>'+escapeHtml(x.name_ar)+'</strong><span>فتح التخصص ←</span></span></a>').join("");
     content.innerHTML=back+crumbs+directoryHero(cat.name_ar,"كل الإعلانات والفرص المرتبطة بتخصص "+cat.name_ar+". تصفح النتائج وافتح الإعلان لمشاهدة تفاصيله.",sectionCovers[cat.section],[rows.length+" إعلان",label])+(children.length?'<section class="directory-section"><h2>التخصصات الفرعية</h2><div class="directory-specialties">'+childHtml+'</div></section>':'')+'<section class="directory-section"><div class="directory-section-head"><div><h2>الإعلانات والفرص</h2><p>نتائج هذا التخصص فقط.</p></div></div>'+toolbar+'<div class="directory-opportunities">'+(rows.length?rows.map(x=>renderDirectoryCard(x,cat.name_ar)).join(""):'<div class="directory-empty">لا توجد إعلانات منشورة في هذا التخصص حاليًا.</div>')+'</div></section>';
    }else{
-    const id=raw.split("/")[1],x=allListings.find(r=>String(r.id)===id);if(!x){content.innerHTML=back+'<div class="directory-empty">الإعلان غير موجود ضمن الإعلانات المحمّلة حاليًا. ارجع إلى القسم لتصفح الإعلانات المتاحة.</div>';return;}
+    const id=raw.split("/")[1],x=allListings.find(r=>String(r.id)===id);if(!x){fetchListingForRoute(id);return;}
     const cat=allCategories.find(r=>String(r.id)===String(x.category_id)),label=sectionLabels[x.listing_type]||"الإعلانات",place=[x.district,x.city,x.governorate].filter(Boolean).join("، ");
     const fact=(a,b)=>'<div class="listing-fact"><span>'+a+'</span><strong>'+escapeHtml(b||"غير محدد")+'</strong></div>';
     const imgs=(x.images||[]).map(m=>'<img src="'+escapeHtml(m.url)+'" alt="'+escapeHtml(x.title)+'" loading="lazy">').join("");
