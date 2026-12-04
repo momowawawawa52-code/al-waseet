@@ -346,12 +346,12 @@ img,video,iframe,svg{max-width:100%}
   if(result.data.user&&result.data.session){currentUser=result.data.user;await ensureProfile(currentUser);updateAccountButton();$("authMessage").textContent="تم تسجيل الدخول بنجاح.";setTimeout(()=>hideModal("authModal"),650);}
   else{$("authMessage").textContent="تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب ثم سجّل الدخول.";}
  });
- async function loadCategories(){if(!db)return;const {data,error}=await db.from("categories").select("id,name_ar,name_en,section").eq("is_active",true).order("sort_order").order("name_ar");if(error){console.warn(error);return;}allCategories=data||[];fillCategoryOptions();renderSpecialties();renderDirectoryRoute();}
+ async function loadCategories(){if(!db)return;const {data,error}=await db.from("categories").select("id,name_ar,name_en,section,parent_id").eq("is_active",true).order("sort_order").order("name_ar");if(error){console.warn(error);return;}allCategories=data||[];fillCategoryOptions();renderSpecialties();renderDirectoryRoute();}
  function renderSpecialties(){
   const grid=$("specialtyGrid");if(!grid)return;
   const groups=[["contracting","المقاولات"],["real_estate","العقارات"],["supplies","التوريدات"],["investment","الاستثمار"]];
   grid.innerHTML=groups.map(([key,label])=>{
-   const items=allCategories.filter(c=>c.section===key);
+   const items=allCategories.filter(c=>c.section===key&&c.parent_id==null);
    return '<article class="discovery-card" style="display:block"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><h3 style="margin:0">'+label+'</h3><span class="live-chip">'+items.length+' تخصص</span></div><div style="display:flex;flex-wrap:wrap;gap:8px">'+(items.length?items.map(c=>'<span class="live-chip">'+escapeHtml(c.name_ar)+'</span>').join(''):'<span class="admin-status">لا توجد تخصصات مسجلة حاليًا.</span>')+'</div></article>';
   }).join('');
  }
@@ -377,9 +377,14 @@ img,video,iframe,svg{max-width:100%}
    const id=raw.split("/")[1],cat=allCategories.find(c=>c.id===id);
    if(!cat){content.innerHTML=back+'<div class="directory-empty">التخصص غير موجود أو لم يتم تحميل بياناته بعد.</div>';return;}
    const label=sectionLabels[cat.section]||"الفرص";
-   const rows=allListings.filter(x=>x.category_id===cat.id);
-   content.innerHTML=back+'<span class="section-kicker">'+escapeHtml(label)+'</span><h1 class="directory-title">'+escapeHtml(cat.name_ar)+'</h1><p class="directory-subtitle">الفرص المنشورة والمعتمدة في تخصص '+escapeHtml(cat.name_ar)+' فقط.</p><div class="directory-opportunities">'+(rows.length?rows.map(x=>'<article class="live-card">'+(x.images?.[0]?.url?'<img class="live-card-image" src="'+escapeHtml(x.images[0].url)+'" alt="'+escapeHtml(x.title)+'" loading="lazy">':"")+'<div class="live-meta"><span class="live-chip">'+escapeHtml(label)+'</span><span>'+escapeHtml(cat.name_ar)+'</span></div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml((x.description||"").slice(0,230))+'</p><div class="live-meta">'+(x.city?'<span>⌖ '+escapeHtml(x.city)+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+' '+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+'</div><button class="btn btn-dark inquiry-btn" data-id="'+x.id+'" type="button">اطلب التفاصيل</button></article>').join(""):'<div class="directory-empty">لا توجد فرص منشورة ومعتمدة في هذا التخصص حاليًا. ستظهر الفرص الجديدة هنا تلقائيًا بعد اعتمادها.</div>')+'</div>';
-   bindInquiryButtons();
+   const children=allCategories.filter(c=>String(c.parent_id)===String(cat.id));
+   if(children.length){
+    content.innerHTML=back+'<span class="section-kicker">'+escapeHtml(label)+'</span><h1 class="directory-title">'+escapeHtml(cat.name_ar)+'</h1><p class="directory-subtitle">اختر القسم الفرعي لفتح صفحته المستقلة. ويمكنك الاستمرار في التفرع بنفس الطريقة.</p><div class="directory-specialties">'+children.map(c=>'<a class="directory-specialty" href="#specialty/'+encodeURIComponent(c.id)+'"><strong>'+escapeHtml(c.name_ar)+'</strong><span>فتح القسم الفرعي ←</span></a>').join("")+'</div>';
+   }else{
+    const rows=allListings.filter(x=>String(x.category_id)===String(cat.id));
+    content.innerHTML=back+'<span class="section-kicker">'+escapeHtml(label)+'</span><h1 class="directory-title">'+escapeHtml(cat.name_ar)+'</h1><p class="directory-subtitle">الفرص المنشورة والمعتمدة في '+escapeHtml(cat.name_ar)+' فقط.</p><div class="directory-opportunities">'+(rows.length?rows.map(x=>'<article class="live-card">'+(x.images?.[0]?.url?'<img class="live-card-image" src="'+escapeHtml(x.images[0].url)+'" alt="'+escapeHtml(x.title)+'" loading="lazy">':"")+'<div class="live-meta"><span class="live-chip">'+escapeHtml(label)+'</span><span>'+escapeHtml(cat.name_ar)+'</span></div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml((x.description||"").slice(0,230))+'</p><div class="live-meta">'+(x.city?'<span>⌖ '+escapeHtml(x.city)+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+' '+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+'</div><button class="btn btn-dark inquiry-btn" data-id="'+x.id+'" type="button">اطلب التفاصيل</button></article>').join(""):'<div class="directory-empty">لا توجد فرص منشورة ومعتمدة في هذا التخصص حاليًا. ستظهر الفرص الجديدة هنا تلقائيًا بعد اعتمادها.</div>')+'</div>';
+    bindInquiryButtons();
+   }
   }
   $("directoryBack")?.addEventListener("click",directoryBack);
   window.scrollTo({top:0,behavior:"instant"});
