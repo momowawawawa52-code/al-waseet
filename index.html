@@ -596,8 +596,9 @@ img,video,iframe,svg{max-width:100%}
   const {error:contactError}=await db.from("opportunity_contacts").insert(privateContact);
   if(contactError)uploadWarnings.push("بيانات التواصل الخاصة: "+contactError.message);
   for(const item of files){
-   const safeName=item.file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,80);
-   const path=created.id+"/"+currentUser.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"-"+safeName;
+   const extension=item.kind==="image"?(item.file.type==="image/png"?"png":"jpg"):"pdf";
+   const randomName=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+   const path=created.id+"/"+currentUser.id+"/"+randomName+"."+extension;
    const contentType=item.file.type||(item.kind==="image"?(/\.png$/i.test(item.file.name)?"image/png":"image/jpeg"):"application/pdf");
    const {error:uploadError}=await db.storage.from("opportunity-documents").upload(path,item.file,{contentType,upsert:false});
    if(uploadError){uploadWarnings.push(item.file.name+": "+uploadError.message);continue;}
