@@ -1,12 +1,12 @@
 {
-  "id": "./",
+  "id": "/al-waseet/preview/",
   "name": "الوسيط | AL WASEET",
   "short_name": "الوسيط",
   "description": "منصة الوسيط لفرص المقاولات والعقارات والتوريدات",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/al-waseet/preview/index.html",
+  "scope": "/al-waseet/preview/",
   "display": "standalone",
   "display_override": [
     "standalone",
