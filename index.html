@@ -976,6 +976,31 @@ footer{background:#eaf3f7!important;color:#456579!important;border-top:1px solid
 .footer-brand,.footer-col h4{color:#173e55!important}.footer-main p,.footer-col a{color:#597487!important}.footer-bottom{border-color:#d4e3ea!important;color:#718898!important}
 @media(max-width:700px){.future-sidebar{background:#fff!important}.future-side-link{background:#f7fbfd!important}.future-side-link.is-featured{background:linear-gradient(110deg,#1aa99f,#167c9d)!important}.hero{background-position:center!important}.hero:before{clip-path:none!important}}
 
+
+/* Final consistency fixes: bright marketplace pages and unmistakable closed samples */
+.directory-hero{color:#17364b!important;background-color:#edf7fa!important}
+.directory-hero .directory-title{color:#17364b!important}
+.directory-hero .directory-subtitle{color:#49687c!important}
+.directory-hero .section-kicker{background:#e4f5f3!important;border-color:#cde9e7!important;color:#087e83!important}
+.directory-stat{background:#fff!important;color:#187e87!important;border:1px solid #d8e9ed!important}
+.directory-section{padding:20px!important;margin-top:20px!important}
+.directory-opportunities .live-card{background:#fff!important;border:1px solid #e0eaf0!important;border-radius:17px!important;overflow:hidden!important;box-shadow:0 8px 24px #24475b0c!important}
+.directory-card-body{padding:15px!important}
+.directory-card-body h3{color:#173e55!important;font-size:15px!important;line-height:1.65!important}
+.directory-card-body p{color:#61798a!important;line-height:1.8!important}
+.directory-card-link{display:flex!important;align-items:center!important;justify-content:space-between!important;margin-top:12px!important;padding-top:11px!important;border-top:1px solid #e7eef2!important;color:#137f88!important;font-size:12px!important;font-weight:900!important}
+.showcase-closed{background:#fff4df!important;color:#8a5a13!important;border:1px solid #f1ddb4!important}
+.live-approved{background:#e8f7f2!important;color:#137a63!important;border:1px solid #ccebe0!important}
+#liveGrid .showcase-closed{display:inline-flex!important}
+@media(max-width:700px){
+ .directory-section{padding:13px!important}
+ .directory-opportunities{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .directory-opportunities .live-card-image{height:120px!important}
+ .directory-card-body{padding:10px!important}
+ .directory-card-body h3{font-size:12px!important}
+ .directory-card-body p{font-size:10px!important}
+}
+@media(max-width:430px){.directory-opportunities{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -1266,8 +1291,8 @@ footer{background:#eaf3f7!important;color:#456579!important;border-top:1px solid
  }
 
   function directoryCrumb(parts){return '<div class="directory-breadcrumb"><a href="#home">الرئيسية</a>'+parts.map(p=>'<span>‹</span>'+(p.href?'<a href="'+p.href+'">'+escapeHtml(p.label)+'</a>':'<strong>'+escapeHtml(p.label)+'</strong>')).join("")+'</div>';}
-  function directoryHero(title,desc,image,stats){return '<section class="directory-hero" style="background-image:linear-gradient(105deg,#071d30f2,#0e5065d9),url(&quot;'+escapeHtml(image||sectionCovers.contracting)+'&quot;)"><span class="section-kicker">اكتشف سوق الوسيط</span><h1 class="directory-title">'+escapeHtml(title)+'</h1><p class="directory-subtitle">'+escapeHtml(desc)+'</p><div class="directory-stats">'+stats.map(s=>'<span class="directory-stat">'+escapeHtml(s)+'</span>').join("")+'</div></section>';}
-  function renderDirectoryCard(x,cat){const place=[x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، "),image=x.images?.[0]?.url;return '<article class="live-card">'+(image?'<a href="#listing/'+encodeURIComponent(x.id)+'"><img class="live-card-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(x.title)+'" loading="lazy"></a>':'<a href="#listing/'+encodeURIComponent(x.id)+'" class="live-card-image" style="height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#e4f3f1,#eaf0f6);color:#168d87;font-size:38px">و</a>')+'<div class="directory-card-body"><div class="live-meta"><span class="live-chip">'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(cat||x.categories?.name_ar||"")+'</span></div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml((x.description||"").slice(0,150))+'</p><div class="live-meta">'+(place?'<span>⌖ '+place+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+" "+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+'</div><a class="directory-card-link" href="#listing/'+encodeURIComponent(x.id)+'"><span>عرض التفاصيل</span><span>←</span></a></div></article>';}
+  function directoryHero(title,desc,image,stats){return '<section class="directory-hero" style="background-image:linear-gradient(105deg,rgba(238,248,250,.97),rgba(242,250,251,.88)),url(&quot;'+escapeHtml(image||sectionCovers.contracting)+'&quot;)"><span class="section-kicker">اكتشف سوق الوسيط</span><h1 class="directory-title">'+escapeHtml(title)+'</h1><p class="directory-subtitle">'+escapeHtml(desc)+'</p><div class="directory-stats">'+stats.map(s=>'<span class="directory-stat">'+escapeHtml(s)+'</span>').join("")+'</div></section>';}
+  function renderDirectoryCard(x,cat){const place=[x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، "),image=x.images?.[0]?.url;return '<article class="live-card">'+(image?'<a href="#listing/'+encodeURIComponent(x.id)+'"><img class="live-card-image" src="'+escapeHtml(image)+'" alt="'+escapeHtml(x.title)+'" loading="lazy"></a>':'<a href="#listing/'+encodeURIComponent(x.id)+'" class="live-card-image" style="height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#e4f3f1,#eaf0f6);color:#168d87;font-size:38px">و</a>')+'<div class="directory-card-body"><div class="live-meta"><span class="live-chip">'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(cat||x.categories?.name_ar||"")+'</span>'+(x.is_showcase?'<span class="live-chip showcase-closed">نموذج توضيحي مغلق</span>':'<span class="live-chip live-approved">إعلان معتمد</span>')+'</div><h3>'+escapeHtml(x.title)+'</h3><p>'+escapeHtml((x.description||"").slice(0,150))+'</p><div class="live-meta">'+(place?'<span>⌖ '+place+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+" "+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+'</div><a class="directory-card-link" href="#listing/'+encodeURIComponent(x.id)+'"><span>عرض التفاصيل</span><span>←</span></a></div></article>';}
   let listingFetchInProgress=null;
   async function fetchListingForRoute(id){
    if(!db||listingFetchInProgress===id)return;
@@ -1367,7 +1392,7 @@ function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return 
    if(sort==="budget_high")return Number(b.budget_max??b.price??-Infinity)-Number(a.budget_max??a.price??-Infinity);
    return new Date(b.created_at)-new Date(a.created_at);
   });
-  $("liveCount").textContent="عدد النتائج: "+list.length+" من "+allListings.length+" فرصة محمّلة";
+  $("liveCount").textContent="عدد النتائج: "+list.length+" ("+list.filter(x=>!x.is_showcase).length+" إعلان معتمد، "+list.filter(x=>x.is_showcase).length+" نموذج مغلق للعرض)";
   if(!list.length){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">'+(allListings.length?"لا توجد نتائج مطابقة للفلاتر المختارة. جرّب توسيع البحث أو مسح بعض الفلاتر.":"لا توجد فرص معتمدة منشورة حتى الآن. ستظهر الفرص بعد مراجعتها واعتمادها.")+'</div>';return;}
   $("liveGrid").innerHTML=list.map(x=>{const place=[x.city,x.governorate].filter(Boolean).map(escapeHtml).join("، ");const category=x.categories?.name_ar||sectionName(x.listing_type);return '<article class="live-card">'+(x.images?.[0]?.url?'<a href="#listing/'+encodeURIComponent(x.id)+'"><img class="live-card-image" src="'+escapeHtml(x.images[0].url)+'" alt="'+escapeHtml(x.title)+'" loading="lazy"></a>':'')+'<div class="live-meta"><span class="live-chip">'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(category)+'</span></div><h3><a class="listing-title-link" href="#listing/'+encodeURIComponent(x.id)+'">'+escapeHtml(x.title)+'</a></h3><p>'+escapeHtml((x.description||"").slice(0,230))+(x.description?.length>230?"…":"")+'</p><div class="live-meta">'+(place?'<span>⌖ '+place+'</span>':"")+(x.quantity?'<span>▤ '+escapeHtml(x.quantity)+" "+escapeHtml(x.quantity_unit||"")+'</span>':"")+(formatBudget(x)?'<span>◈ '+escapeHtml(formatBudget(x))+'</span>':"")+(x.site_visit_available?'<span>معاينة متاحة</span>':"")+'</div><a class="btn btn-outline listing-open-link" href="#listing/'+encodeURIComponent(x.id)+'">عرض الإعلان والتفاصيل</a><button class="btn btn-dark inquiry-btn" data-id="'+x.id+'" type="button">اطلب التفاصيل</button></article>';}).join("");bindInquiryButtons();
  }
