@@ -1694,10 +1694,28 @@ function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return 
  }
  async function loadAdminUsers(){
   const list=$("adminUserList");if(!list)return;
-  list.innerHTML='<div class="admin-status">جارٍ تحميل حسابات المستخدمين…</div>';
-  const {data,error}=await db.from("profiles").select("user_id,display_name,company_name,created_at").order("created_at",{ascending:false}).limit(200);
-  if(error){list.innerHTML='<div class="admin-status">تعذر تحميل المستخدمين: '+escapeHtml(error.message)+'</div>';return;}
-  list.innerHTML=(data||[]).map(x=>'<article class="admin-item"><h3>'+escapeHtml(x.display_name||"مستخدم بدون اسم")+'</h3><div class="admin-meta"><span>'+escapeHtml(x.company_name||"لا توجد شركة مسجلة")+'</span><span>تاريخ التسجيل: '+new Date(x.created_at).toLocaleDateString("ar-EG")+'</span></div><p>معرّف الحساب: '+escapeHtml(x.user_id)+'</p></article>').join("")||'<div class="admin-status">لا توجد حسابات مستخدمين.</div>';
+  list.innerHTML='<div class="admin-status">جارٍ تحميل حسابات المستخدمين من نظام الحسابات الآمن…</div>';
+  const {data,error}=await db.functions.invoke("admin-user-management",{body:{action:"list"}});
+  if(error){list.innerHTML='<div class="admin-status">تعذر تحميل الحسابات: '+escapeHtml(error.message||"خطأ في الاتصال بالخادم")+'</div>';return;}
+  const rows=data?.users||[];
+  list.innerHTML=rows.map(x=>{
+   const suspended=x.banned_until&&new Date(x.banned_until).getTime()>Date.now();
+   const state=suspended?'موقوف':'نشط';
+   const action=suspended?'reactivate':'suspend';
+   const actionLabel=suspended?'إعادة تفعيل الحساب':'إيقاف الحساب';
+   const actionClass=suspended?'admin-approve':'admin-reject';
+   return '<article class="admin-item"><h3>'+escapeHtml(x.display_name||"مستخدم بدون اسم")+'</h3><div class="admin-meta"><span>'+escapeHtml(x.email||"لا يوجد بريد مسجل")+'</span><span>'+escapeHtml(x.company_name||"لا توجد شركة مسجلة")+'</span><span>الحالة: '+state+'</span><span>تاريخ التسجيل: '+(x.created_at?new Date(x.created_at).toLocaleDateString("ar-EG"):"—")+'</span></div><p>معرّف الحساب: '+escapeHtml(x.user_id)+'</p><div class="admin-actions"><button type="button" class="'+actionClass+'" data-user-action="'+action+'" data-user-id="'+escapeHtml(x.user_id)+'" data-user-email="'+escapeHtml(x.email||"")+'">'+actionLabel+'</button></div></article>';
+  }).join("")||'<div class="admin-status">لا توجد حسابات مستخدمين.</div>';
+  list.querySelectorAll("[data-user-action]").forEach(btn=>btn.onclick=async()=>{
+   const action=btn.dataset.userAction,id=btn.dataset.userId,email=btn.dataset.userEmail||"هذا الحساب";
+   const promptText=action==="suspend"?"سيتم إيقاف الحساب ومنعه من تسجيل الدخول حتى تعيد تفعيله. هل تريد المتابعة؟":"سيتم إعادة السماح للحساب بتسجيل الدخول. هل تريد المتابعة؟";
+   if(!confirm(promptText+"\n"+email))return;
+   btn.disabled=true;btn.textContent="جارٍ التنفيذ…";
+   const {data:result,error:actionError}=await db.functions.invoke("admin-user-management",{body:{action,user_id:id}});
+   if(actionError||!result?.success){alert("تعذر تنفيذ الإجراء: "+(result?.error||actionError?.message||"خطأ غير معروف"));btn.disabled=false;await loadAdminUsers();return;}
+   alert(action==="suspend"?"تم إيقاف الحساب.":"تمت إعادة تفعيل الحساب.");
+   await loadAdminUsers();
+  });
  }
  async function loadListings(){
   if(!db){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">مكتبة الاتصال غير متاحة في هذا المتصفح.</div>';return;}
