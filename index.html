@@ -77,7 +77,7 @@ footer{background:#071827;color:#b9cbd7;margin-top:68px}.footer-main{width:min(1
 
 .admin-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin:24px auto;box-shadow:var(--shadow)}
 #adminReview.admin-panel.open{display:block!important}.admin-panel h2{margin:0 0 8px;font-size:22px}.admin-intro{color:var(--muted);font-size:13px;margin:0 0 18px}
-.admin-list{display:grid;gap:14px}.admin-item{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfdff}
+.admin-tools{display:grid;gap:14px}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap}.admin-tab{border:1px solid var(--line);background:#f4f8fb;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:700}.admin-tab.active{background:#173b5b;color:#fff;border-color:#173b5b}.admin-view[hidden]{display:none!important}.admin-category-form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin:4px 0 16px}.admin-category-form input,.admin-category-form select{min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink)}.admin-category-form button{border:0;border-radius:9px;padding:10px 14px;font-weight:700}@media(max-width:760px){.admin-category-form{grid-template-columns:1fr 1fr}.admin-category-form input,.admin-category-form button{grid-column:1/-1}}.admin-list{display:grid;gap:14px}.admin-item{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfdff}
 .admin-item h3{margin:0 0 8px;font-size:17px}.admin-item p{margin:7px 0;color:#506276;font-size:13px;line-height:1.8;white-space:pre-wrap}
 .admin-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;color:#52677a;font-size:12px}
 .review-confirm-row{display:flex;gap:9px;align-items:flex-start;margin:13px 0 5px;font-size:12px;line-height:1.8;color:#40566b}.review-confirm-row input{margin-top:5px;flex:none}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.admin-actions button{border:0;border-radius:9px;padding:9px 14px;font-weight:700}
@@ -1200,7 +1200,28 @@ nav a{color:#173653}
 <section class="container admin-panel" id="adminReview" aria-live="polite">
  <h2>لوحة مراجعة الفرص</h2>
  <p class="admin-intro">هذه اللوحة مخصصة لمسؤول المنصة المعتمد. راجع بيانات الفرصة ومصدرها قبل اتخاذ قرار النشر.</p>
- <div class="admin-list" id="adminList"><div class="admin-status">جارٍ التحقق من صلاحيات المسؤول…</div></div>
+ <div class="admin-tools">
+  <div class="admin-tabs" id="adminTabBar">
+   <button type="button" class="admin-tab active" data-admin-tab="reviews">مراجعة الفرص</button>
+   <button type="button" class="admin-tab" data-admin-tab="categories">الأقسام والتخصصات</button>
+   <button type="button" class="admin-tab" data-admin-tab="reports">البلاغات</button>
+   <button type="button" class="admin-tab" data-admin-tab="users">المستخدمون</button>
+  </div>
+  <div class="admin-view" id="adminViewReviews"><div class="admin-list" id="adminList"><div class="admin-status">جارٍ التحقق من صلاحيات المسؤول…</div></div></div>
+  <div class="admin-view" id="adminViewCategories" hidden>
+   <form id="adminCategoryForm" class="admin-category-form">
+    <input id="adminCategoryName" type="text" maxlength="100" placeholder="اسم القسم أو التخصص" required>
+    <select id="adminCategorySection" required>
+     <option value="contracting">المقاولات</option><option value="real_estate">العقارات</option><option value="supplies">الخامات والمستلزمات</option><option value="investment">الاستثمار</option><option value="vehicles">المركبات</option><option value="electronics">الإلكترونيات</option><option value="home_furniture">الأثاث والمنزل</option><option value="jobs_services">الوظائف والخدمات</option><option value="business_trade">التجارة والأعمال</option>
+    </select>
+    <select id="adminCategoryParent"><option value="">قسم رئيسي</option></select>
+    <button type="submit" class="admin-approve">إضافة القسم / التخصص</button>
+   </form>
+   <div class="admin-list" id="adminCategoryList"><div class="admin-status">اختر تبويب الأقسام لتحميل البيانات.</div></div>
+  </div>
+  <div class="admin-view" id="adminViewReports" hidden><div class="admin-list" id="adminReportList"><div class="admin-status">اختر تبويب البلاغات لتحميل البيانات.</div></div></div>
+  <div class="admin-view" id="adminViewUsers" hidden><div class="admin-list" id="adminUserList"><div class="admin-status">اختر تبويب المستخدمين لتحميل البيانات.</div></div></div>
+ </div>
 </section>
 <section class="section discovery"><div class="container">
  <div class="section-head"><div><span class="section-kicker" data-ar="مصمم لطبيعة السوق" data-en="BUILT FOR THE MARKET">مصمم لطبيعة السوق</span><h2 class="section-title" data-ar="مش مجرد إعلانات… تفاصيل تساعدك تقرر." data-en="More than listings. Details that help you decide.">مش مجرد إعلانات… تفاصيل تساعدك تقرر.</h2><p class="section-desc" data-ar="الفرصة الجيدة تبدأ بمعلومة واضحة ومنظمة." data-en="A good opportunity starts with clear, structured information.">الفرصة الجيدة تبدأ بمعلومة واضحة ومنظمة.</p></div></div>
@@ -1536,6 +1557,7 @@ function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return 
   const {data,error}=await db.rpc("is_current_user_platform_admin");
   if(error||data!==true){panel.classList.remove("open");return;}
   panel.classList.add("open");
+  setupAdminTools();
   await loadPendingReviews();
  }
  async function loadPendingReviews(){
@@ -1597,6 +1619,52 @@ function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return 
   }));
  }
 
+ function setupAdminTools(){
+  const tabs=$("adminTabBar");
+  if(tabs)tabs.querySelectorAll("[data-admin-tab]").forEach(btn=>btn.onclick=()=>{
+   tabs.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x===btn));
+   ["Reviews","Categories","Reports","Users"].forEach(name=>{const view=$("adminView"+name);if(view)view.hidden=name.toLowerCase()!==btn.dataset.adminTab;});
+   if(btn.dataset.adminTab==="categories")loadAdminCategories();
+   if(btn.dataset.adminTab==="reports")loadAdminReports();
+   if(btn.dataset.adminTab==="users")loadAdminUsers();
+  });
+  const form=$("adminCategoryForm");
+  if(form)form.onsubmit=async event=>{
+   event.preventDefault();
+   const name=$("adminCategoryName").value.trim(),section=$("adminCategorySection").value,parent=$("adminCategoryParent").value;
+   if(!name)return;
+   const {error}=await db.from("categories").insert({name_ar:name,section,parent_id:parent?Number(parent):null,is_active:true,sort_order:0});
+   if(error){alert("تعذرت إضافة القسم: "+error.message);return;}
+   form.reset();await loadAdminCategories();alert("تمت إضافة القسم أو التخصص.");
+  };
+ }
+ async function loadAdminCategories(){
+  const list=$("adminCategoryList"),parent=$("adminCategoryParent");
+  if(!list)return;
+  list.innerHTML='<div class="admin-status">جارٍ تحميل الأقسام والتخصصات…</div>';
+  const {data,error}=await db.from("categories").select("id,name_ar,name_en,section,parent_id,is_active,sort_order").order("section").order("sort_order").order("name_ar");
+  if(error){list.innerHTML='<div class="admin-status">تعذر تحميل الأقسام: '+escapeHtml(error.message)+'</div>';return;}
+  const rows=data||[];
+  if(parent)parent.innerHTML='<option value="">قسم رئيسي</option>'+rows.filter(x=>!x.parent_id).map(x=>'<option value="'+x.id+'">'+escapeHtml(x.name_ar)+'</option>').join("");
+  list.innerHTML=rows.map(x=>'<article class="admin-item"><h3>'+escapeHtml(x.name_ar)+'</h3><div class="admin-meta"><span>'+escapeHtml(sectionName(x.section))+'</span><span>'+(x.parent_id?'تخصص فرعي':'قسم رئيسي')+'</span><span>'+(x.is_active?'نشط':'موقوف')+'</span></div><div class="admin-actions"><button type="button" data-category-edit="'+x.id+'">تعديل الاسم</button><button type="button" data-category-toggle="'+x.id+'" data-active="'+x.is_active+'">'+(x.is_active?'إيقاف':'تفعيل')+'</button></div></article>').join("")||'<div class="admin-status">لا توجد أقسام مسجلة.</div>';
+  list.querySelectorAll("[data-category-edit]").forEach(btn=>btn.onclick=async()=>{const row=rows.find(x=>String(x.id)===btn.dataset.categoryEdit);const name=prompt("تعديل اسم القسم أو التخصص:",row?.name_ar||"");if(name===null)return;if(!name.trim()){alert("الاسم مطلوب.");return;}const {error}=await db.from("categories").update({name_ar:name.trim()}).eq("id",btn.dataset.categoryEdit);if(error){alert("تعذر التعديل: "+error.message);return;}await loadAdminCategories();});
+  list.querySelectorAll("[data-category-toggle]").forEach(btn=>btn.onclick=async()=>{const next=btn.dataset.active!=="true";if(!confirm(next?"تفعيل هذا القسم؟":"إيقاف هذا القسم؟"))return;const {error}=await db.from("categories").update({is_active:next}).eq("id",btn.dataset.categoryToggle);if(error){alert("تعذر تحديث الحالة: "+error.message);return;}await loadAdminCategories();});
+ }
+ async function loadAdminReports(){
+  const list=$("adminReportList");if(!list)return;
+  list.innerHTML='<div class="admin-status">جارٍ تحميل البلاغات…</div>';
+  const {data,error}=await db.from("reports").select("id,opportunity_id,reporter_user_id,reason,details,status,created_at").order("created_at",{ascending:false}).limit(100);
+  if(error){list.innerHTML='<div class="admin-status">تعذر تحميل البلاغات: '+escapeHtml(error.message)+'</div>';return;}
+  list.innerHTML=(data||[]).map(x=>'<article class="admin-item"><h3>'+escapeHtml(x.reason)+'</h3><div class="admin-meta"><span>الحالة: '+escapeHtml(x.status)+'</span><span>رقم البلاغ: '+escapeHtml(x.id)+'</span><span>'+new Date(x.created_at).toLocaleString("ar-EG")+'</span></div><p>'+escapeHtml(x.details||"لا توجد تفاصيل إضافية")+'</p><p>رقم الإعلان: '+escapeHtml(x.opportunity_id||"غير مرتبط")+'</p><div class="admin-actions"><button type="button" data-report-status="reviewing" data-id="'+x.id+'">قيد المراجعة</button><button type="button" data-report-status="resolved" data-id="'+x.id+'">تم الحل</button><button type="button" data-report-status="dismissed" data-id="'+x.id+'">إغلاق البلاغ</button></div></article>').join("")||'<div class="admin-status">لا توجد بلاغات حاليًا.</div>';
+  list.querySelectorAll("[data-report-status]").forEach(btn=>btn.onclick=async()=>{const {error}=await db.from("reports").update({status:btn.dataset.reportStatus}).eq("id",btn.dataset.id);if(error){alert("تعذر تحديث البلاغ: "+error.message);return;}await loadAdminReports();});
+ }
+ async function loadAdminUsers(){
+  const list=$("adminUserList");if(!list)return;
+  list.innerHTML='<div class="admin-status">جارٍ تحميل حسابات المستخدمين…</div>';
+  const {data,error}=await db.from("profiles").select("user_id,display_name,company_name,created_at").order("created_at",{ascending:false}).limit(200);
+  if(error){list.innerHTML='<div class="admin-status">تعذر تحميل المستخدمين: '+escapeHtml(error.message)+'</div>';return;}
+  list.innerHTML=(data||[]).map(x=>'<article class="admin-item"><h3>'+escapeHtml(x.display_name||"مستخدم بدون اسم")+'</h3><div class="admin-meta"><span>'+escapeHtml(x.company_name||"لا توجد شركة مسجلة")+'</span><span>تاريخ التسجيل: '+new Date(x.created_at).toLocaleDateString("ar-EG")+'</span></div><p>معرّف الحساب: '+escapeHtml(x.user_id)+'</p></article>').join("")||'<div class="admin-status">لا توجد حسابات مستخدمين.</div>';
+ }
  async function loadListings(){
   if(!db){$("liveGrid").innerHTML='<div class="live-status" style="grid-column:1/-1">مكتبة الاتصال غير متاحة في هذا المتصفح.</div>';return;}
   const {data,error}=await db.from("opportunities").select("id,title,description,listing_type,category_id,governorate,city,district,quantity,quantity_unit,budget_min,budget_max,price,currency,payment_terms,site_visit_available,created_at,categories(name_ar)").eq("status","approved").or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("created_at",{ascending:false}).limit(30);
