@@ -1203,11 +1203,13 @@ nav a{color:#173653}
  <div class="admin-tools">
   <div class="admin-tabs" id="adminTabBar">
    <button type="button" class="admin-tab active" data-admin-tab="reviews">مراجعة الفرص</button>
+   <button type="button" class="admin-tab" data-admin-tab="listings">إدارة الإعلانات</button>
    <button type="button" class="admin-tab" data-admin-tab="categories">الأقسام والتخصصات</button>
    <button type="button" class="admin-tab" data-admin-tab="reports">البلاغات</button>
    <button type="button" class="admin-tab" data-admin-tab="users">المستخدمون</button>
   </div>
   <div class="admin-view" id="adminViewReviews"><div class="admin-list" id="adminList"><div class="admin-status">جارٍ التحقق من صلاحيات المسؤول…</div></div></div>
+  <div class="admin-view" id="adminViewListings" hidden><div class="admin-list" id="adminListingList"><div class="admin-status">اختر تبويب إدارة الإعلانات لتحميل البيانات.</div></div></div>
   <div class="admin-view" id="adminViewCategories" hidden>
    <form id="adminCategoryForm" class="admin-category-form">
     <input id="adminCategoryName" type="text" maxlength="100" placeholder="اسم القسم أو التخصص" required>
@@ -1623,7 +1625,8 @@ function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return 
   const tabs=$("adminTabBar");
   if(tabs)tabs.querySelectorAll("[data-admin-tab]").forEach(btn=>btn.onclick=()=>{
    tabs.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x===btn));
-   ["Reviews","Categories","Reports","Users"].forEach(name=>{const view=$("adminView"+name);if(view)view.hidden=name.toLowerCase()!==btn.dataset.adminTab;});
+   ["Reviews","Listings","Categories","Reports","Users"].forEach(name=>{const view=$("adminView"+name);if(view)view.hidden=name.toLowerCase()!==btn.dataset.adminTab;});
+   if(btn.dataset.adminTab==="listings")loadAdminListings();
    if(btn.dataset.adminTab==="categories")loadAdminCategories();
    if(btn.dataset.adminTab==="reports")loadAdminReports();
    if(btn.dataset.adminTab==="users")loadAdminUsers();
@@ -1637,6 +1640,37 @@ function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return 
    if(error){alert("تعذرت إضافة القسم: "+error.message);return;}
    form.reset();await loadAdminCategories();alert("تمت إضافة القسم أو التخصص.");
   };
+ }
+ async function loadAdminListings(){
+  const list=$("adminListingList");if(!list)return;
+  list.innerHTML='<div class="admin-status">جارٍ تحميل الإعلانات…</div>';
+  const {data,error}=await db.from("opportunities").select("id,title,description,status,listing_type,governorate,city,created_at,updated_at").order("created_at",{ascending:false}).limit(200);
+  if(error){list.innerHTML='<div class="admin-status">تعذر تحميل الإعلانات: '+escapeHtml(error.message)+'</div>';return;}
+  const rows=data||[];
+  list.innerHTML=rows.map(x=>'<article class="admin-item"><h3>'+escapeHtml(x.title)+'</h3><div class="admin-meta"><span>الحالة: '+escapeHtml(x.status)+'</span><span>النوع: '+escapeHtml(x.listing_type)+'</span><span>'+escapeHtml([x.governorate,x.city].filter(Boolean).join(" - "))+'</span><span>'+new Date(x.created_at).toLocaleDateString("ar-EG")+'</span></div><p>'+escapeHtml((x.description||"").slice(0,240))+'</p><div class="admin-actions"><button type="button" data-listing-edit="'+x.id+'">تعديل الإعلان وحالته</button><button type="button" class="admin-reject" data-listing-delete="'+x.id+'">حذف الإعلان</button></div></article>').join("")||'<div class="admin-status">لا توجد إعلانات مسجلة.</div>';
+  list.querySelectorAll("[data-listing-edit]").forEach(btn=>btn.onclick=async()=>{
+   const row=rows.find(x=>x.id===btn.dataset.listingEdit);if(!row)return;
+   const title=prompt("عنوان الإعلان:",row.title);if(title===null)return;
+   if(!title.trim()){alert("العنوان مطلوب.");return;}
+   const description=prompt("وصف الإعلان:",row.description||"");if(description===null)return;
+   const status=prompt("الحالة: pending أو approved أو rejected أو closed",row.status);if(status===null)return;
+   if(!["pending","approved","rejected","closed"].includes(status.trim())){alert("الحالة غير صحيحة.");return;}
+   const changes={title:title.trim(),description:description.trim(),status:status.trim(),updated_at:new Date().toISOString()};
+   if(status.trim()==="approved"){changes.approved_by=currentUser.id;changes.approved_at=new Date().toISOString();changes.published_at=new Date().toISOString();}
+   const {error}=await db.from("opportunities").update(changes).eq("id",row.id);
+   if(error){alert("تعذر حفظ التعديل: "+error.message);return;}
+   const audit=await db.from("audit_logs").insert({actor_user_id:currentUser.id,action:"opportunity.admin_updated",table_name:"opportunities",record_id:row.id,details:{status:changes.status,title:changes.title}});
+   if(audit.error)alert("تم تحديث الإعلان، لكن تعذر تسجيله في سجل المراجعة: "+audit.error.message);
+   await loadAdminListings();
+  });
+  list.querySelectorAll("[data-listing-delete]").forEach(btn=>btn.onclick=async()=>{
+   const row=rows.find(x=>x.id===btn.dataset.listingDelete);if(!row||!confirm("تأكيد حذف الإعلان نهائيًا؟ لا يمكن التراجع عن الحذف."))return;
+   const {error}=await db.from("opportunities").delete().eq("id",row.id);
+   if(error){alert("تعذر حذف الإعلان: "+error.message);return;}
+   const audit=await db.from("audit_logs").insert({actor_user_id:currentUser.id,action:"opportunity.admin_deleted",table_name:"opportunities",record_id:row.id,details:{title:row.title}});
+   if(audit.error)alert("تم الحذف، لكن تعذر تسجيله في سجل المراجعة: "+audit.error.message);
+   await loadAdminListings();
+  });
  }
  async function loadAdminCategories(){
   const list=$("adminCategoryList"),parent=$("adminCategoryParent");
