@@ -28,7 +28,101 @@ footer{background:#0b2039;color:#b9c8d6;margin-top:50px}.footgrid{display:grid;g
 .mobilebar{display:none}
 @media(max-width:950px){.nav{gap:15px}.brand{min-width:auto}.navlinks{gap:13px}.catgrid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:210px 1fr}.featureband{grid-template-columns:1fr}.categorylayout{grid-template-columns:220px 1fr}}
 @media(max-width:680px){.wrap{width:min(100% - 28px,560px)}.topline .wrap{justify-content:center}.topline .wrap span:last-child{display:none}.nav{height:66px}.brandname{font-size:19px}.navlinks{display:none;position:absolute;top:66px;right:0;left:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks button{text-align:right;padding:10px}.navactions .btn-line{display:none}.menu{display:block}.navactions .btn-primary{padding:10px 12px}.hero .wrap{padding:50px 0 36px}.hero h1{font-size:36px}.hero p{font-size:13px}.searchrow{grid-template-columns:1fr}.searchrow .btn{width:100%}.trust .wrap{grid-template-columns:repeat(2,1fr);gap:12px}.trustitem{font-size:10px}.section{padding:40px 0}.sectionhead{align-items:flex-start;flex-direction:column}.sectiontitle{font-size:25px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:3px}.sidehead,.sidefoot{grid-column:1/-1}.catgrid{gap:10px}.catcard{min-height:180px;padding:15px}.catcard h3{font-size:15px}.catcard p{font-size:11px}.featureband{padding:22px 18px}.featureband h2{font-size:21px}.featurelist{gap:7px}.featurepill{font-size:10px;padding:10px}.howgrid{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}.footgrid{grid-template-columns:1fr;gap:15px;padding:30px 0}.categorylayout{grid-template-columns:1fr}.filterbox{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.filterbox h3{grid-column:1/-1}.specialties{grid-template-columns:repeat(2,1fr)}.pagehero h1{font-size:26px}.mobilebar{display:grid;position:fixed;bottom:0;right:0;left:0;z-index:40;background:#fff;border-top:1px solid var(--line);grid-template-columns:repeat(4,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #102b4e0b}.mobilebar button{border:0;background:none;color:#63758a;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px}.mobilebar span{font-size:19px}.copyright{padding-bottom:70px}}
-.specialtyview{padding:28px 0 60px}.specialtyhero{background:linear-gradient(110deg,#f3f7fb,#fff);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}.specialtyhero h2{color:var(--navy);font-size:24px;margin:7px 0}.specialtyhero p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}.specialtytools{display:grid;grid-template-columns:1fr 190px 130px;gap:9px;margin:18px 0}.specialtytools input,.specialtytools select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink)}.backlink{border:0;background:none;color:var(--blue);font-weight:900;padding:0;font-size:12px}@media(max-width:680px){.specialtytools{grid-template-columns:1fr}.specialtyhero{padding:17px}.specialtyhero h2{font-size:21px}}.listinggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.listingcard{width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:8px;transition:.2s;color:var(--ink)}.listingcard:hover{border-color:#b9cadd;box-shadow:var(--shadow);transform:translateY(-2px)}.listingcard h3{font-size:15px;color:var(--navy);margin:0}.listingmeta{font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px}.listingtag{display:inline-flex;background:#eef4fa;color:#245b8c;border-radius:30px;padding:4px 9px;font-size:10px;font-weight:900;align-self:flex-start}.listingprice{font-size:13px;font-weight:900;color:#8a6417}.listingempty{grid-column:1/-1;border:1px dashed #cbd7e2;border-radius:13px;background:#fafbfd;padding:25px;text-align:center;color:#718196;font-size:12px;line-height:1.8}.detailbody{padding:28px 0 65px}.detailpanel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.detailpanel h2{font-size:24px;color:var(--navy);margin:8px 0}.detailtext{font-size:13px;line-height:2;color:#53677b;white-space:pre-wrap}.detailfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.detailfact{background:#f4f7fa;border-radius:11px;padding:12px}.detailfact small{display:block;color:#8190a0;font-size:10px;margin-bottom:5px}.detailfact b{color:var(--navy);font-size:13px}@media(max-width:680px){.listinggrid{grid-template-columns:1fr}.detailfacts{grid-template-columns:repeat(2,1fr)}.detailpanel{padding:16px}}</style>
+.specialtyview{padding:28px 0 60px}.specialtyhero{background:linear-gradient(110deg,#f3f7fb,#fff);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}.specialtyhero h2{color:var(--navy);font-size:24px;margin:7px 0}.specialtyhero p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}.specialtytools{display:grid;grid-template-columns:1fr 190px 130px;gap:9px;margin:18px 0}.specialtytools input,.specialtytools select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink)}.backlink{border:0;background:none;color:var(--blue);font-weight:900;padding:0;font-size:12px}@media(max-width:680px){.specialtytools{grid-template-columns:1fr}.specialtyhero{padding:17px}.specialtyhero h2{font-size:21px}}.listinggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.listingcard{width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:8px;transition:.2s;color:var(--ink)}.listingcard:hover{border-color:#b9cadd;box-shadow:var(--shadow);transform:translateY(-2px)}.listingcard h3{font-size:15px;color:var(--navy);margin:0}.listingmeta{font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px}.listingtag{display:inline-flex;background:#eef4fa;color:#245b8c;border-radius:30px;padding:4px 9px;font-size:10px;font-weight:900;align-self:flex-start}.listingprice{font-size:13px;font-weight:900;color:#8a6417}.listingempty{grid-column:1/-1;border:1px dashed #cbd7e2;border-radius:13px;background:#fafbfd;padding:25px;text-align:center;color:#718196;font-size:12px;line-height:1.8}.detailbody{padding:28px 0 65px}.detailpanel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.detailpanel h2{font-size:24px;color:var(--navy);margin:8px 0}.detailtext{font-size:13px;line-height:2;color:#53677b;white-space:pre-wrap}.detailfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.detailfact{background:#f4f7fa;border-radius:11px;padding:12px}.detailfact small{display:block;color:#8190a0;font-size:10px;margin-bottom:5px}.detailfact b{color:var(--navy);font-size:13px}@media(max-width:680px){.listinggrid{grid-template-columns:1fr}.detailfacts{grid-template-columns:repeat(2,1fr)}.detailpanel{padding:16px}}
+/* مكسبنا — الواجهة المعتمدة: قائمة يسارية وصفحات مستقلة بلا شريط سفلي */
+.topline{display:none!important}
+header{position:relative;top:auto}
+.nav{height:82px;justify-content:space-between;gap:14px}
+.navlinks{display:none!important}
+.brand{min-width:0;gap:12px}
+.brandmark{width:58px;height:58px;border-radius:18px;font-size:28px}
+.brandname{font-size:30px}
+.brandname small{font-size:11px}
+.menu{display:block;margin-inline-start:auto;font-size:20px}
+.navactions .btn-line{display:none}
+.navactions .btn-primary{padding:14px 22px;font-size:15px;border-radius:15px}
+body{background:#f4f7fb}
+.home-shell{width:min(1440px,calc(100% - 24px));margin:12px auto 22px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:14px;align-items:start;direction:ltr}
+.home-sidebar{direction:rtl;background:#fff;border:1px solid #d9e5f3;border-radius:18px;padding:12px;box-shadow:0 5px 18px #173e6710;position:sticky;top:12px}
+.home-side-title{font-size:16px;font-weight:900;color:#123d70;padding:8px 9px 13px;border-bottom:1px solid #e7edf5}
+.home-side-groups{display:flex;flex-direction:column;gap:5px;padding-top:8px}
+.home-side-item{width:100%;border:1px solid #e4edf7;background:#f8fbff;border-radius:11px;padding:10px 9px;display:flex;align-items:center;gap:8px;text-align:right;color:#123d70;font-size:12px}
+.home-side-item span{font-size:19px}
+.home-side-item b{flex:1}
+.home-side-item i{font-style:normal;color:#d19c24}
+.home-side-item.active{background:#103d73;color:white;border-color:#103d73}
+.home-subcats{display:flex;flex-direction:column;gap:3px;padding:2px 8px 7px}
+.home-subcats button{border:0;border-right:2px solid #e6b54e;background:#fff;text-align:right;padding:7px 10px;color:#526b86;font-size:11px;border-radius:5px}
+.home-subcats button:hover{background:#fff6df;color:#123d70}
+.home-side-promo{margin-top:12px;border-radius:13px;padding:14px;background:linear-gradient(145deg,#eaf3ff,#fff5d9);display:flex;flex-direction:column;gap:6px;color:#123d70}
+.home-side-promo strong{font-size:14px}.home-side-promo span{font-size:11px;line-height:1.7;color:#61758c}
+.home-main{min-width:0;direction:rtl}
+.home-hero{min-height:240px;border-radius:19px;padding:24px 28px 18px;background:linear-gradient(90deg,rgba(8,39,79,.15),rgba(7,43,86,.88)),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=85') center 48%/cover;display:flex;flex-direction:column;justify-content:center;gap:17px;overflow:hidden}
+.home-hero-copy{max-width:700px;color:#fff}
+.home-eyebrow{display:inline-block;background:#ffffff25;border:1px solid #ffffff55;color:#ffe08a;padding:6px 13px;border-radius:30px;font-weight:800;font-size:12px}
+.home-hero h1{font-size:clamp(28px,3vw,43px);line-height:1.25;margin:10px 0 5px;color:white;font-weight:900}
+.home-hero p{margin:0;color:#edf5ff;font-size:13px;line-height:1.8;max-width:670px}
+.home-search{display:grid;grid-template-columns:minmax(160px,1fr) 180px 115px;gap:8px;background:#fff;padding:8px;border-radius:16px;max-width:850px;box-shadow:0 10px 28px #08264a35}
+.home-search label{display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid #e3eaf2;border-radius:10px;min-width:0;color:#74869a}
+.home-search input,.home-search select{border:0;outline:0;background:transparent;width:100%;min-width:0;padding:11px 0;color:#173b65;font-size:12px}
+.home-categories{padding:17px 0 12px}
+.home-section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.home-section-head small{font-size:10px;color:#c18e19;font-weight:900}
+.home-section-head h2{font-size:20px;color:#103b70;margin:2px 0 0;font-weight:900}
+.home-section-head button{border:0;background:#fff2ce;color:#123d70;padding:8px 13px;border-radius:20px;font-size:11px;font-weight:900}
+.catgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.catcard.home-cat{min-height:0;height:150px;padding:0 12px 10px;display:grid;grid-template-columns:44px 1fr;grid-template-rows:74px auto auto;column-gap:8px;align-items:center;border-radius:14px;box-shadow:0 3px 10px #102b4e12;overflow:hidden}
+.home-cat img{grid-column:1/-1;width:calc(100% + 24px);height:74px;object-fit:cover;margin:0 -12px;display:block}
+.home-cat .caticon{width:38px;height:38px;border-radius:50%;margin:0;background:#fff0c6;font-size:19px;grid-row:2/4}
+.home-cat h3{font-size:14px;margin:4px 0 0;align-self:end}
+.home-cat p{font-size:10px;margin:1px 0;line-height:1.35}
+.home-cat .go{display:none}
+.home-latest{padding:7px 0 10px}
+.home-latest .listinggrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.home-latest .listingcard{padding:11px;border-radius:12px;gap:5px}
+.home-latest .listingcard h3{font-size:13px}
+.home-latest .listingmeta{font-size:10px}
+.home-trustline{display:flex;justify-content:space-around;gap:8px;padding:10px 12px;margin-top:9px;background:#eaf2fc;border-radius:12px;color:#164b83;font-size:10px;font-weight:900}
+.view{min-height:0}
+.view.active{display:block}
+#categoryView.active,#specialtyView.active,#detailView.active{min-height:calc(100vh - 83px);overflow:auto}
+.categorylayout{grid-template-columns:245px minmax(0,1fr)}
+.categorylayout .filterbox{grid-column:2}
+.categorylayout .resultbox{grid-column:1}
+.specialties{grid-template-columns:repeat(3,minmax(0,1fr))}
+footer,.mobilebar{display:none!important}
+html,body{min-height:100%;scroll-behavior:auto}
+@media(max-width:900px){.home-shell{grid-template-columns:205px minmax(0,1fr)}.catgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-hero{min-height:220px}.home-search{grid-template-columns:minmax(0,1fr) 150px 95px}}
+@media(max-width:620px){
+ .nav{height:68px}.brandmark{width:44px;height:44px;font-size:23px}.brandname{font-size:23px}.navactions .btn-primary{font-size:11px;padding:10px 12px}
+ .home-shell{width:calc(100% - 14px);margin:7px auto;grid-template-columns:116px minmax(0,1fr);gap:7px}
+ .home-sidebar{padding:6px;border-radius:12px;top:6px}
+ .home-side-title{font-size:11px;padding:7px 4px}
+ .home-side-groups{gap:4px}
+ .home-side-item{padding:8px 5px;gap:4px;font-size:9px;flex-wrap:wrap}
+ .home-side-item span{font-size:15px}.home-side-item i{display:none}
+ .home-subcats{padding:1px 3px 5px}
+ .home-subcats button{font-size:8px;padding:6px 5px}
+ .home-side-promo{padding:8px 6px}.home-side-promo strong{font-size:10px}.home-side-promo span{font-size:8px}
+ .home-hero{min-height:185px;padding:14px 12px;border-radius:13px;gap:10px;background-position:center}
+ .home-eyebrow{font-size:9px;padding:4px 8px}.home-hero h1{font-size:23px;margin:6px 0 3px}.home-hero p{font-size:9px;line-height:1.55}
+ .home-search{grid-template-columns:1fr 1fr;gap:5px;padding:6px;border-radius:11px}
+ .home-search label{padding:0 6px}.home-search input,.home-search select{font-size:9px;padding:8px 0}
+ .home-search .btn{grid-column:1/-1;padding:8px;font-size:10px}
+ .home-categories{padding:10px 0 5px}.home-section-head{margin-bottom:7px}.home-section-head h2{font-size:15px}.home-section-head small{font-size:8px}.home-section-head button{font-size:8px;padding:6px 8px}
+ .catgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .catcard.home-cat{height:112px;grid-template-columns:29px 1fr;grid-template-rows:50px auto auto;padding:0 6px 5px;column-gap:4px;border-radius:9px}
+ .home-cat img{height:50px;width:calc(100% + 12px);margin:0 -6px}
+ .home-cat .caticon{width:27px;height:27px;font-size:13px}.home-cat h3{font-size:9px}.home-cat p{font-size:7px}
+ .home-latest{padding-top:4px}.home-latest .listinggrid{grid-template-columns:1fr;gap:5px}
+ .home-latest .listingcard{padding:7px;gap:3px}.home-latest .listingcard h3{font-size:10px}.home-latest .listingmeta{font-size:8px}
+ .home-trustline{font-size:7px;padding:7px 4px;gap:3px}
+ .categorylayout{grid-template-columns:1fr}.categorylayout .filterbox,.categorylayout .resultbox{grid-column:1}
+ .filterbox{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.filterbox h3{grid-column:1/-1}
+ .specialties{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+</style>
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>منصة تجمع الفرص والأعمال في مكان واحد</span><span>فرص موثوقة تبدأ بمعلومات واضحة <b>• مكسبنا</b></span></div></div>
@@ -39,51 +133,47 @@ footer{background:#0b2039;color:#b9c8d6;margin-top:50px}.footgrid{display:grid;g
  <div class="navactions"><button class="btn btn-line" data-notice="account">دخول الحساب</button><button class="btn btn-primary" data-notice="publish">＋ أضف فرصة</button></div>
 </div></header>
 <main id="homeView" class="view active">
-<section class="hero" id="home"><div class="wrap">
- <span class="eyebrow"><i></i> سوق متكامل للفرص والأعمال</span>
- <h1>فرصتك الجاية<br><span>ممكن تبدأ من هنا</span></h1>
- <p>اكتشف فرص المقاولات والعقارات والأراضي الزراعية والتوريدات والاستثمار. مكان واحد يجمع أصحاب الفرص بالباحثين عنها.</p>
- <div class="hero-actions"><button class="btn btn-primary" data-scroll="sections">اكتشف الأقسام ←</button><button class="btn btn-soft" data-notice="publish">اعرض فرصة أو مشروعك ＋</button></div>
- <div class="searchbox"><div class="searchrow">
-  <label class="searchfield"><span>⌕</span><input id="globalSearch" placeholder="اكتب اسم المشروع أو التخصص أو الفرصة"></label>
-  <label class="searchfield"><span>⌖</span><select id="globalGovernorate"><option value="">كل المحافظات</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الشرقية</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option></select></label>
-  <button class="btn btn-primary" id="searchBtn">ابحث عن فرصة</button>
- </div><div class="searchnote">ابحث حسب النشاط أو التخصص أو المحافظة. ستظهر الفرص المنشورة بعد مراجعتها واعتمادها.</div></div>
-</div></section>
-<section class="trust"><div class="wrap">
- <div class="trustitem"><span class="trusticon">✓</span> مراجعة قبل نشر الفرص</div><div class="trustitem"><span class="trusticon">⌕</span> بحث وفلاتر متخصصة</div><div class="trustitem"><span class="trusticon">♙</span> بيانات تواصل محمية</div><div class="trustitem"><span class="trusticon">↗</span> مجالات وفرص متنوعة</div>
-</div></section>
-<section class="section" id="sections"><div class="wrap">
- <div class="sectionhead"><div><div class="kicker">اكتشف عالم مكسبنا</div><h2 class="sectiontitle">كل مجال له مكانه</h2><p class="sectiondesc">اختار القسم المناسب، واستكشف تخصصاته وفرصه بالتفصيل.</p></div><button class="alllink" id="allSections">استكشف كل الأقسام ←</button></div>
- <div class="layout">
-  <aside class="sidebar"><div class="sidehead">تصفح الأقسام</div>
-   <button class="sideitem active" data-cat="contracting"><span class="ico">🏗️</span> المقاولات والإنشاءات</button>
-   <button class="sideitem" data-cat="real_estate"><span class="ico">🏢</span> العقارات والأراضي</button>
-   <button class="sideitem" data-cat="agriculture"><span class="ico">🌱</span> الاستثمار الزراعي</button>
-   <button class="sideitem" data-cat="supplies"><span class="ico">📦</span> التوريدات</button>
-   <button class="sideitem" data-cat="engineering"><span class="ico">📐</span> الخدمات الهندسية</button>
-   <button class="sideitem" data-cat="investment"><span class="ico">📈</span> الاستثمار والمشروعات</button>
-   <div class="sidefoot">اختيار أي قسم يفتح صفحة مستقلة بتخصصاته وفلاتره.</div>
+ <div class="home-shell" dir="ltr">
+  <aside class="home-sidebar" dir="rtl">
+   <div class="home-side-title">الأقسام والتخصصات</div>
+   <div class="home-side-groups">
+    <button class="home-side-item active" data-cat="contracting"><span>🏗️</span><b>المقاولات والإنشاءات</b><i>⌄</i></button>
+    <div class="home-subcats" id="homeSubcats"></div>
+    <button class="home-side-item" data-cat="real_estate"><span>🏢</span><b>العقارات والأراضي</b><i>⌄</i></button>
+    <button class="home-side-item" data-cat="agriculture"><span>🌱</span><b>الاستثمار الزراعي</b><i>⌄</i></button>
+    <button class="home-side-item" data-cat="supplies"><span>📦</span><b>التوريدات</b><i>⌄</i></button>
+    <button class="home-side-item" data-cat="engineering"><span>📐</span><b>الخدمات الهندسية</b><i>⌄</i></button>
+    <button class="home-side-item" data-cat="investment"><span>📈</span><b>الاستثمار والمشروعات</b><i>⌄</i></button>
+   </div>
+   <div class="home-side-promo"><strong>مكسبنا يجمع الفرص</strong><span>ابحث، قارن، واكتشف المجال المناسب.</span></div>
   </aside>
-  <div class="catgrid" id="catGrid">
-   <button class="catcard" data-cat="contracting"><span class="caticon">🏗️</span><h3>المقاولات والإنشاءات</h3><p>فرص إسناد وأعمال تنفيذ ومقاولين في مختلف التخصصات.</p><span class="go">استكشف القسم ←</span></button>
-   <button class="catcard" data-cat="real_estate"><span class="caticon">🏢</span><h3>العقارات والأراضي</h3><p>عقارات سكنية وتجارية وأراضٍ للبيع والإيجار والاستثمار.</p><span class="go">استكشف القسم ←</span></button>
-   <button class="catcard" data-cat="agriculture"><span class="caticon">🌱</span><h3>الاستثمار الزراعي</h3><p>أراضٍ ومزارع واستصلاح وشراكات ومشروعات زراعية.</p><span class="go">استكشف القسم ←</span></button>
-   <button class="catcard" data-cat="supplies"><span class="caticon">📦</span><h3>التوريدات</h3><p>خامات ومعدات ومستلزمات للمشروعات ومواقع العمل.</p><span class="go">استكشف القسم ←</span></button>
-   <button class="catcard" data-cat="engineering"><span class="caticon">📐</span><h3>الخدمات الهندسية</h3><p>تصميم وإشراف واستشارات ورفع مساحي وخدمات فنية.</p><span class="go">استكشف القسم ←</span></button>
-   <button class="catcard" data-cat="investment"><span class="caticon">📈</span><h3>الاستثمار والمشروعات</h3><p>فرص شراكة ومشروعات قائمة وأصول وفرص استثمار.</p><span class="go">استكشف القسم ←</span></button>
+  <div class="home-main" dir="rtl">
+   <section class="home-hero">
+    <div class="home-hero-copy"><span class="home-eyebrow">سوق واحد.. فرص ومكاسب</span><h1>كل الفرص في مكان واحد</h1><p>ابحث عن فرصة، اعرض مشروعك، واكتشف فرص المقاولات والعقارات والزراعة والتوريدات والاستثمار.</p></div>
+    <div class="home-search">
+     <label><span>⌕</span><input id="globalSearch" placeholder="ابحث عن فرصة، مشروع، مقاول أو تخصص"></label>
+     <label class="home-gov"><span>⌖</span><select id="globalGovernorate"><option value="">كل المحافظات</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الشرقية</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option></select></label>
+     <button class="btn btn-primary" id="searchBtn">بحث ←</button>
+    </div>
+   </section>
+   <section class="home-categories">
+    <div class="home-section-head"><div><small>تصفح حسب المجال</small><h2>الأقسام الرئيسية</h2></div><button id="allSections">عرض كل الأقسام ←</button></div>
+    <div class="catgrid" id="catGrid">
+     <button class="catcard home-cat" data-cat="contracting"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=700&q=80" alt=""><span class="caticon">🏗️</span><h3>المقاولات والإنشاءات</h3><p>إسناد وأعمال تنفيذ ومقاولين.</p><span class="go">استكشف القسم ←</span></button>
+     <button class="catcard home-cat" data-cat="real_estate"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt=""><span class="caticon">🏢</span><h3>العقارات والأراضي</h3><p>بيع وإيجار وفرص استثمار.</p><span class="go">استكشف القسم ←</span></button>
+     <button class="catcard home-cat" data-cat="agriculture"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80" alt=""><span class="caticon">🌱</span><h3>الاستثمار الزراعي</h3><p>أراضٍ ومزارع وشراكات.</p><span class="go">استكشف القسم ←</span></button>
+     <button class="catcard home-cat" data-cat="supplies"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80" alt=""><span class="caticon">📦</span><h3>التوريدات</h3><p>خامات ومعدات ومستلزمات.</p><span class="go">استكشف القسم ←</span></button>
+     <button class="catcard home-cat" data-cat="engineering"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80" alt=""><span class="caticon">📐</span><h3>الخدمات الهندسية</h3><p>تصميم وإشراف واستشارات.</p><span class="go">استكشف القسم ←</span></button>
+     <button class="catcard home-cat" data-cat="investment"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt=""><span class="caticon">📈</span><h3>الاستثمار والمشروعات</h3><p>شراكات ومشروعات وفرص تشغيل.</p><span class="go">استكشف القسم ←</span></button>
+    </div>
+   </section>
+   <section class="home-latest">
+    <div class="home-section-head"><div><small>فرص منشورة بعد المراجعة</small><h2>أحدث الفرص</h2></div></div>
+    <div id="homeListings" class="listinggrid"><div class="listingempty">جارٍ تحميل الفرص المعتمدة…</div></div>
+    <div class="home-trustline"><span>✓ فرص تخضع للمراجعة</span><span>♙ بيانات تواصل محمية</span><span>⌕ بحث حسب التخصص والموقع</span></div>
+   </section>
   </div>
  </div>
-</div></section>
-<section class="section" style="padding-top:0"><div class="wrap"><div class="featureband">
- <div><div class="kicker" style="color:#f3d58c">مش مجرد إعلانات</div><h2>فرص أوضح.. وقرارات أذكى</h2><p>مكسبنا مصمم ليعرض تفاصيل الفرص بشكل منظم، ويساعد المستخدم على فهم نطاق العمل والموقع وشروط التعامل قبل التواصل.</p></div>
- <div class="featurelist"><div class="featurepill"><b>01</b> تفاصيل واضحة لكل فرصة</div><div class="featurepill"><b>02</b> بحث حسب المحافظة والتخصص</div><div class="featurepill"><b>03</b> مراجعة الإعلانات والمرفقات</div><div class="featurepill"><b>04</b> خصوصية بيانات التواصل</div></div>
-</div></div></section>
-<section class="section" id="latest"><div class="wrap"><div class="sectionhead"><div><div class="kicker">فرص تم اعتمادها</div><h2 class="sectiontitle">أحدث الفرص المنشورة</h2><p class="sectiondesc">تظهر هنا الإعلانات المعتمدة فقط من قاعدة بيانات المنصة.</p></div></div><div id="homeListings" class="listinggrid"><div class="listingempty">جارٍ تحميل الفرص المعتمدة…</div></div></div></section>\n<section class="section" id="how" style="background:#eef2f6"><div class="wrap">
- <div class="sectionhead"><div><div class="kicker">خطوات بسيطة</div><h2 class="sectiontitle">كيف يعمل مكسبنا؟</h2><p class="sectiondesc">رحلة واضحة لصاحب الفرصة والباحث عنها.</p></div></div>
- <div class="howgrid"><article class="howcard"><span class="num">01</span><h3>اكتشف الفرص</h3><p>اختار المجال والتخصص وحدد المحافظة والفلاتر المناسبة لاحتياجك.</p></article><article class="howcard"><span class="num">02</span><h3>راجع التفاصيل</h3><p>اطلع على نطاق الفرصة وموقعها وشروطها وحالة مراجعتها.</p></article><article class="howcard"><span class="num">03</span><h3>تواصل بأمان</h3><p>استخدم قنوات التواصل المعتمدة، ولا تحول أموالًا لأفراد يدّعون تمثيل المنصة.</p></article></div>
-</div></section>
-<section class="section"><div class="wrap"><div class="cta"><div><h2>عندك فرصة أو مشروع؟</h2><p>جهّز بياناتك الأساسية، وسيخضع الإعلان للمراجعة قبل ظهوره للباحثين.</p></div><button class="btn btn-primary" data-notice="publish">ابدأ بإضافة فرصة ＋</button></div></div></section>
 </main>
 <section id="categoryView" class="view">
  <div class="pagehero"><div class="wrap"><div class="crumb"><button id="backHome">الرئيسية</button> / الأقسام / <span id="crumbName">القسم</span></div><h1 id="categoryTitle">القسم</h1><p id="categoryIntro"></p></div></div>
@@ -92,8 +182,7 @@ footer{background:#0b2039;color:#b9c8d6;margin-top:50px}.footgrid{display:grid;g
   <div class="resultbox"><div class="resulthead"><h2>تخصصات القسم</h2><span style="font-size:11px;color:#8190a0">اختار تخصصًا للتصفّح</span></div><div class="specialties" id="specialties"></div><div class="resulthead"><h2 id="resultsTitle">الفرص المتاحة</h2><span style="font-size:11px;color:#8190a0">فرص معتمدة فقط</span></div><div id="categoryListings" class="listinggrid"><div class="listingempty">جارٍ تحميل الفرص المعتمدة…</div></div></div>
  </div></div>
 </section>
-<section id="specialtyView" class="view"><div class="pagehero"><div class="wrap"><div class="crumb"><button id="specialtyBack">رجوع للقسم</button> / <span id="specialtyCrumb"></span></div><h1 id="specialtyTitle">التخصص</h1><p id="specialtyIntro">تصفح الفرص الخاصة بهذا التخصص.</p></div></div><div class="wrap specialtyview"><div class="specialtyhero"><div class="kicker">صفحة تخصص مستقلة</div><h2 id="specialtyHeading"></h2><p id="specialtyDescription"></p></div><div class="specialtytools"><input id="specialtySearch" placeholder="ابحث داخل هذا التخصص"><select id="specialtyGovernorate"><option value="">كل المحافظات</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الشرقية</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option></select><select id="specialtySort"><option>الأحدث أولًا</option><option>الأكثر صلة</option></select></div><div class="resultbox"><div class="resulthead"><h2>الفرص المنشورة والمعتمدة</h2><span style="font-size:11px;color:#8190a0">مراجعة الإدارة مطلوبة</span></div><div id="specialtyListings" class="listinggrid"><div class="listingempty">جارٍ تحميل الفرص المعتمدة…</div></div></div></div></section><section id="detailView" class="view"><div class="pagehero"><div class="wrap"><div class="crumb"><button id="detailBack">رجوع للنتائج</button> / تفاصيل الفرصة</div><h1>تفاصيل الفرصة</h1><p>بيانات الإعلان المنشور بعد المراجعة والاعتماد.</p></div></div><div class="wrap detailbody"><article class="detailpanel"><span id="detailTag" class="listingtag">فرصة معتمدة</span><h2 id="detailTitle"></h2><div id="detailMeta" class="listingmeta"></div><div id="detailFacts" class="detailfacts"></div><h3 style="color:var(--navy);font-size:15px">وصف الفرصة</h3><p id="detailDescription" class="detailtext"></p><div id="detailAgriculture"></div><div style="border-top:1px solid var(--line);padding-top:16px;margin-top:16px"><p class="detailtext">بيانات التواصل الخاصة لا تظهر للعامة. سيتم تفعيل الاستفسارات من خلال حسابات المنصة بعد اكتمال نظام الدخول.</p><button class="btn btn-primary" data-notice="account">تسجيل الدخول للاستفسار</button></div></article></div></section><footer><div class="wrap footgrid"><div><div class="footbrand">مكسبنا</div><p>سوق يجمع فرص المقاولات والعقارات والزراعة والتوريدات والخدمات والاستثمار، بتجربة منظمة واهتمام بالوضوح والخصوصية.</p></div><div class="footcol"><h4>تصفح المنصة</h4><button data-home="sections">الأقسام الرئيسية</button><button data-home="how">كيف يعمل مكسبنا؟</button><button data-notice="trust">الأمان والتحقق</button></div><div class="footcol"><h4>معلومات مهمة</h4><button data-notice="terms">شروط الاستخدام</button><button data-notice="privacy">الخصوصية</button><button data-notice="support">الدعم والمساعدة</button></div></div><div class="copyright">© مكسبنا — تصور أولي للواجهة. الاسم قيد الفحص التجاري، والفرص لا تُنشر إلا بعد المراجعة.</div></footer>
-<nav class="mobilebar"><button data-home="home"><span>⌂</span>الرئيسية</button><button data-home="sections"><span>▦</span>الأقسام</button><button data-home="how"><span>◷</span>كيف يعمل</button><button data-notice="publish"><span>＋</span>أضف فرصة</button></nav>
+<section id="specialtyView" class="view"><div class="pagehero"><div class="wrap"><div class="crumb"><button id="specialtyBack">رجوع للقسم</button> / <span id="specialtyCrumb"></span></div><h1 id="specialtyTitle">التخصص</h1><p id="specialtyIntro">تصفح الفرص الخاصة بهذا التخصص.</p></div></div><div class="wrap specialtyview"><div class="specialtyhero"><div class="kicker">صفحة تخصص مستقلة</div><h2 id="specialtyHeading"></h2><p id="specialtyDescription"></p></div><div class="specialtytools"><input id="specialtySearch" placeholder="ابحث داخل هذا التخصص"><select id="specialtyGovernorate"><option value="">كل المحافظات</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الشرقية</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option></select><select id="specialtySort"><option>الأحدث أولًا</option><option>الأكثر صلة</option></select></div><div class="resultbox"><div class="resulthead"><h2>الفرص المنشورة والمعتمدة</h2><span style="font-size:11px;color:#8190a0">مراجعة الإدارة مطلوبة</span></div><div id="specialtyListings" class="listinggrid"><div class="listingempty">جارٍ تحميل الفرص المعتمدة…</div></div></div></div></section><section id="detailView" class="view"><div class="pagehero"><div class="wrap"><div class="crumb"><button id="detailBack">رجوع للنتائج</button> / تفاصيل الفرصة</div><h1>تفاصيل الفرصة</h1><p>بيانات الإعلان المنشور بعد المراجعة والاعتماد.</p></div></div><div class="wrap detailbody"><article class="detailpanel"><span id="detailTag" class="listingtag">فرصة معتمدة</span><h2 id="detailTitle"></h2><div id="detailMeta" class="listingmeta"></div><div id="detailFacts" class="detailfacts"></div><h3 style="color:var(--navy);font-size:15px">وصف الفرصة</h3><p id="detailDescription" class="detailtext"></p><div id="detailAgriculture"></div><div style="border-top:1px solid var(--line);padding-top:16px;margin-top:16px"><p class="detailtext">بيانات التواصل الخاصة لا تظهر للعامة. سيتم تفعيل الاستفسارات من خلال حسابات المنصة بعد اكتمال نظام الدخول.</p><button class="btn btn-primary" data-notice="account">تسجيل الدخول للاستفسار</button></div></article></div></section>
 <div class="notice" id="notice"><div class="noticebox"><h3 id="noticeTitle">تنبيه</h3><p id="noticeText"></p><button class="btn btn-primary" id="closeNotice">حسنًا</button></div></div>
 <script>
 const catalog={
@@ -106,10 +195,13 @@ investment:{name:'الاستثمار والمشروعات',intro:'فرص شرا�
 };
 let currentCategory=null,currentSpecialty=null;
 function showOnly(view){['homeView','categoryView','specialtyView','detailView'].forEach(id=>document.getElementById(id).classList.toggle('active',id===view));}
-function openCategory(id,push=true){const c=catalog[id];if(!c)return;currentCategory=id;currentSpecialty=null;showOnly('categoryView');document.getElementById('categoryTitle').textContent=c.name;document.getElementById('crumbName').textContent=c.name;document.getElementById('categoryIntro').textContent=c.intro;document.getElementById('specialties').innerHTML=c.items.map((x,i)=>'<button class="specialty" type="button" data-specialty="'+i+'">'+x+' ←</button>').join('');document.querySelectorAll('.sideitem').forEach(b=>b.classList.toggle('active',b.dataset.cat===id));document.getElementById('filterText').value='';document.getElementById('filterGov').value='';document.getElementById('filterType').value='';if(push)history.pushState({view:'category',id},'','#section/'+id);window.scrollTo({top:0,behavior:'instant'});}
+function renderHomeSubcats(id){const c=catalog[id];const host=document.getElementById('homeSubcats');if(!c||!host)return;host.innerHTML=c.items.map((name,i)=>'<button type="button" data-home-specialty="'+i+'">'+name+' ←</button>').join('');document.querySelectorAll('.home-side-item').forEach(b=>b.classList.toggle('active',b.dataset.cat===id));}
+function openCategory(id,push=true){const c=catalog[id];if(!c)return;currentCategory=id;currentSpecialty=null;showOnly('categoryView');document.getElementById('categoryTitle').textContent=c.name;document.getElementById('crumbName').textContent=c.name;document.getElementById('categoryIntro').textContent=c.intro;document.getElementById('specialties').innerHTML=c.items.map((x,i)=>'<button class="specialty" type="button" data-specialty="'+i+'">'+x+' ←</button>').join('');document.querySelectorAll('.sideitem').forEach(b=>b.classList.toggle('active',b.dataset.cat===id));renderHomeSubcats(id);document.getElementById('filterText').value='';document.getElementById('filterGov').value='';document.getElementById('filterType').value='';if(push)history.pushState({view:'category',id},'','#section/'+id);window.scrollTo({top:0,behavior:'instant'});}
 function openSpecialty(index,push=true){const c=catalog[currentCategory];if(!c||!c.items[index])return;currentSpecialty=index;const name=c.items[index];showOnly('specialtyView');document.getElementById('specialtyCrumb').textContent=c.name;document.getElementById('specialtyTitle').textContent=name;document.getElementById('specialtyHeading').textContent=name;document.getElementById('specialtyIntro').textContent='فرص وخدمات '+name+' داخل قسم '+c.name+'.';document.getElementById('specialtyDescription').textContent='تفاصيل الفرصة وموقعها ونطاق العمل وشروطها ستظهر بعد مراجعة واعتماد الإعلان. لن نعرض بيانات غير موثقة.';document.getElementById('specialtySearch').value='';if(push)history.pushState({view:'specialty',id:currentCategory,index},'','#specialty/'+currentCategory+'/'+index);window.scrollTo({top:0,behavior:'instant'});}
 function goHome(scroll,push=true){showOnly('homeView');currentCategory=null;currentSpecialty=null;if(push)history.pushState({view:'home'},'','#home');if(scroll)setTimeout(()=>document.getElementById(scroll)?.scrollIntoView({behavior:'smooth'}),40);window.scrollTo({top:0,behavior:'instant'});}
-document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>openCategory(b.dataset.cat)));
+document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('home-side-item')){renderHomeSubcats(b.dataset.cat);return;}openCategory(b.dataset.cat);})); 
+document.getElementById('homeSubcats').addEventListener('click',e=>{const b=e.target.closest('[data-home-specialty]');if(b)openSpecialty(Number(b.dataset.homeSpecialty));});
+renderHomeSubcats('contracting');
 document.getElementById('allSections').addEventListener('click',()=>document.getElementById('catGrid').scrollIntoView({behavior:'smooth'}));
 document.getElementById('backHome').addEventListener('click',()=>history.back());
 document.getElementById('specialtyBack').addEventListener('click',()=>history.back());
