@@ -112,7 +112,8 @@ function goHome(scroll,push=true){showOnly('homeView');currentCategory=null;curr
 document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>openCategory(b.dataset.cat)));
 document.getElementById('allSections').addEventListener('click',()=>document.getElementById('catGrid').scrollIntoView({behavior:'smooth'}));
 document.getElementById('backHome').addEventListener('click',()=>history.back());
-document.getElementById('specialtyBack').addEventListener('click',()=>history.back());\ndocument.getElementById('detailBack').addEventListener('click',()=>history.back());
+document.getElementById('specialtyBack').addEventListener('click',()=>history.back());
+document.getElementById('detailBack').addEventListener('click',()=>history.back());
 document.getElementById('brandHome').addEventListener('click',e=>{e.preventDefault();goHome('home')});
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{goHome(b.dataset.home);document.getElementById('navlinks').classList.remove('open')}));
 document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>goHome(b.dataset.scroll)));
@@ -143,6 +144,8 @@ const notices={publish:['إضافة فرصة','هذه معاينة للتصمي�
 document.querySelectorAll('[data-notice]').forEach(b=>b.addEventListener('click',()=>{const n=notices[b.dataset.notice];document.getElementById('noticeTitle').textContent=n[0];document.getElementById('noticeText').textContent=n[1];document.getElementById('notice').classList.add('show')}));
 document.getElementById('closeNotice').addEventListener('click',()=>document.getElementById('notice').classList.remove('show'));
 document.getElementById('notice').addEventListener('click',e=>{if(e.target.id==='notice')e.currentTarget.classList.remove('show')});
-loadPublicData();\nif('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}\nif(location.hash.startsWith('#opportunity/')){const id=location.hash.split('/')[1];loadPublicData().then(()=>openDetail(id,false));}else if(location.hash.startsWith('#specialty/')){const bits=location.hash.split('/');if(catalog[bits[1]]){openCategory(bits[1],false);openSpecialty(Number(bits[2]),false);}}else if(location.hash.startsWith('#section/')){const id=location.hash.split('/')[1];if(catalog[id])openCategory(id,false);}
+loadPublicData();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+if(location.hash.startsWith('#opportunity/')){const id=location.hash.split('/')[1];loadPublicData().then(()=>openDetail(id,false));}else if(location.hash.startsWith('#specialty/')){const bits=location.hash.split('/');if(catalog[bits[1]]){openCategory(bits[1],false);openSpecialty(Number(bits[2]),false);}}else if(location.hash.startsWith('#section/')){const id=location.hash.split('/')[1];if(catalog[id])openCategory(id,false);}
 </script>
 </body></html>
