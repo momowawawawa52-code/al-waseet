@@ -241,7 +241,7 @@ document.querySelectorAll('[data-notice]').forEach(b=>b.addEventListener('click'
 document.getElementById('closeNotice').addEventListener('click',()=>document.getElementById('notice').classList.remove('show'));
 document.getElementById('notice').addEventListener('click',e=>{if(e.target.id==='notice')e.currentTarget.classList.remove('show')});
 loadPublicData();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));}
 if(location.hash.startsWith('#opportunity/')){const id=location.hash.split('/')[1];loadPublicData().then(()=>openDetail(id,false));}else if(location.hash.startsWith('#specialty/')){const bits=location.hash.split('/');if(catalog[bits[1]]){openCategory(bits[1],false);openSpecialty(Number(bits[2]),false);}}else if(location.hash.startsWith('#section/')){const id=location.hash.split('/')[1];if(catalog[id])openCategory(id,false);}
 </script>
 </body></html>
