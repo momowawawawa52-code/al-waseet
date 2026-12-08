@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#159d96">
+<meta name="theme-color" content="#176baf">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="الوسيط">
-<meta name="description" content="الوسيط — منصة تجمع فرص المقاولات والعقارات والتوريدات والاستثمار في مكان واحد.">
-<title>الوسيط | AL WASEET</title>
+<meta name="apple-mobile-web-app-title" content="سوقنا">
+<meta name="description" content="سوقنا — منصة ذكية لعرض الفرص وطلب الخدمات في مكان واحد.">
+<title>سوقنا | فرصتك في مكان واحد</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -1217,13 +1217,94 @@ header{background:#071d42!important;border-bottom:1px solid #29496f!important;bo
   .future-main .hero h1 em{color:#f6b91d!important}
   .future-main .hero-copy{color:#f2f6ff!important}
 }
+
+/* سوقنا — approved homepage composition */
+.souq-layout{display:grid!important;grid-template-columns:276px minmax(0,1fr)!important;gap:18px!important;align-items:start!important;width:min(1280px,calc(100% - 36px))!important;margin:18px auto 0!important;direction:rtl!important}
+.souq-sidebar{position:sticky!important;top:94px!important;display:flex!important;flex-direction:column!important;gap:8px!important;padding:18px!important;border:1px solid #dce7f0!important;border-radius:18px!important;background:#fff!important;box-shadow:0 10px 28px #17365312!important}
+.souq-sidebar .future-sidebar-heading{font-size:16px!important;font-weight:900!important;color:#173653!important;padding:2px 4px 10px!important}
+.souq-sidebar .future-side-link{display:flex!important;align-items:center!important;gap:10px!important;min-height:44px!important;padding:9px 11px!important;border:1px solid #e8eef4!important;border-radius:11px!important;background:#f8fbfe!important;color:#25465f!important;font-size:12px!important;font-weight:800!important}
+.souq-sidebar .future-side-link.is-featured{background:#eaf5ff!important;border-color:#c9e0f2!important;color:#1266a3!important}
+.souq-sidebar .future-side-link b{margin-inline-start:auto!important;color:#d49a21!important}
+.souq-sidebar .future-side-icon{display:grid!important;place-items:center!important;width:28px!important;height:28px!important;flex:none!important;border-radius:9px!important;background:#e8f2fb!important;color:#1475a9!important;font-size:16px!important}
+.souq-sidebar .future-sidebar-all{padding:8px 4px!important;color:#1475a9!important;font-size:12px!important;font-weight:900!important}
+.souq-sidebar .future-sidebar-promo{margin-top:8px!important;padding:17px!important;border:1px solid #f0dfb7!important;border-radius:14px!important;background:linear-gradient(135deg,#fff8e8,#edf7ff)!important}
+.souq-sidebar .future-sidebar-promo span{font-size:9px!important;color:#1475a9!important;letter-spacing:1px!important}
+.souq-sidebar .future-sidebar-promo strong{display:block!important;margin:9px 0!important;color:#173653!important;font-size:21px!important;line-height:1.5!important}
+.souq-sidebar .future-sidebar-promo small{color:#6b7f90!important;font-size:11px!important}
+.souq-main{min-width:0!important;overflow:hidden!important;border:0!important;border-radius:18px!important;background:transparent!important;box-shadow:none!important}
+.souq-hero{min-height:390px!important;border:1px solid #d9e7f0!important;border-radius:18px!important;overflow:hidden!important;background:linear-gradient(90deg,#f7fbffef 0%,#f5faffd9 48%,#eaf5f4b8 100%),url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1900&q=88") center 48%/cover!important;color:#173653!important}
+.souq-hero .hero-inner{width:100%!important;max-width:none!important;margin:0!important;padding:38px 34px 28px!important}
+.souq-hero-copy{max-width:690px!important}
+.souq-hero .eyebrow{background:#fff!important;border:1px solid #d9e8ee!important;color:#1475a9!important}
+.souq-hero h1{margin:13px 0 8px!important;font-size:clamp(32px,4vw,48px)!important;line-height:1.35!important;color:#153b5b!important;text-shadow:none!important}
+.souq-hero h1 em{color:#d99a16!important}
+.souq-hero .hero-copy{max-width:570px!important;color:#4c687d!important;font-size:14px!important;text-shadow:none!important}
+.souq-tags{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:17px!important}
+.souq-tags span{padding:6px 12px!important;border:1px solid #d5e5ed!important;border-radius:30px!important;background:#ffffffd9!important;color:#315c78!important;font-size:11px!important;font-weight:800!important}
+.souq-search{max-width:100%!important;margin-top:22px!important;padding:10px!important;border:1px solid #dce7ee!important;border-radius:14px!important;background:#fff!important;box-shadow:0 12px 28px #193d5b1c!important}
+.souq-search .search-row{gap:8px!important}
+.souq-search .search-row input{padding:10px 12px!important}
+.souq-search .search-row button{min-width:105px!important}
+.souq-search .search-tabs{margin:8px 0 0!important;padding:7px 0 0!important;border-top:1px solid #edf1f5!important;border-bottom:0!important}
+.souq-search .search-tab{padding:6px 12px!important}
+.souq-categories{padding:25px 0 34px!important;background:transparent!important}
+.souq-categories .section-head{margin-bottom:15px!important}
+.souq-categories .section-title{margin-top:3px!important;font-size:23px!important}
+.souq-categories .market-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+.souq-categories .market-card{min-height:165px!important;border:1px solid #dce6ef!important;border-radius:14px!important;box-shadow:0 7px 20px #17365312!important}
+.souq-categories .market-card img{filter:brightness(1.02) saturate(1.05)!important}
+.souq-categories .market-card:after{background:linear-gradient(0deg,#0c2d48e8 0%,#0c2d4866 55%,#0c2d4808 100%)!important}
+.souq-categories .market-content{inset:auto 13px 12px!important}
+.souq-categories .market-symbol{width:30px!important;height:30px!important;margin-bottom:7px!important;border-radius:9px!important;font-size:15px!important}
+.souq-categories .market-content h3{font-size:15px!important;margin-bottom:3px!important}
+.souq-categories .market-content p{font-size:10px!important;margin-bottom:5px!important;line-height:1.5!important}
+.souq-categories .market-link{font-size:10px!important}
+.souq-layout+.trust-strip{margin:18px auto 0!important;width:min(1280px,calc(100% - 36px))!important;border:1px solid #dce7f0!important;border-radius:14px!important;background:#fff!important}
+.souq-layout+.trust-strip .trust-inner{padding:13px 16px!important}
+.souq-layout+.trust-strip .trust-item{color:#385a72!important;font-size:11px!important}
+.souq-layout+.trust-strip .trust-icon{background:#edf6fc!important;color:#d39a22!important}
+.safety-banner{width:min(1280px,calc(100% - 36px))!important;margin:12px auto!important;border-radius:12px!important}
+#specialties{padding-top:28px!important}
+#liveListings{padding-top:28px!important}
+.mobile-bottom-nav{display:none!important}
+@media(max-width:950px){.souq-layout{grid-template-columns:230px minmax(0,1fr)!important}.souq-categories .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){
+ .souq-layout{display:flex!important;flex-direction:column!important;width:calc(100% - 20px)!important;margin:10px auto 0!important;gap:10px!important}
+ .souq-sidebar{position:static!important;order:2!important;width:100%!important;padding:12px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .souq-sidebar .future-sidebar-heading,.souq-sidebar .future-sidebar-all,.souq-sidebar .future-sidebar-promo{grid-column:1/-1!important}
+ .souq-sidebar .future-sidebar-heading{padding-bottom:3px!important}
+ .souq-sidebar .future-side-link{min-width:0!important;min-height:40px!important;padding:7px!important;font-size:10px!important}
+ .souq-sidebar .future-side-icon{width:24px!important;height:24px!important}
+ .souq-main{order:1!important;width:100%!important}
+ .souq-hero{min-height:0!important;border-radius:14px!important;background-position:center!important}
+ .souq-hero .hero-inner{padding:26px 16px 17px!important}
+ .souq-hero h1{font-size:31px!important}
+ .souq-hero .hero-copy{font-size:12px!important;line-height:1.9!important}
+ .souq-tags{gap:5px!important;margin-top:11px!important}
+ .souq-tags span{font-size:9px!important;padding:5px 8px!important}
+ .souq-search{margin-top:14px!important}
+ .souq-search .search-row{flex-direction:row!important}
+ .souq-search .search-row button{min-width:76px!important}
+ .souq-search .search-tabs{overflow-x:auto!important;flex-wrap:nowrap!important}
+ .souq-search .search-tab{white-space:nowrap!important;font-size:10px!important;padding:6px 9px!important}
+ .souq-categories{padding:18px 0 20px!important}
+ .souq-categories .section-title{font-size:20px!important}
+ .souq-categories .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .souq-categories .market-card{min-height:145px!important}
+ .souq-categories .market-content{inset:auto 10px 10px!important}
+ .souq-categories .market-content h3{font-size:13px!important}
+ .souq-categories .market-content p{font-size:9px!important}
+ .souq-layout+.trust-strip,.safety-banner{width:calc(100% - 20px)!important}
+ .souq-layout+.trust-strip .trust-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+}
+
 </style>
 </head>
 <body>
-<div class="topbar"><div class="topbar-inner"><span><strong>الوسيط</strong> — سوق الفرص والمشروعات</span><span>المقاولات أولًا • العقارات • التوريدات • الاستثمار</span></div></div>
+<div class="topbar"><div class="topbar-inner"><span><strong>سوقنا</strong> — فرصتك في مكان واحد</span><span>المقاولات أولًا • العقارات • التوريدات • الاستثمار</span></div></div>
 <header>
  <div class="nav-inner">
-  <a class="brand" href="#home" aria-label="الوسيط الرئيسية"><span class="brand-mark">و</span><span class="brand-name">الوسيط<small>AL WASEET MARKETPLACE</small></span></a>
+  <a class="brand" href="#home" aria-label="سوقنا الرئيسية"><span class="brand-mark">س</span><span class="brand-name">سوقنا<small>YOUR MARKETPLACE</small></span></a>
   <nav id="mainNav">
    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
    <a href="#sector/contracting" data-ar="المقاولات" data-en="Contracting">المقاولات</a>
@@ -1237,66 +1318,61 @@ header{background:#071d42!important;border-bottom:1px solid #29496f!important;bo
  </div>
 </header>
 <main id="home">
-<div class="future-market-layout">
- <aside class="future-sidebar" aria-label="أقسام السوق">
-  <div class="future-sidebar-heading"><span class="future-live-dot"></span><span>استكشف السوق</span></div>
-  <a class="future-side-link is-featured" href="#sector/contracting"><span class="future-side-icon">⌂</span><span>المقاولات والإنشاءات</span><b>‹</b></a>
-  <a class="future-side-link" href="#sector/real_estate"><span class="future-side-icon">⌂</span><span>العقارات والأراضي</span><b>‹</b></a>
-  <a class="future-side-link" href="#sector/supplies"><span class="future-side-icon">▤</span><span>التوريدات والمعدات</span><b>‹</b></a>
-  <a class="future-side-link" href="#sector/investment"><span class="future-side-icon">↗</span><span>الاستثمار والشراكات</span><b>‹</b></a>
-  <a class="future-side-link" href="#sector/vehicles"><span class="future-side-icon">◇</span><span>السيارات والمركبات</span><b>‹</b></a>
-  <a class="future-side-link" href="#sector/electronics"><span class="future-side-icon">▣</span><span>الإلكترونيات</span><b>‹</b></a>
-  <a class="future-side-link" href="#sector/home_furniture"><span class="future-side-icon">⌂</span><span>المنزل والأثاث</span><b>‹</b></a>
-  <a class="future-side-link" href="#sector/jobs_services"><span class="future-side-icon">✦</span><span>الوظائف والخدمات</span><b>‹</b></a>
-  <a class="future-side-link" href="#sector/business_trade"><span class="future-side-icon">▥</span><span>التجارة والأعمال</span><b>‹</b></a>
-  <a class="future-sidebar-all" href="#sections">عرض جميع الأقسام <span>←</span></a>
-  <div class="future-sidebar-promo"><span>AL WASEET / MARKET</span><strong>فرص أوضح.<br>قرارات أذكى.</strong><small>منصة واحدة تجمع مجالات السوق.</small></div>
+<div class="future-market-layout souq-layout">
+ <aside class="future-sidebar souq-sidebar" aria-label="التخصصات الفرعية">
+  <div class="future-sidebar-heading"><span class="future-live-dot"></span><span>التخصصات الفرعية</span></div>
+  <a class="future-side-link is-featured" href="#sector/contracting"><span class="future-side-icon">▦</span><span>مقاولات عامة</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/contracting"><span class="future-side-icon">⌂</span><span>تشطيبات وديكور</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/contracting"><span class="future-side-icon">ϟ</span><span>كهرباء وميكانيكا</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/contracting"><span class="future-side-icon">♧</span><span>سباكة وصرف صحي</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/real_estate"><span class="future-side-icon">⌂</span><span>عقارات سكنية</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/real_estate"><span class="future-side-icon">▤</span><span>عقارات تجارية</span><b>‹</b></a>
+  <a class="future-side-link" href="#sector/supplies"><span class="future-side-icon">⚒</span><span>معدات ثقيلة</span><b>‹</b></a>
+  <a class="future-sidebar-all" href="#specialties">عرض كل التخصصات <span>←</span></a>
+  <div class="future-sidebar-promo"><span>سوقنا • سوق واحد</span><strong>فرصتك..<br>في مكان واحد</strong><small>تصفح الفرص والخدمات بسهولة.</small></div>
  </aside>
- <div class="future-main">
-<section class="hero">
- <div class="hero-inner">
-  <span class="eyebrow"><i></i><span data-ar="سوق الفرص والأعمال" data-en="The marketplace for business opportunities">سوق الفرص والأعمال</span></span>
-  <h1 data-ar="سوق واحد يجمع <em>فرص المقاولات</em> والعقارات" data-en="One marketplace for <em>contracting</em> and real estate">سوق واحد يجمع <em>فرص المقاولات</em> والعقارات</h1>
-  <p class="hero-copy" data-ar="ابدأ من فرص التنفيذ والمقاولات، ثم تصفح العقارات والتوريدات والاستثمار وباقي مجالات السوق. كل قسم له صفحة مستقلة، وكل تخصص يقودك إلى إعلاناته وتفاصيلها." data-en="Explore contracting opportunities first, then real estate, supplies, investment and more. Every sector has its own page, with dedicated specialties and listing details.">ابدأ من فرص التنفيذ والمقاولات، ثم تصفح العقارات والتوريدات والاستثمار وباقي مجالات السوق. كل قسم له صفحة مستقلة، وكل تخصص يقودك إلى إعلاناته وتفاصيلها.</p>
-  <div class="hero-cta"><a class="btn btn-primary" href="#sector/contracting" data-ar="تصفح فرص المقاولات ←" data-en="Explore contracting →">تصفح فرص المقاولات ←</a><a class="btn btn-outline" href="#sections" data-ar="كل أقسام السوق" data-en="All marketplace sectors">كل أقسام السوق</a></div>
-  <div class="search-panel">
-   <div class="search-tabs" role="tablist">
-    <button class="search-tab active" data-filter="all" data-ar="كل المجالات" data-en="All sectors">كل المجالات</button>
-    <button class="search-tab" data-filter="contracting" data-ar="مقاولات" data-en="Contracting">مقاولات</button>
-    <button class="search-tab" data-filter="realestate" data-ar="عقارات" data-en="Real estate">عقارات</button>
-    <button class="search-tab" data-filter="supplies" data-ar="توريدات" data-en="Supplies">توريدات</button>
-    <button class="search-tab" data-filter="investment" data-ar="استثمار" data-en="Investment">استثمار</button>
+ <div class="future-main souq-main">
+  <section class="hero souq-hero">
+   <div class="hero-inner">
+    <div class="souq-hero-copy">
+     <span class="eyebrow"><i></i><span>منصة الفرص والخدمات</span></span>
+     <h1>مرحبًا بك في <em>سوقنا</em></h1>
+     <p class="hero-copy">منصة ذكية لعرض الفرص وطلب الخدمات، تجمع مجالات السوق في مكان واحد.</p>
+     <div class="souq-tags"><span>مقاولات</span><span>عقارات</span><span>زراعة</span><span>معدات</span><span>خدمات متنوعة</span></div>
+    </div>
+    <div class="search-panel souq-search">
+     <div class="search-row"><input id="marketSearch" type="search" data-placeholder-ar="ابحث عن فرصة أو خدمة أو تخصص..." data-placeholder-en="Search opportunities, services or specialties..." placeholder="ابحث عن فرصة أو خدمة أو تخصص..."><button class="btn btn-primary" id="searchBtn">بحث</button></div>
+     <div class="search-tabs" role="tablist">
+      <button class="search-tab active" data-filter="all">كل الأقسام</button>
+      <button class="search-tab" data-filter="contracting">مقاولات</button>
+      <button class="search-tab" data-filter="realestate">عقارات</button>
+      <button class="search-tab" data-filter="supplies">معدات</button>
+      <button class="search-tab" data-filter="investment">تجارة</button>
+     </div>
+    </div>
    </div>
-   <div class="search-row"><input id="marketSearch" type="search" data-placeholder-ar="ابحث عن تخصص أو مجال أو نوع فرصة..." data-placeholder-en="Search a sector, specialty or opportunity..." placeholder="ابحث عن تخصص أو مجال أو نوع فرصة..."><button class="btn btn-primary" id="searchBtn" data-ar="ابحث الآن  ↵" data-en="Search  ↵">ابحث الآن ↵</button></div>
-  </div>
-  <div class="hero-note" data-ar="تصفح منظم: قسم رئيسي ← تخصص ← إعلانات ← تفاصيل الإعلان." data-en="A clear path: sector → specialty → listings → listing details.">تصفح منظم: قسم رئيسي ← تخصص ← إعلانات ← تفاصيل الإعلان.</div>
- </div>
-</section>
-<div class="trust-strip"><div class="trust-inner">
- <div class="trust-item"><span class="trust-icon">⌕</span><span data-ar="بحث منظم حسب التخصص" data-en="Organized specialty search">بحث منظم حسب التخصص</span></div>
- <div class="trust-item"><span class="trust-icon">▦</span><span data-ar="أقسام واضحة ومتخصصة" data-en="Clear dedicated categories">أقسام واضحة ومتخصصة</span></div>
- <div class="trust-item"><span class="trust-icon">⇄</span><span data-ar="ربط أصحاب الفرص بالتنفيذ" data-en="Connecting opportunities to execution">ربط أصحاب الفرص بالتنفيذ</span></div>
- <div class="trust-item"><span class="trust-icon">◇</span><span data-ar="وضوح التفاصيل قبل التواصل" data-en="Clear details before contact">وضوح التفاصيل قبل التواصل</span></div>
-</div></div>
-<div class="safety-banner" role="note" aria-label="تحذير أمني"><div class="safety-banner-inner"><span class="safety-symbol">⚠️</span><div><strong data-ar="تحذير مالي مهم: لا تحوّل أموالًا لأي مستخدم أو وسيط." data-en="Important payment warning: Never transfer money to a user or intermediary.">تحذير مالي مهم: لا تحوّل أموالًا لأي مستخدم أو وسيط.</strong><p data-ar="لا توجد حاليًا مدفوعات مفعّلة داخل الوسيط. لا ترسل أموالًا إلا عبر وسيلة دفع رسمية تُعلنها المنصة صراحةً داخل هذا الموقع. أي رقم أو محفظة أو حساب يرسله مستخدم على أنه تابع لنا ليس وسيلة دفع معتمدة." data-en="Payments are not currently enabled on Al Waseet. Only use a payment method explicitly published by the platform on this website. Any number, wallet or account sent by a user is not an approved platform payment method.">لا توجد حاليًا مدفوعات مفعّلة داخل الوسيط. لا ترسل أموالًا إلا عبر وسيلة دفع رسمية تُعلنها المنصة صراحةً داخل هذا الموقع. أي رقم أو محفظة أو حساب يرسله مستخدم على أنه تابع لنا ليس وسيلة دفع معتمدة.</p></div></div></div>
-<section class="section" id="sections"><div class="container">
- <div class="section-head"><div><span class="section-kicker" data-ar="اكتشف الوسيط" data-en="DISCOVER AL WASEET">اكتشف الوسيط</span><h2 class="section-title" data-ar="ابدأ من المجال الذي تبحث عنه" data-en="Browse the marketplace by sector">ابدأ من المجال الذي تبحث عنه</h2><p class="section-desc" data-ar="المقاولات والإنشاءات في المقدمة، تليها العقارات، ثم بقية مجالات السوق." data-en="Contracting and construction first, followed by real estate and other markets.">المقاولات والإنشاءات في المقدمة، تليها العقارات، ثم بقية مجالات السوق.</p></div><a class="text-link" href="#how" data-ar="تعرف على طريقة العمل ←" data-en="See how it works →">تعرف على طريقة العمل ←</a></div>
- <div class="market-grid" id="marketGrid">
-  <a id="contracting" class="market-card" href="#sector/contracting" data-sector="contracting" data-search="مقاولات تشطيبات إنشاءات محارة سيراميك هدم كهرباء سباكة طرق contracting finishing construction plaster ceramic demolition electrical plumbing roads"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=82" alt="مشروعات مقاولات وإنشاءات" loading="lazy"><div class="market-content"><span class="market-symbol">⌂</span><h3 data-ar="المقاولات والتشطيبات" data-en="Contracting & Finishing">المقاولات والتشطيبات</h3><p data-ar="فرص تنفيذ، تشطيبات، هدم، بنية تحتية وأعمال متخصصة." data-en="Execution, finishing, demolition, infrastructure and specialist works.">فرص تنفيذ، تشطيبات، هدم، بنية تحتية وأعمال متخصصة.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
-  <a id="realestate" class="market-card" href="#sector/real_estate" data-sector="real_estate" data-search="عقارات شقق فيلات اراضي محلات مكاتب بيع ايجار real estate apartments villas land shops offices sale rent"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=82" alt="عقارات ومنازل" loading="lazy"><div class="market-content"><span class="market-symbol">⌂</span><h3 data-ar="العقارات والأراضي" data-en="Real Estate & Land">العقارات والأراضي</h3><p data-ar="وحدات سكنية وتجارية، أراضٍ، بيع وإيجار وفرص تطوير." data-en="Residential and commercial units, land, sales, rentals and development.">وحدات سكنية وتجارية، أراضٍ، بيع وإيجار وفرص تطوير.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
-  <a id="supplies" class="market-card" href="#sector/supplies" data-sector="supplies" data-search="توريدات مواد بناء حديد اسمنت معدات كابلات خامات مستلزمات supplies building materials steel cement equipment cables"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=82" alt="توريدات ومخازن" loading="lazy"><div class="market-content"><span class="market-symbol">▤</span><h3 data-ar="التوريدات والمستلزمات" data-en="Supplies & Materials">التوريدات والمستلزمات</h3><p data-ar="مواد بناء، معدات، خامات ومستلزمات للمشروعات." data-en="Building materials, equipment and project supplies.">مواد بناء، معدات، خامات ومستلزمات للمشروعات.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
-  <a id="investment" class="market-card" href="#sector/investment" data-sector="investment" data-search="استثمار شراكات مشروعات فرص تجارية توسع investment partnerships projects business growth"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=82" alt="مشروعات وفرص استثمارية" loading="lazy"><div class="market-content"><span class="market-symbol">↗</span><h3 data-ar="الفرص الاستثمارية" data-en="Investment Opportunities">الفرص الاستثمارية</h3><p data-ar="مشروعات جديدة، شراكات وفرص نمو وتوسع." data-en="New projects, partnerships and growth opportunities.">مشروعات جديدة، شراكات وفرص نمو وتوسع.</p><span class="market-link" data-ar="تصفح المجال ←" data-en="Explore sector →">تصفح المجال ←</span></div></a>
-  <a class="market-card" href="#sector/vehicles" data-sector="vehicles" data-search="سيارات مركبات نقل موتوسيكلات vehicles cars transport"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=82" alt="سيارات ومركبات" loading="lazy"><div class="market-content"><span class="market-symbol">🚘</span><h3>السيارات والمركبات</h3><p>سيارات ملاكي وتجارية ونقل ودراجات نارية.</p><span class="market-link">تصفح المجال ←</span></div></a>
-  <a class="market-card" href="#sector/electronics" data-sector="electronics" data-search="موبايلات كمبيوتر لابتوب الكترونيات electronics mobiles computers"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=82" alt="إلكترونيات وأجهزة" loading="lazy"><div class="market-content"><span class="market-symbol">▣</span><h3>الموبايلات والإلكترونيات</h3><p>هواتف، كمبيوتر، لابتوب وأجهزة إلكترونية.</p><span class="market-link">تصفح المجال ←</span></div></a>
-  <a class="market-card" href="#sector/home_furniture" data-sector="home_furniture" data-search="أثاث منزل أجهزة ديكور furniture home"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=82" alt="أثاث وديكور منزلي" loading="lazy"><div class="market-content"><span class="market-symbol">⌂</span><h3>المنزل والأثاث</h3><p>أثاث، أجهزة منزلية، ديكور وحدائق.</p><span class="market-link">تصفح المجال ←</span></div></a>
-  <a class="market-card" href="#sector/jobs_services" data-sector="jobs_services" data-search="وظائف خدمات صيانة مهنية jobs services"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=82" alt="وظائف وخدمات" loading="lazy"><div class="market-content"><span class="market-symbol">✦</span><h3>الوظائف والخدمات</h3><p>وظائف وخدمات مهنية وصيانة منزلية.</p><span class="market-link">تصفح المجال ←</span></div></a>
-  <a class="market-card" href="#sector/business_trade" data-sector="business_trade" data-search="تجارة شركات مشروعات معدات منتجات business trade"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=82" alt="تجارة وأعمال" loading="lazy"><div class="market-content"><span class="market-symbol">▤</span><h3>التجارة والأعمال</h3><p>معدات تجارية، منتجات، تجارة جملة ومشروعات.</p><span class="market-link">تصفح المجال ←</span></div></a>
- </div>
- <div class="empty-state" id="emptyState" data-ar="لا توجد أقسام مطابقة. جرّب كلمة بحث أخرى." data-en="No matching sectors. Try another search.">لا توجد أقسام مطابقة. جرّب كلمة بحث أخرى.</div>
-</div></section>
+  </section>
+  <section class="section souq-categories" id="sections"><div class="container">
+   <div class="section-head"><div><span class="section-kicker">تصفح سوقنا</span><h2 class="section-title">اختر القسم المناسب لك</h2><p class="section-desc">كل قسم يفتح صفحة مستقلة، ومنه تصل إلى التخصصات والإعلانات.</p></div></div>
+   <div class="market-grid" id="marketGrid">
+    <a class="market-card" href="#sector/business_trade" data-sector="business_trade" data-search="التجارة بيع شراء منتجات شركات تجارة عامة"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="التجارة والأعمال" loading="lazy"><div class="market-content"><span class="market-symbol">▤</span><h3>التجارة</h3><p>بيع وشراء وتوريد المنتجات والأعمال.</p><span class="market-link">تصفح القسم ←</span></div></a>
+    <a class="market-card" href="#sector/contracting" data-sector="contracting" data-search="المقاولات إنشاءات تشطيبات هدم خرسانة"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85" alt="المقاولات والإنشاءات" loading="lazy"><div class="market-content"><span class="market-symbol">⌂</span><h3>المقاولات</h3><p>فرص تنفيذ وتشطيبات وأعمال متخصصة.</p><span class="market-link">تصفح القسم ←</span></div></a>
+    <a class="market-card" href="#sector/real_estate" data-sector="real_estate" data-search="العقارات شقق فيلات أراضي بيع إيجار"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85" alt="العقارات" loading="lazy"><div class="market-content"><span class="market-symbol">⌂</span><h3>العقارات</h3><p>عقارات سكنية وتجارية وأراضٍ.</p><span class="market-link">تصفح القسم ←</span></div></a>
+    <a class="market-card" href="#sector/supplies" data-sector="supplies" data-search="معدات معدات ثقيلة أدوات مواد بناء"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=85" alt="المعدات والتوريدات" loading="lazy"><div class="market-content"><span class="market-symbol">⚒</span><h3>المعدات</h3><p>معدات وآلات ومستلزمات المشروعات.</p><span class="market-link">تصفح القسم ←</span></div></a>
+    <a class="market-card" href="#sector/jobs_services" data-sector="jobs_services" data-search="الخدمات وظائف صيانة خدمات مهنية"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85" alt="الخدمات" loading="lazy"><div class="market-content"><span class="market-symbol">✦</span><h3>الخدمات</h3><p>خدمات مهنية وصيانة وفرص عمل.</p><span class="market-link">تصفح القسم ←</span></div></a>
+    <a class="market-card" href="#sector/supplies" data-sector="supplies" data-search="الزراعة محاصيل أراضي زراعية مستلزمات زراعية"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="الزراعة" loading="lazy"><div class="market-content"><span class="market-symbol">♧</span><h3>الزراعة</h3><p>الأراضي الزراعية والمحاصيل والمستلزمات.</p><span class="market-link">تصفح القسم ←</span></div></a>
+   </div>
+   <div class="empty-state" id="emptyState">لا توجد أقسام مطابقة. جرّب كلمة بحث أخرى.</div>
+  </div></section>
  </div>
 </div>
-
+<div class="trust-strip"><div class="trust-inner">
+ <div class="trust-item"><span class="trust-icon">⌕</span><span>بحث سهل وسريع</span></div>
+ <div class="trust-item"><span class="trust-icon">▦</span><span>أقسام وتخصصات واضحة</span></div>
+ <div class="trust-item"><span class="trust-icon">⇄</span><span>فرص وخدمات في مكان واحد</span></div>
+ <div class="trust-item"><span class="trust-icon">◇</span><span>تفاصيل منظمة قبل التواصل</span></div>
+</div></div>
+<div class="safety-banner" role="note" aria-label="تحذير أمني"><div class="safety-banner-inner"><span class="safety-symbol">⚠️</span><div><strong>تنبيه مهم: لا تحوّل أموالًا لأي مستخدم أو حساب شخصي.</strong><p>لا توجد حاليًا مدفوعات مفعّلة داخل سوقنا. استخدم فقط وسائل الدفع الرسمية التي تعلنها المنصة صراحةً داخل الموقع.</p></div></div></div>
 <section class="section discovery" id="specialties"><div class="container">
  <div class="section-head"><div><span class="section-kicker" data-ar="كل مجال بتخصصاته" data-en="EXPLORE SPECIALTIES">كل مجال بتخصصاته</span><h2 class="section-title" data-ar="تصفح التخصص المناسب لعملك" data-en="Find the specialty that fits your work">تصفح التخصص المناسب لعملك</h2><p class="section-desc" data-ar="التخصصات المسجلة في المنصة، وتتحدث تلقائيًا من قاعدة البيانات." data-en="Specialties registered on the platform, loaded directly from the database.">التخصصات المسجلة في المنصة، وتتحدث تلقائيًا من قاعدة البيانات.</p></div></div>
  <div class="discovery-grid" id="specialtyGrid"><div class="live-status">جارٍ تحميل التخصصات…</div></div>
