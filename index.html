@@ -1405,6 +1405,72 @@ header{position:relative!important;background:#fff!important;border-bottom:1px s
   .souq-layout{grid-template-columns:276px minmax(0,1fr)!important}
 }
 
+
+/* Final proportion correction against the approved "تصميم سوقنا الجانبي الذهبي" reference */
+@media(max-width:760px){
+  #home .souq-layout{
+    display:grid!important;
+    grid-template-columns:minmax(126px,21.5%) minmax(0,1fr)!important;
+    gap:7px!important;
+    width:calc(100% - 14px)!important;
+    margin:8px auto 0!important;
+    direction:ltr!important;
+    align-items:start!important
+  }
+  #home .souq-sidebar{
+    width:100%!important;min-width:0!important;max-height:none!important;
+    position:relative!important;top:auto!important;overflow:visible!important;
+    padding:8px 6px!important;gap:5px!important;border-radius:14px!important
+  }
+  #home .souq-sidebar .future-sidebar-heading{font-size:11px!important;padding:4px 2px 8px!important}
+  #home .souq-sidebar .future-side-link{min-height:39px!important;padding:5px 4px!important;font-size:9px!important;gap:4px!important}
+  #home .souq-sidebar .future-side-icon{width:22px!important;height:22px!important;font-size:12px!important}
+  #home .souq-sidebar .future-sidebar-all{font-size:9px!important;padding:7px 2px!important}
+  #home .souq-sidebar .future-sidebar-promo{padding:8px 6px!important}
+  #home .souq-sidebar .future-sidebar-promo strong{font-size:12px!important}
+  #home .souq-main{min-width:0!important;width:100%!important;overflow:visible!important}
+  #home .future-main .hero.souq-hero{
+    display:block!important;
+    min-height:0!important;height:auto!important;
+    background-size:cover!important;background-position:center 45%!important;
+    border-radius:14px!important;overflow:hidden!important
+  }
+  #home .future-main .hero.souq-hero .hero-inner{
+    display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+    gap:10px!important;width:100%!important;max-width:100%!important;
+    min-height:0!important;height:auto!important;
+    padding:18px 10px 12px!important;margin:0!important
+  }
+  #home .souq-hero-copy{width:100%!important;max-width:100%!important;text-align:center!important}
+  #home .souq-hero .eyebrow{font-size:9px!important;padding:5px 8px!important}
+  #home .souq-hero h1{font-size:clamp(19px,4vw,27px)!important;line-height:1.35!important;margin:8px 0!important}
+  #home .souq-hero .hero-copy{font-size:10px!important;line-height:1.65!important;margin:5px 0!important}
+  #home .souq-tags{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:4px!important;margin-top:8px!important}
+  #home .souq-tags span{font-size:8px!important;padding:4px 6px!important}
+  #home .souq-search{display:block!important;width:100%!important;max-width:100%!important;margin:8px 0 0!important;padding:7px!important;border-radius:11px!important}
+  #home .souq-search .search-row{display:flex!important;flex-direction:row!important;gap:4px!important}
+  #home .souq-search .search-row input{min-width:0!important;width:0!important;flex:1 1 auto!important;font-size:9px!important;padding:8px 5px!important}
+  #home .souq-search .search-row button{flex:0 0 52px!important;min-width:52px!important;padding:7px 4px!important;font-size:9px!important}
+  #home .souq-search .search-tabs{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:2px!important;overflow:hidden!important}
+  #home .souq-search .search-tab{min-width:0!important;padding:5px 3px!important;font-size:8px!important;white-space:nowrap!important}
+  #home .souq-categories{padding:10px 0 12px!important}
+  #home .souq-categories .container{width:100%!important;max-width:100%!important;padding:0!important}
+  #home .souq-categories .section-head{margin:0 0 7px!important;padding:0 3px!important}
+  #home .souq-categories .section-kicker{font-size:8px!important}
+  #home .souq-categories .section-title{font-size:13px!important;line-height:1.4!important}
+  #home .souq-categories .section-desc{font-size:8px!important;line-height:1.5!important}
+  #home .souq-categories .market-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+  #home .souq-categories .market-card{display:block!important;position:relative!important;min-width:0!important;min-height:100px!important;height:100px!important;border-radius:9px!important;overflow:hidden!important}
+  #home .souq-categories .market-card img{width:100%!important;height:100%!important;object-fit:cover!important}
+  #home .souq-categories .market-content{inset:auto 5px 5px!important}
+  #home .souq-categories .market-symbol{width:19px!important;height:19px!important;font-size:10px!important;margin-bottom:2px!important}
+  #home .souq-categories .market-content h3{font-size:9px!important;line-height:1.3!important}
+  #home .souq-categories .market-content p,#home .souq-categories .market-link{display:none!important}
+}
+@media(min-width:761px){
+  #home .souq-layout{grid-template-columns:276px minmax(0,1fr)!important}
+}
+
 </style>
 </head>
 <body>
