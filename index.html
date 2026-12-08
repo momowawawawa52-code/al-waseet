@@ -916,7 +916,6 @@ header{position:relative!important;z-index:40;background:#fff!important;border-b
 #home #liveListings .live-card .btn{margin-top:auto!important;align-self:stretch!important;padding:6px!important;font-size:9px!important}
 #home #liveListings .live-status{padding:15px!important;color:#607991!important;background:#fff!important;border-color:#d9e5f1!important}
 #home>.souq-layout+.trust-strip,#home>.safety-banner,#home>section.section{display:none!important}
-#home>.admin-panel{display:none!important}
 .mobile-bottom-nav{display:none!important}
 #directoryPage{background:linear-gradient(180deg,#f3f8fd,#f8fafc)!important;color:#173653!important}
 #directoryPage:before{background:linear-gradient(115deg,#e7f2fb,#f5f9fd)!important;opacity:1!important}
@@ -1383,12 +1382,16 @@ footer{background:#082d67!important;color:#e8f1fb!important}
    if(!allCategories.length)useFallbackCategories();
    if(allCategories.length)buildClosedShowcaseListings();
    const page=$("directoryPage"),content=$("directoryContent"),main=$("home"),raw=decodeURIComponent(location.hash.replace(/^#/,""));
-   const isDirectory=/^(sector|specialty|listing)\//.test(raw);
+   const isDirectory=/^(sector|specialty|listing)\//.test(raw)||raw==="specialties";
    if(!isDirectory){page.hidden=true;[...main.children].forEach(el=>{el.hidden=false;});document.title="سوقنا | SOUQNA";return;}
    [...main.children].forEach(el=>{if(el!==page)el.hidden=true;});page.hidden=false;
    const back='<div class="directory-top"><button class="directory-back" type="button" id="directoryBack">→ رجوع</button><span class="directory-filter-count">تصفح مستقل داخل سوقنا</span></div>';
    const toolbar='<div class="directory-toolbar"><input id="directorySearch" type="search" placeholder="ابحث داخل هذا القسم أو التخصص..."></div>';
-   if(raw.startsWith("sector/")){
+   if(raw==="specialties"){
+    document.title="كل التخصصات | سوقنا";
+    const cards=allCategories.map((x,i)=>'<a class="directory-specialty" href="#specialty/'+encodeURIComponent(x.id)+'"><span class="directory-specialty-icon">'+categoryIcons[i%categoryIcons.length]+'</span><span><strong>'+escapeHtml(x.name_ar)+'</strong><span>'+escapeHtml(sectionLabels[x.section]||"تخصص")+' · فتح التخصص ←</span></span></a>').join("");
+    content.innerHTML=back+directoryHero("كل التخصصات","تصفح جميع التخصصات المسجلة في سوقنا، وافتح كل تخصص في صفحة مستقلة.",sectionCovers.contracting,[allCategories.length+" تخصص"])+'<section class="directory-section"><div class="directory-section-head"><div><h2>جميع التخصصات</h2><p>اختر التخصص لعرض إعلاناته وفرصه في صفحة مستقلة.</p></div></div>'+toolbar+'<div class="directory-specialties">'+(cards||'<div class="directory-empty">لا توجد تخصصات مسجلة حاليًا.</div>')+'</div></section>';
+   }else if(raw.startsWith("sector/")){
     const key=raw.split("/")[1],label=sectionLabels[key];if(!label){content.innerHTML=back+'<div class="directory-empty">القسم غير موجود.</div>';return;}
     document.title=label+" | سوقنا";const items=allCategories.filter(x=>x.section===key&&x.parent_id==null),rows=allListings.filter(x=>x.listing_type===key);
     const desc=key==="contracting"?"فرص المقاولات والتنفيذ والتشطيبات، من الأعمال المتخصصة إلى المشروعات المتكاملة.":key==="real_estate"?"تصفح الأراضي والوحدات السكنية والتجارية والعقارات بمختلف أنواعها.":"اكتشف الإعلانات والفرص المنشورة في "+label+" وابحث حسب احتياجك.";
