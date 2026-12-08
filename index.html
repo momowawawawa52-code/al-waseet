@@ -1318,6 +1318,93 @@ header{position:relative!important;background:#fff!important;border-bottom:1px s
  #mainNav a{color:#38566e!important}
 }
 
+
+/* Approved reference: "تصميم سوقنا الجانبي الذهبي" — preserve left sidebar on every viewport */
+.souq-layout{direction:ltr!important;grid-template-columns:276px minmax(0,1fr)!important}
+.souq-sidebar,.souq-main{direction:rtl!important}
+.souq-sidebar{order:0!important}
+.souq-main{order:1!important}
+.souq-sidebar .future-side-link{direction:rtl!important;text-align:right!important}
+.souq-sidebar .future-sidebar-heading{direction:rtl!important}
+.souq-hero{background-image:linear-gradient(90deg,rgba(7,34,67,.20),rgba(7,34,67,.06)),url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1900&q=88")!important}
+@media(max-width:700px){
+  body{padding-bottom:70px!important}
+  .souq-layout{
+    display:grid!important;
+    grid-template-columns:minmax(104px,22%) minmax(0,1fr)!important;
+    direction:ltr!important;
+    gap:7px!important;
+    width:calc(100% - 12px)!important;
+    margin:8px auto 0!important;
+    align-items:stretch!important
+  }
+  .souq-sidebar{
+    position:relative!important;top:auto!important;order:0!important;
+    display:flex!important;flex-direction:column!important;align-self:stretch!important;
+    width:100%!important;min-width:0!important;max-height:none!important;
+    overflow:visible!important;padding:7px 5px!important;gap:4px!important;
+    border-radius:12px!important
+  }
+  .souq-sidebar .future-sidebar-heading{
+    display:flex!important;align-items:center!important;gap:4px!important;
+    padding:4px 2px 7px!important;font-size:10px!important;line-height:1.5!important
+  }
+  .souq-sidebar .future-side-link{
+    display:flex!important;flex-direction:row!important;flex:0 0 auto!important;
+    width:100%!important;min-width:0!important;min-height:38px!important;
+    margin:0!important;padding:5px 4px!important;gap:4px!important;
+    white-space:normal!important;text-align:right!important;
+    font-size:9px!important;line-height:1.35!important;border-radius:8px!important
+  }
+  .souq-sidebar .future-side-link span:nth-child(2){min-width:0!important;overflow-wrap:anywhere!important}
+  .souq-sidebar .future-side-link b{display:none!important}
+  .souq-sidebar .future-side-icon{width:21px!important;height:21px!important;font-size:12px!important;border-radius:6px!important}
+  .souq-sidebar .future-sidebar-all{display:flex!important;margin:3px 0 0!important;padding:6px 2px!important;font-size:9px!important}
+  .souq-sidebar .future-sidebar-promo{display:block!important;margin-top:4px!important;padding:7px 5px!important}
+  .souq-sidebar .future-sidebar-promo span{font-size:7px!important;letter-spacing:0!important}
+  .souq-sidebar .future-sidebar-promo strong{font-size:12px!important;margin:5px 0!important;line-height:1.4!important}
+  .souq-sidebar .future-sidebar-promo small{font-size:8px!important;line-height:1.4!important}
+  .souq-main{order:1!important;width:100%!important;min-width:0!important}
+  .souq-hero{min-height:0!important;height:auto!important;border-radius:12px!important;background-position:center!important}
+  .souq-hero .hero-inner{width:100%!important;padding:18px 10px 12px!important}
+  .souq-hero h1{font-size:clamp(20px,6vw,27px)!important;line-height:1.35!important;margin:8px 0!important}
+  .souq-hero .eyebrow{font-size:9px!important;padding:5px 8px!important}
+  .souq-hero .hero-copy{font-size:10px!important;line-height:1.65!important}
+  .souq-tags{gap:4px!important;margin-top:8px!important}
+  .souq-tags span{font-size:8px!important;padding:4px 6px!important}
+  .souq-search{margin-top:9px!important;padding:6px!important;border-radius:10px!important}
+  .souq-search .search-row{display:flex!important;flex-direction:row!important;gap:4px!important}
+  .souq-search .search-row input{font-size:9px!important;padding:8px 5px!important;min-width:0!important}
+  .souq-search .search-row button{min-width:48px!important;padding:7px 5px!important;font-size:9px!important}
+  .souq-search .search-tabs{gap:2px!important;overflow:hidden!important;flex-wrap:nowrap!important}
+  .souq-search .search-tab{font-size:8px!important;padding:4px 5px!important}
+  .souq-categories{padding:10px 0 12px!important}
+  .souq-categories .section-head{margin-bottom:8px!important}
+  .souq-categories .section-title{font-size:15px!important}
+  .souq-categories .section-desc{font-size:9px!important}
+  .souq-categories .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+  .souq-categories .market-card{min-height:88px!important;border-radius:8px!important}
+  .souq-categories .market-content{inset:auto 6px 6px!important}
+  .souq-categories .market-symbol{width:20px!important;height:20px!important;font-size:10px!important;margin-bottom:3px!important}
+  .souq-categories .market-content h3{font-size:9px!important}
+  .souq-categories .market-content p,.souq-categories .market-link{display:none!important}
+  .souq-layout+.trust-strip{width:calc(100% - 12px)!important;margin:8px auto!important}
+  .souq-layout+.trust-strip .trust-inner{grid-template-columns:1fr 1fr!important;padding:7px!important;gap:5px!important}
+  .souq-layout+.trust-strip .trust-item{font-size:8px!important;gap:4px!important}
+  .souq-layout+.trust-strip .trust-icon{width:22px!important;height:22px!important;font-size:11px!important}
+  #liveListings{padding:12px 0 25px!important}
+  #liveListings .container{width:calc(100% - 14px)!important}
+  #liveListings .section-title{font-size:17px!important}
+  #liveListings .section-desc{font-size:9px!important}
+  #liveListings .live-wrap{padding:7px!important}
+  #liveListings .live-grid{grid-template-columns:1fr!important;gap:7px!important}
+  #liveListings .live-card{padding:8px!important}
+  .mobile-bottom-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(min-width:701px){
+  .souq-layout{grid-template-columns:276px minmax(0,1fr)!important}
+}
+
 </style>
 </head>
 <body>
