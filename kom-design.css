@@ -242,3 +242,109 @@ nav a:hover{color:#bd5550!important}
 .safety-banner{background:#fff6e6!important;border-color:#ead7b4!important;color:#70552c!important}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c64c4c!important;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.market-card,.future-side-link,.directory-specialty{transition:none!important}}
+
+
+/* KOM approved reference — compact RTL storefront layout (2026-12-10)
+   Preserve the existing routes, forms, moderation and Supabase behavior. */
+:root{
+  --kom-brand:#754b3d;
+  --kom-brand-deep:#493128;
+  --kom-ink:#3d302b;
+  --kom-muted:#786f69;
+  --kom-surface:#fffdf8;
+  --kom-canvas:#f7f3eb;
+  --kom-line:#e5dfd6;
+  --kom-gold:#c9a66b;
+  --kom-red:#c91520;
+}
+html,body{background:#f7f3eb!important;color:#3d302b!important}
+.topbar{background:#fffdf8!important;color:#65483c!important;border-bottom:1px solid #e5dfd6!important}
+.topbar strong{color:#bd252b!important}
+header{background:#fffdf8!important;border-color:#e5dfd6!important}
+.brand-mark{background:linear-gradient(145deg,#bd252b,#8e1018)!important;color:#fff!important}
+.brand-name{color:#493128!important}
+.btn-primary{background:#c91520!important;color:#fff!important}
+#home>.future-market-layout{direction:ltr!important;grid-template-columns:minmax(0,1fr) 134px!important;grid-template-areas:"main sidebar"!important;gap:7px!important;width:calc(100% - 14px)!important;margin:7px auto!important}
+.future-sidebar{direction:rtl!important;background:#fffdf8!important;border:1px solid #eadfd2!important;border-radius:9px!important;padding:6px!important;box-shadow:0 3px 12px #49312812!important}
+.future-sidebar-heading{background:#c91520!important;color:#fff!important;border-radius:6px!important;padding:7px 6px!important;font-size:10px!important}
+.future-live-dot{background:#fff!important}
+.future-side-link{min-height:26px!important;padding:3px 4px!important;margin:1px 0!important;gap:4px!important;font-size:8px!important;color:#493128!important;border-bottom:1px solid #f0e9e1!important}
+.future-side-link b{font-size:12px!important;color:#9b5c37!important}
+.future-side-icon{width:19px!important;height:19px!important;border-radius:5px!important;font-size:12px!important;background:#f5eee5!important;color:#8a4f2d!important}
+.future-sidebar-all{font-size:8px!important;padding:5px!important}
+.future-sidebar-promo{display:block!important;margin-top:5px!important;padding:7px!important;background:#fff1d8!important;border:1px solid #ead4ad!important;color:#493128!important}
+.future-sidebar-promo span,.future-sidebar-promo small{color:#70564a!important;font-size:7px!important}
+.future-sidebar-promo strong{color:#c91520!important;font-size:12px!important;margin:3px 0!important}
+.future-main{min-width:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.hero{min-height:112px!important;height:112px!important;border-radius:8px!important;background-position:center!important}
+.hero:before{height:4px!important;background:linear-gradient(90deg,#c91520 0 72%,#e8c17d 72% 100%)!important}
+.hero-inner{padding:8px 12px!important}
+.eyebrow{display:none!important}
+.hero h1{font-size:25px!important;margin:0 0 2px!important;color:#493128!important}
+.hero h1 em{color:#c91520!important}
+.hero-copy{font-size:10px!important;line-height:1.35!important;margin:0!important;color:#493128!important}
+.souq-tags{display:none!important}
+.search-panel{max-width:100%!important;margin-top:5px!important;padding:4px!important;border-radius:7px!important;box-shadow:none!important}
+.search-row{gap:4px!important}
+.search-row input{padding:5px!important;font-size:8px!important}
+.search-row button{min-width:48px!important;padding:5px 8px!important;font-size:8px!important}
+.search-tabs{display:none!important}
+#sections{padding:6px 0 4px!important}
+#sections .section-head{display:none!important}
+#sections .container{padding:0!important}
+.market-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+.market-card{height:54px!important;min-height:54px!important;border-radius:6px!important;box-shadow:0 2px 6px #49312818!important}
+.market-card:after{background:linear-gradient(0deg,#34251ee8 0%,#49312845 70%,transparent 100%)!important}
+.market-content{inset:auto 4px 3px!important}
+.market-symbol{display:none!important}
+.market-content h3{font-size:8px!important;line-height:1.15!important;margin:0!important}
+.market-content p,.market-link{display:none!important}
+#liveListings{padding:5px 0 8px!important}
+#liveListings .container{width:100%!important}
+#liveListings .section-head{margin:0 0 5px!important;padding:5px 7px!important;background:transparent!important;border-radius:0!important;color:#493128!important}
+#liveListings .section-title{font-size:11px!important;color:#493128!important}
+#liveListings .section-desc,#liveListings .section-kicker,#liveListings #publishBtn{display:none!important}
+.live-wrap{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#liveListings .opportunity-filters{display:none!important}
+.live-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+.live-card{padding:4px!important;gap:3px!important;min-height:96px!important;border-radius:6px!important;box-shadow:0 2px 7px #49312812!important}
+.live-card-image{height:48px!important;border-radius:4px!important}
+.live-card h3{font-size:7px!important;line-height:1.25!important;color:#493128!important}
+.live-card p{font-size:6px!important;line-height:1.2!important}
+.live-meta{font-size:6px!important}
+.live-chip{font-size:6px!important;padding:2px 3px!important}
+.live-card .btn{font-size:6px!important;padding:3px!important}
+#liveCount{display:none!important}
+.trust-strip,.safety-banner{display:none!important}
+footer{margin-top:4px!important;background:#492819!important;color:#fff!important}
+.footer-main{padding:7px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+.footer-brand{font-size:10px!important}
+.footer-main p,.footer-col a{font-size:6px!important;line-height:1.3!important;margin:2px 0!important}
+.footer-col h4{font-size:7px!important;margin:0 0 3px!important}
+.footer-bottom{font-size:6px!important;padding:4px!important}
+@media(max-width:900px){
+  .topbar{display:none!important}
+  .nav-inner{min-height:40px!important;width:calc(100% - 14px)!important;gap:4px!important}
+  .brand{gap:4px!important}
+  .brand-mark{width:25px!important;height:25px!important;font-size:14px!important;border-radius:7px!important}
+  .brand-name{font-size:13px!important}
+  .brand-name small{font-size:6px!important;margin-top:1px!important}
+  nav{display:none!important}
+  .nav-actions{gap:3px!important}
+  .nav-actions .lang{display:none!important}
+  .nav-actions .btn{display:inline-flex!important;padding:5px 6px!important;font-size:7px!important}
+  .menu-btn{display:none!important}
+  #home>.future-market-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 126px!important;grid-template-areas:"main sidebar"!important;flex-direction:initial!important}
+  .future-sidebar{display:block!important;width:auto!important;max-height:none!important;position:relative!important;top:auto!important}
+  .future-sidebar-all,.future-sidebar-promo{display:block!important}
+  .market-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .live-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:420px){
+  #home>.future-market-layout{grid-template-columns:minmax(0,1fr) 108px!important}
+  .future-side-link{font-size:7px!important}
+  .future-side-icon{width:16px!important;height:16px!important;font-size:10px!important}
+  .market-card{height:48px!important;min-height:48px!important}
+  .live-card{min-height:88px!important}
+  .live-card-image{height:42px!important}
+}
