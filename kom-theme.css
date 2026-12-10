@@ -1199,3 +1199,25 @@ body.kom-subpage .construction-tree{
  body.kom-subpage .construction-tree>ul{grid-template-columns:1fr}
  body.kom-subpage .construction-tree-head strong{font-size:14px}
 }
+
+/* Distinct construction specialty illustrations; avoid repeating unrelated stock photos */
+body.kom-subpage .subcategory-card.construction-icon-card{
+  min-height:190px;padding:18px;justify-content:flex-end;text-align:right;
+  color:#17345f;background:linear-gradient(145deg,#fff 0%,#eef4ff 58%,#fff8e8 100%);
+  border:1px solid #dce7f7;border-radius:15px;box-shadow:0 8px 20px #102b5510;
+}
+body.kom-subpage .subcategory-card.construction-icon-card:before{
+  content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,#1746a2,#f4b51c);
+}
+body.kom-subpage .subcategory-card.construction-icon-card:after{
+  content:"";position:absolute;width:150px;height:150px;left:-48px;top:4px;
+  border-radius:50%;background:radial-gradient(circle,#dbe8ff 0%,#eaf1ff88 52%,transparent 72%);
+}
+body.kom-subpage .subcategory-card.construction-icon-card .category-art{
+  width:68px;height:68px;margin-bottom:13px;z-index:1;
+  color:#1746a2;background:linear-gradient(145deg,#fff,#e4edff);
+  border:1px solid #cbdaf0;box-shadow:0 9px 22px #1746a21c;
+}
+body.kom-subpage .subcategory-card.construction-icon-card strong{color:#17345f}
+body.kom-subpage .subcategory-card.construction-icon-card>span:not(.category-art){color:#71819a}
