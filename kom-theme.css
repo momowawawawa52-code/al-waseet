@@ -224,3 +224,69 @@ body:not(.kom-subpage) .sidebar .navicon svg{width:20px;height:20px;stroke:curre
  .discovery-panel{min-height:130px;padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.scene-star{animation:none!important}}
+
+
+/* Homepage category refinement: compact organic iconography and varied card rhythm */
+body:not(.kom-subpage) .categories{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  align-items:stretch;
+}
+body:not(.kom-subpage) .home-category{
+  min-height:174px;
+  padding:18px 19px 15px;
+  text-align:right;
+  align-items:flex-start;
+  border-radius:22px 22px 22px 10px;
+  background:linear-gradient(145deg,#fff 0%,#f9fbff 72%,#f1f6ff 100%);
+  box-shadow:0 8px 22px rgba(16,43,85,.075);
+}
+body:not(.kom-subpage) .home-category:nth-child(4n+2){border-radius:22px 10px 22px 22px}
+body:not(.kom-subpage) .home-category:nth-child(4n+3){border-radius:10px 22px 22px 22px}
+body:not(.kom-subpage) .home-category:nth-child(5n){background:linear-gradient(145deg,#fff 0%,#fffdf7 100%)}
+body:not(.kom-subpage) .home-category:after{
+  content:"";position:absolute;width:118px;height:118px;left:-55px;bottom:-72px;
+  border:1px solid color-mix(in srgb,var(--home-accent),transparent 84%);
+  border-radius:44% 56% 62% 38% / 44% 42% 58% 56%;
+  transform:rotate(-22deg);pointer-events:none;
+}
+body:not(.kom-subpage) .home-category .home-category-icon{
+  width:43px;height:43px;min-width:43px;
+  margin:0 0 12px;border-radius:14px 14px 14px 5px;
+  background:linear-gradient(145deg,var(--home-soft),#fff);
+  border:1px solid color-mix(in srgb,var(--home-accent),white 82%);
+  box-shadow:0 4px 10px rgba(16,43,85,.07),inset 0 1px 0 #fff;
+  display:grid;place-items:center;
+  transition:transform .25s ease,border-radius .25s ease;
+}
+body:not(.kom-subpage) .home-category:nth-child(3n) .home-category-icon{border-radius:50% 50% 42% 50%}
+body:not(.kom-subpage) .home-category .home-category-icon svg{
+  width:23px;height:23px;display:block;
+  stroke:currentColor;fill:none;stroke-width:1.65;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+body:not(.kom-subpage) .home-category strong{font-size:15px;line-height:1.5;position:relative;z-index:1}
+body:not(.kom-subpage) .home-category>span:not(.home-category-icon){font-size:11px;line-height:1.7;margin-top:2px;position:relative;z-index:1}
+body:not(.kom-subpage) .home-category small{font-size:10px;padding-top:10px;position:relative;z-index:1}
+body:not(.kom-subpage) .home-category:hover .home-category-icon{transform:translateY(-2px) rotate(-4deg);border-radius:50%}
+body:not(.kom-subpage) .sidebar .navicon{
+  width:30px;height:30px;min-width:30px;border-radius:10px;
+  font-size:14px;box-shadow:inset 0 1px 0 #fff,0 2px 6px #1746a20d;
+}
+body:not(.kom-subpage) .sidebar .navicon svg{width:17px;height:17px;stroke-width:1.65}
+body:not(.kom-subpage) .home-discovery{border-radius:26px;background:linear-gradient(145deg,#fff 0%,#f4f8ff 65%,#fffaf0 100%)}
+body:not(.kom-subpage) .discovery-panel{border-radius:20px 20px 20px 8px;transition:transform .22s,box-shadow .22s}
+body:not(.kom-subpage) .discovery-panel:hover{transform:translateY(-4px);box-shadow:0 12px 25px rgba(16,43,85,.09)}
+body:not(.kom-subpage) .discovery-icon{width:37px;height:37px;border-radius:12px;font-size:21px}
+@media(max-width:1050px){
+ body:not(.kom-subpage) .categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ body:not(.kom-subpage) .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body:not(.kom-subpage) .home-category{min-height:158px;padding:15px 13px 13px;border-radius:18px 18px 18px 7px}
+ body:not(.kom-subpage) .home-category .home-category-icon{width:38px;height:38px;min-width:38px;margin-bottom:9px;border-radius:12px 12px 12px 4px}
+ body:not(.kom-subpage) .home-category .home-category-icon svg{width:21px;height:21px}
+ body:not(.kom-subpage) .home-category strong{font-size:13px}
+ body:not(.kom-subpage) .home-category>span:not(.home-category-icon){font-size:10px}
+ body:not(.kom-subpage) .home-category small{font-size:9px;padding-top:8px}
+}
