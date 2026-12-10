@@ -1,4 +1,4 @@
-const CACHE_NAME = "kom-shell-v13";
+const CACHE_NAME = "kom-shell-v14";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./kom-design.css", "./icon.svg", "./icon-192.svg", "./icon-512.svg"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
