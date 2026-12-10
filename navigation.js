@@ -5,7 +5,7 @@
   const homeMarkup = app.innerHTML;
 
   // Each level contains its real next level; leaves lead to the approved-opportunities list.
-  const tree = {
+  let tree = {
     "المقاولات": [
       {name:"الأعمال الإنشائية",icon:"🏗️",children:[
         {name:"الخرسانة",icon:"🧱",children:[{name:"صب الخرسانة",icon:"🏢"},{name:"حدادة التسليح",icon:"🔩"},{name:"نجارة مسلحة",icon:"🪚"}]},
@@ -61,6 +61,62 @@
       {name:"أقسام إضافية",icon:"✦",children:[{name:"أقسام جديدة",icon:"📂",children:[{name:"فرص متنوعة",icon:"🔎"}]}]}
     ]
   };
+
+
+  // Public Supabase client configuration. Only the publishable key is used here.
+  const KOM_SUPABASE_URL = "https://zdjkjixxgsgzcxoyepss.supabase.co";
+  const KOM_SUPABASE_KEY = "sb_publishable_ld_ZfDSV9zSmOwuETSRQ3A_yQo5-Nxv";
+  async function loadPlatformData() {
+    const headers = { apikey: KOM_SUPABASE_KEY, Authorization: "Bearer " + KOM_SUPABASE_KEY };
+    try {
+      const [categoryResponse, opportunityResponse] = await Promise.all([
+        fetch(KOM_SUPABASE_URL + "/rest/v1/categories?select=id,parent_id,name,icon_key,sort_order,is_active&is_active=eq.true&order=sort_order.asc", {headers}),
+        fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at&status=eq.approved&order=created_at.desc", {headers})
+      ]);
+      if (!categoryResponse.ok) throw new Error("تعذر تحميل الأقسام: " + categoryResponse.status);
+      if (!opportunityResponse.ok) throw new Error("تعذر تحميل الفرص المعتمدة: " + opportunityResponse.status);
+      const categories = await categoryResponse.json();
+      const opportunities = await opportunityResponse.json();
+      const byId = new Map(categories.map(item => [item.id, {...item, children:[]}]));
+      const roots = [];
+      for (const item of byId.values()) {
+        if (item.parent_id && byId.has(item.parent_id)) byId.get(item.parent_id).children.push(item);
+        else if (!item.parent_id) roots.push(item);
+      }
+      const sortNodes = nodes => {
+        nodes.sort((a,b) => a.sort_order-b.sort_order || a.name.localeCompare(b.name,"ar"));
+        nodes.forEach(node => sortNodes(node.children));
+      };
+      sortNodes(roots);
+      const nextTree = {};
+      for (const root of roots) {
+        const convert = node => ({name:node.name, icon:node.icon_key || "📂", children:node.children.map(convert)});
+        nextTree[root.name] = root.children.map(convert);
+      }
+      if (roots.length) tree = nextTree;
+      const categoryPath = id => {
+        const path = [];
+        let node = byId.get(id);
+        while (node) {
+          path.unshift(node.name);
+          node = node.parent_id ? byId.get(node.parent_id) : null;
+        }
+        return path;
+      };
+      window.KOM_APPROVED_OPPORTUNITIES = opportunities
+        .filter(item => item.status === "approved")
+        .map(item => ({
+          id:item.id, title:item.title, description:item.description,
+          location:[item.site_address,item.city,item.governorate].filter(Boolean).join("، "),
+          scope:item.work_scope, paymentTerms:item.payment_terms,
+          publishedAt:item.created_at, status:item.status,
+          categoryPath:categoryPath(item.category_id)
+        }));
+      render();
+    } catch (error) {
+      console.warn("منصة كوم: تعذر الاتصال بقاعدة البيانات، يتم عرض الواجهة الاحتياطية.", error);
+    }
+  }
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const approvedOpportunities = () => (Array.isArray(window.KOM_APPROVED_OPPORTUNITIES) ? window.KOM_APPROVED_OPPORTUNITIES : []).filter(item => item && item.status === "approved" && item.id && item.title);
@@ -173,4 +229,5 @@
   document.getElementById("loginBtn")?.addEventListener("click",() => alert("سيتم تفعيل تسجيل الدخول بعد تجهيز نظام الحسابات الآمن."));
   document.getElementById("joinBtn")?.addEventListener("click",() => alert("سيتم تفعيل إنشاء الحساب بعد تجهيز نظام الحسابات الآمن."));
   render();
+  loadPlatformData();
 })();
