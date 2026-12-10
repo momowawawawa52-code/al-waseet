@@ -892,8 +892,8 @@ body.kom-subpage .page-head .sample-tag{
   display:flex;width:max-content;animation:komCategoryTicker 42s linear infinite;
   will-change:transform;
 }
-.home-category-ticker:hover .ticker-track,
-.home-category-ticker:focus-within .ticker-track{animation-play-state:paused}
+/* Hover and keyboard focus never pause the ticker. */
+.home-category-ticker:hover .ticker-track,.home-category-ticker:focus-within .ticker-track{animation-play-state:running!important}
 .home-category-ticker .ticker-group{
   display:flex;align-items:center;gap:10px;padding:2px 7px;direction:rtl;
 }
@@ -923,10 +923,7 @@ body.kom-subpage .page-head .sample-tag{
   .home-category-ticker .ticker-track{animation-duration:34s}
   .home-category-ticker .ticker-category{min-height:42px;padding:5px 9px;font-size:11px}
 }
-@media(prefers-reduced-motion:reduce){
-  .home-category-ticker .ticker-track{animation:none;transform:none}
-  .home-category-ticker .ticker-window{overflow-x:auto;mask-image:none}
-}
+/* Keep the category ticker moving continuously on every device. */
 
 
 /* Continuous ticker inside the existing top navigation; Home stays anchored. */
@@ -934,7 +931,7 @@ body.kom-subpage .page-head .sample-tag{
 .top-nav{display:flex!important;align-items:center;gap:clamp(10px,1.5vw,20px);margin-inline:auto;min-width:0;flex:1}
 .top-nav .top-home{flex:0 0 auto;padding:10px 13px;border-radius:11px;background:#edf3ff;color:#1746a2;font-weight:900}
 .top-nav-window{min-width:0;flex:1;overflow:hidden;direction:ltr;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.top-nav-track{display:flex;width:max-content;direction:rtl;animation:komTopNavFlow 34s linear infinite;will-change:transform}
+.top-nav-track{display:flex;width:max-content;direction:rtl;animation:komTopNavFlow 34s linear infinite!important;animation-play-state:running!important;will-change:transform}
 .top-nav-group{display:flex;align-items:center;gap:clamp(14px,1.8vw,25px);padding-inline:12px;white-space:nowrap}
 .top-nav-group a{display:inline-flex;align-items:center;min-height:38px;padding:7px 4px;color:#29466f;text-decoration:none;font-size:13px;font-weight:850;white-space:nowrap}
 .top-nav-group a:after{content:"";width:5px;height:5px;margin-inline-start:10px;border-radius:50%;background:#e0ae2e}
@@ -957,4 +954,4 @@ body.kom-subpage .page-head .sample-tag{
  .top-nav-group a:after{margin-inline-start:6px;width:4px;height:4px}
  .top-actions{display:none}
 }
-@media(prefers-reduced-motion:reduce){.top-nav-track{animation:none;transform:none}}
+/* The top navigation ticker remains continuous regardless of OS motion preference. */
