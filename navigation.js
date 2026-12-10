@@ -122,13 +122,16 @@
       {name:"الري والميكنة والمستلزمات",icon:"🚜",children:[{name:"الري وإدارة المياه",icon:"💧",children:[{name:"شبكات ري حديث",icon:"💦"},{name:"طلمبات وآبار",icon:"⚙️"}]},{name:"الآلات والميكنة الزراعية",icon:"🚜",children:[{name:"جرارات وحصادات",icon:"⚙️"},{name:"معدات خدمة الأرض",icon:"🛠️"}]},{name:"البذور والأسمدة والمبيدات",icon:"🌱",children:[{name:"بذور وتقاوي",icon:"🪴"},{name:"أسمدة ومحسنات تربة",icon:"🧪"},{name:"مستلزمات وقاية نبات",icon:"🛡️"}]}]}
     ],
     "الوظائف": [
-      {name:"وظائف هندسية",icon:"📐",children:[{name:"مهندسون",icon:"👷",children:[{name:"مدني",icon:"🏗️"},{name:"كهرباء",icon:"⚡"},{name:"ميكانيكا",icon:"⚙️"}]},{name:"فنيون",icon:"🧰",children:[{name:"فني موقع",icon:"🦺"},{name:"فني صيانة",icon:"🔧"}]}]},
-      {name:"وظائف إدارية",icon:"🗂️",children:[{name:"إدارة ومحاسبة",icon:"💼",children:[{name:"محاسب",icon:"🧾"},{name:"إداري",icon:"📋"}]}]},
-      {name:"وظائف مهنية",icon:"🧑‍🔧",children:[{name:"عمالة ماهرة",icon:"🛠️",children:[{name:"نجار",icon:"🪚"},{name:"حداد",icon:"🔩"}]}]}
+      {name:"الوظائف الهندسية والفنية",icon:"📐",children:[{name:"المهندسون",icon:"👷",children:[{name:"هندسة مدنية",icon:"🏗️"},{name:"هندسة كهرباء",icon:"⚡"},{name:"هندسة ميكانيكا",icon:"⚙️"},{name:"هندسة معمارية",icon:"📐"}]},{name:"الفنيون",icon:"🧰",children:[{name:"فني موقع",icon:"🦺"},{name:"فني صيانة",icon:"🔧"},{name:"فني تشغيل",icon:"🎛️"}]}]},
+      {name:"الوظائف الإدارية والمالية",icon:"🗂️",children:[{name:"الإدارة والموارد البشرية",icon:"💼",children:[{name:"مدير ومشرف",icon:"📋"},{name:"موارد بشرية",icon:"👥"}]},{name:"المحاسبة والمالية",icon:"🧾",children:[{name:"محاسب",icon:"🧮"},{name:"مراجع وأمين خزينة",icon:"💳"}]}]},
+      {name:"الوظائف المهنية والحرفية",icon:"🧑‍🔧",children:[{name:"عمالة ماهرة",icon:"🛠️",children:[{name:"نجار",icon:"🪚"},{name:"حداد",icon:"🔩"},{name:"كهربائي وسباك",icon:"🔧"}]},{name:"عمالة تشغيل وإنتاج",icon:"🏭",children:[{name:"عامل إنتاج",icon:"⚙️"},{name:"مشغل معدات",icon:"🚜"}]}]},
+      {name:"وظائف المبيعات وخدمة العملاء",icon:"🤝",children:[{name:"المبيعات والتسويق",icon:"📣",children:[{name:"مندوب مبيعات",icon:"🛍️"},{name:"مسوق إلكتروني",icon:"📱"}]},{name:"خدمة العملاء",icon:"🎧",children:[{name:"خدمة عملاء",icon:"☎️"},{name:"دعم فني",icon:"🖥️"}]}]},
+      {name:"وظائف النقل والضيافة والزراعة",icon:"🚚",children:[{name:"النقل والقيادة",icon:"🚛",children:[{name:"سائق",icon:"🚘"},{name:"مندوب توصيل",icon:"📦"}]},{name:"الضيافة والخدمات",icon:"🏨",children:[{name:"استقبال وضيافة",icon:"🛎️"},{name:"عمال مطاعم وفنادق",icon:"🍽️"}]},{name:"الزراعة والإنتاج الحيواني",icon:"🌱",children:[{name:"عمالة زراعية",icon:"🌾"},{name:"فني مزارع",icon:"🐄"}]}]}
     ],
     "الإعلانات": [
-      {name:"إعلانات الشركات",icon:"🏢",children:[{name:"إعلان خدمات",icon:"📣",children:[{name:"خدمات شركات",icon:"💼"}]},{name:"إعلان منتجات",icon:"📦",children:[{name:"منتجات ومستلزمات",icon:"🛍️"}]}]},
-      {name:"العروض والطلبات",icon:"🏷️",children:[{name:"عروض",icon:"🎁",children:[{name:"عروض تجارية",icon:"🛒"}]},{name:"طلبات",icon:"📋",children:[{name:"طلبات توريد",icon:"📦"}]}]}
+      {name:"إعلانات الشركات والخدمات",icon:"🏢",children:[{name:"إعلانات الخدمات",icon:"📣",children:[{name:"خدمات شركات",icon:"💼"},{name:"خدمات مهنية",icon:"🧰"}]},{name:"إعلانات المنتجات",icon:"📦",children:[{name:"منتجات ومستلزمات",icon:"🛍️"},{name:"معدات وأجهزة",icon:"⚙️"}]}]},
+      {name:"العروض والطلبات التجارية",icon:"🏷️",children:[{name:"العروض",icon:"🎁",children:[{name:"عروض بيع وتخفيضات",icon:"🛒"},{name:"عروض توريد",icon:"📦"}]},{name:"الطلبات",icon:"📋",children:[{name:"طلبات شراء",icon:"🧾"},{name:"طلبات توريد",icon:"🚚"}]}]},
+      {name:"إعلانات العقارات والمركبات",icon:"🏠",children:[{name:"إعلانات عقارية",icon:"🏢",children:[{name:"بيع وإيجار",icon:"🔑"}]},{name:"إعلانات مركبات",icon:"🚘",children:[{name:"سيارات ومعدات نقل",icon:"🚚"}]}]}
     ],
     "المزيد": [
       {name:"أقسام إضافية",icon:"✦",children:[{name:"أقسام جديدة",icon:"📂",children:[{name:"فرص متنوعة",icon:"🔎"}]}]}
