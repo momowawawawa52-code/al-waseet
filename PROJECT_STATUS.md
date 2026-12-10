@@ -60,3 +60,10 @@ The platform helps users discover structured opportunities. It is not a substitu
 4. Complete company and contractor verification workflows.
 5. Complete controlled opportunity details, inquiries, offers, and commission workflows.
 6. Connect an official payment provider only after compliance review and end-to-end payment/refund/reconciliation testing.
+
+## 2026-12-10 follow-up
+- Moderation approval/rejection in the homepage now calls the database RPC `review_pending_opportunity` instead of issuing a direct browser-side status update and a separate audit insert. The RPC verifies the authenticated platform-admin identity, changes only rows still in `pending`, and writes the audit log in the same database transaction.
+- Verified the updated homepage file on the main branch contains both approve/reject RPC calls and no longer contains the former direct approval update.
+- Current database snapshot: 1 platform-admin record; 1 opportunity total and pending; 0 approved opportunities; 1 active top-level agriculture category; all public tables have RLS enabled.
+- Staff delegation with granular permissions is not implemented yet. Until it is built and tested, do not give anyone else the admin login or access to the admin account.
+- Payment providers (Vodafone Cash, PayPal, cards or others) are not connected. No platform payment collection should be accepted until an official merchant/provider integration and server-side payment verification are implemented and tested.
