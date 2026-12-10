@@ -29,3 +29,28 @@ nav{display:flex;align-items:center;gap:13px}nav a{font-size:11px;font-weight:80
 @media(max-width:1050px){nav{display:none}.menu-btn{display:inline-flex}.nav-inner{min-height:70px}.future-market-layout{grid-template-columns:220px minmax(0,1fr)!important}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.topbar-inner,.nav-inner,.container,.footer-main{width:calc(100% - 22px)}.nav-inner{min-height:60px}.brand-name{font-size:20px}.brand-mark{width:37px;height:37px}.nav-actions .btn{display:none}.future-market-layout{display:flex!important;flex-direction:column;width:calc(100% - 14px)!important;margin:7px auto!important;gap:8px!important}.future-sidebar{position:relative;top:auto;max-height:none;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:7px}.future-sidebar-heading{grid-column:1/-1;margin:0}.future-side-link{min-height:35px;margin:0;padding:4px;font-size:9px}.future-side-icon{width:22px;height:22px}.future-sidebar-all,.future-sidebar-promo{display:none}.future-main{width:100%}.hero{min-height:260px;background-position:38% center}.hero-inner{padding:22px 14px}.hero h1{font-size:31px}.hero-copy{font-size:11px;max-width:90%}.search-panel{max-width:100%;margin-top:12px}.search-row input{font-size:10px}.search-row button{min-width:55px}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.market-card{height:138px;min-height:138px}.market-content{inset:auto 7px 7px}.market-content h3{font-size:10px}.market-content p{font-size:8px}#liveListings .container{width:calc(100% - 14px)}#liveListings .section-title{font-size:16px}.live-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.live-card{padding:6px}.live-card-image{height:85px}.live-card h3{font-size:10px}.live-card p{font-size:8px}.opportunity-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.trust-inner{grid-template-columns:repeat(2,1fr)}.directory-specialties{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-opportunities{grid-template-columns:1fr 1fr}.listing-detail{grid-template-columns:1fr}.footer-main{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.brand-name{font-size:17px}.nav-actions .lang{padding:6px 7px;font-size:8px}.future-sidebar{grid-template-columns:1fr 1fr}.hero{min-height:245px}.hero h1{font-size:27px}.hero-copy{max-width:100%}.market-card{height:126px;min-height:126px}.live-grid,.directory-opportunities{grid-template-columns:1fr}.footer-main{grid-template-columns:1fr}}
+
+/* Internal category, specialty and listing pages share the same Kom palette. */
+.directory-hero{background-color:#fff;color:var(--ki);border:1px solid var(--kl);padding:28px;min-height:190px}
+.directory-hero .section-kicker{color:#a87300}
+.directory-title{color:var(--kn)!important}
+.directory-subtitle{color:#526b8d!important}
+.directory-stat{background:#edf3fc;border:1px solid #d8e4f3;color:var(--kn)}
+.directory-section{margin-top:24px}
+.directory-section-head h2{color:var(--kn)!important}
+.directory-section-head p{color:#657b99!important}
+.directory-breadcrumb{color:#657b99}
+.directory-breadcrumb a{color:var(--kn)}
+.directory-specialty{min-height:76px;border-radius:9px;box-shadow:0 3px 12px #0a34720a}
+.directory-specialty strong{color:var(--kn)}
+.directory-specialty span{color:#667d9e}
+.directory-specialty-icon{background:#edf3fc;color:var(--kn)}
+.directory-card-link{color:var(--kn)}
+.showcase-closed{background:#f0f2f6;color:#64748b}
+.live-approved{background:#eaf7ef;color:#16834b}
+.listing-fact{background:#f2f6fc;border-radius:8px;padding:10px}
+.listing-fact span{color:#7185a1}
+.listing-fact strong{color:var(--kn)}
+.listing-detail-side{position:sticky;top:15px}
+.directory-filter-count{color:#647a99;font-size:11px}
+@media(max-width:700px){.directory-hero{padding:18px;min-height:160px}.directory-section{margin-top:17px}.directory-section-head h2{font-size:17px}.directory-specialties{grid-template-columns:repeat(2,minmax(0,1fr))}.listing-detail-side{position:static}}
