@@ -100,6 +100,27 @@
     .kom-admin-security p{margin:0}.kom-admin-security strong,.kom-admin-security small{display:block}.kom-admin-security strong{color:#725000;font-size:13px}.kom-admin-security small{margin-top:3px;color:#8a7442;font-size:11px;line-height:1.6}
     @media(max-width:600px){.kom-admin-hero{padding:19px 19px 24px;min-height:205px}.kom-admin-close{left:17px;top:18px}.kom-admin-body{padding:17px 15px 20px}.kom-admin-grid{grid-template-columns:1fr;gap:10px}.kom-admin-tile{min-height:88px}.kom-admin-orbit{right:65%;font-size:70px}.kom-account-chip{padding:8px 11px!important;font-size:11px!important}}
 `;
+
+  style.textContent += `
+    /* Unified owner console styling */
+    .kom-admin-overlay{background:rgba(8,24,53,.78)!important;backdrop-filter:blur(10px)!important}
+    .kom-admin-card{width:min(100%,940px)!important;border:1px solid #f4c64d!important;border-radius:26px!important;background:#f4f7fd!important;box-shadow:0 30px 90px rgba(5,20,48,.38)!important}
+    .kom-admin-hero{min-height:225px!important;padding:26px 32px 30px!important;background:radial-gradient(circle at 78% 25%,rgba(244,181,28,.3),transparent 25%),linear-gradient(118deg,#102b55,#1746a2 62%,#2d6bd0)!important}
+    .kom-admin-hero:after{border-color:rgba(255,221,125,.32)!important}
+    .kom-admin-brand{font-size:18px!important}.kom-admin-crown{background:linear-gradient(145deg,#fff2bd,#f4b51c)!important;box-shadow:0 4px 0 #b77b08,0 9px 16px #061a3e55!important}
+    .kom-admin-eyebrow{color:#ffe08a!important;letter-spacing:2.2px!important}
+    .kom-admin-hero-copy h2{font-size:clamp(27px,4vw,36px)!important}
+    .kom-admin-body{padding:25px 30px 30px!important}
+    .kom-admin-section-title{font-size:16px!important;color:#102b55!important}
+    .kom-admin-grid{gap:15px!important}
+    .kom-admin-tile{min-height:112px!important;border:1px solid #dce5f3!important;border-radius:18px!important;background:linear-gradient(145deg,#fff,#f7faff)!important;box-shadow:0 8px 19px rgba(16,43,85,.07)!important}
+    .kom-admin-tile:before{width:5px!important;background:linear-gradient(#f4b51c,#d99308)!important}
+    .kom-admin-tile-icon{width:53px!important;height:53px!important;flex-basis:53px!important;border-radius:16px!important;background:linear-gradient(145deg,#fff1b8,#f4b51c)!important;box-shadow:0 4px 0 #d39a13,0 8px 14px rgba(190,132,10,.18)!important}
+    .kom-admin-tile strong{font-size:15px!important}.kom-admin-tile span{font-size:12px!important}
+    .kom-admin-security{border:1px solid #efd98f!important;border-radius:16px!important;background:linear-gradient(100deg,#fff5d2,#fffdf5)!important;padding:16px 18px!important}
+    .kom-account-chip{border-radius:14px!important}
+    @media(max-width:600px){.kom-admin-hero{padding:20px 19px 25px!important}.kom-admin-body{padding:18px 15px 21px!important}.kom-admin-grid{grid-template-columns:1fr!important}.kom-admin-tile{min-height:92px!important}}
+  `;
   document.head.appendChild(style);
 
   const overlay = document.createElement("div");
