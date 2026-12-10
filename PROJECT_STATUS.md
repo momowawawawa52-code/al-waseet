@@ -67,3 +67,11 @@ The platform helps users discover structured opportunities. It is not a substitu
 - Current database snapshot: 1 platform-admin record; 1 opportunity total and pending; 0 approved opportunities; 1 active top-level agriculture category; all public tables have RLS enabled.
 - Staff delegation with granular permissions is not implemented yet. Until it is built and tested, do not give anyone else the admin login or access to the admin account.
 - Payment providers (Vodafone Cash, PayPal, cards or others) are not connected. No platform payment collection should be accepted until an official merchant/provider integration and server-side payment verification are implemented and tested.
+
+
+## 2026-12-10 navigation and category quality pass
+- Added the vehicles and home/furniture sectors to the primary navigation, fixed sidebar, and homepage category cards.
+- Preserved the existing Kom palette (white, royal blue, navy, gold) and independent sector/specialty/listing page routing.
+- Added consistent hover and keyboard-focus states for category cards, sidebar links, and specialty cards, plus reduced-motion support.
+- Code-level verification: 11 homepage category cards and 11 sidebar category links are present; vehicles and home/furniture links, independent directory routing, back control, keyboard focus states, and reduced-motion support are present.
+- Physical-device visual testing has not yet been independently completed; code-level verification is not a substitute for mobile browser QA.
