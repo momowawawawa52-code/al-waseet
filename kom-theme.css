@@ -100,3 +100,11 @@ body{background:linear-gradient(180deg,#f8faff 0%,#f0f4fb 100%);color:var(--kom-
 @keyframes sparkPulse{0%,100%{opacity:.55;scale:.85}50%{opacity:1;scale:1.15}}
 @media(max-width:650px){.subpage-intro{grid-template-columns:1fr;min-height:0;padding:24px 20px;border-radius:21px}.intro-visual{height:125px;margin-top:4px}.visual-cube{width:84px;height:84px;border-radius:24px}.visual-cube svg{width:45px;height:45px}.visual-orbit{width:135px;height:52px}.orbit-two{width:155px;height:62px}.subcategory-card{min-height:160px;padding:16px 12px}.category-art{width:55px;height:55px}.subcategory-card strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.subpage-intro,.subcategory-card,.page-head,.visual-cube,.visual-orbit,.visual-spark{animation:none!important}.subcategory-card,.category-art{transition:none!important}}
+
+.subpage-intro[data-category="العقارات"]{--sub-accent:#148b83;--sub-deep:#075b61;background:radial-gradient(circle at 78% 18%,#42b9a7 0,transparent 29%),linear-gradient(118deg,#075b61,#148b83)}
+.subpage-intro[data-category="المقاولات"]{--sub-accent:#2866ce;--sub-deep:#102b55}
+.subpage-intro[data-category="التجارة"]{--sub-accent:#bd8429;--sub-deep:#704313;background:radial-gradient(circle at 78% 18%,#e5b75c 0,transparent 29%),linear-gradient(118deg,#704313,#bd8429)}
+.subpage-intro[data-category="الخدمات"]{--sub-accent:#7654bd;--sub-deep:#39236f;background:radial-gradient(circle at 78% 18%,#a88be7 0,transparent 29%),linear-gradient(118deg,#39236f,#7654bd)}
+.subpage-intro[data-category="التنمية الزراعية"]{--sub-accent:#4a9a54;--sub-deep:#205d35;background:radial-gradient(circle at 78% 18%,#8acb72 0,transparent 29%),linear-gradient(118deg,#205d35,#4a9a54)}
+.subpage-intro[data-category="الوظائف"]{--sub-accent:#287eaa;--sub-deep:#17466e;background:radial-gradient(circle at 78% 18%,#67b4d8 0,transparent 29%),linear-gradient(118deg,#17466e,#287eaa)}
+.subpage-intro[data-category="الإعلانات"]{--sub-accent:#b84b63;--sub-deep:#68233b;background:radial-gradient(circle at 78% 18%,#e28aa0 0,transparent 29%),linear-gradient(118deg,#68233b,#b84b63)}
