@@ -69,3 +69,62 @@ nav{display:flex;align-items:center;gap:13px}nav a{font-size:11px;font-weight:80
 .directory-back:hover,.filter-clear:hover{border-color:#e5b62e;color:#062b63}
 @media(max-width:700px){.market-card{height:150px;min-height:150px}.future-side-link{min-height:39px}}
 @media(prefers-reduced-motion:reduce){.market-card,.future-side-link,.directory-specialty{transition:none}}
+
+
+/* KOM visual system v2 — distinct, coordinated sector identities */
+:root{
+ --kom-brand:#123f82;
+ --kom-brand-deep:#092957;
+ --kom-ink:#172b49;
+ --kom-muted:#64748b;
+ --kom-surface:#ffffff;
+ --kom-canvas:#f4f7fb;
+ --kom-line:#dce5f0;
+ --kom-gold:#e5ad24;
+ --kom-focus:#f2b92f;
+ --kom-success:#16856a;
+ --kom-info:#1686a6;
+ --kom-danger:#c75a52;
+ --kom-violet:#7456b8;
+}
+body{color:var(--kom-ink);background:var(--kom-canvas)}
+header{border-bottom-color:var(--kom-line)}
+.brand-mark{background:linear-gradient(145deg,#2866b4,#092957);box-shadow:0 5px 14px #123f822b}
+.btn-primary{background:linear-gradient(110deg,#ffe28a,#e9b536);box-shadow:0 4px 12px #d9a52b30}
+.btn-dark,.future-sidebar-heading{background:linear-gradient(110deg,#164d91,#092957)}
+.hero{border-color:#dce6f2;box-shadow:0 12px 32px #102f5714}
+.hero h1 em{color:#b98512}
+.market-card{--sector-accent:#4d8bd1;border:1px solid #ffffff55;box-shadow:0 8px 22px #102f5720}
+.market-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--sector-accent);z-index:1}
+.market-card:after{background:linear-gradient(0deg,#071c38f2 0%,#071c38a6 48%,#071c3820 100%)}
+.market-card:hover,.market-card:focus-visible{border-color:var(--sector-accent);box-shadow:0 15px 30px #102f5730}
+.market-symbol{width:38px;height:38px;margin-bottom:7px;border-radius:12px;background:color-mix(in srgb,var(--sector-accent) 28%,#ffffff);border:1px solid color-mix(in srgb,var(--sector-accent) 70%,#ffffff);box-shadow:0 5px 14px #071c3845;font-size:19px}
+.market-link{color:#ffe08a}
+.market-content h3{letter-spacing:.05px}
+.future-side-icon,.directory-specialty-icon,.trust-icon{background:var(--sector-soft,#edf3fc);color:var(--sector-accent,var(--kom-brand));border:1px solid color-mix(in srgb,var(--sector-accent,var(--kom-brand)) 18%,#ffffff);border-radius:10px}
+.future-side-link{border-bottom-color:#edf1f6}
+.future-side-link:hover,.future-side-link:focus-visible{background:var(--sector-soft,#fff6df);color:var(--kom-brand-deep)}
+.future-side-link b{color:var(--sector-accent,var(--kom-brand))}
+.directory-specialty{border-radius:12px;box-shadow:0 4px 14px #102f570b}
+.directory-specialty:hover{border-color:var(--sector-accent,var(--kom-gold));box-shadow:0 12px 25px #102f5718}
+.directory-specialty-icon{width:38px;height:38px;font-size:17px}
+.live-card{border-radius:12px;box-shadow:0 5px 16px #102f570c}
+.live-chip{background:#edf4ff;color:#24558e}
+.search-panel,.live-wrap,.listing-detail-main,.listing-detail-side,.modal{box-shadow:0 8px 24px #102f5710}
+.search-tab.active{background:var(--kom-brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e5ad24;outline-offset:2px}
+.market-card:focus-visible{outline:3px solid #e5ad24;outline-offset:3px}
+
+/* One accent family per business sector — vivid but controlled */
+.market-card[data-sector="contracting"],.future-side-link[href="#sector/contracting"]{--sector-accent:#3979c5;--sector-soft:#eaf2fc}
+.market-card[data-sector="real_estate"],.future-side-link[href="#sector/real_estate"]{--sector-accent:#159b91;--sector-soft:#e6f6f3}
+.market-card[data-sector="agriculture"],.future-side-link[href="#sector/agriculture"]{--sector-accent:#5c9b43;--sector-soft:#edf6e8}
+.market-card[data-sector="supplies"],.future-side-link[href="#sector/supplies"]{--sector-accent:#d28a2d;--sector-soft:#fff4e4}
+.market-card[data-sector="engineering"],.future-side-link[href="#sector/engineering"]{--sector-accent:#1686a6;--sector-soft:#e6f5f9}
+.market-card[data-sector="investment"],.future-side-link[href="#sector/investment"]{--sector-accent:#7456b8;--sector-soft:#f0ebfa}
+.market-card[data-sector="business_trade"],.future-side-link[href="#sector/business_trade"]{--sector-accent:#b77a2d;--sector-soft:#fbf2e5}
+.market-card[data-sector="jobs_services"],.future-side-link[href="#sector/jobs_services"]{--sector-accent:#287e70;--sector-soft:#e8f4f0}
+.market-card[data-sector="electronics"],.future-side-link[href="#sector/electronics"]{--sector-accent:#586bc0;--sector-soft:#eef0fc}
+.market-card[data-sector="vehicles"],.future-side-link[href="#sector/vehicles"]{--sector-accent:#54748c;--sector-soft:#edf3f6}
+.market-card[data-sector="home_furniture"],.future-side-link[href="#sector/home_furniture"]{--sector-accent:#c16e68;--sector-soft:#fbefed}
+@media(prefers-reduced-motion:reduce){.market-card,.future-side-link,.directory-specialty{transition:none!important}}
