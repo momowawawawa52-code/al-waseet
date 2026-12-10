@@ -327,6 +327,79 @@
     if ((path || []).length === 1 && path[0] === "المقاولات" && contractingCategoryPhotos[name]) {
       return "https://images.unsplash.com/" + contractingCategoryPhotos[name] + "?auto=format&fit=crop&w=1100&q=85&category=" + encodeURIComponent(name);
     }
+    const constructionReferencePhotos = {
+      "الأعمال التمهيدية وتجهيز المواقع":"photo-1504307651254-35680f356dfd",
+      "الأعمال الإنشائية":"photo-1503387762-592deb58ef4e",
+      "التشطيبات":"photo-1600607687939-ce8a6c25118c",
+      "الأعمال الكهروميكانيكية":"photo-1621905251189-08b45d6a269e",
+      "الطرق والبنية التحتية":"photo-1581092160607-ee22621dd758",
+      "المنشآت المعدنية والأعمال الخاصة":"photo-1504917595217-d4dc5ebe6122",
+      "التوريدات والمعدات":"photo-1581091226825-a6a2a5aee158",
+      "التصميم والاستشارات وإدارة المشروعات":"photo-1600566753190-17f0baa2a6c3",
+      "الصيانة والترميم والتشغيل":"photo-1581092580497-e0d23cbdf1dc",
+      "المساحة وتجهيز الموقع":"photo-1503387762-592deb58ef4e",
+      "الحفر والردم والإحلال":"photo-1504307651254-35680f356dfd",
+      "سند جوانب الحفر ونزح المياه":"photo-1581092160562-40aa08e78837",
+      "الهدم والإزالة":"photo-1504917595217-d4dc5ebe6122",
+      "الخوازيق والأساسات العميقة":"photo-1581092580497-e0d23cbdf1dc",
+      "أعمال الخرسانة":"photo-1504307651254-35680f356dfd",
+      "حديد التسليح":"photo-1504917595217-d4dc5ebe6122",
+      "الشدات والنجارة المسلحة":"photo-1581092160562-40aa08e78837",
+      "أعمال المباني والقواطيع":"photo-1503387762-592deb58ef4e",
+      "الأعمال المدنية للمنشآت الخاصة":"photo-1567789884554-0b844b597180",
+      "المحارة واللياسة":"photo-1600566753086-00f18fb6b3ea",
+      "الجبس بورد والأسقف والقواطيع":"photo-1600607687644-c7171b42498f",
+      "الأرضيات والسيراميك والبورسلين":"photo-1600210492486-724fe5c67fb0",
+      "الرخام والجرانيت والأحجار":"photo-1600607687939-ce8a6c25118c",
+      "الدهانات والكسوات والديكورات":"photo-1600566753190-17f0baa2a6c3",
+      "الأبواب والنجارة والأعمال الخشبية":"photo-1616486338812-3dadae4b4ace",
+      "الألوميتال والزجاج والواجهات":"photo-1600607687920-4e2a09cf159d",
+      "الأعمال المعدنية المعمارية":"photo-1504917595217-d4dc5ebe6122",
+      "العزل وحماية المباني":"photo-1581092580497-e0d23cbdf1dc",
+      "الأعمال الصحية المعمارية":"photo-1621905251189-08b45d6a269e",
+      "الكهرباء والقوى والإنارة":"photo-1621905251189-08b45d6a269e",
+      "التيار الخفيف والاتصالات والأمن":"photo-1581092160607-ee22621dd758",
+      "السباكة وشبكات المياه والصرف":"photo-1581092580497-e0d23cbdf1dc",
+      "التكييف والتبريد والتهوية":"photo-1581092160562-40aa08e78837",
+      "مكافحة الحريق":"photo-1581091226825-a6a2a5aee158",
+      "المصاعد وأنظمة النقل الرأسي":"photo-1486406146926-c627a92ad1ab",
+      "التحكم الذكي وإدارة المباني":"photo-1497366754035-f200968a6e72",
+      "الطاقة الاحتياطية والمتجددة":"photo-1509391366360-2e959784a276",
+      "الطرق والرصف والأعمال المرورية":"photo-1504307651254-35680f356dfd",
+      "الكباري والأنفاق والمنشآت":"photo-1486406146926-c627a92ad1ab",
+      "السكك الحديدية والمطارات":"photo-1473448912268-2022ce9509d8",
+      "شبكات المياه والصرف ومحطات الرفع":"photo-1581092580497-e0d23cbdf1dc",
+      "شبكات الكهرباء والاتصالات الخارجية":"photo-1621905251189-08b45d6a269e",
+      "شبكات الغاز والوقود وخطوط الأنابيب":"photo-1581091226825-a6a2a5aee158",
+      "الأعمال البحرية والساحلية":"photo-1500375592092-40eb2168fd21",
+      "تنسيق المواقع والري الخارجي":"photo-1500382017468-9049fed747ef",
+      "الهياكل والمنشآت المعدنية":"photo-1504917595217-d4dc5ebe6122",
+      "التصنيع واللحام والأعمال المعدنية":"photo-1581092160562-40aa08e78837",
+      "الخزانات والأوعية وخطوط العمليات":"photo-1581091226825-a6a2a5aee158",
+      "المصانع وخطوط الإنتاج":"photo-1567789884554-0b844b597180",
+      "محطات الطاقة والمرافق الصناعية":"photo-1509391366360-2e959784a276",
+      "المنشآت الرياضية والترفيهية":"photo-1574629810360-7efbbe195018",
+      "مواد البناء والإنشاء":"photo-1504307651254-35680f356dfd",
+      "مواد التشطيبات والواجهات":"photo-1600607687939-ce8a6c25118c",
+      "توريدات الكهرباء والميكانيكا":"photo-1621905251189-08b45d6a269e",
+      "المعدات الثقيلة ومعدات المواقع":"photo-1504307651254-35680f356dfd",
+      "السقالات والشدات وأنظمة الوصول":"photo-1581092160562-40aa08e78837",
+      "تأجير المعدات والخدمات المصاحبة":"photo-1581091226825-a6a2a5aee158",
+      "التصميمات الهندسية":"photo-1600566753190-17f0baa2a6c3",
+      "المساحة والجسات والدراسات":"photo-1503387762-592deb58ef4e",
+      "المكتب الفني وحصر الكميات":"photo-1454165804606-c3d57bc86b40",
+      "إدارة المشروعات والتخطيط":"photo-1454165804606-c3d57bc86b40",
+      "الإشراف وضبط الجودة والسلامة":"photo-1581092160607-ee22621dd758",
+      "نمذجة معلومات البناء والتحول الرقمي":"photo-1486406146926-c627a92ad1ab",
+      "ترميم وإعادة تأهيل المنشآت":"photo-1581092580497-e0d23cbdf1dc",
+      "صيانة التشطيبات والعزل":"photo-1600607687644-c7171b42498f",
+      "صيانة الأنظمة الكهروميكانيكية":"photo-1621905251189-08b45d6a269e",
+      "صيانة الطرق والشبكات":"photo-1504307651254-35680f356dfd",
+      "التشغيل وإدارة المرافق":"photo-1497366754035-f200968a6e72"
+    };
+    if ((path || [])[0] === "المقاولات" && constructionReferencePhotos[leaf]) {
+      return "https://images.unsplash.com/" + constructionReferencePhotos[leaf] + "?auto=format&fit=crop&w=1100&q=85&construction=" + encodeURIComponent(leaf);
+    }
     const mainSectionPhotos = {
       "المقاولات":"photo-1504307651254-35680f356dfd",
       "العقارات":"photo-1600607687939-ce8a6c25118c",
@@ -473,8 +546,26 @@
       const results = visibleOpportunities().filter(item => pathMatches(item,path));
       body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>نماذج مصورة توضح شكل الفرص والتفاصيل المرتبطة بهذا التخصص. الفرص الحقيقية لا تظهر إلا بعد اعتمادها.</p><div class="intro-meta"><span>✦ نماذج توضيحية</span><span>◈ الحقيقي بعد الاعتماد</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="صورة توضيحية واقعية لقسم ' + esc(heading) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityCards(results,path);
     }
-    app.innerHTML = '<section class="page-head"><nav aria-label="مسار التنقل" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">' + crumbs.join("") + '</nav><h1>' + esc(heading) + '</h1><p>تابع الاختيار مستوى بعد مستوى حتى تصل إلى الفرصة وتفاصيلها.</p></section>' + body;
+    const pageHead = '<section class="page-head"><nav aria-label="مسار التنقل" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">' + crumbs.join("") + '</nav><h1>' + esc(heading) + '</h1><p>تابع الاختيار مستوى بعد مستوى حتى تصل إلى الفرصة وتفاصيلها.</p></section>';
+    app.innerHTML = category === "المقاولات"
+      ? '<div class="construction-workspace">' + renderConstructionSidebar(path) + '<div class="construction-main">' + pageHead + body + '</div></div>'
+      : pageHead + body;
     bindPage(path);
+  }
+  function renderConstructionSidebar(path) {
+    const rootNodes = tree["المقاولات"] || [];
+    const renderNodes = (nodes, prefix, depth) => (nodes || []).map(node => {
+      const current = [...prefix,node.name];
+      const isCurrent = current.length === path.length && current.every((part,index) => part === path[index]);
+      const isAncestor = current.length < path.length && current.every((part,index) => part === path[index]);
+      const children = node.children || [];
+      const route = esc(urlFor(current));
+      if (!children.length) {
+        return '<li class="construction-tree-leaf"><button type="button" class="construction-tree-link '+(isCurrent?'is-current':'')+'" data-route="'+route+'"><span class="construction-tree-icon">'+iconFor(node.name)+'</span><span>'+esc(node.name)+'</span></button></li>';
+      }
+      return '<li><details class="construction-tree-branch" '+((isAncestor || (depth===0 && path.length===1))?'open':'')+'><summary><span class="construction-tree-icon">'+iconFor(node.name)+'</span><span>'+esc(node.name)+'</span><small>'+children.length+'</small></summary><div class="construction-tree-children"><button type="button" class="construction-tree-link construction-tree-open '+(isCurrent?'is-current':'')+'" data-route="'+route+'">عرض '+esc(node.name)+' <b>←</b></button><ul>'+renderNodes(children,current,depth+1)+'</ul></div></details></li>';
+    }).join("");
+    return '<aside class="construction-tree" aria-label="دليل تخصصات المقاولات"><div class="construction-tree-head"><span>دليل المقاولات</span><strong>انتقل مباشرة للتخصص</strong><small>افتح أي مجموعة لعرض فروعها</small></div><button type="button" class="construction-tree-home" data-route="'+esc(urlFor(["المقاولات"]))+'">🏗️ كل تخصصات المقاولات</button><ul>'+renderNodes(rootNodes,["المقاولات"],0)+'</ul></aside>';
   }
   function renderPropertyShortcuts() {
     const shortcuts = [
