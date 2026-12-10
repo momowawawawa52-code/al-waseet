@@ -46,6 +46,23 @@
     @media(max-width:520px){.kom-admin-grid{grid-template-columns:1fr}.kom-admin-card{padding:17px}}
     @media(max-width:560px){.kom-auth-card{padding:18px}.kom-auth-actions{flex-direction:column}}
   `;
+  style.textContent += `
+    /* Unified royal-blue and bright-gold theme */
+    .kom-auth-overlay,.kom-admin-overlay{background:rgba(8,25,57,.72);backdrop-filter:blur(8px)}
+    .kom-auth-card,.kom-admin-card{background:linear-gradient(145deg,#fff 0%,#f3f7ff 100%);border:1px solid #d9e6fa;box-shadow:0 28px 80px rgba(5,24,61,.32);color:#142746}
+    .kom-auth-card h2,.kom-admin-head h2,.kom-admin-tile strong{color:#102b55}
+    .kom-auth-sub,.kom-auth-note,.kom-admin-tile span{color:#64748b}
+    .kom-auth-tabs button{border-color:#d9e6fa;color:#1746a2;background:#fff}
+    .kom-auth-tabs button.active{background:linear-gradient(135deg,#2465d5,#102b55);border-color:#1746a2;color:#fff}
+    .kom-auth-card input{border-color:#cfddf1;color:#142746;background:#fff}
+    .kom-auth-card input:focus{outline:3px solid #2465d52b;border-color:#3973d0}
+    .kom-auth-message{background:#fff4cf;color:#745200;border:1px solid #f1dc98}
+    .kom-auth-message.error{background:#fff0ee;color:#9a3028;border-color:#f3c5bf}
+    .kom-account-chip{color:#1746a2;background:#edf4ff;border-color:#cbdcf6}
+    .kom-account-chip:hover{background:#dceaff}
+    .kom-admin-status{background:#e8f7ee;color:#17643a;border:1px solid #c8ead4}
+    .kom-admin-tile{background:#fff;border-color:#dce7f7;box-shadow:0 5px 14px #102b550b}
+`;
   document.head.appendChild(style);
 
   const overlay = document.createElement("div");
