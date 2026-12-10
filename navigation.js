@@ -179,8 +179,29 @@
     const match = paths.find(([re]) => re.test(key));
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (match ? match[1] : '<path d="M4 5h16v14H4zM8 9h8M8 13h5"/>') + '</svg>';
   };
+  function photoFor(name, path) {
+    const value = String(name || "");
+    const context = [...(path || []), value].join(" ");
+    const photos = [
+      [/عقار|شقق|فيلات|أراض|إيجار|بيع|محلات|مكاتب/, "photo-160059	admin-placeholder"],
+      [/مقاولات|إنشائية|خرسانة|مباني|هدم|محارة|دهانات|سباكة|كهرباء|تكييف|نجارة|حدادة/, "photo-1504307651254-35680f356dfd"],
+      [/زراع|محاصيل|بذور|أسمدة|جرارات/, "photo-1500382017468-9049fed747ef"],
+      [/سيارات|مركبات|نقل|شاحنات/, "photo-1492144534655-ae79c964c9d7"],
+      [/صناعة|توريدات|معدات|خامات|تصنيع/, "photo-1581091226825-a6a2a5aee158"],
+      [/تعليم|تدريب|مدارس|دورات|وظائف|مهندس|فني|عمال|محاسب|إداري/, "photo-1521737711867-e3b97375f902"],
+      [/أثاث|تجهيزات|ديكور/, "photo-1600210492486-724fe5c67fb0"],
+      [/سياحة|ضيافة|فنادق|مطاعم/, "photo-1566073771259-6a8506099945"],
+      [/تجارة|منتج|مورد|عروض|توزيع|وكالات/, "photo-1556742049-0cfed4f6a45d"],
+      [/خدمات|صيانة|تصميم|إشراف|تنظيف|تسويق|إعلان|شركات|طلبات/, "photo-1497366754035-f200968a6e72"]
+    ];
+    const match = photos.find(([pattern]) => pattern.test(context));
+    const fallback = "photo-1486406146926-c627a92ad1ab";
+    const id = match ? match[1] : fallback;
+    return "https://images.unsplash.com/" + id + "?auto=format&fit=crop&w=900&q=82";
+  }
   function card(node, path, index) {
-    return '<button class="category subcategory-card tone-' + (index % 4 + 1) + '" type="button" data-route="' + esc(urlFor([...path,node.name])) + '"><span class="category-art">' + iconFor(node.name) + '<i></i></span><strong>' + esc(node.name) + '</strong><span>' + (node.children?.length ? "اكتشف التفاصيل والخدمات" : "استعرض الفرص المتاحة") + '</span><b class="card-arrow">←</b></button>';
+    const photo = photoFor(node.name, path);
+    return '<button class="category subcategory-card photo-category tone-' + (index % 4 + 1) + '" type="button" data-route="' + esc(urlFor([...path,node.name])) + '" style="--category-photo:url(&quot;' + photo + '&quot;)"><span class="category-art">' + iconFor(node.name) + '<i></i></span><strong>' + esc(node.name) + '</strong><span>' + (node.children?.length ? "اكتشف التفاصيل والخدمات" : "استعرض الفرص المتاحة") + '</span><b class="card-arrow">←</b></button>';
   }
   function render() {
     const path = readRoute();
@@ -222,10 +243,10 @@
     const heading = path[path.length-1];
     let body;
     if (found.nodes.length) {
-      body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>اختَر المجال المناسب واستكشف التفاصيل والخدمات والفرص المعتمدة في مكان واحد.</p><div class="intro-meta"><span>✦ تصفح منظم</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual" aria-hidden="true"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-cube">' + iconFor(heading) + '</div><span class="visual-spark spark-one">✦</span><span class="visual-spark spark-two">✧</span></div></section><div class="section-head"><h2>' + (path.length===1 ? "تصفح المجالات" : "التخصصات المتاحة") + '</h2><small>' + found.nodes.length + ' أقسام</small></div><section class="categories subpage-categories">' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>';
+      body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>اختَر المجال المناسب واستكشف التفاصيل والخدمات والفرص المعتمدة في مكان واحد.</p><div class="intro-meta"><span>✦ تصفح منظم</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="صورة توضيحية واقعية لقسم ' + esc(heading) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + (path.length===1 ? "تصفح المجالات" : "التخصصات المتاحة") + '</h2><small>' + found.nodes.length + ' أقسام</small></div><section class="categories subpage-categories">' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>';
     } else {
       const results = approvedOpportunities().filter(item => pathMatches(item,path));
-      body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>تفاصيل وفرص هذا التخصص المعتمدة، مع عرض المعلومات المرتبطة بالمجال فقط.</p><div class="intro-meta"><span>✦ فرص معتمدة</span><span>◈ مراجعة الإدارة</span></div></div><div class="intro-visual" aria-hidden="true"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-cube">' + iconFor(heading) + '</div><span class="visual-spark spark-one">✦</span><span class="visual-spark spark-two">✧</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityCards(results,path);
+      body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>تفاصيل وفرص هذا التخصص المعتمدة، مع عرض المعلومات المرتبطة بالمجال فقط.</p><div class="intro-meta"><span>✦ فرص معتمدة</span><span>◈ مراجعة الإدارة</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="صورة توضيحية واقعية لقسم ' + esc(heading) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityCards(results,path);
     }
     app.innerHTML = '<section class="page-head"><nav aria-label="مسار التنقل" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">' + crumbs.join("") + '</nav><h1>' + esc(heading) + '</h1><p>تابع الاختيار مستوى بعد مستوى حتى تصل إلى الفرصة وتفاصيلها.</p></section>' + body;
     bindPage(path);
