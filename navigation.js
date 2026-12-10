@@ -421,11 +421,12 @@
     }
     const categories = app.querySelector("#categories");
     if (categories) {
+      const descriptions = {"العقارات":"بيع وشراء وإيجار واستثمار","المقاولات":"مشروعات ومقاولون وتخصصات","التجارة":"منتجات وموردون وفرص تجارية","الخدمات":"خدمات فنية ومنزلية وأعمال","التنمية الزراعية":"أراضٍ ومحاصيل ومستلزمات","الوظائف":"وظائف مهنية وهندسية وإدارية","الإعلانات":"عروض الشركات والطلبات","السيارات والنقل":"مركبات ونقل وخدمات لوجستية","الصناعة والتوريدات":"معدات وخامات وتصنيع","التعليم والتدريب":"تعليم وتطوير مهارات","الأثاث والتجهيزات":"أثاث منزلي وتجهيز شركات","السياحة والضيافة":"إقامة وخدمات ضيافة","المزيد":"اكتشف مجالات أخرى"};
       categories.innerHTML = Object.keys(tree).map((name,index) => {
-        const count = (tree[name] || []).length;
-        const descriptions = {"العقارات":"بيع وشراء وإيجار واستثمار","المقاولات":"مشروعات ومقاولون وتخصصات","التجارة":"منتجات وموردون وفرص تجارية","الخدمات":"خدمات فنية ومنزلية وأعمال","التنمية الزراعية":"أراضٍ ومحاصيل ومستلزمات","الوظائف":"وظائف مهنية وهندسية وإدارية","الإعلانات":"عروض الشركات والطلبات","السيارات والنقل":"مركبات ونقل وخدمات لوجستية","الصناعة والتوريدات":"معدات وخامات وتصنيع","التعليم والتدريب":"تعليم وتطوير مهارات","الأثاث والتجهيزات":"أثاث منزلي وتجهيز شركات","السياحة والضيافة":"إقامة وخدمات ضيافة","المزيد":"اكتشف مجالات أخرى"};
+        const nodes = tree[name] || [];
         const photo = photoFor(name,[name]);
-        return '<button class="category home-category tone-'+(index%5+1)+'" data-cat="'+esc(name)+'"><span class="home-category-photo" style="background-image:url(&quot;'+photo+'&quot;)"></span><span class="home-category-icon">'+iconFor(name)+'</span><strong>'+esc(name)+'</strong><span>'+esc(descriptions[name] || "تصفح المجالات والفرص المتاحة")+'</span><small>'+count+' مجالات رئيسية <b>←</b></small></button>';
+        const quickLinks = nodes.slice(0,3).map(node => '<button type="button" class="home-specialty-link" data-route="'+esc(urlFor([name,node.name]))+'"><span>'+iconFor(node.name)+'</span>'+esc(node.name)+'<b>←</b></button>').join("");
+        return '<article class="home-category-group tone-'+(index%5+1)+'"><button type="button" class="home-category-main" data-cat="'+esc(name)+'" aria-label="افتح قسم '+esc(name)+'"><span class="home-category-photo" style="background-image:url(&quot;'+photo+'&quot;)"><i>'+iconFor(name)+'</i><b>استكشف القسم ←</b></span><span class="home-category-copy"><strong>'+esc(name)+'</strong><small>'+esc(descriptions[name] || "تصفح المجالات والفرص المتاحة")+'</small></span></button><div class="home-specialty-list"><span class="home-specialty-label">تخصصات شائعة</span>'+quickLinks+'</div></article>';
       }).join("");
     }
     let extra = app.querySelector(".home-discovery");
@@ -476,6 +477,10 @@
     }));
     const explore = document.getElementById("exploreBtn");
     if (explore) explore.onclick = () => document.getElementById("categories")?.scrollIntoView({behavior:"smooth"});
+    app.querySelectorAll(".home-specialty-link[data-route]").forEach(button => button.addEventListener("click",() => {
+      const parts = decodeURIComponent(button.dataset.route.replace(/^#/, "")).split("|").filter(Boolean);
+      navigate(parts);
+    }));
     const search = document.getElementById("searchBtn");
     if (search) search.onclick = () => {
       const query = document.getElementById("searchInput")?.value.trim();
