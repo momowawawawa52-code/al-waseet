@@ -392,7 +392,18 @@
       else app.append(extra);
     }
     const latest = app.querySelector(".opps");
-    if (latest) latest.innerHTML = renderOpportunityCards(visibleOpportunities().slice(0,8),[]);
+    if (latest) {
+      const featured = [];
+      const seenRoots = new Set();
+      for (const item of visibleOpportunities()) {
+        const root = (item.categoryPath || [])[0] || "عام";
+        if (seenRoots.has(root)) continue;
+        seenRoots.add(root);
+        featured.push(item);
+        if (featured.length === 8) break;
+      }
+      latest.innerHTML = renderOpportunityCards(featured,[]);
+    }
     extra.innerHTML = '<div class="discovery-heading"><span>اكتشف أكثر</span><h2>منصة مصممة لتسهّل عليك الوصول</h2><p>ابدأ من المجال المناسب، ثم انتقل للتخصص الذي تبحث عنه.</p></div><div class="discovery-grid"><article class="discovery-panel discovery-blue"><span class="discovery-mark">01</span><div class="discovery-icon">⌕</div><h3>ابحث بذكاء</h3><p>استخدم البحث للوصول إلى الفرص والخدمات والتخصصات بسرعة.</p></article><article class="discovery-panel discovery-gold"><span class="discovery-mark">02</span><div class="discovery-icon">◇</div><h3>تصفح بتفاصيل أكثر</h3><p>أقسام واضحة ومستويات متدرجة تساعدك على تحديد ما تحتاجه.</p></article><article class="discovery-panel discovery-green"><span class="discovery-mark">03</span><div class="discovery-icon">✓</div><h3>محتوى يمر بالمراجعة</h3><p>المشاركات لا تظهر للعامة إلا بعد مراجعتها واعتمادها من الإدارة.</p></article></div>';
     const side = document.querySelector(".sidebar");
     if (side) {
