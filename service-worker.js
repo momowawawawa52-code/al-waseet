@@ -1,5 +1,7 @@
 "use strict";
-const CACHE_NAME = "kom-pwa-v2";
+
+// منصة كوم — resilient PWA cache
+const CACHE_NAME = "kom-pwa-v3";
 const BASE_PATH = new URL("./", self.location).pathname;
 const CORE_FILES = [
   BASE_PATH,
@@ -7,47 +9,71 @@ const CORE_FILES = [
   BASE_PATH + "kom-theme.css",
   BASE_PATH + "manifest.webmanifest",
   BASE_PATH + "icons/app-icon.svg",
+  BASE_PATH + "icons/icon-192.png",
+  BASE_PATH + "icons/icon-512.png",
   BASE_PATH + "auth.js",
   BASE_PATH + "navigation.js",
   BASE_PATH + "app-install.js"
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_FILES))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+
+    // Cache each resource independently so one optional asset cannot
+    // prevent the installed app's service worker from activating.
+    await Promise.all(CORE_FILES.map(async (path) => {
+      try {
+        const response = await fetch(path, { cache: "reload" });
+        if (response && response.ok) {
+          await cache.put(path, response);
+        }
+      } catch (error) {
+        console.warn("KOM: precache skipped", path, error);
+      }
+    }));
+
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("kom-pwa-") && key !== CACHE_NAME).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys
+        .filter((key) => key.startsWith("kom-pwa-") && key !== CACHE_NAME)
+        .map((key) => caches.delete(key))
+    );
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  const url = new URL(request.url);
-  if (!url.pathname.startsWith(BASE_PATH)) return;
+  if (request.method !== "GET") return;
 
-  event.respondWith(
-    fetch(request).then((response) => {
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE_PATH)) return;
+
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
       if (response && response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone()).catch(() => {});
       }
       return response;
-    }).catch(async () => {
-      const cached = await caches.match(request);
+    } catch (error) {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request, { ignoreSearch: true });
       if (cached) return cached;
+
       if (request.mode === "navigate") {
-        return (await caches.match(BASE_PATH + "index.html")) || Response.error();
+        return (await cache.match(BASE_PATH + "index.html")) || Response.error();
       }
+
       return Response.error();
-    })
-  );
+    }
+  })());
 });
