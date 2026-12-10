@@ -1,5 +1,20 @@
-# Souqna | سوقنا
+# منصة كوم | Manasat Kom
 
-A bilingual marketplace for contracting opportunities, real estate, supplies, services, and investment listings.
+منصة عربية لاكتشاف الفرص والخدمات في قطاعات المقاولات والعقارات والتوريدات وغيرها.
 
-See [PROJECT_STATUS.md](PROJECT_STATUS.md) for implemented features, security principles, current launch gates, and the development sequence.
+## المشروع
+- واجهة عربية RTL ومتجاوبة.
+- تصفح الأقسام والتخصصات والفرص.
+- تخضع جميع الإعلانات والفرص لمراجعة الإدارة قبل النشر.
+- لا تُعرض أي فرصة على أنها حقيقية قبل التحقق منها.
+
+## حالة التنفيذ
+راجع ملف [PROJECT_STATUS.md](PROJECT_STATUS.md) لمعرفة ما تم تنفيذه وما يزال مطلوبًا قبل الإطلاق.
+
+## مبادئ الأمان
+- لا تضع مفاتيح سرية أو مفاتيح Service Role في ملفات المتصفح.
+- تظل بيانات الاتصال الخاصة محمية.
+- لا تُقبل المدفوعات قبل ربط مزود دفع رسمي والتحقق من العمليات على الخادم.
+- لا تُنشر بيانات أو فرص تجريبية على أنها فرص حقيقية.
+
+هذا المشروع قيد التطوير والاختبار، وليس إعلانًا عن جاهزية الإطلاق.
