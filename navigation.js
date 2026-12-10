@@ -222,6 +222,25 @@
   function photoFor(name, path) {
     const leaf = String((path || []).slice(-1)[0] || name || "").trim();
     const context = [...(path || []), String(name || "")].join(" ");
+    // Main sections have individually assigned reference photos; never select them by hash.
+    const mainSectionPhotos = {
+      "المقاولات":"photo-1504307651254-35680f356dfd",
+      "العقارات":"photo-1600585154340-be6161a56a0c",
+      "التجارة":"photo-1556742049-0cfed4f6a45d",
+      "الخدمات":"photo-1497366754035-f200968a6e72",
+      "التنمية الزراعية":"photo-1500382017468-9049fed747ef",
+      "الوظائف":"photo-1521737711867-e3b97375f902",
+      "الإعلانات":"photo-1528605248644-14dd04022da1",
+      "السيارات والنقل":"photo-1492144534655-ae79c964c9d7",
+      "الصناعة والتوريدات":"photo-1581091226825-a6a2a5aee158",
+      "التعليم والتدريب":"photo-1523240795612-9a054b0db644",
+      "الأثاث والتجهيزات":"photo-1616486338812-3dadae4b4ace",
+      "السياحة والضيافة":"photo-1566073771259-6a8506099945",
+      "المزيد":"photo-1486406146926-c627a92ad1ab"
+    };
+    if ((path || []).length === 1 && mainSectionPhotos[path[0]]) {
+      return "https://images.unsplash.com/" + mainSectionPhotos[path[0]] + "?auto=format&fit=crop&w=1100&q=85";
+    }
     // Match the most specific category first. The root name "المقاولات"
     // must never force every construction specialty into one shared image set.
     const photoSets = [
