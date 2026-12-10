@@ -931,12 +931,13 @@ body.kom-subpage .page-head .sample-tag{
 .top-nav{display:flex!important;align-items:center;gap:clamp(10px,1.5vw,20px);margin-inline:auto;min-width:0;flex:1}
 .top-nav .top-home{flex:0 0 auto;padding:10px 13px;border-radius:11px;background:#edf3ff;color:#1746a2;font-weight:900}
 .top-nav-window{min-width:0;flex:1;overflow:hidden;direction:ltr;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.top-nav-track{display:flex;width:max-content;direction:rtl;animation:komTopNavFlow 34s linear infinite!important;animation-play-state:running!important;will-change:transform}
+.top-nav-track{display:flex;flex:0 0 auto;width:max-content;direction:ltr;animation:komTopNavFlow 24s linear infinite!important;animation-delay:0s!important;animation-iteration-count:infinite!important;animation-timing-function:linear!important;animation-play-state:running!important;will-change:transform;transform:translate3d(0,0,0)}
+.top-nav-group{flex:0 0 auto;direction:rtl}
 .top-nav-group{display:flex;align-items:center;gap:clamp(14px,1.8vw,25px);padding-inline:12px;white-space:nowrap}
 .top-nav-group a{display:inline-flex;align-items:center;min-height:38px;padding:7px 4px;color:#29466f;text-decoration:none;font-size:13px;font-weight:850;white-space:nowrap}
 .top-nav-group a:after{content:"";width:5px;height:5px;margin-inline-start:10px;border-radius:50%;background:#e0ae2e}
 .top-nav-group a:hover{color:#1746a2}
-@keyframes komTopNavFlow{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes komTopNavFlow{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
 @media(max-width:1000px){
  .topbar{gap:10px}
  .top-nav{display:flex!important;flex:1;min-width:0}
