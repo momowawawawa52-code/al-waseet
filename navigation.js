@@ -432,10 +432,9 @@
     if (!extra) {
       extra = document.createElement("section");
       extra.className = "home-discovery";
-      const opps = app.querySelector(".opps");
-      const sectionHead = opps?.previousElementSibling;
-      if (sectionHead) sectionHead.before(extra);
-      else app.append(extra);
+      const searchBar = app.querySelector(".search");
+      if (searchBar) searchBar.after(extra);
+      else app.prepend(extra);
     }
     const latest = app.querySelector(".opps");
     if (latest) {
@@ -450,7 +449,13 @@
       }
       latest.innerHTML = renderOpportunityCards(featured,[]);
     }
-    extra.innerHTML = '<div class="discovery-heading"><span>اكتشف أكثر</span><h2>منصة مصممة لتسهّل عليك الوصول</h2><p>ابدأ من المجال المناسب، ثم انتقل للتخصص الذي تبحث عنه.</p></div><div class="discovery-grid"><article class="discovery-panel discovery-blue"><span class="discovery-mark">01</span><div class="discovery-icon">⌕</div><h3>ابحث بذكاء</h3><p>استخدم البحث للوصول إلى الفرص والخدمات والتخصصات بسرعة.</p></article><article class="discovery-panel discovery-gold"><span class="discovery-mark">02</span><div class="discovery-icon">◇</div><h3>تصفح بتفاصيل أكثر</h3><p>أقسام واضحة ومستويات متدرجة تساعدك على تحديد ما تحتاجه.</p></article><article class="discovery-panel discovery-green"><span class="discovery-mark">03</span><div class="discovery-icon">✓</div><h3>محتوى يمر بالمراجعة</h3><p>المشاركات لا تظهر للعامة إلا بعد مراجعتها واعتمادها من الإدارة.</p></article></div>';
+    const quickPaths = [
+      {name:"المقاولات",title:"أبحث عن فرصة مقاولات",desc:"مشروعات وتخصصات ومقاولون",label:"استكشف المقاولات",icon:"🏗️",tone:"build"},
+      {name:"العقارات",title:"أبحث عن عقار",desc:"بيع وإيجار واستثمار",label:"تصفح العقارات",icon:"🏙️",tone:"property"},
+      {name:"التجارة",title:"أبحث عن مورد أو منتج",desc:"توريدات ومنتجات وفرص تجارية",label:"اكتشف التجارة",icon:"📦",tone:"trade"},
+      {name:"الخدمات",title:"أحتاج خدمة متخصصة",desc:"خدمات فنية ومهنية وأعمال",label:"اعثر على خدمة",icon:"🧰",tone:"service"}
+    ].filter(item => tree[item.name]);
+    extra.innerHTML = '<div class="pathways-head"><div><span class="home-eyebrow">ابدأ من احتياجك</span><h2>تدور على إيه النهارده؟</h2><p>اختار وجهتك مباشرة، ومن هنا توصل للتخصص المناسب بخطوات بسيطة.</p></div><span class="pathways-note">تصفح أسرع · أقسام واضحة</span></div><div class="home-pathways">' + quickPaths.map(item => '<button type="button" class="pathway-card pathway-'+item.tone+'" data-cat="'+esc(item.name)+'"><span class="pathway-icon">'+item.icon+'</span><span class="pathway-copy"><b>'+item.title+'</b><small>'+item.desc+'</small><em>'+item.label+' <i>←</i></em></span><span class="pathway-glow"></span></button>').join("") + '</div><div class="home-trust-strip"><span><b>✓</b> فرص ومشاركات بعد المراجعة</span><span><b>⌕</b> بحث يوصلّك للمجال</span><span><b>↗</b> كل تخصص في صفحة مستقلة</span></div>';
     const side = document.querySelector(".sidebar");
     if (side) {
       const known = new Set(Array.from(side.querySelectorAll("[data-cat]")).map(b => b.dataset.cat));
