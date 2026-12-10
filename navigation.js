@@ -141,14 +141,35 @@
     return parts.filter(Boolean);
   };
   const urlFor = parts => "#" + encodeURIComponent(parts.join("|"));
+  // Professional route controller: browser history, scroll restoration, and smooth page transitions.
+  let lastRenderedRoute = location.hash || "#الرئيسية";
+  function paintRoute(restoreY = null) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !reduced) {
+      document.startViewTransition(() => render());
+    } else {
+      app.classList.add("route-leaving");
+      requestAnimationFrame(() => {
+        render();
+        app.classList.remove("route-leaving");
+        app.classList.add("route-entering");
+        requestAnimationFrame(() => app.classList.remove("route-entering"));
+      });
+    }
+    requestAnimationFrame(() => window.scrollTo({top:restoreY === null ? 0 : restoreY,behavior:restoreY === null && !reduced ? "smooth" : "auto"}));
+  }
   function navigate(parts) {
-    history.pushState({scrollY:0}, "", urlFor(parts));
-    render();
-    window.scrollTo(0,0);
+    const target = urlFor(parts);
+    if (target === location.hash) return;
+    history.replaceState({...history.state,scrollY:window.scrollY,route:location.hash || "#الرئيسية"},"");
+    history.pushState({scrollY:0,route:target},"",target);
+    lastRenderedRoute = target;
+    paintRoute();
   }
   function goBack() {
-    if (history.length > 1) history.back();
-    else navigate(["الرئيسية"]);
+    if (history.state && history.state.route) { history.back(); return; }
+    const current = readRoute();
+    navigate(current.length > 1 ? current.slice(0,-1) : ["الرئيسية"]);
   }
   function findChildren(path) {
     let nodes = tree[path[0]] || [];
@@ -311,11 +332,22 @@
       if (query) navigate(["نتائج البحث",query]);
     };
   }
-  window.addEventListener("popstate",() => {
-    render();
+  function syncBrowserRoute() {
+    const route = location.hash || "#الرئيسية";
+    if (route === lastRenderedRoute) return;
+    lastRenderedRoute = route;
     const y = history.state && Number.isFinite(history.state.scrollY) ? history.state.scrollY : 0;
-    window.scrollTo(0,y);
+    paintRoute(y);
+  }
+  window.addEventListener("popstate",syncBrowserRoute);
+  window.addEventListener("hashchange",syncBrowserRoute);
+  document.querySelectorAll(".top-nav a[href^='#']").forEach(link => {
+    link.addEventListener("click",event => {
+      const label = decodeURIComponent(link.getAttribute("href").slice(1));
+      if (tree[label] || label === "الرئيسية") { event.preventDefault(); navigate([label]); }
+    });
   });
+  lastRenderedRoute = location.hash || "#الرئيسية";
   render();
   loadPlatformData();
 })();
