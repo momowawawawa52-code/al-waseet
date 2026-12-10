@@ -69,6 +69,10 @@
     "السياحة والضيافة":[{name:"الإقامة والمنشآت",icon:"🏨",children:[{name:"فنادق ومنتجعات",icon:"🏝️",children:[{name:"حجوزات وإقامة",icon:"🛎️"}]},{name:"شاليهات ووحدات",icon:"🏡",children:[{name:"وحدات سياحية",icon:"🔑"}]}]},{name:"خدمات الضيافة",icon:"🍽️",children:[{name:"تجهيز مناسبات",icon:"🎉",children:[{name:"تنظيم فعاليات",icon:"🎤"}]},{name:"مطاعم وكافيهات",icon:"☕",children:[{name:"تجهيز وتشغيل",icon:"🍴"}]}]}]
   };
 
+  // Keep the full catalogue visible even if the database is temporarily unavailable.
+  for (const [name,nodes] of Object.entries(extendedSections)) {
+    if (!tree[name]) tree[name] = nodes;
+  }
 
   // Public Supabase client configuration. Only the publishable key is used here.
   const KOM_SUPABASE_URL = "https://zdjkjixxgsgzcxoyepss.supabase.co";
