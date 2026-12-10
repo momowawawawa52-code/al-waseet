@@ -1,5 +1,5 @@
 const CACHE_NAME = "kom-shell-v13";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.svg", "./icon-512.svg"];
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./kom-design.css", "./icon.svg", "./icon-192.svg", "./icon-512.svg"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
