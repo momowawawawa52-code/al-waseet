@@ -169,7 +169,11 @@
       const { data: profile, error } = await client.from("profiles")
         .select("role,display_name").eq("id", user.id).maybeSingle();
       if (error) throw error;
-      const isAdmin = profile?.role === "admin";\n      chip.textContent = isAdmin ? "لوحة المالك" : "حساب عضو";\n      if (isAdmin) {\n        if ($("loginBtn")) $("loginBtn").hidden = true;\n        if ($("joinBtn")) $("joinBtn").hidden = true;\n        if ($("komSignupTab")) $("komSignupTab").hidden = true;\n      }
+      const isAdmin = profile?.role === "admin";
+      chip.textContent = isAdmin ? "لوحة المالك" : "حساب عضو";
+      if ($("loginBtn")) $("loginBtn").hidden = isAdmin;
+      if ($("joinBtn")) $("joinBtn").hidden = isAdmin;
+      if ($("komSignupTab")) $("komSignupTab").hidden = isAdmin;
       chip.title = profile?.display_name || user.email || "";
       if (profile?.role === "admin") {
         chip.setAttribute("aria-label", "تم التحقق من صلاحية مدير المنصة");
