@@ -220,13 +220,16 @@
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (match ? match[1] : '<path d="M4 5h16v14H4zM8 9h8M8 13h5"/>') + '</svg>';
   };
   function photoFor(name, path) {
+    const leaf = String((path || []).slice(-1)[0] || name || "").trim();
     const context = [...(path || []), String(name || "")].join(" ");
+    // Match the most specific category first. The root name "المقاولات"
+    // must never force every construction specialty into one shared image set.
     const photoSets = [
+      [/صب الخرسانة|خرسانة|حدادة التسليح|نجارة مسلحة|مباني الطوب|مباني البلوك|هدم المباني|رفع الأنقاض|الأعمال الإنشائية/, ["photo-1504307651254-35680f356dfd","photo-1503387762-592deb58ef4e","photo-1581092160562-40aa08e78837","photo-1504917595217-d4dc5ebe6122","photo-1581092580497-e0d23cbdf1dc"]],
+      [/محارة|دهانات|سيراميك|رخام|ألوميتال|واجهات زجاجية|تشطيبات|الأرضيات/, ["photo-1600607687939-ce8a6c25118c","photo-1600210492486-724fe5c67fb0","photo-1600566753190-17f0baa2a6c3","photo-1600566753086-00f18fb6b3ea","photo-1600607687644-c7171b42498f"]],
+      [/كهرباء|سباكة|تكييف|مجاري الهواء|حريق|ميكانيكا|صيانة|الكهروميكانيكية/, ["photo-1621905251189-08b45d6a269e","photo-1581092160607-ee22621dd758","photo-1581092580497-e0d23cbdf1dc","photo-1581092160562-40aa08e78837"]],
       [/شقق|سكني|فيلات|تاون هاوس|مكاتب إدارية|محلات|مخازن|بيع العقارات|إيجار العقارات|العقارات التجارية/, ["photo-1600607687939-ce8a6c25118c","photo-1600585154340-be6161a56a0c","photo-1600607687920-4e2a09cf159d","photo-1600566753086-00f18fb6b3ea","photo-1600607687644-c7171b42498f"]],
       [/أراضٍ|أراضي|استصلاح|زراعية|محاصيل|بذور|أسمدة/, ["photo-1500382017468-9049fed747ef","photo-1464226184884-fa280b87c399","photo-1500930287596-c1ecaa373bb2"]],
-      [/خرسانة|صب الخرسانة|حدادة|نجارة مسلحة|هدم|أنقاض|مباني|مقاولات|إنشائية/, ["photo-1504307651254-35680f356dfd","photo-1503387762-592deb58ef4e","photo-1581092160562-40aa08e78837","photo-1504917595217-d4dc5ebe6122","photo-1581092580497-e0d23cbdf1dc"]],
-      [/دهانات|محارة|سيراميك|رخام|ألوميتال|زجاج|تشطيبات/, ["photo-1600607687939-ce8a6c25118c","photo-1600210492486-724fe5c67fb0","photo-1600566753190-17f0baa2a6c3"]],
-      [/كهرباء|سباكة|تكييف|حريق|ميكانيكا|صيانة/, ["photo-1621905251189-08b45d6a269e","photo-1581092160607-ee22621dd758","photo-1581092580497-e0d23cbdf1dc"]],
       [/سيارات|مركبات|شاحنات|نقل|جرارات/, ["photo-1492144534655-ae79c964c9d7","photo-1503376780353-7e6692767b70","photo-1511919884226-fd3cad34687c"]],
       [/صناعة|توريدات|معدات|خامات|تصنيع|مصانع/, ["photo-1581091226825-a6a2a5aee158","photo-1581092160562-40aa08e78837","photo-1567789884554-0b844b597180"]],
       [/وظائف|مهندس|فني|عمال|محاسب|إداري|تدريب|تعليم|مدارس|دورات/, ["photo-1521737711867-e3b97375f902","photo-1522071820081-009f0129c71c","photo-1552664730-d307ca884978"]],
@@ -234,7 +237,7 @@
       [/سياحة|ضيافة|فنادق|مطاعم/, ["photo-1566073771259-6a8506099945","photo-1571896349842-33c89424de2d","photo-1517248135467-4c7edcad34c4"]],
       [/تجارة|منتج|مورد|عروض|توزيع|وكالات|إعلان|شركات|طلبات|خدمات|تصميم|إشراف|تنظيف|تسويق/, ["photo-1556742049-0cfed4f6a45d","photo-1497366754035-f200968a6e72","photo-1521737711867-e3b97375f902"]]
     ];
-    const matched = photoSets.find(([pattern]) => pattern.test(context));
+    const matched = photoSets.find(([pattern]) => pattern.test(leaf)) || photoSets.find(([pattern]) => pattern.test(context));
     const set = matched ? matched[1] : ["photo-1486406146926-c627a92ad1ab","photo-1497366754035-f200968a6e72"];
     let hash = 0;
     for (const ch of context) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
