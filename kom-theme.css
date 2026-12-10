@@ -873,3 +873,57 @@ body.kom-subpage .page-head .sample-tag{
   body:not(.kom-subpage) .opp-photo-card .opp-copy p{font-size:10px}
   .opportunity-detail-visual{min-height:190px}
 }
+
+
+/* Animated homepage category ticker */
+.home-category-ticker{
+  margin:18px 0 20px;padding:13px 0 14px;overflow:hidden;
+  border:1px solid #e5ebf4;border-radius:17px;
+  background:linear-gradient(105deg,#fff 0%,#f7faff 55%,#fffaf0 100%);
+  box-shadow:0 8px 22px rgba(16,43,85,.055);
+}
+.home-category-ticker .ticker-heading{
+  display:flex;align-items:baseline;gap:10px;padding:0 16px 11px;
+}
+.home-category-ticker .ticker-heading strong{font-size:14px;font-weight:900;color:#17345f}
+.home-category-ticker .ticker-heading span{font-size:11px;color:#8290a4}
+.home-category-ticker .ticker-window{overflow:hidden;direction:ltr;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.home-category-ticker .ticker-track{
+  display:flex;width:max-content;animation:komCategoryTicker 42s linear infinite;
+  will-change:transform;
+}
+.home-category-ticker:hover .ticker-track,
+.home-category-ticker:focus-within .ticker-track{animation-play-state:paused}
+.home-category-ticker .ticker-group{
+  display:flex;align-items:center;gap:10px;padding:2px 7px;direction:rtl;
+}
+.home-category-ticker .ticker-category{
+  display:inline-flex;flex:0 0 auto;align-items:center;gap:9px;min-height:46px;
+  padding:6px 12px;border:1px solid #e3eaf4;border-radius:13px;
+  background:#fff;color:#24466f;font:inherit;font-size:12px;font-weight:800;
+  white-space:nowrap;text-decoration:none;cursor:pointer;
+  box-shadow:0 3px 10px rgba(16,43,85,.045);
+  transition:transform .2s,border-color .2s,box-shadow .2s,background .2s;
+}
+.home-category-ticker button.ticker-category:hover,
+.home-category-ticker button.ticker-category:focus-visible{
+  transform:translateY(-2px);border-color:#b9cbea;background:#fafdff;
+  box-shadow:0 7px 16px rgba(23,70,162,.11);outline:none;
+}
+.home-category-ticker .ticker-icon{
+  display:grid;place-items:center;width:31px;height:31px;flex:0 0 31px;
+  border-radius:10px;background:#edf3ff;color:#1746a2;
+}
+.home-category-ticker .ticker-icon svg{width:18px;height:18px}
+.home-category-ticker .ticker-category>b{color:#b18424;font-size:15px}
+@keyframes komCategoryTicker{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media(max-width:620px){
+  .home-category-ticker{margin:13px 0 16px;border-radius:14px}
+  .home-category-ticker .ticker-heading{padding-inline:12px}
+  .home-category-ticker .ticker-track{animation-duration:34s}
+  .home-category-ticker .ticker-category{min-height:42px;padding:5px 9px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-category-ticker .ticker-track{animation:none;transform:none}
+  .home-category-ticker .ticker-window{overflow-x:auto;mask-image:none}
+}
