@@ -314,6 +314,7 @@
     // Main sections and contracting browse cards use individually assigned photos.
     // This prevents sibling cards from colliding when a small photo set is selected by hash.
     const contractingCategoryPhotos = {
+      "المقاولات":"photo-1486406146926-c627a92ad1ab",
       "الأعمال التمهيدية وتجهيز المواقع":"photo-1504307651254-35680f356dfd",
       "الأعمال الإنشائية":"photo-1503387762-592deb58ef4e",
       "التشطيبات":"photo-1600607687939-ce8a6c25118c",
@@ -322,17 +323,26 @@
       "المنشآت المعدنية والأعمال الخاصة":"photo-1504917595217-d4dc5ebe6122",
       "التوريدات والمعدات":"photo-1581091226825-a6a2a5aee158",
       "التصميم والاستشارات وإدارة المشروعات":"photo-1600566753190-17f0baa2a6c3",
-      "الصيانة والترميم والتشغيل":"photo-1581092580497-e0d23cbdf1dc"
+      "الصيانة والترميم والتشغيل":"photo-1581092580497-e0d23cbdf1dc",
+      "المساحة وتجهيز الموقع":"photo-1473448912268-2022ce9509d8",
+      "الحفر والردم والإحلال":"photo-1581092160562-40aa08e78837",
+      "سند جوانب الحفر ونزح المياه":"photo-1500375592092-40eb2168fd21",
+      "الهدم والإزالة":"photo-1567789884554-0b844b597180",
+      "الخوازيق والأساسات العميقة":"photo-1509391366360-2e959784a276",
+      "أعمال الخرسانة":"photo-1600210492486-724fe5c67fb0",
+      "حديد التسليح":"photo-1600566753086-00f18fb6b3ea",
+      "الشدات والنجارة المسلحة":"photo-1600607687644-c7171b42498f",
+      "أعمال المباني والقواطيع":"photo-1616486338812-3dadae4b4ace",
+      "الأعمال المدنية للمنشآت الخاصة":"photo-1497366754035-f200968a6e72",
+      "المحارة واللياسة":"photo-1600607687920-4e2a09cf159d",
+      "الجبس بورد والأسقف والقواطيع":"photo-1574629810360-7efbbe195018",
+      "الأرضيات والسيراميك والبورسلين":"photo-1454165804606-c3d57bc86b40",
+      "الرخام والجرانيت والأحجار":"photo-1500382017468-9049fed747ef"
     };
-    if ((path || []).length === 1 && path[0] === "المقاولات" && contractingCategoryPhotos[name]) {
+    if ((path || [])[0] === "المقاولات" && contractingCategoryPhotos[name]) {
       return "https://images.unsplash.com/" + contractingCategoryPhotos[name] + "?auto=format&fit=crop&w=1100&q=85&category=" + encodeURIComponent(name);
     }
-    if ((path || [])[0] === "المقاولات") {
-      if ((path || []).length === 1 && contractingCategoryPhotos[name]) {
-        return "https://images.unsplash.com/" + contractingCategoryPhotos[name] + "?auto=format&fit=crop&w=1100&q=85&category=" + encodeURIComponent(name);
-      }
-      return "";
-    }
+    if ((path || [])[0] === "المقاولات") return "";
     const mainSectionPhotos = {
       "المقاولات":"photo-1504307651254-35680f356dfd",
       "العقارات":"photo-1600607687939-ce8a6c25118c",
