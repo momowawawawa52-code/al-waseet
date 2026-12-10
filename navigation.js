@@ -61,6 +61,13 @@
       {name:"أقسام إضافية",icon:"✦",children:[{name:"أقسام جديدة",icon:"📂",children:[{name:"فرص متنوعة",icon:"🔎"}]}]}
     ]
   };
+  const extendedSections = {
+    "السيارات والنقل":[{name:"السيارات والمركبات",icon:"🚘",children:[{name:"سيارات للبيع",icon:"🚗",children:[{name:"سيارات جديدة",icon:"🚙"},{name:"سيارات مستعملة",icon:"🚘"}]},{name:"مركبات تجارية",icon:"🚚",children:[{name:"شاحنات",icon:"🚛"},{name:"معدات نقل",icon:"🚜"}]}]},{name:"خدمات النقل",icon:"🚚",children:[{name:"نقل بضائع",icon:"📦",children:[{name:"نقل داخلي",icon:"🚛"}]},{name:"خدمات لوجستية",icon:"🧭",children:[{name:"تخزين وتوزيع",icon:"🏬"}]}]},{name:"قطع الغيار والصيانة",icon:"⚙️",children:[{name:"قطع غيار",icon:"🔩",children:[{name:"قطع غيار سيارات",icon:"🛞"}]},{name:"مراكز الصيانة",icon:"🧰",children:[{name:"صيانة دورية",icon:"🔧"}]}]}],
+    "الصناعة والتوريدات":[{name:"المعدات الصناعية",icon:"🏭",children:[{name:"معدات إنتاج",icon:"⚙️",children:[{name:"معدات المصانع",icon:"🏗️"}]},{name:"خطوط الإنتاج",icon:"🛠️",children:[{name:"توريد وتركيب خطوط",icon:"🔩"}]}]},{name:"الخامات والمواد",icon:"🧱",children:[{name:"خامات صناعية",icon:"📦",children:[{name:"خامات ومكونات",icon:"🧪"}]},{name:"تعبئة وتغليف",icon:"📦",children:[{name:"مواد التعبئة",icon:"🏷️"}]}]},{name:"التصنيع والتشغيل",icon:"🔧",children:[{name:"تشغيل للغير",icon:"🏭",children:[{name:"أعمال تصنيع",icon:"⚙️"}]}]}],
+    "التعليم والتدريب":[{name:"التدريب المهني",icon:"🧰",children:[{name:"تدريب فني",icon:"🔧",children:[{name:"تدريب مهني متخصص",icon:"🛠️"}]},{name:"تطوير المهارات",icon:"📈",children:[{name:"مهارات العمل",icon:"🎯"}]}]},{name:"الدورات التعليمية",icon:"📚",children:[{name:"دورات متخصصة",icon:"🎓",children:[{name:"دورات هندسية",icon:"📐"},{name:"دورات إدارية",icon:"💼"}]}]},{name:"المدارس والمراكز",icon:"🏫",children:[{name:"مراكز تعليمية",icon:"📖",children:[{name:"مراكز تدريب",icon:"📝"}]}]}],
+    "الأثاث والتجهيزات":[{name:"الأثاث المنزلي",icon:"🛋️",children:[{name:"غرف ومعيشة",icon:"🛏️",children:[{name:"غرف نوم",icon:"🛌"},{name:"أثاث غرف المعيشة",icon:"🛋️"}]}]},{name:"التجهيزات المكتبية",icon:"🪑",children:[{name:"أثاث مكتبي",icon:"🗄️",children:[{name:"مكاتب وكراسي",icon:"💺"}]},{name:"تجهيز الشركات",icon:"🏢",children:[{name:"تجهيز مقرات",icon:"🧩"}]}]},{name:"الديكور والتصميم",icon:"🖼️",children:[{name:"ديكور داخلي",icon:"🎨",children:[{name:"تصميم وتنفيذ",icon:"📐"}]}]}],
+    "السياحة والضيافة":[{name:"الإقامة والمنشآت",icon:"🏨",children:[{name:"فنادق ومنتجعات",icon:"🏝️",children:[{name:"حجوزات وإقامة",icon:"🛎️"}]},{name:"شاليهات ووحدات",icon:"🏡",children:[{name:"وحدات سياحية",icon:"🔑"}]}]},{name:"خدمات الضيافة",icon:"🍽️",children:[{name:"تجهيز مناسبات",icon:"🎉",children:[{name:"تنظيم فعاليات",icon:"🎤"}]},{name:"مطاعم وكافيهات",icon:"☕",children:[{name:"تجهيز وتشغيل",icon:"🍴"}]}]}]
+  };
 
 
   // Public Supabase client configuration. Only the publishable key is used here.
@@ -93,7 +100,12 @@
         const convert = node => ({name:node.name, icon:node.icon_key || "📂", children:node.children.map(convert)});
         nextTree[root.name] = root.children.map(convert);
       }
-      if (roots.length) tree = nextTree;
+      if (roots.length) {
+        for (const [name,nodes] of Object.entries(extendedSections)) {
+          if (!nextTree[name]) nextTree[name] = nodes;
+        }
+        tree = nextTree;
+      }
       const categoryPath = id => {
         const path = [];
         let node = byId.get(id);
@@ -172,6 +184,7 @@
     document.body.dataset.pageCategory = isHome ? "" : (path[0] === "نتائج البحث" ? "البحث" : path[0]);
     if (isHome) {
       app.innerHTML = homeMarkup;
+      enhanceHome();
       bindHome();
       return;
     }
@@ -226,6 +239,40 @@
     }));
     app.querySelectorAll("[data-opportunity]").forEach(button => button.addEventListener("click",() => navigate([...path,"__opportunity__",button.dataset.opportunity])));
     document.querySelectorAll(".navitem").forEach(button => button.classList.toggle("active",button.dataset.cat===path[0]));
+  }
+  function enhanceHome() {
+    const hero = app.querySelector(".hero");
+    if (hero) hero.innerHTML = '<div class="home-hero-copy"><span class="home-kicker"><i></i> بوابتك لعالم الفرص والخدمات</span><h1>كل احتياجاتك…<br><em>في مكان واحد</em></h1><p>اكتشف فرص الأعمال، العقارات، التجارة والخدمات، وتواصل من خلال منصة منظمة تجعل الوصول لما تبحث عنه أسهل.</p><div class="home-hero-actions"><button class="btn" id="exploreBtn">استكشف الأقسام <b>←</b></button><span class="hero-trust">منصة واحدة • مجالات متعددة • مراجعة قبل النشر</span></div></div><div class="home-hero-scene" aria-hidden="true"><div class="scene-halo"></div><div class="scene-card scene-card-back"><span>فرص متنوعة</span><b>✦</b></div><div class="scene-card scene-card-front"><div class="scene-symbol">ك</div><strong>منصة كوم</strong><small>مساحتك للفرص والنمو</small><div class="scene-bars"><i></i><i></i><i></i></div></div><span class="scene-orbit orbit-a"></span><span class="scene-orbit orbit-b"></span><span class="scene-star star-a">✦</span><span class="scene-star star-b">✧</span></div>';
+    const categories = app.querySelector("#categories");
+    if (categories) {
+      categories.innerHTML = Object.keys(tree).map((name,index) => {
+        const count = (tree[name] || []).length;
+        const descriptions = {"العقارات":"بيع وشراء وإيجار واستثمار","المقاولات":"مشروعات ومقاولون وتخصصات","التجارة":"منتجات وموردون وفرص تجارية","الخدمات":"خدمات فنية ومنزلية وأعمال","التنمية الزراعية":"أراضٍ ومحاصيل ومستلزمات","الوظائف":"وظائف مهنية وهندسية وإدارية","الإعلانات":"عروض الشركات والطلبات","السيارات والنقل":"مركبات ونقل وخدمات لوجستية","الصناعة والتوريدات":"معدات وخامات وتصنيع","التعليم والتدريب":"تعليم وتطوير مهارات","الأثاث والتجهيزات":"أثاث منزلي وتجهيز شركات","السياحة والضيافة":"إقامة وخدمات ضيافة","المزيد":"اكتشف مجالات أخرى"};
+        return '<button class="category home-category tone-'+(index%5+1)+'" data-cat="'+esc(name)+'"><span class="home-category-icon">'+iconFor(name)+'</span><strong>'+esc(name)+'</strong><span>'+esc(descriptions[name] || "تصفح المجالات والفرص المتاحة")+'</span><small>'+count+' مجالات رئيسية <b>←</b></small></button>';
+      }).join("");
+    }
+    let extra = app.querySelector(".home-discovery");
+    if (!extra) {
+      extra = document.createElement("section");
+      extra.className = "home-discovery";
+      const opps = app.querySelector(".opps");
+      const sectionHead = opps?.previousElementSibling;
+      if (sectionHead) sectionHead.before(extra);
+      else app.append(extra);
+    }
+    extra.innerHTML = '<div class="discovery-heading"><span>اكتشف أكثر</span><h2>منصة مصممة لتسهّل عليك الوصول</h2><p>ابدأ من المجال المناسب، ثم انتقل للتخصص الذي تبحث عنه.</p></div><div class="discovery-grid"><article class="discovery-panel discovery-blue"><span class="discovery-mark">01</span><div class="discovery-icon">⌕</div><h3>ابحث بذكاء</h3><p>استخدم البحث للوصول إلى الفرص والخدمات والتخصصات بسرعة.</p></article><article class="discovery-panel discovery-gold"><span class="discovery-mark">02</span><div class="discovery-icon">◇</div><h3>تصفح بتفاصيل أكثر</h3><p>أقسام واضحة ومستويات متدرجة تساعدك على تحديد ما تحتاجه.</p></article><article class="discovery-panel discovery-green"><span class="discovery-mark">03</span><div class="discovery-icon">✓</div><h3>محتوى يمر بالمراجعة</h3><p>المشاركات لا تظهر للعامة إلا بعد مراجعتها واعتمادها من الإدارة.</p></article></div>';
+    const side = document.querySelector(".sidebar");
+    if (side) {
+      const known = new Set(Array.from(side.querySelectorAll("[data-cat]")).map(b => b.dataset.cat));
+      Object.keys(tree).forEach(name => {
+        if (known.has(name)) return;
+        const button = document.createElement("button");
+        button.className = "navitem";
+        button.dataset.cat = name;
+        button.innerHTML = '<span class="navicon">'+iconFor(name)+'</span>'+esc(name);
+        side.append(button);
+      });
+    }
   }
   function bindHome() {
     app.querySelectorAll("[data-cat]").forEach(button => button.onclick = () => navigate([button.dataset.cat]));
