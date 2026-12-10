@@ -226,8 +226,6 @@
     const y = history.state && Number.isFinite(history.state.scrollY) ? history.state.scrollY : 0;
     window.scrollTo(0,y);
   });
-  document.getElementById("loginBtn")?.addEventListener("click",() => alert("سيتم تفعيل تسجيل الدخول بعد تجهيز نظام الحسابات الآمن."));
-  document.getElementById("joinBtn")?.addEventListener("click",() => alert("سيتم تفعيل إنشاء الحساب بعد تجهيز نظام الحسابات الآمن."));
   render();
   loadPlatformData();
 })();
