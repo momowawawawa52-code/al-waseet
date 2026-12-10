@@ -956,3 +956,40 @@ body.kom-subpage .page-head .sample-tag{
  .top-actions{display:none}
 }
 /* The top navigation ticker remains continuous regardless of OS motion preference. */
+
+
+/* Dimensional category icons in the top navigation ticker */
+.top-nav-group a{
+  display:inline-flex!important;align-items:center;gap:7px;
+  min-height:42px;padding:4px 7px!important;border-radius:12px;
+}
+.top-nav-group a:after{display:none}
+.top-nav-icon{
+  position:relative;display:grid;place-items:center;flex:0 0 29px;
+  width:29px;height:29px;border-radius:9px;
+  color:#1746a2;
+  background:linear-gradient(145deg,#ffffff 0%,#e9f1ff 48%,#cbdcf8 100%);
+  border:1px solid #c9d9f1;
+  box-shadow:inset 0 2px 0 #fff,0 2px 0 #a9bfdf,0 5px 9px rgba(16,43,85,.16);
+  transform:perspective(220px) rotateX(7deg) rotateY(-8deg);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.top-nav-icon:before{
+  content:"";position:absolute;inset:3px;border-radius:6px;
+  background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,0));
+  pointer-events:none;
+}
+.top-nav-icon svg{
+  position:relative;width:18px;height:18px;filter:drop-shadow(0 2px 2px rgba(16,43,85,.22));
+}
+.top-nav-label{line-height:1.2}
+.top-nav-group a:hover .top-nav-icon{
+  transform:perspective(220px) rotateX(0) rotateY(0) translateY(-2px);
+  box-shadow:inset 0 2px 0 #fff,0 3px 0 #a9bfdf,0 7px 12px rgba(16,43,85,.2);
+}
+@media(max-width:620px){
+  .top-nav-group{gap:7px!important}
+  .top-nav-group a{gap:5px;min-height:35px;padding:3px 4px!important;font-size:10px!important}
+  .top-nav-icon{width:24px;height:24px;flex-basis:24px;border-radius:8px}
+  .top-nav-icon svg{width:15px;height:15px}
+}
