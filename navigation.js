@@ -62,7 +62,10 @@
     ]
   };
 
-  const esc = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const approvedOpportunities = () => (Array.isArray(window.KOM_APPROVED_OPPORTUNITIES) ? window.KOM_APPROVED_OPPORTUNITIES : []).filter(item => item && item.status === "approved" && item.id && item.title);
+  const pathMatches = (item, path) => Array.isArray(item.categoryPath) && item.categoryPath.length === path.length && item.categoryPath.every((part,index) => part === path[index]);
+  const money = value => value ? esc(value) : "غير محدد";
   const readRoute = () => {
     let parts;
     try { parts = decodeURIComponent(location.hash.slice(1) || "الرئيسية").split("|"); }
@@ -100,9 +103,24 @@
       return;
     }
     if (path[0] === "نتائج البحث") {
-      const query = path[1] || "";
-      app.innerHTML = '<section class="page-head"><button class="back" data-back type="button">← رجوع</button><h1>نتائج البحث</h1><p>عبارة البحث: <strong>' + esc(query) + '</strong></p></section><div class="empty"><strong>لا توجد نتائج معتمدة للعرض حاليًا</strong><p>جرّب كلمة أخرى أو تصفح الأقسام المتخصصة.</p><button class="btn primary" data-home-link type="button">العودة للأقسام</button></div>';
+      const query = (path[1] || "").toLocaleLowerCase("ar");
+      const results = approvedOpportunities().filter(item => [item.title,item.description,item.location,...(item.categoryPath || [])].join(" ").toLocaleLowerCase("ar").includes(query));
+      app.innerHTML = '<section class="page-head"><button class="back" data-back type="button">← رجوع</button><h1>نتائج البحث</h1><p>عبارة البحث: <strong>' + esc(path[1] || "") + '</strong></p></section>' + renderOpportunityCards(results);
       bindPage(path);
+      return;
+    }
+    const detailIndex = path.indexOf("__opportunity__");
+    if (detailIndex >= 0) {
+      const opportunityId = path[detailIndex + 1];
+      const item = approvedOpportunities().find(entry => String(entry.id) === opportunityId);
+      if (!item) {
+        app.innerHTML = '<section class="page-head"><button class="back" data-back type="button">← رجوع</button><h1>الفرصة غير متاحة</h1></section><div class="empty">قد تكون الفرصة أُغلقت أو لم تعد منشورة.</div>';
+      } else {
+        const fields = [["الموقع",item.location],["الجهة",item.company],["نطاق العمل",item.scope],["طريقة الدفع",item.paymentTerms],["تاريخ النشر",item.publishedAt]];
+        app.innerHTML = '<section class="page-head"><button class="back" data-back type="button">← رجوع</button><nav aria-label="مسار التنقل">' + (item.categoryPath || []).map((part,index) => '<button class="back" data-detail-crumb="' + index + '">' + esc(part) + '</button>').join(' / ') + '</nav><h1>' + esc(item.title) + '</h1><span class="tag">فرصة معتمدة</span></section><section class="page-head"><h2>تفاصيل الفرصة</h2><p>' + esc(item.description || "لا يوجد وصف إضافي.") + '</p><div class="opps">' + fields.map(([label,value]) => '<article class="opp"><div><strong>' + label + '</strong><p>' + money(value) + '</p></div></article>').join("") + '</div></section>';
+      }
+      bindPage(path);
+      app.querySelectorAll("[data-detail-crumb]").forEach(button => button.addEventListener("click",() => navigate(path.slice(0,Number(button.dataset.detailCrumb)+1))));
       return;
     }
     const category = path[0];
@@ -115,10 +133,15 @@
     if (found.nodes.length) {
       body = '<div class="section-head"><h2>' + (path.length===1 ? "الأقسام الفرعية" : "التخصصات المتاحة") + '</h2><small>اختر مستوى للمتابعة</small></div><section class="categories">' + found.nodes.map(node => card(node,path)).join("") + '</section>';
     } else {
-      body = '<div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2></div><div class="empty"><div style="font-size:38px;margin-bottom:10px">🔎</div><strong>لا توجد فرص معتمدة في هذا التخصص حاليًا</strong><p>عند اعتماد فرصة لهذا التخصص ستظهر هنا، ويمكن فتحها للاطلاع على التفاصيل والشروط وبيانات التواصل المسموح بها.</p></div>';
+      const results = approvedOpportunities().filter(item => pathMatches(item,path));
+      body = '<div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityCards(results,path);
     }
     app.innerHTML = '<section class="page-head"><nav aria-label="مسار التنقل" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">' + crumbs.join("") + '</nav><h1>' + esc(heading) + '</h1><p>تابع الاختيار مستوى بعد مستوى حتى تصل إلى الفرصة وتفاصيلها.</p></section>' + body;
     bindPage(path);
+  }
+  function renderOpportunityCards(items, path) {
+    if (!items.length) return '<div class="empty"><div style="font-size:38px;margin-bottom:10px">🔎</div><strong>لا توجد فرص معتمدة في هذا التخصص حاليًا</strong><p>ستظهر هنا الفرص بعد مراجعتها واعتمادها من إدارة المنصة. لا يتم عرض إعلانات أو فرص غير معتمدة.</p></div>';
+    return '<section class="opps">' + items.map(item => '<button class="opp" type="button" data-opportunity="' + esc(item.id) + '" style="text-align:right;width:100%;cursor:pointer"><div class="opp-icon">📌</div><div><strong>' + esc(item.title) + '</strong><p>' + esc(item.location || "الموقع غير محدد") + '</p><span class="tag">فرصة معتمدة</span></div></button>').join("") + '</section>';
   }
   function bindPage(path) {
     app.querySelector("[data-back]")?.addEventListener("click",goBack);
@@ -128,6 +151,7 @@
       const encoded = button.dataset.route.slice(1);
       try { navigate(decodeURIComponent(encoded).split("|")); } catch (_) { navigate(["الرئيسية"]); }
     }));
+    app.querySelectorAll("[data-opportunity]").forEach(button => button.addEventListener("click",() => navigate([...path,"__opportunity__",button.dataset.opportunity])));
     document.querySelectorAll(".navitem").forEach(button => button.classList.toggle("active",button.dataset.cat===path[0]));
   }
   function bindHome() {
