@@ -108,3 +108,29 @@ body{background:linear-gradient(180deg,#f8faff 0%,#f0f4fb 100%);color:var(--kom-
 .subpage-intro[data-category="التنمية الزراعية"]{--sub-accent:#4a9a54;--sub-deep:#205d35;background:radial-gradient(circle at 78% 18%,#8acb72 0,transparent 29%),linear-gradient(118deg,#205d35,#4a9a54)}
 .subpage-intro[data-category="الوظائف"]{--sub-accent:#287eaa;--sub-deep:#17466e;background:radial-gradient(circle at 78% 18%,#67b4d8 0,transparent 29%),linear-gradient(118deg,#17466e,#287eaa)}
 .subpage-intro[data-category="الإعلانات"]{--sub-accent:#b84b63;--sub-deep:#68233b;background:radial-gradient(circle at 78% 18%,#e28aa0 0,transparent 29%),linear-gradient(118deg,#68233b,#b84b63)}
+
+
+/* Standalone category pages replace the home shell completely */
+body.kom-subpage .sidebar,body.kom-subpage .footer{display:none!important}
+body.kom-subpage .layout{display:block;max-width:1440px;width:100%;padding:22px clamp(12px,3vw,38px);margin:0 auto}
+body.kom-subpage .content{width:100%;min-width:0}
+body.kom-subpage .topbar{background:linear-gradient(105deg,#102b55,#1746a2);border-bottom:2px solid #f4b51c;box-shadow:0 8px 26px #102b5526}
+body.kom-subpage .brand{color:#fff}
+body.kom-subpage .brandmark{background:linear-gradient(145deg,#fff0ad,#f4b51c);color:#102b55}
+body.kom-subpage .top-actions .btn{background:#ffffff16;border-color:#ffffff40;color:#fff}
+body.kom-subpage .top-actions .btn.primary{background:linear-gradient(135deg,#ffe58a,#f4b51c);border-color:#f4b51c;color:#102b55}
+body.kom-subpage .page-head,body.kom-subpage .subpage-intro,body.kom-subpage .subpage-categories,body.kom-subpage .opps,body.kom-subpage .empty{animation:subpageEnter .32s ease both}
+body.kom-subpage .page-head{border-radius:22px;padding:24px 26px;background:linear-gradient(135deg,#fff,#eef4ff);border-color:#d7e4f7;box-shadow:0 15px 35px #102b5510}
+body.kom-subpage .page-head h1{font-size:clamp(25px,4vw,36px);color:#102b55}
+body.kom-subpage .subpage-intro{min-height:245px;border-radius:26px;padding:34px 38px;box-shadow:0 18px 42px #102b5526}
+body.kom-subpage .leaf-intro{margin-bottom:22px}
+body.kom-subpage .subcategory-card{min-height:190px}
+body.kom-subpage .opps{margin-top:8px}
+body.kom-subpage[data-page-category="العقارات"] .page-head{background:linear-gradient(130deg,#e8f8f4,#fff);border-color:#bde5dc}
+body.kom-subpage[data-page-category="المقاولات"] .page-head{background:linear-gradient(130deg,#eaf1ff,#fff);border-color:#c9dafa}
+body.kom-subpage[data-page-category="التجارة"] .page-head{background:linear-gradient(130deg,#fff5df,#fff);border-color:#f0dfb8}
+body.kom-subpage[data-page-category="الخدمات"] .page-head{background:linear-gradient(130deg,#f1ebff,#fff);border-color:#ded2fa}
+body.kom-subpage[data-page-category="التنمية الزراعية"] .page-head{background:linear-gradient(130deg,#edf8e9,#fff);border-color:#d1e8c8}
+body.kom-subpage[data-page-category="الوظائف"] .page-head{background:linear-gradient(130deg,#eaf5fb,#fff);border-color:#cce5f1}
+body.kom-subpage[data-page-category="الإعلانات"] .page-head{background:linear-gradient(130deg,#fff0f3,#fff);border-color:#f0d0d8}
+@media(max-width:650px){body.kom-subpage .layout{padding:12px 10px}body.kom-subpage .page-head{padding:17px;border-radius:17px}body.kom-subpage .subpage-intro{padding:22px 18px;border-radius:19px}body.kom-subpage .subcategory-card{min-height:155px}}
