@@ -380,6 +380,20 @@
   function enhanceHome() {
     const hero = app.querySelector(".hero");
     if (hero) hero.innerHTML = '<div class="home-hero-copy"><span class="home-kicker"><i></i> بوابتك لعالم الفرص والخدمات</span><h1>كل احتياجاتك…<br><em>في مكان واحد</em></h1><p>اكتشف فرص الأعمال، العقارات، التجارة والخدمات، وتواصل من خلال منصة منظمة تجعل الوصول لما تبحث عنه أسهل.</p><div class="home-hero-actions"><button class="btn" id="exploreBtn">استكشف الأقسام <b>←</b></button><span class="hero-trust">منصة واحدة • مجالات متعددة • مراجعة قبل النشر</span></div></div><div class="home-hero-scene" aria-label="مشهد معماري واقعي"><div class="home-hero-photo" style="background-image:url(&quot;https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1200&amp;q=88&quot;)"><span class="hero-photo-label">مساحة واحدة لكل فرصك</span></div><div class="hero-photo-stamp"><b>ك</b><span>منصة كوم</span></div></div>';
+    // Animated category ticker: place it directly below the hero, above search.
+    let ticker = app.querySelector(".home-category-ticker");
+    if (!ticker && hero) {
+      const names = Object.keys(tree);
+      const items = names.map(name =>
+        '<button type="button" class="ticker-category" data-cat="' + esc(name) + '" aria-label="افتح قسم ' + esc(name) + '"><span class="ticker-icon">' + iconFor(name) + '</span><span>' + esc(name) + '</span><b aria-hidden="true">←</b></button>'
+      ).join("");
+      const repeat = names.map(name =>
+        '<span class="ticker-category ticker-category-copy" aria-hidden="true"><span class="ticker-icon">' + iconFor(name) + '</span><span>' + esc(name) + '</span></span>'
+      ).join("");
+      hero.insertAdjacentHTML("afterend",
+        '<section class="home-category-ticker" aria-label="الأقسام الرئيسية المتحركة"><div class="ticker-heading"><strong>تصفح الأقسام</strong><span>اختر المجال الذي تبحث عنه</span></div><div class="ticker-window"><div class="ticker-track"><div class="ticker-group">' + items + '</div><div class="ticker-group ticker-group-copy" aria-hidden="true">' + repeat + '</div></div></div></section>'
+      );
+    }
     const categories = app.querySelector("#categories");
     if (categories) {
       categories.innerHTML = Object.keys(tree).map((name,index) => {
