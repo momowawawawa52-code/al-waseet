@@ -167,7 +167,10 @@
   }
   function render() {
     const path = readRoute();
-    if (!path.length || path[0] === "الرئيسية") {
+    const isHome = !path.length || path[0] === "الرئيسية";
+    document.body.classList.toggle("kom-subpage", !isHome);
+    document.body.dataset.pageCategory = isHome ? "" : (path[0] === "نتائج البحث" ? "البحث" : path[0]);
+    if (isHome) {
       app.innerHTML = homeMarkup;
       bindHome();
       return;
@@ -204,7 +207,7 @@
       body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>اختَر المجال المناسب واستكشف التفاصيل والخدمات والفرص المعتمدة في مكان واحد.</p><div class="intro-meta"><span>✦ تصفح منظم</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual" aria-hidden="true"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-cube">' + iconFor(heading) + '</div><span class="visual-spark spark-one">✦</span><span class="visual-spark spark-two">✧</span></div></section><div class="section-head"><h2>' + (path.length===1 ? "تصفح المجالات" : "التخصصات المتاحة") + '</h2><small>' + found.nodes.length + ' أقسام</small></div><section class="categories subpage-categories">' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>';
     } else {
       const results = approvedOpportunities().filter(item => pathMatches(item,path));
-      body = '<div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityCards(results,path);
+      body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>تفاصيل وفرص هذا التخصص المعتمدة، مع عرض المعلومات المرتبطة بالمجال فقط.</p><div class="intro-meta"><span>✦ فرص معتمدة</span><span>◈ مراجعة الإدارة</span></div></div><div class="intro-visual" aria-hidden="true"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-cube">' + iconFor(heading) + '</div><span class="visual-spark spark-one">✦</span><span class="visual-spark spark-two">✧</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityCards(results,path);
     }
     app.innerHTML = '<section class="page-head"><nav aria-label="مسار التنقل" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">' + crumbs.join("") + '</nav><h1>' + esc(heading) + '</h1><p>تابع الاختيار مستوى بعد مستوى حتى تصل إلى الفرصة وتفاصيلها.</p></section>' + body;
     bindPage(path);
