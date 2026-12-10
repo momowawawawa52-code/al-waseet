@@ -148,8 +148,22 @@
     }
     return {nodes, node};
   }
-  function card(node, path) {
-    return '<button class="category" type="button" data-route="' + esc(urlFor([...path,node.name])) + '"><div class="emoji">' + esc(node.icon || "📂") + '</div><strong>' + esc(node.name) + '</strong><span>' + (node.children?.length ? "استكشف الأقسام الفرعية" : "عرض الفرص في هذا التخصص") + '</span></button>';
+  const iconFor = (name) => {
+    const key = String(name || "");
+    const paths = [
+      [/مقاولات|إنشائية|خرسانة|مباني|هدم|معدات|توريدات|محارة|دهانات|سباكة|كهرباء|تكييف|نجارة|حدادة/, '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-7h6v7M8 10h.01M16 10h.01"/>'],
+      [/عقار|شقق|فيلات|أراض|إيجار|بيع|محلات|مكاتب/, '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>'],
+      [/تجارة|منتج|مورد|عروض|توزيع|وكالات/, '<path d="M3 8h18l-2 12H5L3 8ZM8 8l4-5 4 5M9 12v4M15 12v4"/>'],
+      [/خدمات|صيانة|تصميم|إشراف|تنظيف|نقل|تسويق/, '<path d="m14 7 3-3 3 3-3 3M4 20l9-9 3 3-9 9H4zM13 8l3 3"/>'],
+      [/زراع|محاصيل|بذور|أسمدة|جرارات/, '<path d="M20 4C10 4 5 8 5 15a5 5 0 0 0 5 5c7 0 11-6 10-16ZM4 21c3-5 7-8 12-11"/>'],
+      [/وظائف|مهندس|فني|عمال|محاسب|إداري/, '<path d="M3 8h18v12H3zM8 8V5h8v3M3 13h18M10 13v2h4v-2"/>'],
+      [/إعلان|إعلانات|شركات|طلبات/, '<path d="m3 11 18-5v12L3 13zM7 14l2 7h4l-2-6M21 10v4"/>']
+    ];
+    const match = paths.find(([re]) => re.test(key));
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (match ? match[1] : '<path d="M4 5h16v14H4zM8 9h8M8 13h5"/>') + '</svg>';
+  };
+  function card(node, path, index) {
+    return '<button class="category subcategory-card tone-' + (index % 4 + 1) + '" type="button" data-route="' + esc(urlFor([...path,node.name])) + '"><span class="category-art">' + iconFor(node.name) + '<i></i></span><strong>' + esc(node.name) + '</strong><span>' + (node.children?.length ? "اكتشف التفاصيل والخدمات" : "استعرض الفرص المتاحة") + '</span><b class="card-arrow">←</b></button>';
   }
   function render() {
     const path = readRoute();
@@ -187,7 +201,7 @@
     const heading = path[path.length-1];
     let body;
     if (found.nodes.length) {
-      body = '<div class="section-head"><h2>' + (path.length===1 ? "الأقسام الفرعية" : "التخصصات المتاحة") + '</h2><small>اختر مستوى للمتابعة</small></div><section class="categories">' + found.nodes.map(node => card(node,path)).join("") + '</section>';
+      body = '<section class="subpage-intro"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>اختَر المجال المناسب واستكشف التفاصيل والخدمات والفرص المعتمدة في مكان واحد.</p><div class="intro-meta"><span>✦ تصفح منظم</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual" aria-hidden="true"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-cube">' + iconFor(heading) + '</div><span class="visual-spark spark-one">✦</span><span class="visual-spark spark-two">✧</span></div></section><div class="section-head"><h2>' + (path.length===1 ? "تصفح المجالات" : "التخصصات المتاحة") + '</h2><small>' + found.nodes.length + ' أقسام</small></div><section class="categories subpage-categories">' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>';
     } else {
       const results = approvedOpportunities().filter(item => pathMatches(item,path));
       body = '<div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityCards(results,path);
