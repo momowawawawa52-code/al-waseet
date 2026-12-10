@@ -1520,27 +1520,22 @@ function formatBudget(row){if(row.budget_min==null&&row.budget_max==null)return 
    return '<article class="admin-item" data-review-id="'+x.id+'"><h3>'+escapeHtml(x.title)+'</h3><div class="admin-meta"><span>'+escapeHtml(sectionName(x.listing_type))+'</span><span>'+escapeHtml(x.categories?.name_ar||"")+'</span><span>'+place+'</span><span>'+escapeHtml(x.quantity??"—")+' '+escapeHtml(x.quantity_unit||"")+'</span><span>الميزانية: '+budget+'</span></div><p>'+escapeHtml(x.description)+'</p><p><b>مقدم الفرصة:</b> '+escapeHtml(owner.display_name||"اسم غير مسجل")+' — '+escapeHtml(owner.company_name||"لا توجد شركة مسجلة")+'</p><p><b>بيانات الشركة:</b> '+escapeHtml(company.company_name||"غير مرتبطة بشركة")+' ('+escapeHtml(company.verification_status||"غير متاح") +')</p><p><b>بيانات التواصل الداخلية:</b> '+(contactSummary||"لم تُسجل بيانات اتصال خاصة بعد")+'</p><p><b>المصدر:</b> '+escapeHtml(contact.source_name||"غير محدد")+' — '+sourceLink+'</p><p><b>المرفقات:</b> '+attachmentLinks+'</p><label class="review-confirm-row"><input type="checkbox" class="review-confirm"> أؤكد أنني تحققت من وجود الفرصة وصحة المصدر ووسيلة الاتصال والمعاينة، وفحصت الصور والمرفقات للتأكد من خلوها من أرقام شخصية أو روابط أو طلبات تحويل أموال.</label><p>شروط الدفع: '+escapeHtml(x.payment_terms||"غير مذكورة")+'</p><p>المعاينة: '+(x.site_visit_available?"متاحة":"غير محددة")+' | آخر موعد: '+escapeHtml(deadline)+'</p><div class="admin-actions"><button type="button" class="admin-approve" data-review-action="approve" data-id="'+x.id+'">اعتماد ونشر</button><button type="button" class="admin-reject" data-review-action="reject" data-id="'+x.id+'">رفض مع توضيح السبب</button></div></article>';
   }).join("");
   list.querySelectorAll("[data-review-action]").forEach(btn=>btn.addEventListener("click",async()=>{
-   let auditAction="",auditDetails={};
+   
    if(btn.dataset.reviewAction==="approve"){
     const check=btn.closest(".admin-item")?.querySelector(".review-confirm");
     if(!check?.checked){alert("يرجى تأكيد التحقق من الفرصة قبل نشرها.");return;}
     if(!confirm("هل تحققت بنفسك من وجود المشروع وصحة المصدر ووسيلة الاتصال وإمكانية المعاينة وشروط الدفع؟"))return;
     btn.disabled=true;
-    const now=new Date().toISOString();
-    const {error:saveError}=await db.from("opportunities").update({status:"approved",approved_by:currentUser.id,approved_at:now,published_at:now}).eq("id",btn.dataset.id);
+    const {error:saveError}=await db.rpc("review_pending_opportunity",{p_opportunity_id:btn.dataset.id,p_decision:"approve",p_rejection_reason:null});
     if(saveError){btn.disabled=false;alert("تعذر الاعتماد: "+saveError.message);return;}
-    auditAction="opportunity.approved";auditDetails={status:"approved"};
    }else{
     const reason=prompt("اكتب سبب الرفض ليظهر لصاحب الفرصة:");
     if(reason===null)return;
     if(!reason.trim()){alert("اكتب سببًا واضحًا قبل الرفض.");return;}
     btn.disabled=true;
-    const {error:saveError}=await db.from("opportunities").update({status:"rejected",rejection_reason:reason.trim()}).eq("id",btn.dataset.id);
+    const {error:saveError}=await db.rpc("review_pending_opportunity",{p_opportunity_id:btn.dataset.id,p_decision:"reject",p_rejection_reason:reason.trim()});
     if(saveError){btn.disabled=false;alert("تعذر حفظ الرفض: "+saveError.message);return;}
-    auditAction="opportunity.rejected";auditDetails={status:"rejected",reason:reason.trim()};
    }
-   const {error:auditError}=await db.from("audit_logs").insert({actor_user_id:currentUser.id,action:auditAction,table_name:"opportunities",record_id:btn.dataset.id,details:auditDetails});
-   if(auditError)console.warn("Moderation audit log failed:",auditError.message);
    await loadPendingReviews();await loadListings();
   }));
  }
