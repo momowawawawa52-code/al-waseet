@@ -101,10 +101,25 @@
         nextTree[root.name] = root.children.map(convert);
       }
       if (roots.length) {
-        for (const [name,nodes] of Object.entries(extendedSections)) {
-          if (!nextTree[name]) nextTree[name] = nodes;
+        const mergeNodes = (baseNodes, incomingNodes) => {
+          const merged = new Map((baseNodes || []).map(node => [node.name, {...node, children:mergeNodes(node.children, [])}]));
+          for (const node of incomingNodes || []) {
+            const previous = merged.get(node.name);
+            merged.set(node.name, previous
+              ? {...previous, ...node, children:mergeNodes(previous.children, node.children)}
+              : {...node, children:mergeNodes([], node.children)});
+          }
+          return Array.from(merged.values());
+        };
+        const mergedTree = {...tree};
+        for (const root of roots) {
+          const databaseNodes = root.children.map(convert);
+          mergedTree[root.name] = mergeNodes(tree[root.name] || [], databaseNodes);
         }
-        tree = nextTree;
+        for (const [name,nodes] of Object.entries(extendedSections)) {
+          if (!mergedTree[name]) mergedTree[name] = nodes;
+        }
+        tree = mergedTree;
       }
       const categoryPath = id => {
         const path = [];
@@ -222,7 +237,24 @@
   }
   function card(node, path, index) {
     const photo = photoFor(node.name, path);
-    return '<button class="category subcategory-card photo-category tone-' + (index % 4 + 1) + '" type="button" data-route="' + esc(urlFor([...path,node.name])) + '" style="--category-photo:url(&quot;' + photo + '&quot;)"><span class="category-art">' + iconFor(node.name) + '<i></i></span><strong>' + esc(node.name) + '</strong><span>' + (node.children?.length ? "اكتشف التفاصيل والخدمات" : "استعرض الفرص المتاحة") + '</span><b class="card-arrow">←</b></button>';
+    const descriptions = {
+      "بيع العقارات":"شقق وفيلات وأراضٍ للبيع بمسارات واضحة",
+      "إيجار العقارات":"وحدات سكنية وتجارية وإدارية للإيجار",
+      "العقارات التجارية":"محلات ومكاتب ومخازن للبيع والإيجار",
+      "شقق سكنية":"شقق جاهزة ووحدات تحت الإنشاء",
+      "فيلات":"فيلات مستقلة وتاون هاوس",
+      "أراضٍ":"أراضٍ سكنية وتجارية",
+      "سكني":"شقق وفيلات للإيجار",
+      "تجاري وإداري":"محلات ومكاتب ومساحات أعمال",
+      "الأعمال الإنشائية":"تنفيذ الأعمال الأساسية للمشروعات",
+      "التشطيبات":"تشطيبات داخلية وخارجية بمختلف التخصصات",
+      "الأعمال الكهروميكانيكية":"كهرباء وتكييف وسباكة وأنظمة حريق",
+      "التوريدات والمعدات":"مواد بناء ومعدات ومستلزمات مواقع"
+    };
+    const childCount = (node.children || []).length;
+    const description = descriptions[node.name] || (childCount ? "تخصصات فرعية وخدمات مرتبطة بهذا المجال" : "استعرض الفرص المعتمدة في هذا التخصص");
+    const meta = childCount ? childCount + " مسارات فرعية" : "عرض الفرص المعتمدة";
+    return '<button class="category subcategory-card photo-category tone-' + (index % 4 + 1) + '" type="button" data-route="' + esc(urlFor([...path,node.name])) + '" style="--category-photo:url(&quot;' + photo + '&quot;)"><span class="category-art">' + iconFor(node.name) + '</span><strong>' + esc(node.name) + '</strong><span class="category-description">' + esc(description) + '</span><small class="category-card-meta">' + meta + '</small><b class="card-arrow">←</b></button>';
   }
   function render() {
     const path = readRoute();
@@ -264,13 +296,26 @@
     const heading = path[path.length-1];
     let body;
     if (found.nodes.length) {
-      body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>اختَر المجال المناسب واستكشف التفاصيل والخدمات والفرص المعتمدة في مكان واحد.</p><div class="intro-meta"><span>✦ تصفح منظم</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="صورة توضيحية واقعية لقسم ' + esc(heading) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + (path.length===1 ? "تصفح المجالات" : "التخصصات المتاحة") + '</h2><small>' + found.nodes.length + ' أقسام</small></div><section class="categories subpage-categories">' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>';
+      const introCopy = path.length === 1 && category === "العقارات"
+        ? "تصفح البيع والإيجار والعقارات التجارية، وانتقل مباشرة إلى نوع الوحدة أو النشاط الذي تبحث عنه."
+        : "اختَر المجال المناسب واستكشف التفاصيل والخدمات والفرص المعتمدة في مكان واحد.";
+      const sectionTitle = path.length === 1 && category === "العقارات" ? "اختر مسارك العقاري" : (path.length===1 ? "تصفح المجالات" : "التخصصات المتاحة");
+      body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>' + introCopy + '</p><div class="intro-meta"><span>✦ ' + found.nodes.length + ' مسارات رئيسية</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="صورة توضيحية واقعية لقسم ' + esc(heading) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + sectionTitle + '</h2><small>' + found.nodes.length + ' أقسام</small></div><section class="categories subpage-categories">' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>' + (path.length === 1 && category === "العقارات" ? renderPropertyShortcuts() : "");
     } else {
       const results = approvedOpportunities().filter(item => pathMatches(item,path));
       body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>تفاصيل وفرص هذا التخصص المعتمدة، مع عرض المعلومات المرتبطة بالمجال فقط.</p><div class="intro-meta"><span>✦ فرص معتمدة</span><span>◈ مراجعة الإدارة</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="صورة توضيحية واقعية لقسم ' + esc(heading) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityCards(results,path);
     }
     app.innerHTML = '<section class="page-head"><nav aria-label="مسار التنقل" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">' + crumbs.join("") + '</nav><h1>' + esc(heading) + '</h1><p>تابع الاختيار مستوى بعد مستوى حتى تصل إلى الفرصة وتفاصيلها.</p></section>' + body;
     bindPage(path);
+  }
+  function renderPropertyShortcuts() {
+    const shortcuts = [
+      ["شقق سكنية","بيع العقارات","شقق سكنية"],
+      ["فيلات","بيع العقارات","فيلات"],
+      ["أراضٍ","بيع العقارات","أراضٍ"],
+      ["محلات","العقارات التجارية","محلات"]
+    ];
+    return '<section class="property-shortcuts"><div class="property-shortcuts-heading"><span>وصول سريع</span><h2>تصفح حسب نوع العقار</h2><p>اختَر نوع العقار للوصول إلى التفاصيل المتخصصة مباشرة.</p></div><div class="property-shortcut-list">' + shortcuts.map(([label,parent,child]) => '<button type="button" class="property-shortcut" data-route="' + esc(urlFor(["العقارات",parent,child])) + '"><span>' + iconFor(label) + '</span><b>' + esc(label) + '</b><i>←</i></button>').join("") + '</div></section>';
   }
   function renderOpportunityCards(items, path) {
     if (!items.length) return '<div class="empty empty-photo-state"><div class="empty-photo" style="background-image:url(&quot;' + photoFor((path || ["منصة كوم"]).slice(-1)[0],path || []) + '&quot;)"></div><div class="empty-copy"><div style="font-size:30px;margin-bottom:8px">🔎</div><strong>لا توجد فرص معتمدة في هذا التخصص حاليًا</strong><p>ستظهر هنا الفرص بعد مراجعتها واعتمادها من إدارة المنصة. لا يتم عرض إعلانات أو فرص غير معتمدة.</p></div></div>';
@@ -323,8 +368,6 @@
     }
   }
   function bindHome() {
-    app.querySelectorAll("[data-cat]").forEach(button => button.onclick = () => navigate([button.dataset.cat]));
-    app.querySelectorAll("[data-home]").forEach(button => button.onclick = () => navigate(["الرئيسية"]));
     const explore = document.getElementById("exploreBtn");
     if (explore) explore.onclick = () => document.getElementById("categories")?.scrollIntoView({behavior:"smooth"});
     const search = document.getElementById("searchBtn");
@@ -342,11 +385,27 @@
   }
   window.addEventListener("popstate",syncBrowserRoute);
   window.addEventListener("hashchange",syncBrowserRoute);
-  document.querySelectorAll(".top-nav a[href^='#']").forEach(link => {
-    link.addEventListener("click",event => {
-      const label = decodeURIComponent(link.getAttribute("href").slice(1));
-      if (tree[label] || label === "الرئيسية") { event.preventDefault(); navigate([label]); }
-    });
+  document.addEventListener("click", event => {
+    const categoryButton = event.target.closest("button[data-cat]");
+    if (categoryButton) {
+      event.preventDefault();
+      navigate([categoryButton.dataset.cat]);
+      return;
+    }
+    const homeButton = event.target.closest("button[data-home]");
+    if (homeButton) {
+      event.preventDefault();
+      navigate(["الرئيسية"]);
+      return;
+    }
+    const topLink = event.target.closest(".top-nav a[href^='#']");
+    if (topLink) {
+      const label = decodeURIComponent(topLink.getAttribute("href").slice(1));
+      if (tree[label] || label === "الرئيسية") {
+        event.preventDefault();
+        navigate([label]);
+      }
+    }
   });
   lastRenderedRoute = location.hash || "#الرئيسية";
   render();
