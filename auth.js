@@ -32,7 +32,18 @@
     .kom-auth-message{margin-top:14px;padding:11px;border-radius:10px;background:#f4e9dc;color:#684632;font-size:13px;white-space:pre-line}
     .kom-auth-message.error{background:#fbe8e4;color:#8a2f26}
     .kom-auth-note{font-size:12px;color:#786b62;margin-top:12px}
-    .kom-account-chip{font-size:12px;color:#684632;background:#f4e9dc;border-radius:20px;padding:6px 10px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .kom-account-chip{font-size:12px;color:#684632;background:#f4e9dc;border:1px solid #eadfd1;border-radius:20px;padding:7px 12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+    .kom-account-chip:hover{background:#ead8c3}
+    .kom-admin-overlay{position:fixed;inset:0;background:#21150f99;z-index:1100;display:grid;place-items:center;padding:16px}
+    .kom-admin-card{width:min(100%,620px);max-height:90vh;overflow:auto;background:#fffdf9;border:1px solid #eadfd1;border-radius:22px;padding:24px;box-shadow:0 24px 70px #1d100b55;color:#30251f}
+    .kom-admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .kom-admin-head h2{margin:0;color:#684632}
+    .kom-admin-status{margin:16px 0;padding:13px;border-radius:12px;background:#edf6ed;color:#28623a;font-weight:700}
+    .kom-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .kom-admin-tile{padding:14px;border:1px solid #eadfd1;border-radius:13px;background:#fff}
+    .kom-admin-tile strong{display:block;color:#684632}
+    .kom-admin-tile span{font-size:12px;color:#786b62}
+    @media(max-width:520px){.kom-admin-grid{grid-template-columns:1fr}.kom-admin-card{padding:17px}}
     @media(max-width:560px){.kom-auth-card{padding:18px}.kom-auth-actions{flex-direction:column}}
   `;
   document.head.appendChild(style);
@@ -109,12 +120,50 @@
   $("komAuthCancel").addEventListener("click", close);
   overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
 
+  const adminOverlay = document.createElement("div");
+  adminOverlay.className = "kom-admin-overlay";
+  adminOverlay.hidden = true;
+  adminOverlay.innerHTML = `
+    <section class="kom-admin-card" role="dialog" aria-modal="true" aria-labelledby="komAdminTitle">
+      <div class="kom-admin-head"><h2 id="komAdminTitle">لوحة تحكم المالك</h2><button type="button" class="btn" id="komAdminClose">إغلاق</button></div>
+      <div class="kom-admin-status" id="komAdminStatus">تم التحقق من صلاحية مدير المنصة.</div>
+      <p id="komAdminWelcome">مرحبًا بك في إدارة منصة كوم.</p>
+      <div class="kom-admin-grid">
+        <div class="kom-admin-tile"><strong>مراجعة الفرص والإعلانات</strong><span>قيد ربط أدوات المراجعة والاعتماد.</span></div>
+        <div class="kom-admin-tile"><strong>إدارة الأعضاء</strong><span>قيد التجهيز بصلاحيات آمنة.</span></div>
+        <div class="kom-admin-tile"><strong>إعدادات المنصة</strong><span>قيد التجهيز — للمالك فقط.</span></div>
+        <div class="kom-admin-tile"><strong>المدفوعات والتقارير</strong><span>لن تُفعّل قبل استكمال الحماية والاختبار.</span></div>
+      </div>
+      <p class="kom-auth-note">هذه هي الواجهة الأولية للوحة المالك. أدوات الإدارة الفعلية لم تُربط بعد، ولن يتم نشر أي محتوى تلقائيًا.</p>
+    </section>`;
+  document.body.appendChild(adminOverlay);
+  adminOverlay.querySelector("#komAdminClose").addEventListener("click", () => { adminOverlay.hidden = true; });
+  adminOverlay.addEventListener("click", event => { if (event.target === adminOverlay) adminOverlay.hidden = true; });
+
+  async function openOwnerDashboard() {
+    const { data: sessionData } = await client.auth.getSession();
+    const user = sessionData.session?.user;
+    if (!user) { open("login"); showMessage("سجّل الدخول بحساب المالك أولًا.", true); return; }
+    const { data: profile, error } = await client.from("profiles")
+      .select("role,display_name").eq("id", user.id).maybeSingle();
+    if (error || profile?.role !== "admin") {
+      adminOverlay.hidden = true;
+      alert("تعذر التحقق من صلاحية المالك. لم يتم فتح لوحة الإدارة.");
+      return;
+    }
+    adminOverlay.querySelector("#komAdminWelcome").textContent =
+      "مرحبًا " + (profile.display_name || "بمالك المنصة") + " — أنت داخل لوحة إدارة منصة كوم.";
+    adminOverlay.hidden = false;
+  }
+
   async function refreshAccount(user) {
     document.querySelector(".kom-account-chip")?.remove();
     if (!user) return;
-    const chip = document.createElement("span");
+    const chip = document.createElement("button");
+    chip.type = "button";
     chip.className = "kom-account-chip";
     chip.textContent = "حساب متصل";
+    chip.addEventListener("click", openOwnerDashboard);
     document.querySelector(".top-actions")?.prepend(chip);
     try {
       const { data: profile, error } = await client.from("profiles")
