@@ -78,19 +78,48 @@
       {name:"العقارات التجارية",icon:"🏬",children:[{name:"محلات",icon:"🏪",children:[{name:"بيع محلات",icon:"🛒"},{name:"إيجار محلات",icon:"🔑"}]},{name:"مكاتب ومخازن",icon:"🏢",children:[{name:"مكاتب",icon:"💼"},{name:"مخازن",icon:"📦"}]}]}
     ],
     "التجارة": [
-      {name:"المنتجات",icon:"🛍️",children:[{name:"مواد البناء",icon:"🧱",children:[{name:"حديد وأسمنت",icon:"🏗️"},{name:"أدوات ومستلزمات",icon:"🧰"}]},{name:"الأجهزة والمعدات",icon:"⚙️",children:[{name:"معدات صناعية",icon:"🏭"},{name:"أجهزة كهربائية",icon:"🔌"}]}]},
-      {name:"الموردون",icon:"📦",children:[{name:"موردو مواد البناء",icon:"🧱",children:[{name:"موردون معتمدون",icon:"📋"}]},{name:"موردو المعدات",icon:"🚜",children:[{name:"معدات ومستلزمات",icon:"⚙️"}]}]},
-      {name:"الفرص التجارية",icon:"🤝",children:[{name:"شراكات",icon:"🤝",children:[{name:"شراكات تشغيل",icon:"🏢"}]},{name:"توزيع ووكالات",icon:"🚚",children:[{name:"فرص توزيع",icon:"📦"}]}]}
+      {name:"المنتجات والبضائع",icon:"🛍️",children:[
+        {name:"مواد البناء والتشطيب",icon:"🧱",children:[{name:"حديد وأسمنت وخرسانة",icon:"🏗️"},{name:"طوب ومواد مباني",icon:"🧱"},{name:"دهانات وعزل وتشطيب",icon:"🎨"}]},
+        {name:"الأجهزة والمعدات",icon:"⚙️",children:[{name:"معدات صناعية",icon:"🏭"},{name:"أجهزة كهربائية",icon:"🔌"},{name:"معدات ومستلزمات مواقع",icon:"🚜"}]},
+        {name:"السلع والمنتجات العامة",icon:"📦",children:[{name:"منتجات استهلاكية",icon:"🛒"},{name:"منتجات منزلية",icon:"🏠"},{name:"منتجات مكتبية",icon:"🗂️"}]}
+      ]},
+      {name:"الموردون وتجار الجملة",icon:"📦",children:[
+        {name:"موردو مواد البناء",icon:"🧱",children:[{name:"موردون وموزعون",icon:"📋"},{name:"مصانع ومنتجون",icon:"🏭"}]},
+        {name:"موردو المعدات",icon:"🚜",children:[{name:"معدات وآلات",icon:"⚙️"},{name:"قطع غيار",icon:"🔩"}]},
+        {name:"تجار الجملة والتوزيع",icon:"🚚",children:[{name:"توزيع محلي",icon:"📦"},{name:"توريد للشركات",icon:"🏢"}]}
+      ]},
+      {name:"التجارة الإلكترونية والتجزئة",icon:"🛒",children:[
+        {name:"متاجر إلكترونية",icon:"💻",children:[{name:"متاجر متخصصة",icon:"🛍️"},{name:"بيع عبر الإنترنت",icon:"📱"}]},
+        {name:"محلات ومعارض",icon:"🏬",children:[{name:"معارض ومنافذ بيع",icon:"🏪"},{name:"تجارة التجزئة",icon:"🧾"}]}
+      ]},
+      {name:"الفرص والشراكات التجارية",icon:"🤝",children:[
+        {name:"الشراكات والاستثمار التجاري",icon:"🤝",children:[{name:"شراكات تشغيل",icon:"🏢"},{name:"شراكات توزيع",icon:"🚚"}]},
+        {name:"الوكالات والامتياز التجاري",icon:"🏷️",children:[{name:"وكالات تجارية",icon:"📑"},{name:"امتياز تجاري",icon:"🏬"}]}
+      ]}
     ],
     "الخدمات": [
-      {name:"الخدمات الفنية",icon:"🧰",children:[{name:"صيانة وإصلاح",icon:"🔧",children:[{name:"صيانة كهرباء",icon:"⚡"},{name:"صيانة تكييف",icon:"❄️"}]},{name:"تصميم واستشارات",icon:"📐",children:[{name:"تصميم هندسي",icon:"📐"},{name:"إشراف فني",icon:"🦺"}]}]},
-      {name:"الخدمات المنزلية",icon:"🏠",children:[{name:"تنظيف",icon:"🧹",children:[{name:"تنظيف منازل",icon:"🧽"}]},{name:"نقل وتجهيز",icon:"🚚",children:[{name:"نقل أثاث",icon:"📦"}]}]},
-      {name:"خدمات الأعمال",icon:"💼",children:[{name:"خدمات إدارية",icon:"🗂️",children:[{name:"إدارة وتشغيل",icon:"📋"}]},{name:"تسويق ومحتوى",icon:"📣",children:[{name:"تسويق إلكتروني",icon:"📱"}]}]}
+      {name:"الخدمات الفنية والمهنية",icon:"🧰",children:[
+        {name:"الصيانة والإصلاح",icon:"🔧",children:[{name:"صيانة كهرباء",icon:"⚡"},{name:"صيانة تكييف",icon:"❄️"},{name:"صيانة أجهزة ومعدات",icon:"⚙️"}]},
+        {name:"التصميم والاستشارات",icon:"📐",children:[{name:"تصميم هندسي",icon:"📐"},{name:"تصميم جرافيك وهوية",icon:"🎨"},{name:"إشراف فني",icon:"🦺"}]},
+        {name:"خدمات القياس والفحص",icon:"🧪",children:[{name:"معاينة وفحص فني",icon:"🔍"},{name:"اختبارات ومعايرة",icon:"📏"}]}
+      ]},
+      {name:"الخدمات المنزلية",icon:"🏠",children:[
+        {name:"النظافة والعناية بالمكان",icon:"🧹",children:[{name:"تنظيف منازل",icon:"🧽"},{name:"تنظيف مقرات وشركات",icon:"🏢"}]},
+        {name:"النقل والتجهيز المنزلي",icon:"🚚",children:[{name:"نقل أثاث",icon:"📦"},{name:"فك وتركيب أثاث",icon:"🪛"}]},
+        {name:"الصيانة المنزلية",icon:"🔧",children:[{name:"سباكة منزلية",icon:"🚰"},{name:"كهرباء منزلية",icon:"💡"},{name:"نجارة وأقفال",icon:"🚪"}]}
+      ]},
+      {name:"خدمات الشركات والأعمال",icon:"💼",children:[
+        {name:"الخدمات الإدارية والمحاسبية",icon:"🗂️",children:[{name:"إدارة وتشغيل",icon:"📋"},{name:"محاسبة ومسك دفاتر",icon:"🧾"},{name:"موارد بشرية",icon:"👥"}]},
+        {name:"التسويق والإعلام",icon:"📣",children:[{name:"تسويق إلكتروني",icon:"📱"},{name:"تصوير وإنتاج محتوى",icon:"📷"},{name:"إدارة صفحات وإعلانات",icon:"📢"}]},
+        {name:"الخدمات القانونية والترجمة",icon:"📑",children:[{name:"ترجمة وتحرير",icon:"🌐"},{name:"خدمات مستندات وأعمال",icon:"📄"}]}
+      ]}
     ],
     "التنمية الزراعية": [
-      {name:"الأراضي الزراعية",icon:"🌾",children:[{name:"أراضٍ للبيع",icon:"🗺️",children:[{name:"أراضٍ مستصلحة",icon:"🌱"}]},{name:"أراضٍ للإيجار",icon:"🚜",children:[{name:"إيجار موسمي",icon:"🌿"}]}]},
-      {name:"المحاصيل والإنتاج",icon:"🍃",children:[{name:"محاصيل حقلية",icon:"🌽",children:[{name:"قمح وذرة",icon:"🌾"}]},{name:"خضر وفاكهة",icon:"🍎",children:[{name:"توريد محاصيل",icon:"📦"}]}]},
-      {name:"المعدات والمستلزمات الزراعية",icon:"🚜",children:[{name:"معدات زراعية",icon:"🚜",children:[{name:"جرارات ومعدات",icon:"⚙️"}]},{name:"مستلزمات إنتاج",icon:"🌱",children:[{name:"بذور وأسمدة",icon:"🪴"}]}]}
+      {name:"الأراضي والاستصلاح الزراعي",icon:"🌾",children:[{name:"أراضٍ للبيع",icon:"🗺️",children:[{name:"أراضٍ مستصلحة",icon:"🌱"},{name:"أراضٍ قابلة للاستصلاح",icon:"🚜"}]},{name:"أراضٍ للإيجار",icon:"📍",children:[{name:"إيجار موسمي",icon:"🌿"},{name:"إيجار طويل الأجل",icon:"📅"}]}]},
+      {name:"المحاصيل والإنتاج النباتي",icon:"🍃",children:[{name:"محاصيل حقلية",icon:"🌽",children:[{name:"قمح وذرة ومحاصيل حبوب",icon:"🌾"},{name:"محاصيل زيتية وعلفية",icon:"🌻"}]},{name:"الخضر والفاكهة",icon:"🍎",children:[{name:"إنتاج الخضر",icon:"🥬"},{name:"إنتاج الفاكهة",icon:"🍊"}]},{name:"الصوب والمشاتل",icon:"🌱",children:[{name:"صوب زراعية",icon:"🏡"},{name:"مشاتل وشتلات",icon:"🪴"}]}]},
+      {name:"الإنتاج الحيواني والداجني",icon:"🐄",children:[{name:"الثروة الحيوانية",icon:"🐄",children:[{name:"تربية وتسمين",icon:"🐂"},{name:"مزارع ألبان",icon:"🥛"}]},{name:"الإنتاج الداجني",icon:"🐔",children:[{name:"مزارع دواجن",icon:"🐓"},{name:"إنتاج بيض",icon:"🥚"}]},{name:"الأعلاف ومستلزمات التربية",icon:"🌾",children:[{name:"أعلاف ومركزات",icon:"🣼"},{name:"مستلزمات مزارع",icon:"🏡"}]}]},
+      {name:"الاستزراع السمكي",icon:"🐟",children:[{name:"مزارع سمكية",icon:"🐠",children:[{name:"أحواض وتربية أسماك",icon:"💧"},{name:"مستلزمات وأعلاف سمكية",icon:"📦"}]}]},
+      {name:"الري والميكنة والمستلزمات",icon:"🚜",children:[{name:"الري وإدارة المياه",icon:"💧",children:[{name:"شبكات ري حديث",icon:"💦"},{name:"طلمبات وآبار",icon:"⚙️"}]},{name:"الآلات والميكنة الزراعية",icon:"🚜",children:[{name:"جرارات وحصادات",icon:"⚙️"},{name:"معدات خدمة الأرض",icon:"🛠️"}]},{name:"البذور والأسمدة والمبيدات",icon:"🌱",children:[{name:"بذور وتقاوي",icon:"🪴"},{name:"أسمدة ومحسنات تربة",icon:"🧪"},{name:"مستلزمات وقاية نبات",icon:"🛡️"}]}]}
     ],
     "الوظائف": [
       {name:"وظائف هندسية",icon:"📐",children:[{name:"مهندسون",icon:"👷",children:[{name:"مدني",icon:"🏗️"},{name:"كهرباء",icon:"⚡"},{name:"ميكانيكا",icon:"⚙️"}]},{name:"فنيون",icon:"🧰",children:[{name:"فني موقع",icon:"🦺"},{name:"فني صيانة",icon:"🔧"}]}]},
