@@ -204,7 +204,7 @@
     const value = String(name || "");
     const context = [...(path || []), value].join(" ");
     const photos = [
-      [/عقار|شقق|فيلات|أراض|إيجار|بيع|محلات|مكاتب/, "photo-160059	admin-placeholder"],
+      [/عقار|شقق|فيلات|أراض|إيجار|بيع|محلات|مكاتب/, "photo-1600607687939-ce8a6c25118c"],
       [/مقاولات|إنشائية|خرسانة|مباني|هدم|محارة|دهانات|سباكة|كهرباء|تكييف|نجارة|حدادة/, "photo-1504307651254-35680f356dfd"],
       [/زراع|محاصيل|بذور|أسمدة|جرارات/, "photo-1500382017468-9049fed747ef"],
       [/سيارات|مركبات|نقل|شاحنات/, "photo-1492144534655-ae79c964c9d7"],
@@ -295,7 +295,8 @@
       categories.innerHTML = Object.keys(tree).map((name,index) => {
         const count = (tree[name] || []).length;
         const descriptions = {"العقارات":"بيع وشراء وإيجار واستثمار","المقاولات":"مشروعات ومقاولون وتخصصات","التجارة":"منتجات وموردون وفرص تجارية","الخدمات":"خدمات فنية ومنزلية وأعمال","التنمية الزراعية":"أراضٍ ومحاصيل ومستلزمات","الوظائف":"وظائف مهنية وهندسية وإدارية","الإعلانات":"عروض الشركات والطلبات","السيارات والنقل":"مركبات ونقل وخدمات لوجستية","الصناعة والتوريدات":"معدات وخامات وتصنيع","التعليم والتدريب":"تعليم وتطوير مهارات","الأثاث والتجهيزات":"أثاث منزلي وتجهيز شركات","السياحة والضيافة":"إقامة وخدمات ضيافة","المزيد":"اكتشف مجالات أخرى"};
-        return '<button class="category home-category tone-'+(index%5+1)+'" data-cat="'+esc(name)+'"><span class="home-category-icon">'+iconFor(name)+'</span><strong>'+esc(name)+'</strong><span>'+esc(descriptions[name] || "تصفح المجالات والفرص المتاحة")+'</span><small>'+count+' مجالات رئيسية <b>←</b></small></button>';
+        const photo = photoFor(name,[name]);
+        return '<button class="category home-category tone-'+(index%5+1)+'" data-cat="'+esc(name)+'"><span class="home-category-photo" style="background-image:url(&quot;'+photo+'&quot;)"></span><span class="home-category-icon">'+iconFor(name)+'</span><strong>'+esc(name)+'</strong><span>'+esc(descriptions[name] || "تصفح المجالات والفرص المتاحة")+'</span><small>'+count+' مجالات رئيسية <b>←</b></small></button>';
       }).join("");
     }
     let extra = app.querySelector(".home-discovery");
