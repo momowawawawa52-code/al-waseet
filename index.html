@@ -2,89 +2,46 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1746a2"><meta name="description" content="منصة كوم — مساحة واحدة للفرص والخدمات والإعلانات">
+<meta name="theme-color" content="#1746a2"><meta name="description" content="منصة كوم — فرص وخدمات وعقارات وتجارة في مكان واحد">
 <title>منصة كوم | كل ما تبحث عنه في مكان واحد</title>
-<style>
-:root{--paper:#f7f1e8;--surface:#fffdf9;--ink:#30251f;--muted:#786b62;--brown:#684632;--red:#a83e32;--gold:#c39a56;--line:#eadfd1;--shadow:0 12px 32px #51351a12}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.6}button,a{font:inherit}button{cursor:pointer}.topbar{height:76px;background:#fffdf9eF;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(4vw,18px);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.brand{display:flex;align-items:center;gap:12px;color:var(--brown);font-size:25px;font-weight:900}.brandmark{width:43px;height:43px;border-radius:14px;background:var(--brown);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 5px 14px #68463235}.top-actions{display:flex;align-items:center;gap:10px}.btn{border:1px solid var(--line);border-radius:12px;padding:10px 16px;background:white;color:var(--brown);font-weight:700}.btn.primary{background:var(--red);border-color:var(--red);color:white}.layout{max-width:1440px;margin:auto;padding:24px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}.sidebar{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;height:max-content;position:sticky;top:96px;box-shadow:var(--shadow)}.side-title{font-size:14px;color:var(--muted);font-weight:700;margin:2px 8px 12px}.navitem{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:12px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-weight:700}.navitem:hover,.navitem.active{background:#f4e9dc;color:var(--red)}.navicon{width:34px;height:34px;border-radius:10px;background:#f4e9dc;display:grid;place-items:center;font-size:18px}.content{min-width:0}.hero{border-radius:24px;padding:38px 34px;background:linear-gradient(110deg,#5e3d2c,#8d5140);color:white;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:20px;overflow:hidden;box-shadow:var(--shadow);min-height:245px}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.3;margin:0 0 12px}.hero p{margin:0 0 22px;color:#f3e4d8;max-width:600px}.hero .btn{background:#fff;color:var(--brown);border:0}.hero-art{font-size:112px;text-align:center;filter:drop-shadow(0 12px 12px #2c160b55)}.search{margin-top:20px;background:white;border:1px solid var(--line);border-radius:15px;padding:8px;display:flex;gap:8px;box-shadow:var(--shadow)}.search input{flex:1;min-width:0;border:0;outline:0;padding:8px 12px;background:transparent}.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 2px 14px}.section-head h2{font-size:21px;margin:0}.section-head small{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.category{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:18px 12px;text-align:center;color:var(--ink);box-shadow:var(--shadow);transition:.18s}.category:hover{transform:translateY(-3px);border-color:#d3b58c}.category .emoji{width:54px;height:54px;border-radius:16px;margin:0 auto 10px;display:grid;place-items:center;background:#f4e9dc;font-size:27px}.category strong{display:block}.category span{font-size:12px;color:var(--muted)}.opps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.opp{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;gap:14px;align-items:flex-start}.opp-icon{width:44px;height:44px;flex:none;border-radius:13px;background:#f5e8db;display:grid;place-items:center;font-size:22px}.opp p{margin:4px 0 0;color:var(--muted);font-size:13px}.tag{font-size:11px;background:#f4e9dc;color:var(--brown);border-radius:20px;padding:4px 9px;display:inline-block;margin-top:9px}.footer{padding:28px;text-align:center;color:var(--muted);font-size:13px}.page-head{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}.back{color:var(--red);border:0;background:none;font-weight:700;padding:0 0 12px}.empty{background:white;border:1px dashed #d8c7b5;padding:35px;text-align:center;border-radius:16px;color:var(--muted)}@media(max-width:900px){.layout{grid-template-columns:1fr;padding:14px}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:9px}.side-title{display:none}.navitem{min-width:max-content;width:auto;padding:8px}.navicon{width:30px;height:30px}.hero{grid-template-columns:1fr;padding:27px}.hero-art{display:none}.categories{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.topbar{height:64px;padding:0 14px}.brand{font-size:20px}.top-actions .btn:not(.primary){display:none}.layout{padding:10px}.hero{border-radius:18px}.hero h1{font-size:27px}.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category{padding:14px 8px}.opps{grid-template-columns:1fr}.section-head{margin-top:24px}}
-.install-app-btn{background:#1746a2!important;border-color:#1746a2!important;color:#fff!important}.install-app-btn[hidden]{display:none!important}
-
-/* منصة كوم — الهوية البصرية الحديثة */
-:root{--paper:#f3f7ff;--surface:#fff;--ink:#142746;--muted:#64748b;--brown:#1746a2;--red:#1746a2;--gold:#f4b51c;--line:#dce7f7;--shadow:0 14px 36px rgba(23,70,162,.10)}
-body{background:radial-gradient(ellipse at 8% 0%,#e2edff 0,transparent 38%),linear-gradient(180deg,#f7faff 0%,#edf3ff 100%);color:var(--ink)}
-.topbar{background:rgba(255,255,255,.88);border-bottom:1px solid #dbe6f5;box-shadow:0 5px 22px rgba(16,43,85,.06)}
-.brand{color:#102b55;letter-spacing:-.5px}.brandmark{background:linear-gradient(145deg,#2465d5,#102b55);border:2px solid #f4b51c;box-shadow:0 7px 0 #0d2c61,0 12px 22px #1746a244;transform:translateY(-2px)}
-.btn{border:1px solid #d7e3f5;background:#fff;color:#1746a2;box-shadow:0 3px 10px #102b550c;transition:transform .2s,box-shadow .2s,background .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #1746a226}
-.btn.primary{background:linear-gradient(135deg,#2465d5,#1746a2 65%,#102b55);border-color:#1746a2;color:#fff;box-shadow:0 5px 0 #102b55,0 9px 18px #1746a233}
-.layout{gap:24px}.sidebar{background:rgba(255,255,255,.92);border:1px solid #dce7f7;box-shadow:0 15px 34px #102b5510}
-.navitem{color:#19365f;transition:.2s}.navitem:hover,.navitem.active{background:linear-gradient(100deg,#e8f0ff,#fff7df);color:#1746a2}
-.navicon{background:linear-gradient(145deg,#edf4ff,#dce9ff);color:#1746a2;box-shadow:inset 0 1px 0 #fff,0 4px 8px #1746a21a;border:1px solid #d9e6fb}
-.hero{position:relative;background:radial-gradient(circle at 82% 18%,#4b83e6 0,transparent 31%),linear-gradient(118deg,#102b55 0%,#1746a2 58%,#2866ce 100%);box-shadow:0 18px 38px #1746a233;border:1px solid #3973d0}
-.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff26;border-radius:50%;inset:auto -65px -145px auto;box-shadow:0 0 0 22px #ffffff0d,0 0 0 46px #ffffff08;pointer-events:none}
-.hero h1{color:#fff;text-shadow:0 3px 14px #071c4438}.hero p{color:#e5efff}.hero .btn{background:linear-gradient(135deg,#fff,#fff5d8);color:#12366f;border:1px solid #f4b51c;box-shadow:0 5px 0 #d99b0c}
-.hero-art{font-size:116px;filter:drop-shadow(0 16px 10px #071b4b88);transform:perspective(500px) rotateY(-13deg) rotateX(7deg)}
-.search{border:1px solid #d8e5f8;box-shadow:0 10px 28px #1746a212}.search:focus-within{border-color:#4d83df;box-shadow:0 0 0 4px #2465d51a,0 10px 28px #1746a212}
-.section-head h2{color:#102b55}.section-head small{color:#71819a}
-.category{background:linear-gradient(150deg,#fff 0%,#f8fbff 100%);border:1px solid #dce7f7;box-shadow:0 8px 20px #102b5510;transition:transform .24s,box-shadow .24s,border-color .24s;position:relative;overflow:hidden}
-.category:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#1746a2,#f4b51c);opacity:.85}
-.category:hover{transform:translateY(-6px) perspective(700px) rotateX(2deg);border-color:#8db2ed;box-shadow:0 17px 30px #1746a226}
-.category .emoji{background:linear-gradient(145deg,#f5f9ff,#dce9ff);border:1px solid #d6e5fb;color:#1746a2;box-shadow:inset 0 2px 0 #fff,0 7px 13px #1746a21c;transform:perspective(300px) rotateX(5deg);text-shadow:0 3px 5px #1746a22b}
-.category strong{color:#18345e}.category span{color:#71819a}
-.opp{background:linear-gradient(145deg,#fff,#f7faff);border:1px solid #dce7f7;box-shadow:0 7px 18px #102b550c;transition:.2s}.opp:hover{border-color:#9bb9e9;box-shadow:0 12px 24px #1746a21c;transform:translateY(-2px)}
-.opp-icon{background:linear-gradient(145deg,#f4f8ff,#dce9ff);border:1px solid #d8e5fa;box-shadow:0 5px 10px #1746a21a}
-.tag{background:#fff4cf;color:#795500;border:1px solid #f5df91;font-weight:700}
-.page-head{background:linear-gradient(135deg,#fff 0%,#f0f6ff 100%);border:1px solid #dce7f7;box-shadow:0 9px 24px #102b550b}
-.back{color:#1746a2}.back:hover{color:#b47b00;text-decoration:underline}
-.empty{background:linear-gradient(145deg,#fff,#f6f9ff);border:1px dashed #9bb9e9;color:#536783}
-.footer{color:#71819a}
-@media(max-width:900px){.sidebar{background:rgba(255,255,255,.96);box-shadow:0 7px 20px #102b550d}.navitem.active{box-shadow:inset 0 -2px #f4b51c}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-
-
-/* Gold-forward accents across the platform */
-:root{--gold:#f4b51c}
-.brandmark{background:linear-gradient(145deg,#fff0ad,#f4b51c 58%,#d99308);color:#102b55;border:2px solid #fff4cc;box-shadow:0 5px 0 #b77b08,0 11px 22px rgba(190,132,10,.25)}
-.btn.primary{background:linear-gradient(135deg,#ffe58a 0%,#f4b51c 55%,#d99308 100%);border-color:#e3a20d;color:#102b55;box-shadow:0 5px 0 #b77b08,0 9px 18px rgba(190,132,10,.22)}
-.btn.primary:hover{background:linear-gradient(135deg,#fff0b8,#ffd34d 55%,#e7a20d)}
-.install-app-btn{background:linear-gradient(135deg,#ffe58a,#f4b51c 55%,#d99308)!important;border-color:#e3a20d!important;color:#102b55!important}
-.hero .btn{background:linear-gradient(135deg,#fff0b8,#f4b51c)!important;border:1px solid #ffd96d!important;color:#102b55!important;box-shadow:0 5px 0 #b77b08,0 10px 18px #061a3e33}
-.category:before{height:5px;background:linear-gradient(90deg,#f4b51c 0%,#ffd96d 36%,#1746a2 100%)}
-.category .emoji{background:linear-gradient(145deg,#fff6d8,#ffe08a 58%,#f4b51c);border:1px solid #f3cf68;color:#102b55;box-shadow:inset 0 2px 0 #fff9e8,0 6px 14px rgba(190,132,10,.22)}
-.opp-icon{background:linear-gradient(145deg,#fff5d1,#f4b51c);border-color:#f2d477;color:#102b55}
-.tag{background:linear-gradient(100deg,#fff1b8,#ffe08a);border-color:#f1d071;color:#765000}
-
-</style>
-<link rel="stylesheet" href="./kom-theme.css?v=3">
-
+<link rel="stylesheet" href="./kom-theme.css?v=home-approved-1">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="منصة كوم">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="application-name" content="منصة كوم">
-<link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg">
-<link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="منصة كوم"><meta name="application-name" content="منصة كوم">
+<link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg"><link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
 </head>
 <body>
-<header class="topbar"><div class="brand"><span class="brandmark">ك</span><span>منصة كوم</span></div><div class="top-actions"><button class="btn" id="loginBtn">تسجيل الدخول</button><button class="btn primary" id="joinBtn">إنشاء حساب</button></div></header>
+<header class="topbar">
+ <div class="brand"><span class="brandmark">ك</span><span>منصة كوم</span></div>
+ <nav class="top-nav" aria-label="التنقل الرئيسي"><a href="#الرئيسية">الرئيسية</a><a href="#العقارات">العقارات</a><a href="#المقاولات">المقاولات</a><a href="#التجارة">التجارة</a><a href="#الخدمات">الخدمات</a></nav>
+ <div class="top-actions"><button class="btn" id="loginBtn">تسجيل الدخول</button><button class="btn primary" id="joinBtn">إنشاء حساب</button></div>
+</header>
 <div class="layout">
-<aside class="sidebar" aria-label="الأقسام الرئيسية"><div class="side-title">تصفح المنصة</div><button class="navitem active" data-home><span class="navicon">⌂</span>الرئيسية</button><button class="navitem" data-cat="العقارات"><span class="navicon">🏘️</span>العقارات</button><button class="navitem" data-cat="المقاولات"><span class="navicon">🏗️</span>المقاولات</button><button class="navitem" data-cat="التجارة"><span class="navicon">🛍️</span>التجارة</button><button class="navitem" data-cat="الخدمات"><span class="navicon">🧰</span>الخدمات</button><button class="navitem" data-cat="التنمية الزراعية"><span class="navicon">🌱</span>التنمية الزراعية</button><button class="navitem" data-cat="الوظائف"><span class="navicon">💼</span>الوظائف</button><button class="navitem" data-cat="الإعلانات"><span class="navicon">📣</span>الإعلانات</button></aside>
+<aside class="sidebar" aria-label="الأقسام الرئيسية">
+ <div class="side-title">تصفح الأقسام</div>
+ <button class="navitem active" data-home><span class="navicon">⌂</span>الرئيسية</button>
+ <button class="navitem" data-cat="العقارات"><span class="navicon">⌂</span>العقارات</button>
+ <button class="navitem" data-cat="المقاولات"><span class="navicon">▥</span>المقاولات</button>
+ <button class="navitem" data-cat="التجارة"><span class="navicon">▣</span>التجارة</button>
+ <button class="navitem" data-cat="الخدمات"><span class="navicon">⚙</span>الخدمات</button>
+ <button class="navitem" data-cat="التنمية الزراعية"><span class="navicon">♧</span>التنمية الزراعية</button>
+ <button class="navitem" data-cat="الوظائف"><span class="navicon">▤</span>الوظائف</button>
+ <button class="navitem" data-cat="الإعلانات"><span class="navicon">◈</span>الإعلانات</button>
+ <div class="sidebar-note"><b>منصة كوم</b><span>فرص حقيقية.. وتجربة أوضح</span></div>
+</aside>
 <main class="content" id="app">
-<section class="hero"><div><h1>كل ما تبحث عنه، في مكان واحد</h1><p>منصة كوم تجمع الفرص والخدمات والعقارات والتجارة في تجربة عربية سهلة ومنظمة.</p><button class="btn" id="exploreBtn">اكتشف أقسام المنصة</button></div><div class="hero-art" aria-hidden="true">🧭</div></section>
-<div class="search"><input id="searchInput" placeholder="ابحث عن فرصة أو خدمة أو إعلان..." aria-label="ابحث في المنصة"><button class="btn primary" id="searchBtn">بحث</button></div>
-<div class="section-head"><h2>أقسام المنصة</h2><small>اختر القسم للانتقال إلى صفحته</small></div>
-<section class="categories" id="categories">
-<button class="category" data-cat="العقارات"><div class="emoji">🏘️</div><strong>العقارات</strong><span>بيع وشراء وإيجار</span></button>
-<button class="category" data-cat="المقاولات"><div class="emoji">🏗️</div><strong>المقاولات</strong><span>مشروعات وتخصصات</span></button>
-<button class="category" data-cat="التجارة"><div class="emoji">🛍️</div><strong>التجارة</strong><span>منتجات وفرص تجارية</span></button>
-<button class="category" data-cat="الخدمات"><div class="emoji">🧰</div><strong>الخدمات</strong><span>خدمات متنوعة</span></button>
-<button class="category" data-cat="التنمية الزراعية"><div class="emoji">🌱</div><strong>التنمية الزراعية</strong><span>زراعة وإنتاج</span></button>
-<button class="category" data-cat="الوظائف"><div class="emoji">💼</div><strong>الوظائف</strong><span>فرص عمل</span></button>
-<button class="category" data-cat="الإعلانات"><div class="emoji">📣</div><strong>الإعلانات</strong><span>إعلانات متنوعة</span></button>
-<button class="category" data-cat="المزيد"><div class="emoji">✦</div><strong>المزيد</strong><span>اكتشف خدمات أخرى</span></button>
-</section>
-<div class="section-head"><h2>أحدث الفرص</h2><small>سيتم عرض الفرص بعد مراجعتها واعتمادها</small></div>
-<section class="opps"><article class="opp"><div class="opp-icon">🔎</div><div><strong>فرص موثوقة قيد الإضافة</strong><p>ستظهر هنا الفرص التي تم التحقق منها واعتماد نشرها.</p><span class="tag">المحتوى المعتمد فقط</span></div></article><article class="opp"><div class="opp-icon">🛡️</div><div><strong>النشر بعد المراجعة</strong><p>كل مشاركة جديدة تظل قيد المراجعة حتى موافقة إدارة المنصة.</p><span class="tag">مراجعة قبل النشر</span></div></article></section>
-</main></div><footer class="footer">منصة كوم © 2026 — تجربة أكثر وضوحًا وثقة</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" defer></script><script src="./auth.js?v=owner-gold-dashboard-1" defer></script><script src="./navigation.js?v=home-refresh-2" defer></script><script src="./app-install.js" defer></script></body></html>
+ <section class="hero"><div><h1>كل ما تبحث عنه، في مكان واحد</h1><p>اكتشف الفرص والخدمات والعقارات والتجارة من خلال منصة عربية منظمة.</p><button class="btn" id="exploreBtn">اكتشف الأقسام</button></div><div class="hero-art" aria-hidden="true">⌂</div></section>
+ <div class="search"><span class="search-symbol">⌕</span><input id="searchInput" placeholder="بتدور على إيه؟ ابحث عن فرصة أو خدمة أو عقار..." aria-label="ابحث في المنصة"><button class="btn primary" id="searchBtn">بحث</button></div>
+ <div class="section-head"><div><h2>تصفح الأقسام</h2><small>كل مجال في مكانه.. اختار وابدأ</small></div><small>اكتشف المزيد ←</small></div>
+ <section class="categories" id="categories"></section>
+ <div class="section-head"><div><h2>أحدث الفرص والإعلانات</h2><small>فرص ومحتوى يتم اعتماده قبل ظهوره</small></div><small>عرض الكل ←</small></div>
+ <section class="opps"><article class="opp"><div class="opp-icon">⌕</div><div><strong>قريبًا.. فرص جديدة</strong><p>ستظهر هنا الفرص الحقيقية بعد التحقق منها واعتماد نشرها.</p><span class="tag">مراجعة قبل النشر</span></div></article></section>
+ <section class="home-promo"><div><span class="promo-kicker">ابدأ رحلتك مع منصة كوم</span><h2>كل المجالات.. في تجربة واحدة</h2><p>تصفح الأقسام، تابع الفرص المعتمدة، وكن جزءًا من مجتمع أعمال متنوع.</p><button class="btn primary" id="promoJoin">انضم إلى المنصة</button></div><div class="promo-art" aria-hidden="true">✦</div></section>
+</main></div>
+<footer class="footer">منصة كوم © 2026 <span>•</span> فرص أوضح، وصول أسهل، ومحتوى تتم مراجعته</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" defer></script>
+<script src="./auth.js?v=owner-gold-dashboard-1" defer></script>
+<script src="./navigation.js?v=kom-home-approved-1" defer></script>
+<script src="./app-install.js" defer></script>
+<script>document.getElementById('promoJoin')?.addEventListener('click',()=>document.getElementById('joinBtn')?.click());</script>
+</body></html>
