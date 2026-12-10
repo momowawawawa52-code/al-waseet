@@ -273,8 +273,8 @@
     bindPage(path);
   }
   function renderOpportunityCards(items, path) {
-    if (!items.length) return '<div class="empty"><div style="font-size:38px;margin-bottom:10px">🔎</div><strong>لا توجد فرص معتمدة في هذا التخصص حاليًا</strong><p>ستظهر هنا الفرص بعد مراجعتها واعتمادها من إدارة المنصة. لا يتم عرض إعلانات أو فرص غير معتمدة.</p></div>';
-    return '<section class="opps">' + items.map(item => '<button class="opp" type="button" data-opportunity="' + esc(item.id) + '" style="text-align:right;width:100%;cursor:pointer"><div class="opp-icon">📌</div><div><strong>' + esc(item.title) + '</strong><p>' + esc(item.location || "الموقع غير محدد") + '</p><span class="tag">فرصة معتمدة</span></div></button>').join("") + '</section>';
+    if (!items.length) return '<div class="empty empty-photo-state"><div class="empty-photo" style="background-image:url(&quot;' + photoFor((path || ["منصة كوم"]).slice(-1)[0],path || []) + '&quot;)"></div><div class="empty-copy"><div style="font-size:30px;margin-bottom:8px">🔎</div><strong>لا توجد فرص معتمدة في هذا التخصص حاليًا</strong><p>ستظهر هنا الفرص بعد مراجعتها واعتمادها من إدارة المنصة. لا يتم عرض إعلانات أو فرص غير معتمدة.</p></div></div>';
+    return '<section class="opps">' + items.map(item => '<button class="opp opp-photo-card" type="button" data-opportunity="' + esc(item.id) + '" style="text-align:right;width:100%;cursor:pointer"><span class="opp-photo" style="background-image:url(&quot;' + photoFor(item.title || "فرصة",item.categoryPath || path || []) + '&quot;)"></span><div class="opp-icon">📌</div><div class="opp-copy"><strong>' + esc(item.title) + '</strong><p>' + esc(item.location || "الموقع غير محدد") + '</p><span class="tag">فرصة معتمدة</span></div></button>').join("") + '</section>';
   }
   function bindPage(path) {
     app.querySelector("[data-back]")?.addEventListener("click",goBack);
@@ -289,7 +289,7 @@
   }
   function enhanceHome() {
     const hero = app.querySelector(".hero");
-    if (hero) hero.innerHTML = '<div class="home-hero-copy"><span class="home-kicker"><i></i> بوابتك لعالم الفرص والخدمات</span><h1>كل احتياجاتك…<br><em>في مكان واحد</em></h1><p>اكتشف فرص الأعمال، العقارات، التجارة والخدمات، وتواصل من خلال منصة منظمة تجعل الوصول لما تبحث عنه أسهل.</p><div class="home-hero-actions"><button class="btn" id="exploreBtn">استكشف الأقسام <b>←</b></button><span class="hero-trust">منصة واحدة • مجالات متعددة • مراجعة قبل النشر</span></div></div><div class="home-hero-scene" aria-hidden="true"><div class="scene-halo"></div><div class="scene-card scene-card-back"><span>فرص متنوعة</span><b>✦</b></div><div class="scene-card scene-card-front"><div class="scene-symbol">ك</div><strong>منصة كوم</strong><small>مساحتك للفرص والنمو</small><div class="scene-bars"><i></i><i></i><i></i></div></div><span class="scene-orbit orbit-a"></span><span class="scene-orbit orbit-b"></span><span class="scene-star star-a">✦</span><span class="scene-star star-b">✧</span></div>';
+    if (hero) hero.innerHTML = '<div class="home-hero-copy"><span class="home-kicker"><i></i> بوابتك لعالم الفرص والخدمات</span><h1>كل احتياجاتك…<br><em>في مكان واحد</em></h1><p>اكتشف فرص الأعمال، العقارات، التجارة والخدمات، وتواصل من خلال منصة منظمة تجعل الوصول لما تبحث عنه أسهل.</p><div class="home-hero-actions"><button class="btn" id="exploreBtn">استكشف الأقسام <b>←</b></button><span class="hero-trust">منصة واحدة • مجالات متعددة • مراجعة قبل النشر</span></div></div><div class="home-hero-scene" aria-label="مشهد معماري واقعي"><div class="home-hero-photo" style="background-image:url(&quot;https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1200&amp;q=88&quot;)"><span class="hero-photo-label">مساحة واحدة لكل فرصك</span></div><div class="hero-photo-stamp"><b>ك</b><span>منصة كوم</span></div></div>';
     const categories = app.querySelector("#categories");
     if (categories) {
       categories.innerHTML = Object.keys(tree).map((name,index) => {
