@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "منصة كوم",
+  "short_name": "منصة كوم",
+  "description": "منصة عربية تجمع الفرص والخدمات والعقارات والتجارة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1746a2",
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
