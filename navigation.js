@@ -397,6 +397,12 @@
     document.querySelectorAll(".navitem").forEach(button => button.classList.toggle("active",button.dataset.cat===path[0]));
   }
   function enhanceHome() {
+    // Add a compact dimensional icon to every category in the top navigation ticker.
+    document.querySelectorAll(".top-nav-group a").forEach(link => {
+      if (link.querySelector(".top-nav-icon")) return;
+      const label = link.textContent.trim();
+      link.innerHTML = '<span class="top-nav-icon" aria-hidden="true">' + iconFor(label) + '</span><span class="top-nav-label">' + esc(label) + '</span>';
+    });
     const hero = app.querySelector(".hero");
     if (hero) hero.innerHTML = '<div class="home-hero-copy"><span class="home-kicker"><i></i> بوابتك لعالم الفرص والخدمات</span><h1>كل احتياجاتك…<br><em>في مكان واحد</em></h1><p>اكتشف فرص الأعمال، العقارات، التجارة والخدمات، وتواصل من خلال منصة منظمة تجعل الوصول لما تبحث عنه أسهل.</p><div class="home-hero-actions"><button class="btn" id="exploreBtn">استكشف الأقسام <b>←</b></button><span class="hero-trust">منصة واحدة • مجالات متعددة • مراجعة قبل النشر</span></div></div><div class="home-hero-scene" aria-label="مشهد معماري واقعي"><div class="home-hero-photo" style="background-image:url(&quot;https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1200&amp;q=88&quot;)"><span class="hero-photo-label">مساحة واحدة لكل فرصك</span></div><div class="hero-photo-stamp"><b>ك</b><span>منصة كوم</span></div></div>';
     // Animated category ticker: place it directly below the hero, above search.
