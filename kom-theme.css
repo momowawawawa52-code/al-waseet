@@ -544,3 +544,29 @@ body.kom-subpage .subcategory-card.photo-category .card-arrow{
  body.kom-subpage .subcategory-card.photo-category strong{font-size:13px;margin:10px 11px 3px}
  body.kom-subpage .subcategory-card.photo-category>span:not(.category-art){margin:0 11px;font-size:10px}
 }
+
+/* Premium page-to-page navigation */
+#app{min-width:0;transform-origin:top center}
+#app.route-leaving{opacity:.72;transform:translateY(7px);transition:opacity .12s ease,transform .12s ease}
+#app.route-entering{animation:komRouteIn .34s cubic-bezier(.2,.75,.25,1) both}
+@keyframes komRouteIn{from{opacity:0;transform:translateY(13px) scale(.995);filter:blur(2px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+::view-transition-old(root){animation:komViewOut .16s ease both}
+::view-transition-new(root){animation:komViewIn .3s cubic-bezier(.2,.75,.25,1) both}
+@keyframes komViewOut{to{opacity:0;transform:translateY(-5px)}}
+@keyframes komViewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.page-head{position:relative;display:block;margin-bottom:22px;padding:19px 22px 20px;border-radius:18px;background:linear-gradient(115deg,#fff 0%,#f7faff 72%,#fff9e9 100%);border:1px solid #e0e8f4;box-shadow:0 8px 22px #102b550a}
+.page-head nav[aria-label="مسار التنقل"]{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:13px!important}
+.page-head nav[aria-label="مسار التنقل"] .back{display:inline-flex;align-items:center;min-height:30px;padding:5px 10px;border-radius:9px;background:#edf3ff;color:#2456a4;font-size:12px;transition:background .18s,transform .18s}
+.page-head nav[aria-label="مسار التنقل"] .back:hover{background:#e2ecff;transform:translateY(-1px)}
+.page-head nav[aria-label="مسار التنقل"] .back[data-back]{background:#fff3cc;color:#795600;border:1px solid #f0dc9d}
+.page-head nav[aria-label="مسار التنقل"] span{color:#a7b2c2;font-size:12px}
+.page-head>h1{margin:0 0 5px;font-size:clamp(23px,3vw,31px);letter-spacing:-.4px}
+.page-head>p{margin:0;color:#74839a;font-size:13px;line-height:1.8}
+.subpage-categories .subcategory-card{cursor:pointer;outline:none}
+.subpage-categories .subcategory-card:focus-visible,.back:focus-visible,.navitem:focus-visible{outline:3px solid #f4b51c;outline-offset:3px}
+.subpage-categories .subcategory-card{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,border-color .24s}
+.subpage-categories .subcategory-card:hover{transform:translateY(-6px);box-shadow:0 16px 30px #1746a21c;border-color:#b8cbed}
+.subpage-categories .subcategory-card .card-arrow{transition:transform .2s}
+.subpage-categories .subcategory-card:hover .card-arrow{transform:translateX(-4px)}
+.top-nav a{transition:color .18s,background .18s}
+@media(prefers-reduced-motion:reduce){#app.route-entering{animation:none}#app.route-leaving{transition:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
