@@ -570,3 +570,36 @@ body.kom-subpage .subcategory-card.photo-category .card-arrow{
 .subpage-categories .subcategory-card:hover .card-arrow{transform:translateX(-4px)}
 .top-nav a{transition:color .18s,background .18s}
 @media(prefers-reduced-motion:reduce){#app.route-entering{animation:none}#app.route-leaving{transition:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+
+/* Homepage category cards: real photography with the approved blue/gold identity */
+body:not(.kom-subpage) .home-category{
+  position:relative;isolation:isolate;overflow:hidden;min-height:196px;
+  padding:0 13px 13px;background:#fff;border:1px solid #e2e9f3;
+  border-radius:15px;display:flex;flex-direction:column;align-items:flex-start;
+}
+body:not(.kom-subpage) .home-category:before{display:none}
+body:not(.kom-subpage) .home-category-photo{
+  display:block;flex:0 0 88px;width:calc(100% + 26px);height:88px;
+  margin:0 -13px 11px;background-position:center;background-size:cover;
+  background-repeat:no-repeat;position:relative;
+}
+body:not(.kom-subpage) .home-category-photo:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(12,37,76,.18),transparent 65%);
+}
+body:not(.kom-subpage) .home-category .home-category-icon{
+  position:absolute;top:65px;right:12px;width:38px;height:38px;
+  margin:0;border-radius:11px;background:#ffffffed;border:1px solid #fff;
+  box-shadow:0 4px 12px #102b5525;
+}
+body:not(.kom-subpage) .home-category strong{font-size:14px;color:#17345f}
+body:not(.kom-subpage) .home-category>span:not(.home-category-icon):not(.home-category-photo){
+  font-size:11px;color:#75849a;line-height:1.6;
+}
+body:not(.kom-subpage) .home-category small{margin-top:auto;padding-top:9px}
+@media(max-width:620px){
+  body:not(.kom-subpage) .home-category{min-height:180px;padding-inline:10px}
+  body:not(.kom-subpage) .home-category-photo{width:calc(100% + 20px);height:78px;flex-basis:78px;margin-inline:-10px}
+  body:not(.kom-subpage) .home-category .home-category-icon{top:57px;right:9px;width:34px;height:34px}
+}
