@@ -182,3 +182,63 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .market-card[data-sector="electronics"],.future-side-link[href="#sector/electronics"]{--sector-accent:#8194e9;--sector-soft:#f0f2ff}
 .market-card[data-sector="vehicles"],.future-side-link[href="#sector/vehicles"]{--sector-accent:#78a9c8;--sector-soft:#eef7fb}
 .market-card[data-sector="home_furniture"],.future-side-link[href="#sector/home_furniture"]{--sector-accent:#e99a91;--sector-soft:#fff1ef}
+
+
+/* KOM Vanilla, Cocoa & Silver identity — premium warm neutrals with a clear red action color */
+:root{
+ --kom-brand:#754b3d;
+ --kom-brand-deep:#493128;
+ --kom-ink:#3d302b;
+ --kom-muted:#786f69;
+ --kom-surface:#fffdf8;
+ --kom-canvas:#f7f3eb;
+ --kom-line:#e5dfd6;
+ --kom-gold:#c9a66b;
+ --kom-focus:#c64c4c;
+ --kom-success:#27836c;
+ --kom-info:#438c9c;
+ --kom-danger:#c64c4c;
+ --kom-violet:#8270a8;
+}
+html,body{background:#f7f3eb!important;color:#3d302b}
+body{background-image:radial-gradient(ellipse at 7% 0%,#fffaf0 0,transparent 38%),radial-gradient(ellipse at 94% 8%,#f0ece7 0,transparent 32%)}
+header,.site-header{background:#fffdf8!important;border-bottom:1px solid #e5dfd6!important;box-shadow:0 3px 18px #4931280c}
+.topbar{background:#493128!important;color:#f8f1e8!important}
+.topbar strong{color:#f0d7a5!important}
+.brand-mark{background:linear-gradient(145deg,#8b5c49,#493128)!important;color:#fff5e8!important;box-shadow:0 5px 15px #49312826}
+.brand-name,.directory-title,.directory-specialty strong,.live-card h3,.section-title{color:#493128!important}
+.brand-name small{color:#8a7569!important}
+nav a{color:#65483c!important}
+nav a:hover{color:#bd5550!important}
+.btn-primary{background:linear-gradient(110deg,#d96b62,#bd4548)!important;color:#fff!important;box-shadow:0 5px 14px #bd45482b}
+.btn-dark,.future-sidebar-heading{background:linear-gradient(110deg,#805644,#493128)!important;color:#fff!important}
+.lang,.menu-btn,.directory-back{background:#fffdf8!important;border-color:#d9d4ce!important;color:#65483c!important}
+.hero{background:linear-gradient(100deg,#fffaf0ed 0%,#fffaf0d9 48%,#fffaf01c 100%),url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1900&q=88") center/cover!important;border-color:#e5dfd6!important;box-shadow:0 12px 30px #49312812}
+.hero:before{background:linear-gradient(90deg,#754b3d 0 68%,#c9a66b 68% 86%,#c64c4c 86% 100%)!important}
+.hero h1,.hero h2{color:#493128!important}
+.hero h1 em,.section-kicker{color:#bd5550!important}
+.hero-copy{color:#55443b!important}
+.eyebrow,.souq-tags span,.search-tab,.future-side-icon,.directory-specialty-icon,.trust-icon{background:#f1ece4!important;color:#75513f!important;border-color:#e2d9ce!important}
+.search-panel,.live-wrap,.directory-specialty,.live-card,.listing-detail-main,.listing-detail-side,.modal,.future-sidebar{background:#fffdf8!important;border-color:#e5dfd6!important;box-shadow:0 7px 22px #49312810}
+.search-panel input,.directory-toolbar input,.opportunity-filters input,.opportunity-filters select,.live-toolbar input,.live-toolbar select,.field input,.field select,.field textarea{background:#fff!important;border-color:#ddd5cb!important;color:#3d302b!important}
+.search-tab.active{background:#754b3d!important;color:#fff!important}
+.future-side-link{color:#59473e!important;border-bottom-color:#eee7df!important}
+.future-side-link:hover,.future-side-link:focus-visible{background:#f5eee5!important;color:#493128!important}
+.future-side-link b{color:var(--sector-accent,#754b3d)!important}
+.market-card{box-shadow:0 8px 24px #4931281c!important}
+.market-card:after{background:linear-gradient(0deg,#34251ee8 0%,#49312885 48%,#49312820 100%)!important}
+.market-link{color:#ffe1a6!important}
+.market-symbol{border-color:#ffffff80!important}
+.live-chip{background:#f1ece4!important;color:#75513f!important}
+#liveListings .section-head{background:linear-gradient(100deg,#493128,#805644)!important}
+#liveListings .section-title{color:#fff!important}
+#liveListings .section-desc{color:#f1e5da!important}
+.filter-clear{background:#f1ece4!important;color:#65483c!important;border-color:#e2d9ce!important}
+.directory-hero{background:#fffaf0!important;border-color:#e5dfd6!important}
+.directory-stat,.listing-fact{background:#f1ece4!important;color:#65483c!important}
+.directory-breadcrumb,.directory-subtitle,.directory-section-head p,.directory-specialty span{color:#786f69!important}
+.showcase-closed{background:#eeeae5!important;color:#786f69!important}
+.live-approved{background:#e8f4ee!important;color:#247b5f!important}
+.safety-banner{background:#fff6e6!important;border-color:#ead7b4!important;color:#70552c!important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c64c4c!important;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.market-card,.future-side-link,.directory-specialty{transition:none!important}}
