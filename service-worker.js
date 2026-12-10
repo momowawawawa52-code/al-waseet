@@ -1,9 +1,10 @@
 "use strict";
-const CACHE_NAME = "kom-pwa-v1";
+const CACHE_NAME = "kom-pwa-v2";
 const BASE_PATH = new URL("./", self.location).pathname;
 const CORE_FILES = [
   BASE_PATH,
   BASE_PATH + "index.html",
+  BASE_PATH + "kom-theme.css",
   BASE_PATH + "manifest.webmanifest",
   BASE_PATH + "icons/app-icon.svg",
   BASE_PATH + "auth.js",
