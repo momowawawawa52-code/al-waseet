@@ -1038,12 +1038,11 @@ footer{background:#082d67!important;color:#e8f1fb!important}
 <a class="future-side-link" href="#sector/real_estate"><span class="future-side-icon">🏢</span><span>العقارات والتطوير العقاري</span><b>‹</b></a>
 <a class="future-side-link" href="#sector/agriculture"><span class="future-side-icon">🌱</span><span>التنمية الزراعية</span><b>‹</b></a>
 <a class="future-side-link" href="#sector/supplies"><span class="future-side-icon">🛒</span><span>التجارة والتوريدات</span><b>‹</b></a>
-<a class="future-side-link" href="#sector/jobs_services"><span class="future-side-icon">⚙</span><span>الخدمات العامة والهندسية</span><b>‹</b></a>
-<a class="future-side-link" href="#sector/investment"><span class="future-side-icon">🏦</span><span>البنوك والخدمات المالية</span><b>‹</b></a>
-<a class="future-side-link" href="#sector/engineering"><span class="future-side-icon">⚡</span><span>الطاقة والكهرباء</span><b>‹</b></a>
-<a class="future-side-link" href="#sector/engineering"><span class="future-side-icon">⛽</span><span>البترول والغاز</span><b>‹</b></a>
-<a class="future-side-link" href="#sector/electronics"><span class="future-side-icon">📡</span><span>الاتصالات وتكنولوجيا المعلومات</span><b>‹</b></a>
-<a class="future-side-link" href="#sector/business_trade"><span class="future-side-icon">🏭</span><span>الصناعات والمصانع</span><b>‹</b></a>
+<a class="future-side-link" href="#sector/engineering"><span class="future-side-icon">⚙</span><span>الخدمات الهندسية والطاقة</span><b>‹</b></a>
+<a class="future-side-link" href="#sector/investment"><span class="future-side-icon">🏦</span><span>الاستثمار والخدمات المالية</span><b>‹</b></a>
+<a class="future-side-link" href="#sector/jobs_services"><span class="future-side-icon">🧰</span><span>الخدمات العامة والوظائف</span><b>‹</b></a>
+<a class="future-side-link" href="#sector/electronics"><span class="future-side-icon">📡</span><span>الاتصالات والإلكترونيات</span><b>‹</b></a>
+<a class="future-side-link" href="#sector/business_trade"><span class="future-side-icon">🏭</span><span>الصناعات والتجارة والأعمال</span><b>‹</b></a>
 <a class="future-sidebar-all" href="#specialties">عرض كل التخصصات ←</a>
 <div class="future-sidebar-promo"><span>منصة كوم • فرص حقيقية</span><strong>فرصتك أقرب<br>من أي وقت</strong><small>ابحث واعرض وتواصل بثقة.</small></div>
 </aside>
@@ -1268,7 +1267,7 @@ footer{background:#082d67!important;color:#e8f1fb!important}
   return phone||email||url||wallet;
  }
  function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
- function sectionName(t){return ({contracting:"مقاولات",real_estate:"عقارات",supplies:"توريدات",investment:"استثمار",vehicles:"سيارات ومركبات",electronics:"موبايلات وإلكترونيات",home_furniture:"المنزل والأثاث",jobs_services:"وظائف وخدمات",business_trade:"التجارة والأعمال"})[t]||"فرصة";}
+ function sectionName(t){return ({agriculture:"التنمية الزراعية",engineering:"الخدمات الهندسية والطاقة",contracting:"مقاولات",real_estate:"عقارات",supplies:"توريدات",investment:"استثمار",vehicles:"سيارات ومركبات",electronics:"موبايلات وإلكترونيات",home_furniture:"المنزل والأثاث",jobs_services:"وظائف وخدمات",business_trade:"التجارة والأعمال"})[t]||"فرصة";}
  function updateAccountButton(){ $("accountBtn").textContent=currentUser?(currentUser.email||"حسابي"):"دخول / حساب جديد"; $("signOutBtn").style.display=currentUser?"inline-block":"none"; }
  function setAuthMode(mode){authMode=mode;$("authTitle").textContent=mode==="signup"?"إنشاء حساب جديد":"تسجيل الدخول";$("authSubmit").textContent=mode==="signup"?"إنشاء حساب":"دخول";$("nameField").style.display=mode==="signup"?"flex":"none";$("authMode").textContent=mode==="signup"?"لديك حساب بالفعل؟ تسجيل الدخول":"ليس لديك حساب؟ إنشاء حساب";$("authMessage").textContent="";}
  $("accountBtn").addEventListener("click",()=>{setAuthMode(currentUser?"login":authMode);showModal("authModal");});
@@ -1296,7 +1295,7 @@ footer{background:#082d67!important;color:#e8f1fb!important}
  }
  function fillCategoryOptions(){const type=$("listingType").value;const items=allCategories.filter(c=>c.section===type);$("listingCategory").innerHTML='<option value="">اختر التخصص (اختياري)</option>'+items.map(c=>'<option value="'+c.id+'">'+escapeHtml(c.name_ar)+'</option>').join("");}
  $("listingType").addEventListener("change",fillCategoryOptions);
- const sectionLabels={agriculture:"التنمية الزراعية",engineering:"الخدمات الهندسية والطاقة",investment:"البنوك والخدمات المالية والاستثمار",electronics:"الاتصالات وتكنولوجيا المعلومات",jobs_services:"الخدمات العامة",business_trade:"الصناعات والتجارة والأعمال",contracting:"المقاولات والتشطيبات",real_estate:"العقارات والأراضي",supplies:"التوريدات والمستلزمات",investment:"الفرص الاستثمارية",vehicles:"السيارات والمركبات",electronics:"الموبايلات والإلكترونيات",home_furniture:"المنزل والأثاث",jobs_services:"الوظائف والخدمات",business_trade:"التجارة والأعمال"};
+ const sectionLabels={agriculture:"التنمية الزراعية",engineering:"الخدمات الهندسية والطاقة",contracting:"المقاولات والإنشاءات",real_estate:"العقارات والتطوير العقاري",supplies:"التجارة والتوريدات",investment:"الاستثمار والخدمات المالية",vehicles:"السيارات والمركبات",electronics:"الاتصالات والإلكترونيات",home_furniture:"المنزل والأثاث",jobs_services:"الخدمات العامة والوظائف",business_trade:"الصناعات والتجارة والأعمال"};
  const FALLBACK_CATEGORIES=[
  [1001,"استصلاح الأراضي","agriculture"],[1002,"المحاصيل والإنتاج الزراعي","agriculture"],[1003,"الصوب الزراعية","agriculture"],[1004,"شبكات الري ومحطات المياه","agriculture"],[1005,"المعدات والمستلزمات الزراعية","agriculture"],[1006,"الإنتاج الحيواني والداجني","agriculture"],
  [1,"فيلات","real_estate"],[2,"مقاولات عامة","contracting"],[3,"بيع","real_estate"],[4,"أراضي","real_estate"],[5,"معدات وآلات","supplies"],[6,"سيراميك ورخام","contracting"],[7,"مكاتب إدارية","real_estate"],[8,"مواد بناء","supplies"],[9,"تشطيبات","contracting"],[10,"حديد وأسمنت","supplies"],[11,"إيجار","real_estate"],[12,"هدم وإزالة","contracting"],[13,"ألوميتال وواجهات","contracting"],[14,"أدوات صحية","supplies"],[15,"سباكة وصحي","contracting"],[16,"أعمال الحفر والردم","contracting"],[17,"شقق سكنية","real_estate"],[18,"محلات تجارية","real_estate"],[19,"أعمال الخرسانة","contracting"],[20,"تكييف وحريق","contracting"],[21,"أدوات كهربائية","supplies"],[22,"مخازن ومستودعات","real_estate"],[23,"مباني ومحارة","contracting"],[24,"أخشاب وألومنيوم","supplies"],[25,"كهرباء","contracting"],[26,"فرص استثمار عقاري","investment"],[27,"شراكات تجارية","investment"],[28,"مشروعات صناعية","investment"],[29,"تطوير مشروعات","investment"],[30,"فرص تمويل واستثمار","investment"],[31,"منتجات وتجارة جملة","business_trade"],[32,"كمبيوتر ولابتوب","electronics"],[33,"سيارات تجارية ونقل","vehicles"],[34,"ديكور وحدائق","home_furniture"],[35,"وظائف","jobs_services"],[36,"محلات ومشروعات للبيع","business_trade"],[37,"سيارات ملاكي","vehicles"],[38,"معدات تجارية","business_trade"],[39,"خدمات مهنية","jobs_services"],[40,"أجهزة كهربائية","electronics"],[41,"أثاث منزلي","home_furniture"],[42,"موبايلات وتابلت","electronics"],[43,"دراجات نارية","vehicles"],[44,"أجهزة منزلية","home_furniture"],[45,"صيانة وخدمات منزلية","jobs_services"]
@@ -1351,7 +1350,7 @@ footer{background:#082d67!important;color:#e8f1fb!important}
     samples.push({
      id:"showcase-"+cat.id+"-"+(j+1),
      title:scope+" — "+cat.name_ar+" ("+(j+1)+")",
-     description:"بطاقة عرض افتراضية لتوضيح شكل الإعلان وطريقة عرض بيانات تخصص "+cat.name_ar+" على منصة منصة كوم. هذه ليست فرصة عمل حقيقية ولا تمثل مشروعًا قائمًا أو جهة طالبة للتنفيذ. حالة الإعلان: مغلق.",
+     description:"بطاقة عرض افتراضية لتوضيح شكل الإعلان وطريقة عرض بيانات تخصص "+cat.name_ar+" على منصة كوم. هذه ليست فرصة عمل حقيقية ولا تمثل مشروعًا قائمًا أو جهة طالبة للتنفيذ. حالة الإعلان: مغلق.",
      listing_type:cat.section,category_id:cat.id,categories:{name_ar:cat.name_ar},
      governorate:loc[0],city:loc[1],district:"",
      quantity:10+((ci*5+j*9)%490),quantity_unit:["م²","م.ط","وحدة","بند","طن"][j%5],
