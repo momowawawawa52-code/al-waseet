@@ -54,3 +54,18 @@ nav{display:flex;align-items:center;gap:13px}nav a{font-size:11px;font-weight:80
 .listing-detail-side{position:sticky;top:15px}
 .directory-filter-count{color:#647a99;font-size:11px}
 @media(max-width:700px){.directory-hero{padding:18px;min-height:160px}.directory-section{margin-top:17px}.directory-section-head h2{font-size:17px}.directory-specialties{grid-template-columns:repeat(2,minmax(0,1fr))}.listing-detail-side{position:static}}
+
+
+/* KOM quality pass — accessible, consistent category interactions */
+.market-card{border:1px solid #d8e4f3;border-radius:13px;min-height:184px;height:184px;box-shadow:0 8px 24px #092f6814;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;cursor:pointer}
+.market-card:hover,.market-card:focus-visible{transform:translateY(-4px);border-color:#e6b62e;box-shadow:0 14px 30px #092f6822;outline:2px solid #f7bd25;outline-offset:2px}
+.market-card:focus-visible{z-index:2}
+.market-symbol{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#ffffff2b;border:1px solid #ffffff55;box-shadow:0 3px 10px #061b3940;font-size:18px}
+.future-side-link{min-height:43px;border-radius:8px;transition:background .18s ease,color .18s ease,transform .18s ease}
+.future-side-link:hover,.future-side-link:focus-visible{background:#fff6d9;color:#062b63;transform:translateX(-2px);outline:2px solid #f7bd25;outline-offset:1px}
+.future-side-link:focus-visible,.directory-specialty:focus-visible{outline:2px solid #f7bd25;outline-offset:2px}
+.directory-specialty{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.directory-specialty:hover{transform:translateY(-3px);border-color:#e5b62e;box-shadow:0 9px 22px #092f6818}
+.directory-back:hover,.filter-clear:hover{border-color:#e5b62e;color:#062b63}
+@media(max-width:700px){.market-card{height:150px;min-height:150px}.future-side-link{min-height:39px}}
+@media(prefers-reduced-motion:reduce){.market-card,.future-side-link,.directory-specialty{transition:none}}
