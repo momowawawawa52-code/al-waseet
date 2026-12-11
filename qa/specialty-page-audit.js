@@ -6,6 +6,7 @@ const assert = require("node:assert/strict");
 const navigation = fs.readFileSync("navigation.js", "utf8");
 const css = fs.readFileSync("kom-page-identities.css", "utf8");
 const workflow = fs.readFileSync(".github/workflows/kom-preview-pages.yml", "utf8");
+const planStyles = css;
 
 const required = [
   ["أسقف جبس بورد", "gypsum"],
@@ -42,6 +43,8 @@ for (const [name, kind] of required) {
     "Missing dedicated construction specialty guide: " + name);
   assert.ok(css.includes(".kom-leaf-" + kind),
     "Missing specialty visual treatment for " + kind);
+  assert.ok(planStyles.includes('body[data-page-leaf="' + name + '"]'),
+    "Missing page-level identity selector for " + name);
 }
 assert.ok(workflow.includes("node qa/specialty-page-audit.js"),
   "Preview workflow must run the construction specialty page audit");
@@ -50,6 +53,7 @@ console.log("KOM construction specialty page audit passed");
 console.log(JSON.stringify({
   dedicatedConstructionSpecialtyGuides: required.length,
   distinctGuideStyles: [...new Set(required.map(item => item[1]))].length,
+  pageLevelIdentitySelectors: required.length,
   gypsumBoardAndMarble: true,
   workflowIntegrated: true
 }, null, 2));
