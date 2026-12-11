@@ -183,3 +183,20 @@ body[data-page-category="الإعلانات"] .kom-catalog-tools{border-radius:8
  .kom-overview-metrics strong{font-size:17px}
  .kom-overview-metrics span{font-size:10px;line-height:1.5}
 }
+
+
+/* Specialty-level task guides are specific to the work being browsed. */
+.kom-leaf-guide{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;margin:16px 0 20px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--kom-page-accent) 20%,#e8dfd1);border-radius:18px;background:linear-gradient(110deg,#fffdf8,color-mix(in srgb,var(--kom-page-accent) 6%,#fffaf2))}
+.kom-leaf-guide-heading>span{display:inline-flex;padding:4px 9px;border-radius:999px;background:var(--kom-page-accent);color:#fff;font-size:10px;font-weight:900}
+.kom-leaf-guide-heading h2{margin:8px 0 4px;color:var(--kom-page-ink);font-size:16px}
+.kom-leaf-guide-heading p{margin:0;color:#76685a;font-size:11px;line-height:1.7}
+.kom-leaf-guide-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:center}
+.kom-leaf-guide-items>div{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.82);color:var(--kom-page-ink);font-size:11px;font-weight:800}
+.kom-leaf-guide-items b{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--kom-page-accent) 12%,#fff);color:var(--kom-page-accent)}
+.kom-leaf-execution{border-radius:8px 20px;background:linear-gradient(110deg,#fff6e9,#e9edef)}
+.kom-leaf-property{border-radius:14px 24px;background:linear-gradient(110deg,#f0eadb,#e7ecdf)}
+.kom-leaf-land{border-radius:28px 8px;background:linear-gradient(110deg,#eaf3dc,#fff8e8)}
+.kom-leaf-supply{border-radius:5px;background:linear-gradient(110deg,#eaf2fa,#fffaf1)}
+.kom-leaf-service{border-radius:28px;background:linear-gradient(110deg,#e7f4ef,#fffaf1)}
+.kom-leaf-career{border-radius:10px;background:linear-gradient(110deg,#eaf0f8,#fffaf1)}
+@media(max-width:760px){.kom-leaf-guide{grid-template-columns:minmax(0,1fr);padding:14px;gap:11px}.kom-leaf-guide-items{grid-template-columns:1fr 1fr}.kom-leaf-guide-items>div{font-size:10px;padding:8px 7px}}
