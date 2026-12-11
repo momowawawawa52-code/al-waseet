@@ -414,7 +414,7 @@
     const barHeight = 12 + (iconHash % 18);
     const barGap = 7 + (iconHash % 5);
     const fallbackDrawing = '<path d="M32 6 55 19v26L32 58 9 45V19Z" fill="hsl(' + iconHue + ',58%,48%)"/><path d="M32 13 48 22v20L32 51 16 42V22Z" fill="hsl(' + accentHue + ',64%,67%)"/><path d="M19 43V' + (43-barHeight) + 'h7v' + barHeight + 'zm12 0V' + (43-Math.max(9,barHeight-barGap)) + 'h7v' + Math.max(9,barHeight-barGap) + 'zm12 0V' + (43-Math.max(8,barHeight-2*barGap)) + 'h7v' + Math.max(8,barHeight-2*barGap) + 'Z" fill="#FFF7E8"/><circle cx="' + (18+(iconHash%9)) + '" cy="' + (15+(iconHash%7)) + '" r="3" fill="#FFFFFF" opacity=".8"/>';
-    const drawing = drawings[kind] || fallbackDrawing;
+    const drawing = kind === "category" ? fallbackDrawing : (drawings[kind] || fallbackDrawing);
     return '<span class="kom-3d-glyph kom-icon-' + kind + '" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">' + drawing + '<path d="M12 12 18 9" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".75"/></svg></span>';
   };
   // Stable per-path image assignment with collision prevention across the whole catalogue.
