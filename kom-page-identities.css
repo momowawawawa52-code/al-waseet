@@ -200,3 +200,105 @@ body[data-page-category="الإعلانات"] .kom-catalog-tools{border-radius:8
 .kom-leaf-service{border-radius:28px;background:linear-gradient(110deg,#e7f4ef,#fffaf1)}
 .kom-leaf-career{border-radius:10px;background:linear-gradient(110deg,#eaf0f8,#fffaf1)}
 @media(max-width:760px){.kom-leaf-guide{grid-template-columns:minmax(0,1fr);padding:14px;gap:11px}.kom-leaf-guide-items{grid-template-columns:1fr 1fr}.kom-leaf-guide-items>div{font-size:10px;padding:8px 7px}}
+
+
+/* Additional top-level category identities — layout cues for remaining domains. */
+body[data-page-category="السيارات والنقل"]{
+ --kom-page-accent:#a9322c;--kom-page-accent-2:#71828c;--kom-page-wash:#f2eee8;--kom-page-ink:#382b27;
+}
+body[data-page-category="السيارات والنقل"] .subpage-intro{
+ grid-template-columns:1.18fr .82fr!important;
+ background:linear-gradient(118deg,#fff8ec 0%,#e9e4dc 54%,#dce3e6 100%)!important;
+ border-radius:14px 30px 14px 30px!important;
+}
+body[data-page-category="السيارات والنقل"] .intro-visual{
+ min-height:260px;border-radius:26px 10px 26px 10px;
+ background-size:cover;background-position:center;
+ box-shadow:inset 0 -10px 25px rgba(44,48,52,.18);
+}
+body[data-page-category="السيارات والنقل"] .subcategory-card{
+ border-radius:12px!important;border-bottom:4px solid #71828c!important;
+}
+body[data-page-category="السيارات والنقل"] .section-head{
+ border-inline-start:5px solid #a9322c;padding-inline-start:14px;
+}
+
+body[data-page-category="الصناعة والتوريدات"]{
+ --kom-page-accent:#8b392d;--kom-page-accent-2:#a5afb2;--kom-page-wash:#f0eee9;--kom-page-ink:#352e29;
+}
+body[data-page-category="الصناعة والتوريدات"] .subpage-intro{
+ grid-template-columns:.9fr 1.1fr!important;
+ background:linear-gradient(130deg,#e6e8e7 0%,#fff8ec 52%,#e9ddd0 100%)!important;
+ border-radius:8px 26px 8px 26px!important;
+}
+body[data-page-category="الصناعة والتوريدات"] .intro-visual{
+ order:-1;min-height:285px;border-radius:10px 28px 10px 28px;
+ background-size:cover;background-position:center;
+}
+body[data-page-category="الصناعة والتوريدات"] .subcategory-card{
+ background:linear-gradient(145deg,#fffefa,#f0ede7)!important;
+ border-top:4px solid #a5afb2!important;border-radius:10px!important;
+}
+body[data-page-category="الصناعة والتوريدات"] .section-head{
+ background:#e4e7e5;padding:12px 16px;border-radius:8px;
+}
+
+body[data-page-category="التعليم والتدريب"]{
+ --kom-page-accent:#7a5138;--kom-page-accent-2:#c79b58;--kom-page-wash:#f7f0e3;--kom-page-ink:#493321;
+}
+body[data-page-category="التعليم والتدريب"] .subpage-intro{
+ grid-template-columns:1fr 1fr!important;
+ background:linear-gradient(120deg,#fff8e9 0%,#f2e6d2 58%,#e8dfd1 100%)!important;
+ border-radius:26px!important;
+}
+body[data-page-category="التعليم والتدريب"] .intro-visual{
+ min-height:255px;border-radius:50% 18px 18px 18px;
+ background-size:cover;background-position:center;
+}
+body[data-page-category="التعليم والتدريب"] .subcategory-card{
+ background:linear-gradient(150deg,#fffefa,#f7eddc)!important;
+ border-bottom:3px solid #c79b58!important;border-radius:20px!important;
+}
+body[data-page-category="التعليم والتدريب"] .section-head{
+ border-bottom:2px solid #d9c4a4;padding-bottom:12px;
+}
+
+body[data-page-category="الأثاث والتجهيزات"]{
+ --kom-page-accent:#8c4b36;--kom-page-accent-2:#b88c60;--kom-page-wash:#f5eee5;--kom-page-ink:#49352b;
+}
+body[data-page-category="الأثاث والتجهيزات"] .subpage-intro{
+ grid-template-columns:1.05fr .95fr!important;
+ background:linear-gradient(120deg,#f0e4d5 0%,#fffaf1 58%,#ead8c5 100%)!important;
+ border-radius:32px 12px 32px 12px!important;
+}
+body[data-page-category="الأثاث والتجهيزات"] .intro-visual{
+ min-height:270px;border-radius:24px 24px 8px 8px;
+ background-size:cover;background-position:center;
+}
+body[data-page-category="الأثاث والتجهيزات"] .subcategory-card{
+ background:linear-gradient(150deg,#fffefa,#f4e8da)!important;
+ border-radius:18px 18px 8px 8px!important;border-bottom:4px solid #b88c60!important;
+}
+body[data-page-category="الأثاث والتجهيزات"] .section-head{
+ background:#eee1d2;padding:12px 16px;border-radius:16px;
+}
+
+body[data-page-category="السياحة والضيافة"]{
+ --kom-page-accent:#8c4b36;--kom-page-accent-2:#6d9b91;--kom-page-wash:#eef3ec;--kom-page-ink:#34453d;
+}
+body[data-page-category="السياحة والضيافة"] .subpage-intro{
+ grid-template-columns:.82fr 1.18fr!important;
+ background:linear-gradient(125deg,#e5eee5 0%,#fff8eb 56%,#e7d9c8 100%)!important;
+ border-radius:42px 12px 42px 12px!important;
+}
+body[data-page-category="السياحة والضيافة"] .intro-visual{
+ order:-1;min-height:275px;border-radius:48% 18px 18px 18px;
+ background-size:cover;background-position:center;
+}
+body[data-page-category="السياحة والضيافة"] .subcategory-card{
+ background:linear-gradient(145deg,#fffefa,#edf3eb)!important;
+ border-inline-start:4px solid #6d9b91!important;border-radius:22px!important;
+}
+body[data-page-category="السياحة والضيافة"] .section-head{
+ background:#e0ebe2;padding:12px 16px;border-radius:22px;
+}
