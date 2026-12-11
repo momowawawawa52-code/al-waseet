@@ -724,7 +724,7 @@
         ? "تصفح البيع والإيجار والعقارات التجارية، وانتقل مباشرة إلى نوع الوحدة أو النشاط الذي تبحث عنه."
         : "اختَر المجال المناسب واستكشف التفاصيل والخدمات، وشاهد نماذج مصورة توضح شكل المحتوى داخل كل تخصص.";
       const sectionTitle = path.length === 1 && category === "العقارات" ? "اختر مسارك العقاري" : (path.length===1 ? "تصفح المجالات" : "التخصصات المتاحة");
-      body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>' + introCopy + '</p><div class="intro-meta"><span>✦ ' + found.nodes.length + ' مسارات رئيسية</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + sectionTitle + '</h2><small>' + found.nodes.length + ' أقسام</small></div>' + renderCategoryTools(found.nodes.length) + '<section class="categories subpage-categories" data-category-grid>' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>' + (path.length === 1 && category === "العقارات" ? renderPropertyShortcuts() : "");
+      body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>' + introCopy + '</p><div class="intro-meta"><span>✦ ' + found.nodes.length + ' مسارات رئيسية</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + sectionTitle + '</h2><small>' + found.nodes.length + ' أقسام</small></div>' + (path.length === 1 ? renderSectionOverview(category,found.nodes.length) : "") + renderCategoryTools(found.nodes.length) + '<section class="categories subpage-categories" data-category-grid>' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>' + (path.length === 1 && category === "العقارات" ? renderPropertyShortcuts() : "");
     } else {
       const results = visibleOpportunities().filter(item => pathMatches(item,path));
       body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>نماذج مصورة توضح شكل الفرص والتفاصيل المرتبطة بهذا التخصص. الفرص الحقيقية لا تظهر إلا بعد اعتمادها.</p><div class="intro-meta"><span>✦ نماذج توضيحية</span><span>◈ الحقيقي بعد الاعتماد</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityTools(results.length) + renderOpportunityCards(results,path);
@@ -758,6 +758,57 @@
       ["محلات","العقارات التجارية","محلات"]
     ];
     return '<section class="property-shortcuts"><div class="property-shortcuts-heading"><span>وصول سريع</span><h2>تصفح حسب نوع العقار</h2><p>اختَر نوع العقار للوصول إلى التفاصيل المتخصصة مباشرة.</p></div><div class="property-shortcut-list">' + shortcuts.map(([label,parent,child]) => '<button type="button" class="property-shortcut" data-route="' + esc(urlFor(["العقارات",parent,child])) + '"><span>' + iconFor(label) + '</span><b>' + esc(label) + '</b><i>←</i></button>').join("") + '</div></section>';
+  }
+  function renderSectionOverview(category,count) {
+    const profiles = {
+      "المقاولات": {
+        label:"مركز تنفيذ المشروعات",title:"ابدأ من بند العمل وليس من اسم الشركة",
+        copy:"قسّم نطاق المشروع إلى تخصصات واضحة، ثم انتقل إلى الفرع الدقيق لمراجعة الفرص ونطاق التنفيذ وشروط التعاقد.",
+        pillars:["أعمال تمهيدية وإنشائية","تشطيبات وكهروميكانيك","طرق وبنية تحتية وتوريدات"],
+        metrics:["تخصصات تنفيذية","نطاقات عمل","فرص بعد المراجعة"],layout:"engineering"
+      },
+      "العقارات": {
+        label:"دليل السوق العقاري",title:"اختر نوع التعامل ثم نوع الوحدة",
+        copy:"مسارات منفصلة للبيع والإيجار والعقارات التجارية، لتسهيل الوصول إلى الوحدة أو الأرض المناسبة.",
+        pillars:["بيع وشراء","إيجار سكني وتجاري","أراضٍ ووحدات إدارية"],metrics:["مسارات عقارية","أنواع وحدات","عروض بعد الاعتماد"],layout:"property"
+      },
+      "التنمية الزراعية": {
+        label:"بوابة الأراضي والتنمية",title:"من الأرض إلى فرصة الاستصلاح والإنتاج",
+        copy:"استكشف الأراضي الزراعية ومساحات الاستصلاح ومشروعات التنمية في المحافظات، مع توضيح طبيعة كل فرصة.",
+        pillars:["أراضٍ زراعية للبيع","استصلاح وتنمية","مزارع وإنتاج"],metrics:["مسارات زراعية","أنشطة تنمية","فرص موثقة"],layout:"agriculture"
+      },
+      "التجارة": {
+        label:"مركز التوريد والتجارة",title:"اعثر على المورد أو احتياج المشروع",
+        copy:"مسارات واضحة لمواد البناء والتشطيبات والمهمات والمعدات، لتسهيل مقارنة نطاق التوريد.",
+        pillars:["مواد البناء والتشطيب","كهرباء وميكانيكا","معدات وتأجير"],metrics:["فئات توريد","مجموعات منتجات","طلبات معتمدة"],layout:"supply"
+      },
+      "الخدمات": {
+        label:"دليل الخدمات المتخصصة",title:"خدمات منظمة حسب مجالها",
+        copy:"تصفح مقدمي الخدمات حسب النشاط، مع فصل الخدمات المهنية والتشغيلية والدعم الفني.",
+        pillars:["خدمات مهنية","تشغيل وصيانة","دعم وخدمات مساندة"],metrics:["مجالات خدمة","تخصصات","خدمات معتمدة"],layout:"services"
+      },
+      "الوظائف": {
+        label:"بوابة فرص العمل",title:"وظائف حسب المهنة والقطاع",
+        copy:"انتقل من القطاع إلى المهنة المطلوبة، وراجع تفاصيل الوظيفة قبل التقديم عند إتاحة التقديم.",
+        pillars:["هندسة وإدارة مشروعات","فنيون وحرفيون","إدارة ومبيعات وخدمات"],metrics:["قطاعات وظيفية","مسارات مهنية","إعلانات وظائف"],layout:"careers"
+      },
+      "الإعلانات": {
+        label:"مساحة الإعلانات",title:"إعلانات مرتبة حسب النشاط",
+        copy:"تصفح إعلانات الشركات والخدمات والعروض ضمن تصنيفات واضحة، مع إبراز حالة كل إعلان.",
+        pillars:["الشركات والأنشطة","الخدمات والعروض","الإعلانات المتخصصة"],metrics:["أقسام إعلانية","أنواع عروض","إعلانات منشورة"],layout:"ads"
+      },
+      "المزيد": {
+        label:"مجالات إضافية",title:"مسارات أخرى داخل منصة كوم",
+        copy:"اكتشف المجالات الإضافية المنظمة في صفحات مستقلة، مع الحفاظ على سهولة الانتقال والرجوع.",
+        pillars:["السيارات والنقل","التعليم والتدريب","الأثاث والسياحة وغيرها"],metrics:["مجالات إضافية","مسارات فرعية","صفحات متخصصة"],layout:"more"
+      }
+    };
+    const p = profiles[category] || {
+      label:"دليل المجال",title:"استكشف المجال حسب التخصص",
+      copy:"اختر المسار المناسب للوصول إلى التفاصيل والفرص المرتبطة به.",
+      pillars:["تصفح التصنيفات","حدد التخصص","راجع التفاصيل"],metrics:["مسارات رئيسية","تخصصات","فرص معتمدة"],layout:"general"
+    };
+    return '<section class="kom-section-overview kom-overview-' + p.layout + '" aria-label="' + esc(p.label) + '"><div class="kom-overview-copy"><span class="kom-overview-label">' + esc(p.label) + '</span><h2>' + esc(p.title) + '</h2><p>' + esc(p.copy) + '</p><div class="kom-overview-pillars">' + p.pillars.map((item,index) => '<span><b>' + (index+1) + '</b>' + esc(item) + '</span>').join("") + '</div></div><div class="kom-overview-metrics"><div><strong>' + count + '</strong><span>' + esc(p.metrics[0]) + '</span></div><div><strong>' + p.pillars.length + '</strong><span>' + esc(p.metrics[1]) + '</span></div><div><strong>✓</strong><span>' + esc(p.metrics[2]) + '</span></div></div></section>';
   }
   function renderCategoryTools(count) {
     return '<section class="kom-catalog-tools" aria-label="أدوات تصفح التخصصات"><label class="kom-catalog-search"><span aria-hidden="true">⌕</span><input type="search" data-catalog-search placeholder="ابحث داخل هذه التخصصات..." autocomplete="off" aria-label="ابحث داخل التخصصات"><kbd data-catalog-count>' + count + ' تخصص</kbd></label><span class="kom-tools-note">تصفية فورية داخل القسم الحالي</span><p class="kom-catalog-empty" data-catalog-empty hidden>لا توجد تخصصات مطابقة لعبارة البحث.</p></section>';
