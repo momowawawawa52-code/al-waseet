@@ -1696,3 +1696,27 @@ button,.btn,.navitem,.subcategory-card,.home-specialty-link{-webkit-tap-highligh
   .home-category-photo>i .kom-3d-glyph{width:64px;height:64px;flex-basis:64px}
   .home-specialty-link .kom-3d-glyph{width:35px;height:35px;flex-basis:35px}
 }
+
+
+/* Rich dimensional finish for semantic 3D-style category artwork */
+.kom-3d-glyph{
+  background:radial-gradient(circle at 27% 17%,#fff 0 13%,rgba(255,255,255,.88) 14% 27%,transparent 58%),linear-gradient(145deg,#fffdf7 0%,#f3eee4 55%,#d9d5cc 100%)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:inset 2px 3px 5px rgba(255,255,255,.98),inset -4px -5px 9px rgba(103,88,75,.18),0 3px 0 rgba(119,91,69,.22),0 11px 18px rgba(71,48,35,.18)!important;
+}
+.kom-3d-glyph svg{
+  filter:drop-shadow(0 2px 1px rgba(255,255,255,.95)) drop-shadow(0 5px 3px rgba(59,43,32,.25)) drop-shadow(0 9px 7px rgba(59,43,32,.13))!important;
+  transform:translateY(-2px) scale(1.02)!important;
+}
+.kom-3d-glyph svg path,
+.kom-3d-glyph svg rect,
+.kom-3d-glyph svg circle{
+  stroke-linejoin:round;
+}
+.home-category-photo>i .kom-3d-glyph{width:88px;height:88px;flex-basis:88px}
+@media(max-width:760px){
+ .home-category-photo>i .kom-3d-glyph{width:74px;height:74px;flex-basis:74px}
+}
+@media(max-width:420px){
+ .home-category-photo>i .kom-3d-glyph{width:64px;height:64px;flex-basis:64px}
+}
