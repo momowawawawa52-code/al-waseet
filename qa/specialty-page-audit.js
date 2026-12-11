@@ -64,8 +64,8 @@ const guideEnd = navigation.indexOf("};", guideStart);
 assert.ok(guideStart >= 0 && guideEnd > guideStart, "Construction specialty guide registry must exist");
 const guideSource = navigation.slice(guideStart, guideEnd);
 assert.ok(navigation.includes('data-specialty-guide="'), "Rendered leaf guide must expose its specialty identity");
-assert.ok(navigation.includes("constructionSpecialtyGuides[heading] || guides[category]"),
-  "Construction specialty pages must prefer their own guide over generic category fallback");
+assert.ok(navigation.includes("specialtyRegistry[heading] || guides[category]"),
+  "Specialty pages must prefer their exact guide over generic category fallback");
 
 for (const [name, kind] of required) {
   assert.ok(guideSource.includes(JSON.stringify(name) + ":"),
