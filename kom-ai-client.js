@@ -6,7 +6,7 @@
 
   async function review(category, fields) {
     if (window.KOM_PREVIEW_MODE) throw new Error("preview_mode");
-    const authClient = window.KOM_SUPABASE_AUTH_CLIENT;
+    const authClient = window.KOM_SUPABASE_AUTH_CLIENT || window.KOM_AUTH;
     if (!authClient?.auth?.getSession) throw new Error("auth_client_unavailable");
     const { data, error } = await authClient.auth.getSession();
     const token = data?.session?.access_token;
