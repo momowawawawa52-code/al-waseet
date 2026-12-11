@@ -885,5 +885,5 @@
   });
   lastRenderedRoute = location.hash || "#الرئيسية";
   render();
-  loadPlatformData();
+  if (!window.KOM_PREVIEW_MODE) loadPlatformData();
 })();
