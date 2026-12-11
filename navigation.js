@@ -346,6 +346,34 @@
     const glyph = match ? match[1] : "◆";
     return '<span class="kom-3d-glyph" aria-hidden="true">' + glyph + '</span>';
   };
+  // Stable per-path image assignment with collision prevention across the whole catalogue.
+  const komPhotoAssignments = new Map();
+  const komUsedPhotoIds = new Set();
+  const komPhotoFallbackPool = [
+    "photo-1600607687939-ce8a6c25118c","photo-1600585154340-be6161a56a0c","photo-1600607687920-4e2a09cf159d",
+    "photo-1600566753086-00f18fb6b3ea","photo-1600607687644-c7171b42498f","photo-1600210492486-724fe5c67fb0",
+    "photo-1616486338812-3dadae4b4ace","photo-1504307651254-35680f356dfd","photo-1503387762-592deb58ef4e",
+    "photo-1581092160562-40aa08e78837","photo-1504917595217-d4dc5ebe6122","photo-1581092580497-e0d23cbdf1dc",
+    "photo-1621905251189-08b45d6a269e","photo-1581092160607-ee22621dd758","photo-1581091226825-a6a2a5aee158",
+    "photo-1556742049-0cfed4f6a45d","photo-1497366754035-f200968a6e72","photo-1521737711867-e3b97375f902",
+    "photo-1522071820081-009f0129c71c","photo-1552664730-d307ca884978","photo-1500382017468-9049fed747ef",
+    "photo-1464226184884-fa280b87c399","photo-1500930287596-c1ecaa373bb2","photo-1492144534655-ae79c964c9d7",
+    "photo-1503376780353-7e6692767b70","photo-1511919884226-fd3cad34687c","photo-1567789884554-0b844b597180",
+    "photo-1566073771259-6a8506099945","photo-1571896349842-33c89424de2d","photo-1517248135467-4c7edcad34c4",
+    "photo-1523240795612-9a054b0db644","photo-1528605248644-14dd04022da1","photo-1516321318423-f06f85e504b3",
+    "photo-1486406146926-c627a92ad1ab","photo-1583847268964-b28dc8f51f92","photo-1600566753190-17f0baa2a6c3"
+  ];
+  function komClaimPhoto(key, preferred, hash) {
+    if (komPhotoAssignments.has(key)) return komPhotoAssignments.get(key);
+    const candidates = [...new Set([...(preferred || []), ...komPhotoFallbackPool])];
+    let chosen = candidates.find(id => !komUsedPhotoIds.has(id));
+    if (!chosen && candidates.length) chosen = candidates[hash % candidates.length];
+    if (chosen) {
+      komUsedPhotoIds.add(chosen);
+      komPhotoAssignments.set(key, chosen);
+    }
+    return chosen || "photo-1486406146926-c627a92ad1ab";
+  }
   function photoFor(name, path) {
     const leaf = String((path || []).slice(-1)[0] || name || "").trim();
     const context = [...(path || []), String(name || "")].join(" ");
@@ -364,9 +392,11 @@
       "الصيانة والترميم والتشغيل":"photo-1581092580497-e0d23cbdf1dc"
     };
     if ((path || [])[0] === "المقاولات" && contractingCategoryPhotos[name]) {
-      return "https://images.unsplash.com/" + contractingCategoryPhotos[name] + "?auto=format&fit=crop&w=1100&q=85&category=" + encodeURIComponent(name);
+      const assignmentKey = (path || []).join(" › ") || name;
+      let hash = 0; for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+      const photoId = komClaimPhoto(assignmentKey, [contractingCategoryPhotos[name]], hash);
+      return "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85";
     }
-    if ((path || [])[0] === "المقاولات") return "";
     const mainSectionPhotos = {
       "المقاولات":"photo-1504307651254-35680f356dfd",
       "العقارات":"photo-1600607687939-ce8a6c25118c",
@@ -383,7 +413,10 @@
       "المزيد":"photo-1516321318423-f06f85e504b3"
     };
     if ((path || []).length === 1 && mainSectionPhotos[path[0]]) {
-      return "https://images.unsplash.com/" + mainSectionPhotos[path[0]] + "?auto=format&fit=crop&w=1100&q=85&section=" + encodeURIComponent(path[0]);
+      const assignmentKey = path.join(" › ");
+      let hash = 0; for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+      const photoId = komClaimPhoto(assignmentKey, [mainSectionPhotos[path[0]]], hash);
+      return "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85";
     }
     // Match the most specific category first. The root name "المقاولات"
     // must never force every construction specialty into one shared image set.
@@ -401,10 +434,12 @@
       [/تجارة|منتج|مورد|عروض|توزيع|وكالات|إعلان|شركات|طلبات|خدمات|تصميم|إشراف|تنظيف|تسويق/, ["photo-1556742049-0cfed4f6a45d","photo-1497366754035-f200968a6e72","photo-1521737711867-e3b97375f902"]]
     ];
     const matched = photoSets.find(([pattern]) => pattern.test(leaf)) || photoSets.find(([pattern]) => pattern.test(context));
-    const set = matched ? matched[1] : ["photo-1486406146926-c627a92ad1ab","photo-1497366754035-f200968a6e72"];
+    const set = matched ? matched[1] : komPhotoFallbackPool;
+    const assignmentKey = (path || []).join(" › ") || context;
     let hash = 0;
-    for (const ch of context) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-    return "https://images.unsplash.com/" + set[hash % set.length] + "?auto=format&fit=crop&w=1100&q=85";
+    for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    const photoId = komClaimPhoto(assignmentKey, set, hash);
+    return "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85";
   }
   function collectLeafPaths(nodes, prefix, output) {
     for (const node of nodes || []) {
