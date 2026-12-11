@@ -33,11 +33,14 @@ jobs:
           test -f kom-ai-client.js
           test -f supabase/functions/kom-opportunity-assistant/index.ts
           test -f supabase/functions/kom-opportunity-assistant/logic.ts
+          test -f supabase/migrations/202612120001_kom_ai_usage_quota.sql
+          test -f qa/backend-audit.js
           test -f qa/audit.js
       - name: Run structure, mobile responsiveness, and practical-tools audit
         run: |
           node qa/audit.js
           node qa/catalog-audit.js
+          node qa/backend-audit.js
       - name: Set up Deno for Edge Function checks
         uses: denoland/setup-deno@v2
         with:
