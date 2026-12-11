@@ -475,7 +475,16 @@
     const barGap = 7 + (iconHash % 5);
     const fallbackDrawing = '<path d="M32 6 55 19v26L32 58 9 45V19Z" fill="hsl(' + iconHue + ',58%,48%)"/><path d="M32 13 48 22v20L32 51 16 42V22Z" fill="hsl(' + accentHue + ',64%,67%)"/><path d="M19 43V' + (43-barHeight) + 'h7v' + barHeight + 'zm12 0V' + (43-Math.max(9,barHeight-barGap)) + 'h7v' + Math.max(9,barHeight-barGap) + 'zm12 0V' + (43-Math.max(8,barHeight-2*barGap)) + 'h7v' + Math.max(8,barHeight-2*barGap) + 'Z" fill="#FFF7E8"/><circle cx="' + (18+(iconHash%9)) + '" cy="' + (15+(iconHash%7)) + '" r="3" fill="#FFFFFF" opacity=".8"/>';
     const drawing = kind === "category" ? fallbackDrawing : (drawings[kind] || fallbackDrawing);
-    return '<span class="kom-3d-glyph kom-icon-' + kind + '" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">' + drawing + '<path d="M12 12 18 9" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".75"/></svg></span>';
+    const markX = 13 + (iconHash % 7) * 5;
+    const markY = 12 + ((iconHash >>> 3) % 6) * 5;
+    const markShape = iconHash % 3;
+    const uniqueMark = markShape === 0
+      ? '<circle cx="' + markX + '" cy="' + markY + '" r="4.2" fill="#FFF7E8" stroke="hsl(' + accentHue + ',55%,35%)" stroke-width="1.5"/>'
+      : markShape === 1
+        ? '<path d="M' + markX + ' ' + (markY-5) + 'l5 5-5 5-5-5Z" fill="#FFF7E8" stroke="hsl(' + accentHue + ',55%,35%)" stroke-width="1.5"/>'
+        : '<rect x="' + (markX-4) + '" y="' + (markY-4) + '" width="8" height="8" rx="2" fill="#FFF7E8" stroke="hsl(' + accentHue + ',55%,35%)" stroke-width="1.5"/>';
+    const identity = '<path d="M8 48 17 53 25 49" fill="none" stroke="hsl(' + iconHue + ',58%,38%)" stroke-width="3" stroke-linecap="round"/>' + uniqueMark;
+    return '<span class="kom-3d-glyph kom-icon-' + kind + '" data-icon-key="' + iconHash + '" style="--icon-hue:' + iconHue + ';--icon-accent:' + accentHue + '" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">' + drawing + identity + '<path d="M12 12 18 9" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".75"/></svg></span>';
   };
   // Stable per-path image assignment with collision prevention across the whole catalogue.
   const komPhotoAssignments = new Map();
@@ -735,7 +744,7 @@
       }
       return '<li><details class="construction-tree-branch" '+((isAncestor || isCurrent)?'open':'')+'><summary><span class="construction-tree-icon">'+iconFor(node.name,current)+'</span><span>'+esc(node.name)+'</span><small>'+children.length+'</small></summary><div class="construction-tree-children"><button type="button" class="construction-tree-link construction-tree-open '+(isCurrent?'is-current':'')+'" data-route="'+route+'">عرض '+esc(node.name)+' <b>←</b></button><ul>'+renderNodes(children,current,depth+1)+'</ul></div></details></li>';
     }).join("");
-    return '<aside class="construction-tree" aria-label="دليل تخصصات المقاولات"><div class="construction-tree-head"><span>دليل المقاولات</span><strong>انتقل مباشرة للتخصص</strong><small>افتح أي مجموعة لعرض فروعها</small></div><button type="button" class="construction-tree-home" data-route="'+esc(urlFor(["المقاولات"]))+'">🏗️ كل تخصصات المقاولات</button><ul>'+renderNodes(rootNodes,["المقاولات"],0)+'</ul></aside>';
+    return '<aside class="construction-tree" aria-label="دليل تخصصات المقاولات"><div class="construction-tree-head"><span>دليل المقاولات</span><strong>انتقل مباشرة للتخصص</strong><small>افتح أي مجموعة لعرض فروعها</small></div><button type="button" class="construction-tree-home" data-route="'+esc(urlFor(["المقاولات"]))+'"><span class="construction-tree-icon">'+iconFor("المقاولات",["المقاولات"])+'</span> كل تخصصات المقاولات</button><ul>'+renderNodes(rootNodes,["المقاولات"],0)+'</ul></aside>';
   }
   function renderPropertyShortcuts() {
     const shortcuts = [
@@ -816,14 +825,19 @@
       latest.innerHTML = renderOpportunityCards(featured,[]);
     }
     const quickPaths = [
-      {name:"المقاولات",title:"أبحث عن فرصة مقاولات",desc:"مشروعات وتخصصات ومقاولون",label:"استكشف المقاولات",icon:"🏗️",tone:"build"},
-      {name:"العقارات",title:"أبحث عن عقار",desc:"بيع وإيجار واستثمار",label:"تصفح العقارات",icon:"🏙️",tone:"property"},
-      {name:"التجارة",title:"أبحث عن مورد أو منتج",desc:"توريدات ومنتجات وفرص تجارية",label:"اكتشف التجارة",icon:"📦",tone:"trade"},
-      {name:"الخدمات",title:"أحتاج خدمة متخصصة",desc:"خدمات فنية ومهنية وأعمال",label:"اعثر على خدمة",icon:"🧰",tone:"service"}
+      {name:"المقاولات",title:"أبحث عن فرصة مقاولات",desc:"مشروعات وتخصصات ومقاولون",label:"استكشف المقاولات",tone:"build"},
+      {name:"العقارات",title:"أبحث عن عقار",desc:"بيع وإيجار واستثمار",label:"تصفح العقارات",tone:"property"},
+      {name:"التجارة",title:"أبحث عن مورد أو منتج",desc:"توريدات ومنتجات وفرص تجارية",label:"اكتشف التجارة",tone:"trade"},
+      {name:"الخدمات",title:"أحتاج خدمة متخصصة",desc:"خدمات فنية ومهنية وأعمال",label:"اعثر على خدمة",tone:"service"}
     ].filter(item => tree[item.name]);
-    extra.innerHTML = '<div class="pathways-head"><div><span class="home-eyebrow">ابدأ من احتياجك</span><h2>تدور على إيه النهارده؟</h2><p>اختار وجهتك مباشرة، ومن هنا توصل للتخصص المناسب بخطوات بسيطة.</p></div><span class="pathways-note">تصفح أسرع · أقسام واضحة</span></div><div class="home-pathways">' + quickPaths.map(item => '<button type="button" class="pathway-card pathway-'+item.tone+'" data-cat="'+esc(item.name)+'"><span class="pathway-icon">'+item.icon+'</span><span class="pathway-copy"><b>'+item.title+'</b><small>'+item.desc+'</small><em>'+item.label+' <i>←</i></em></span><span class="pathway-glow"></span></button>').join("") + '</div><div class="home-trust-strip"><span><b>✓</b> فرص ومشاركات بعد المراجعة</span><span><b>⌕</b> بحث يوصلّك للمجال</span><span><b>↗</b> كل تخصص في صفحة مستقلة</span></div>';
+    extra.innerHTML = '<div class="pathways-head"><div><span class="home-eyebrow">ابدأ من احتياجك</span><h2>تدور على إيه النهارده؟</h2><p>اختار وجهتك مباشرة، ومن هنا توصل للتخصص المناسب بخطوات بسيطة.</p></div><span class="pathways-note">تصفح أسرع · أقسام واضحة</span></div><div class="home-pathways">' + quickPaths.map(item => '<button type="button" class="pathway-card pathway-'+item.tone+'" data-cat="'+esc(item.name)+'"><span class="pathway-icon">'+iconFor(item.name,[item.name])+'</span><span class="pathway-copy"><b>'+item.title+'</b><small>'+item.desc+'</small><em>'+item.label+' <i>←</i></em></span><span class="pathway-glow"></span></button>').join("") + '</div><div class="home-trust-strip"><span><b>✓</b> فرص ومشاركات بعد المراجعة</span><span><b>⌕</b> بحث يوصلّك للمجال</span><span><b>↗</b> كل تخصص في صفحة مستقلة</span></div>';
     const side = document.querySelector(".sidebar");
     if (side) {
+      side.querySelectorAll(".navitem").forEach(button => {
+        const label = button.dataset.cat || (button.hasAttribute("data-home") ? "الرئيسية" : button.textContent.trim());
+        const icon = button.querySelector(".navicon");
+        if (icon) icon.innerHTML = iconFor(label,[label]);
+      });
       const known = new Set(Array.from(side.querySelectorAll("[data-cat]")).map(b => b.dataset.cat));
       Object.keys(tree).forEach(name => {
         if (known.has(name)) return;
