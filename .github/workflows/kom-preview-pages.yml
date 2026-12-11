@@ -25,15 +25,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Verify preview entry point
+      - name: Verify preview entry point and practical tools
         run: |
           test -f index.html
           test -f navigation.js
           test -f kom-theme.css
           test -f kom-home-palette.css
           test -f kom-page-identities.css
+          test -f kom-practical-tools.js
+          test -f kom-practical-tools.css
           test -f qa/audit.js
-      - name: Run structure and mobile responsiveness audit
+      - name: Run structure, mobile responsiveness, and practical-tools audit
         run: node qa/audit.js
       - name: Upload preview as downloadable artifact
         uses: actions/upload-artifact@v4
@@ -45,6 +47,8 @@ jobs:
             kom-theme.css
             kom-home-palette.css
             kom-page-identities.css
+            kom-practical-tools.js
+            kom-practical-tools.css
             manifest.webmanifest
             icons/
           if-no-files-found: error
