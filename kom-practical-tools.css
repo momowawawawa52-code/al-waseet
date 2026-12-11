@@ -21,3 +21,13 @@
 .kom-assistant-result label{display:block;margin-bottom:7px;color:#8f1020;font-size:12px;font-weight:950}
 .kom-assistant-result p{margin:8px 0 0;color:#796a5d;font-size:10px;line-height:1.7}
 @media(max-width:600px){.kom-practical-assistant{padding:14px;border-radius:15px}.kom-assistant-fields{grid-template-columns:1fr}.kom-assistant-heading h2{font-size:16px}.kom-assistant-actions{display:grid;grid-template-columns:1fr 1fr}.kom-assistant-actions button{padding-inline:8px}}
+
+
+.kom-assistant-ai{min-height:42px;padding:9px 13px;border:1px solid #bd8b5d;border-radius:10px;background:linear-gradient(135deg,#fff6e8,#f2ddc4);color:#743b2c;font:inherit;font-size:12px;font-weight:900;cursor:pointer}
+.kom-assistant-ai:disabled{opacity:.55;cursor:not-allowed}
+.kom-assistant-ai-status{margin:8px 0 0;color:#806a57;font-size:11px;line-height:1.7}
+.kom-assistant-ai-result{margin-top:13px;padding:13px;border:1px solid #e2c8aa;border-radius:13px;background:#fffaf2;color:#493321}
+.kom-assistant-ai-result[hidden]{display:none}
+.kom-assistant-ai-result h3{margin:0 0 8px;color:#9c342c;font-size:13px}
+.kom-assistant-ai-result p,.kom-assistant-ai-result li{font-size:11px;line-height:1.75}
+.kom-assistant-ai-result ul{margin:7px 0;padding-right:19px}
