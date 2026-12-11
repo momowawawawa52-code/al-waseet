@@ -439,6 +439,16 @@
     }
     return chosen || "photo-1486406146926-c627a92ad1ab";
   }
+  function komUniqueArtwork(name, path) {
+    const key = [...(path || []), name].filter(Boolean).join(" › ");
+    let hash = 0;
+    for (const ch of key) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    const hueA = hash % 360;
+    const hueB = (hueA + 42 + (hash % 71)) % 360;
+    const label = String(name || "منصة كوم").replace(/[&<>"]/g, "");
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl(' + hueA + ',62%,42%)"/><stop offset="1" stop-color="hsl(' + hueB + ',68%,24%)"/></linearGradient><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".94"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs><rect width="900" height="560" rx="34" fill="url(#g)"/><circle cx="720" cy="120" r="170" fill="#fff" opacity=".10"/><circle cx="160" cy="450" r="210" fill="#fff" opacity=".08"/><path d="M0 430 Q220 340 420 430 T900 400 V560 H0Z" fill="#101828" opacity=".22"/><g fill="url(#p)" stroke="#fff" stroke-opacity=".45" stroke-width="7"><rect x="110" y="210" width="175" height="230" rx="18"/><rect x="325" y="145" width="230" height="295" rx="18"/><rect x="595" y="245" width="185" height="195" rx="18"/></g><g fill="url(#g)" opacity=".72"><path d="M145 250h35v35h-35zm65 0h35v35h-35zm-65 65h35v35h-35zm65 0h35v35h-35z"/><path d="M370 190h42v42h-42zm75 0h42v42h-42zm-75 75h42v42h-42zm75 0h42v42h-42zm-75 75h42v42h-42zm75 0h42v42h-42z"/><path d="M635 280h38v38h-38zm68 0h38v38h-38zm-68 68h38v38h-38zm68 0h38v38h-38z"/></g><path d="M80 470h740" stroke="#fff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round"/><text x="450" y="525" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#fff">' + label + '</text></svg>';
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
   function photoFor(name, path) {
     // Intro panels pass the current route as both path and heading. Normalize
     // that case so every image key represents one exact category path.
@@ -483,7 +493,7 @@
       const assignmentKey = imagePath.join(" › ") || name;
       let hash = 0; for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
       const photoId = komClaimPhoto(assignmentKey, [contractingCategoryPhotos[name]], hash);
-      return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : "";
+      return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : komUniqueArtwork(name, imagePath);
     }
     const mainSectionPhotos = {
       "المقاولات":"photo-1504307651254-35680f356dfd",
@@ -523,7 +533,7 @@
     ];
     const matched = photoSets.find(([pattern]) => pattern.test(leaf)) || photoSets.find(([pattern]) => pattern.test(context));
     const set = matched ? matched[1] : komPhotoFallbackPool;
-    const assignmentKey = [...(path || []), name].filter(Boolean).join(" › ") || context;
+    const assignmentKey = imagePath.join(" › ") || context;
     let hash = 0;
     for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
     const photoId = komClaimPhoto(assignmentKey, set, hash);
