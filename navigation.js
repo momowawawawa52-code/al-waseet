@@ -772,14 +772,6 @@
     document.querySelectorAll(".navitem").forEach(button => button.classList.toggle("active",button.dataset.cat===path[0]));
   }
   function enhanceHome() {
-    // Apply the same semantic dimensional icon system to every persistent sidebar item.
-    document.querySelectorAll(".navitem").forEach(button => {
-      const holder = button.querySelector(".navicon");
-      if (!holder || holder.querySelector(".kom-3d-glyph")) return;
-      const label = button.dataset.cat || "الرئيسية";
-      holder.innerHTML = iconFor(label);
-      holder.setAttribute("aria-hidden", "true");
-    });
     // Add a compact dimensional icon to every category in the top navigation ticker.
     document.querySelectorAll(".top-nav-group a").forEach(link => {
       if (link.querySelector(".top-nav-icon")) return;
