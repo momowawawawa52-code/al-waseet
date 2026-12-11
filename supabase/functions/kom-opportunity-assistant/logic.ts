@@ -36,6 +36,47 @@ export const CATEGORY_FIELDS: Record<string, Array<{ key: string; label: string 
     { key: "location", label: "مكان العمل" },
     { key: "terms", label: "نظام العمل وطريقة التقديم" },
   ],
+  "السيارات والنقل": [
+    { key: "vehicle", label: "نوع المركبة أو الخدمة" },
+    { key: "specs", label: "المواصفات والحالة أو نطاق التغطية" },
+    { key: "location", label: "الموقع أو مسار الخدمة" },
+    { key: "terms", label: "السعر وشروط التسليم أو التشغيل" },
+  ],
+  "الصناعة والتوريدات": [
+    { key: "item", label: "المعدة أو الخامة أو المنتج" },
+    { key: "specs", label: "المواصفات الفنية والقدرة أو الدرجة" },
+    { key: "quantity", label: "الكمية ووحدة القياس" },
+    { key: "delivery", label: "مكان وموعد التسليم" },
+    { key: "terms", label: "الضمان والتركيب وشروط الدفع" },
+  ],
+  "التعليم والتدريب": [
+    { key: "program", label: "اسم البرنامج أو الدورة" },
+    { key: "audience", label: "المستوى والفئة المستهدفة" },
+    { key: "outcomes", label: "المحتوى والمهارات المستهدفة" },
+    { key: "duration", label: "المدة ونظام الحضور" },
+    { key: "provider", label: "الجهة المقدمة والاعتماد إن وجد" },
+  ],
+  "الأثاث والتجهيزات": [
+    { key: "item", label: "نوع الأثاث أو التجهيز" },
+    { key: "dimensions", label: "المقاسات والخامات والتشطيب" },
+    { key: "quantity", label: "العدد أو المساحة المطلوبة" },
+    { key: "delivery", label: "مكان وموعد التوريد والتركيب" },
+    { key: "terms", label: "الضمان وخدمة ما بعد البيع" },
+  ],
+  "السياحة والضيافة": [
+    { key: "service", label: "نوع الإقامة أو الخدمة" },
+    { key: "location", label: "الموقع والمنشأة" },
+    { key: "dates", label: "التواريخ وعدد الأفراد" },
+    { key: "inclusions", label: "الخدمات المشمولة والتجهيزات" },
+    { key: "terms", label: "السعر وشروط الحجز والإلغاء" },
+  ],
+  "الإعلانات": [
+    { key: "ad_type", label: "نوع الإعلان والنشاط أو المنتج" },
+    { key: "description", label: "وصف العرض أو الطلب والمواصفات" },
+    { key: "audience", label: "الجمهور المستهدف ونطاق التغطية" },
+    { key: "duration", label: "مدة الإعلان" },
+    { key: "contact", label: "وسيلة التواصل المعتمدة داخل المنصة" },
+  ],
 };
 
 const KNOWN_CATEGORIES = new Set([
