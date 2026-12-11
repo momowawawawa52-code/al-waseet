@@ -1,0 +1,57 @@
+"use strict";
+
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+
+const html = fs.readFileSync("index.html", "utf8");
+const navigation = fs.readFileSync("navigation.js", "utf8");
+const identities = fs.readFileSync("kom-page-identities.css", "utf8");
+
+const topNav = html.match(/<div class="top-nav-group">([\\s\\S]*?)<\\/div>/);
+assert.ok(topNav, "Primary category navigation must exist");
+const categories = [...topNav[1].matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+assert.ok(categories.length >= 12, "Primary navigation must expose the complete category catalogue");
+assert.equal(new Set(categories).size, categories.length, "Primary category links must be unique");
+
+const treeStart = navigation.indexOf("let tree = {");
+const extendedStart = navigation.indexOf("const extendedSections = {");
+const overviewStart = navigation.indexOf("const profiles = {");
+const overviewEnd = navigation.indexOf("const p = profiles[category]", overviewStart);
+const guideStart = navigation.indexOf("const guides = {");
+const guideEnd = navigation.indexOf("const g = guides[category]", guideStart);
+assert.ok(treeStart >= 0 && extendedStart > treeStart, "Base and extended category trees must exist");
+assert.ok(overviewStart >= 0 && overviewEnd > overviewStart, "Main-section profiles must exist");
+assert.ok(guideStart >= 0 && guideEnd > guideStart, "Specialist guides must exist");
+
+const treeSource = navigation.slice(treeStart, navigation.indexOf("};", treeStart) + 2);
+const extendedSource = navigation.slice(extendedStart, navigation.indexOf("};", extendedStart) + 2);
+const overviewSource = navigation.slice(overviewStart, overviewEnd);
+const guideSource = navigation.slice(guideStart, guideEnd);
+const coreCategories = categories.filter(name => name !== "المزيد");
+
+for (const category of categories) {
+  const key = JSON.stringify(category) + ":";
+  assert.ok(treeSource.includes(key) || extendedSource.includes(key),
+    "Every top-level category must have a navigation-tree root: " + category);
+  assert.ok(overviewSource.includes(key),
+    "Every top-level category must have a dedicated overview profile: " + category);
+  assert.ok(identities.includes('body[data-page-category="' + category + '"]'),
+    "Every top-level category must have a dedicated page identity selector: " + category);
+}
+for (const category of coreCategories) {
+  assert.ok(guideSource.includes(JSON.stringify(category) + ":"),
+    "Every service category must have a specialist leaf guide: " + category);
+}
+
+assert.ok(navigation.includes("Object.keys(tree).forEach(name => {"),
+  "Sidebar must automatically expose every category-tree root");
+assert.ok(navigation.includes('side.querySelectorAll("[data-cat]")'),
+  "Sidebar must avoid duplicate category links");
+
+console.log("KOM section coverage audit passed");
+console.log(JSON.stringify({
+  primaryCategories: categories.length,
+  specialistGuides: coreCategories.length,
+  dedicatedPageIdentities: categories.length,
+  sidebarAutoDiscovery: true
+}, null, 2));
