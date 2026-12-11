@@ -1420,3 +1420,95 @@ body.kom-subpage .subcategory-card.photo-category .category-art .kom-3d-glyph{
   .kom-3d-glyph svg,.category-art svg{width:43px!important;height:43px!important}
   .home-specialty-link>span{width:32px!important;height:32px!important;flex-basis:32px!important}
 }
+
+
+/* KOM all-sections finish: distinct identity for every top-level destination */
+:root{
+  --kom-paper:#fffaf2;--kom-white:#fffefa;--kom-ink:#493321;
+  --kom-muted:#887866;--kom-line:#eadfD1;
+}
+body{background:linear-gradient(180deg,#fffdf8 0%,#f8efe3 100%);color:#493321}
+body.kom-subpage .topbar{
+  background:linear-gradient(105deg,#7f241f 0%,#a9362e 55%,#bd5142 100%);
+  border-bottom:2px solid #e5c39b;
+}
+body.kom-subpage .brand{color:#fffaf2}
+body.kom-subpage .brandmark{
+  background:linear-gradient(145deg,#fffaf0,#ead4b8 58%,#c99c70);
+  color:#7f241f;box-shadow:0 5px 0 #8b5b3a,0 10px 20px #5b241f30;
+}
+body.kom-subpage .back{color:#9c3b31}
+body.kom-subpage .page-head{
+  background:linear-gradient(145deg,#fffefa 0%,#fff7ed 60%,#f5e5d3 100%);
+  border:1px solid #ead8c4;box-shadow:0 12px 28px rgba(91,58,30,.09);
+}
+body.kom-subpage .page-head h1{color:#6f2a25}
+body.kom-subpage .subpage-intro{
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:0 18px 38px rgba(91,45,30,.18);
+}
+body.kom-subpage .subpage-intro[data-category="المقاولات"]{
+  --sub-accent:#bd5142;--sub-deep:#742923;
+  background:radial-gradient(circle at 78% 18%,#e6a36e 0,transparent 30%),linear-gradient(118deg,#742923,#bd5142);
+}
+body.kom-subpage .subpage-intro[data-category="العقارات"]{
+  --sub-accent:#b46a45;--sub-deep:#713c31;
+  background:radial-gradient(circle at 78% 18%,#e6bd88 0,transparent 30%),linear-gradient(118deg,#713c31,#b46a45);
+}
+body.kom-subpage .subpage-intro[data-category="التجارة"]{
+  --sub-accent:#c18a42;--sub-deep:#75471f;
+  background:radial-gradient(circle at 78% 18%,#f0d18a 0,transparent 30%),linear-gradient(118deg,#75471f,#c18a42);
+}
+body.kom-subpage .subpage-intro[data-category="الخدمات"]{
+  --sub-accent:#9270a8;--sub-deep:#513b66;
+  background:radial-gradient(circle at 78% 18%,#c8acd9 0,transparent 30%),linear-gradient(118deg,#513b66,#9270a8);
+}
+body.kom-subpage .subpage-intro[data-category="التنمية الزراعية"]{
+  --sub-accent:#72934b;--sub-deep:#3e5e31;
+  background:radial-gradient(circle at 78% 18%,#b5cf82 0,transparent 30%),linear-gradient(118deg,#3e5e31,#72934b);
+}
+body.kom-subpage .subpage-intro[data-category="الوظائف"]{
+  --sub-accent:#5d8299;--sub-deep:#304e63;
+  background:radial-gradient(circle at 78% 18%,#a5c6d5 0,transparent 30%),linear-gradient(118deg,#304e63,#5d8299);
+}
+body.kom-subpage .subpage-intro[data-category="الإعلانات"]{
+  --sub-accent:#c45e63;--sub-deep:#762e38;
+  background:radial-gradient(circle at 78% 18%,#efadb0 0,transparent 30%),linear-gradient(118deg,#762e38,#c45e63);
+}
+body.kom-subpage .subpage-intro[data-category="السيارات والنقل"]{
+  --sub-accent:#68849a;--sub-deep:#304858;
+  background:radial-gradient(circle at 78% 18%,#b6cbd8 0,transparent 30%),linear-gradient(118deg,#304858,#68849a);
+}
+body.kom-subpage .subpage-intro[data-category="الصناعة والتوريدات"]{
+  --sub-accent:#a67a52;--sub-deep:#59412e;
+  background:radial-gradient(circle at 78% 18%,#d9b58e 0,transparent 30%),linear-gradient(118deg,#59412e,#a67a52);
+}
+body.kom-subpage .subpage-intro[data-category="التعليم والتدريب"]{
+  --sub-accent:#6486ad;--sub-deep:#354d70;
+  background:radial-gradient(circle at 78% 18%,#b0c6e0 0,transparent 30%),linear-gradient(118deg,#354d70,#6486ad);
+}
+body.kom-subpage .subpage-intro[data-category="الأثاث والتجهيزات"]{
+  --sub-accent:#ae8067;--sub-deep:#65483a;
+  background:radial-gradient(circle at 78% 18%,#e2c1a8 0,transparent 30%),linear-gradient(118deg,#65483a,#ae8067);
+}
+body.kom-subpage .subpage-intro[data-category="السياحة والضيافة"]{
+  --sub-accent:#b28b58;--sub-deep:#655035;
+  background:radial-gradient(circle at 78% 18%,#e7d0a1 0,transparent 30%),linear-gradient(118deg,#655035,#b28b58);
+}
+body.kom-subpage .subpage-intro[data-category="المزيد"]{
+  --sub-accent:#a45a52;--sub-deep:#5f302d;
+  background:radial-gradient(circle at 78% 18%,#d8a39a 0,transparent 30%),linear-gradient(118deg,#5f302d,#a45a52);
+}
+body.kom-subpage .subcategory-card.photo-category{
+  border:1px solid #ead8c4!important;
+  box-shadow:0 10px 24px rgba(72,49,29,.12)!important;
+}
+body.kom-subpage .subcategory-card.photo-category strong{color:#fff!important;text-shadow:0 2px 8px rgba(28,18,12,.5)}
+body.kom-subpage .subcategory-card.photo-category>span:not(.category-art){color:#fff8ed!important;text-shadow:0 1px 6px rgba(28,18,12,.5)}
+body.kom-subpage .subcategory-card.photo-category .category-card-meta{color:#fff4df!important}
+body.kom-subpage .subcategory-card.photo-category .card-arrow{color:#fff!important}
+@media(max-width:650px){
+  body.kom-subpage .layout{padding:12px 10px}
+  body.kom-subpage .subpage-intro{margin-bottom:18px}
+  body.kom-subpage .subcategory-card.photo-category{min-height:154px}
+}
