@@ -109,3 +109,25 @@ body[data-page-depth="3"] .subpage-intro{min-height:190px}
  body.kom-subpage .subcategory-card{min-width:0}
 }
 @media(prefers-reduced-motion:reduce){body.kom-subpage .subcategory-card{transition:none!important}}
+
+/* Page-level distinction: every route gets its own subtle identity while retaining the Kom master brand. */
+body.kom-subpage .page-head{border-inline-start:5px solid var(--kom-page-accent)!important}
+body.kom-subpage[data-page-depth="2"] .page-head{border-radius:8px 22px 22px 8px!important;background:linear-gradient(100deg,#fffaf2,color-mix(in srgb,var(--kom-page-accent) 8%,#fffaf2))!important}
+body.kom-subpage[data-page-depth="3"] .page-head{background:linear-gradient(135deg,#fffaf2 0%,color-mix(in srgb,var(--kom-page-accent) 6%,#fffaf2) 100%)!important;border-bottom:3px solid color-mix(in srgb,var(--kom-page-accent) 38%,#fff)!important}
+body.kom-subpage[data-page-depth="4"] .page-head{border-radius:14px!important;box-shadow:inset 0 -4px 0 color-mix(in srgb,var(--kom-page-accent) 20%,transparent),0 10px 24px rgba(58,39,27,.08)!important}
+.kom-catalog-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 20px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--kom-page-accent) 18%,#e8dfd1);border-radius:16px;background:linear-gradient(105deg,#fffdf8,color-mix(in srgb,var(--kom-page-accent) 5%,#fffaf2))}
+.kom-catalog-search{display:flex;align-items:center;gap:10px;flex:1;max-width:620px;min-width:0;color:var(--kom-page-accent)}
+.kom-catalog-search>span{font-size:26px;line-height:1}
+.kom-catalog-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#38251f;font:inherit;padding:8px 4px}
+.kom-catalog-search input::placeholder{color:#8b7b6b}
+.kom-catalog-search kbd{white-space:nowrap;padding:5px 9px;border-radius:9px;background:color-mix(in srgb,var(--kom-page-accent) 10%,#fff);color:var(--kom-page-accent);font:700 11px inherit}
+.kom-tools-note{font-size:12px;color:#77695c;white-space:nowrap}
+.subcategory-card[hidden],.opps [data-opportunity][hidden]{display:none!important}
+body[data-page-category="المقاولات"] .kom-catalog-tools{border-radius:8px 18px 8px 18px;background:linear-gradient(90deg,#fff8ec,#eef0ef)}
+body[data-page-category="العقارات"] .kom-catalog-tools{border-radius:12px 24px;background:linear-gradient(100deg,#f3eddf,#fffaf0)}
+body[data-page-category="التنمية الزراعية"] .kom-catalog-tools{border-radius:24px 8px 24px 8px;background:linear-gradient(100deg,#edf4df,#fff8e8)}
+body[data-page-category="التجارة"] .kom-catalog-tools{border-radius:7px;background:linear-gradient(100deg,#eaf2fa,#fffaf1)}
+body[data-page-category="الخدمات"] .kom-catalog-tools{border-radius:28px;background:linear-gradient(100deg,#e8f5f0,#fffaf1)}
+body[data-page-category="الوظائف"] .kom-catalog-tools{border-radius:10px;background:linear-gradient(100deg,#edf2f8,#fff)}
+body[data-page-category="الإعلانات"] .kom-catalog-tools{border-radius:8px 22px;background:linear-gradient(100deg,#fff0df,#fffaf1)}
+@media(max-width:680px){.kom-catalog-tools{align-items:stretch;flex-direction:column;gap:5px;padding:10px 12px}.kom-catalog-search{max-width:none;width:100%}.kom-tools-note{white-space:normal;padding-inline-start:34px}}
