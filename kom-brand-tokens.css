@@ -34,3 +34,11 @@ a{color:var(--kom-brand-primary-deep)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Contrast corrections for common secondary labels and accent text. */
+:where(.section-head small,.home-category-copy small,.footer,.side-title){
+  color:var(--kom-brand-muted)!important;
+}
+body:not(.kom-subpage) .home-specialty-link>b{
+  color:#8A5A20!important;
+}
