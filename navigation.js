@@ -291,8 +291,9 @@
   }
   // Unified tactile icon language: distinct, full-colour 3D glyphs for every category depth.
   // Compact custom SVG pictograms with dimensional colour layers (no emoji glyphs).
-  const iconFor = (name) => {
+  const iconFor = (name, categoryPath = []) => {
     const key = String(name || "");
+    const fullKey = [...(categoryPath || []), key].join(" › ");
     const icons = [
       [/^المقاولات$/, "excavator"],
       [/^العقارات$/, "building"],
@@ -384,6 +385,24 @@
       [/ري|طلمبات|آبار/, "irrigation"],
       [/بذور|شتلات|مشاتل/, "seedling"],
       [/أسمدة|مبيدات|وقاية نبات/, "fertilizer"],
+      [/مقاولات|إنشاءات|مباني|هيكل خرساني/, "excavator"],
+      [/تشطيبات|ديكورات|جبس بورد|أسقف معلقة/, "ceiling"],
+      [/رخام|جرانيت|حجر|واجهات حجرية/, "stone"],
+      [/نجارة|أبواب|شبابيك|أخشاب/, "door"],
+      [/دهانات|نقاشة|طلاء|ورق حائط/, "paint"],
+      [/سباكة|صحي|مواسير|محابس/, "water"],
+      [/كهرباء|إنارة|لوحات كهربائية|كابلات/, "electric"],
+      [/تكييف|تهوية|تبريد|دكت/, "cooling"],
+      [/حريق|إطفاء|إنذار|سلامة/, "fire"],
+      [/حفر|ردم|إحلال|خوازيق|نزح مياه/, "excavator"],
+      [/هدم|تكسير|إزالة|مخلفات/, "demolition"],
+      [/خرسانة|أسمنت|صب|شدات/, "concrete"],
+      [/حديد|تسليح|حدادة|قطاعات معدنية/, "steel"],
+      [/طرق|رصف|أسفلت|كباري/, "road"],
+      [/مصاعد|سلالم كهربائية/, "elevator"],
+      [/مساحة|رفع مساحي|توقيع محاور/, "blueprint"],
+      [/زراعة|استصلاح|أراضي زراعية|محاصيل/, "field"],
+      [/توريدات|مستلزمات|مواد بناء|خامات/, "boxes"],
       [/وظائف|مهندس|فني|عمال|محاسب|إداري|مبيعات/, "worker"],
       [/تعليم|تدريب|مدارس|دورات/, "education"],
       [/أثاث|تجهيزات|ديكور|مفروشات/, "sofa"],
@@ -449,7 +468,7 @@
       service:'<path d="M32 7 39 20l15 2-11 10 3 15-14-7-14 7 3-15L10 22l15-2Z" fill="#DDA34E"/><circle cx="32" cy="31" r="9" fill="#F8E7C4"/>',
       category:'<path d="m32 7 23 13v24L32 57 9 44V20Z" fill="#5D91B9"/><path d="m32 14 16 9v18l-16 9-16-9V23Z" fill="#E8F2F7"/>'
     };
-    const iconHash = Array.from(key).reduce((hash, ch) => (hash * 31 + ch.charCodeAt(0)) >>> 0, 7);
+    const iconHash = Array.from(fullKey).reduce((hash, ch) => (hash * 31 + ch.charCodeAt(0)) >>> 0, 7);
     const iconHue = iconHash % 360;
     const accentHue = (iconHue + 48 + (iconHash % 53)) % 360;
     const barHeight = 12 + (iconHash % 18);
@@ -643,7 +662,7 @@
     const childCount = (node.children || []).length;
     const description = descriptions[node.name] || (childCount ? "تخصصات فرعية وخدمات مرتبطة بهذا المجال" : "استعرض الفرص المعتمدة في هذا التخصص");
     const meta = childCount ? childCount + " مسارات فرعية" : "عرض الفرص المعتمدة";
-    return '<button class="category subcategory-card ' + (constructionIllustration ? 'construction-icon-card' : 'photo-category') + ' tone-' + (index % 4 + 1) + '" type="button" data-route="' + esc(urlFor([...path,node.name])) + '"' + (photo ? ' style="--category-photo:url(&quot;' + photo + '&quot;)"' : '') + '><span class="category-art">' + iconFor(node.name) + '</span><strong>' + esc(node.name) + '</strong><span class="category-description">' + esc(description) + '</span><small class="category-card-meta">' + meta + '</small><b class="card-arrow">←</b></button>';
+    return '<button class="category subcategory-card ' + (constructionIllustration ? 'construction-icon-card' : 'photo-category') + ' tone-' + (index % 4 + 1) + '" type="button" data-route="' + esc(urlFor([...path,node.name])) + '"' + (photo ? ' style="--category-photo:url(&quot;' + photo + '&quot;)"' : '') + '><span class="category-art">' + iconFor(node.name, [...path,node.name]) + '</span><strong>' + esc(node.name) + '</strong><span class="category-description">' + esc(description) + '</span><small class="category-card-meta">' + meta + '</small><b class="card-arrow">←</b></button>';
   }
   function render() {
     const path = readRoute();
@@ -712,9 +731,9 @@
       const children = node.children || [];
       const route = esc(urlFor(current));
       if (!children.length) {
-        return '<li class="construction-tree-leaf"><button type="button" class="construction-tree-link '+(isCurrent?'is-current':'')+'" data-route="'+route+'"><span class="construction-tree-icon">'+iconFor(node.name)+'</span><span>'+esc(node.name)+'</span></button></li>';
+        return '<li class="construction-tree-leaf"><button type="button" class="construction-tree-link '+(isCurrent?'is-current':'')+'" data-route="'+route+'"><span class="construction-tree-icon">'+iconFor(node.name,current)+'</span><span>'+esc(node.name)+'</span></button></li>';
       }
-      return '<li><details class="construction-tree-branch" '+((isAncestor || isCurrent)?'open':'')+'><summary><span class="construction-tree-icon">'+iconFor(node.name)+'</span><span>'+esc(node.name)+'</span><small>'+children.length+'</small></summary><div class="construction-tree-children"><button type="button" class="construction-tree-link construction-tree-open '+(isCurrent?'is-current':'')+'" data-route="'+route+'">عرض '+esc(node.name)+' <b>←</b></button><ul>'+renderNodes(children,current,depth+1)+'</ul></div></details></li>';
+      return '<li><details class="construction-tree-branch" '+((isAncestor || isCurrent)?'open':'')+'><summary><span class="construction-tree-icon">'+iconFor(node.name,current)+'</span><span>'+esc(node.name)+'</span><small>'+children.length+'</small></summary><div class="construction-tree-children"><button type="button" class="construction-tree-link construction-tree-open '+(isCurrent?'is-current':'')+'" data-route="'+route+'">عرض '+esc(node.name)+' <b>←</b></button><ul>'+renderNodes(children,current,depth+1)+'</ul></div></details></li>';
     }).join("");
     return '<aside class="construction-tree" aria-label="دليل تخصصات المقاولات"><div class="construction-tree-head"><span>دليل المقاولات</span><strong>انتقل مباشرة للتخصص</strong><small>افتح أي مجموعة لعرض فروعها</small></div><button type="button" class="construction-tree-home" data-route="'+esc(urlFor(["المقاولات"]))+'">🏗️ كل تخصصات المقاولات</button><ul>'+renderNodes(rootNodes,["المقاولات"],0)+'</ul></aside>';
   }
