@@ -1796,3 +1796,11 @@ button:hover .kom-3d-glyph,.home-category-main:hover .kom-3d-glyph{
 @media(prefers-reduced-motion:reduce){
   .kom-3d-glyph,button:hover .kom-3d-glyph{transition:none!important;transform:none!important}
 }
+
+
+/* Independent preview banner and read-only controls */
+.kom-preview-ribbon{position:relative;z-index:1200;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px 14px;background:linear-gradient(100deg,#fff0df,#fffaf2);border-bottom:1px solid #e8c9ae;color:#71362d;font-size:13px;text-align:center}
+.kom-preview-ribbon strong{font-weight:900;color:#9c342c}
+.kom-preview-ribbon span{color:#684b3b}
+.top-actions button:disabled,#promoJoin:disabled{opacity:.58;cursor:not-allowed;filter:saturate(.65)}
+@media(max-width:600px){.kom-preview-ribbon{font-size:11px;gap:4px;line-height:1.6}.kom-preview-ribbon span{flex-basis:100%}}
