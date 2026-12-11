@@ -432,7 +432,7 @@
     if (komPhotoAssignments.has(key)) return komPhotoAssignments.get(key);
     const candidates = [...new Set([...(preferred || []), ...komPhotoFallbackPool])];
     let chosen = candidates.find(id => !komUsedPhotoIds.has(id));
-    if (!chosen && candidates.length) chosen = candidates[hash % candidates.length];
+    if (!chosen && candidates.length) return "";
     if (chosen) {
       komUsedPhotoIds.add(chosen);
       komPhotoAssignments.set(key, chosen);
@@ -440,8 +440,26 @@
     return chosen || "photo-1486406146926-c627a92ad1ab";
   }
   function photoFor(name, path) {
-    const leaf = String((path || []).slice(-1)[0] || name || "").trim();
+    const leaf = String(name || (path || []).slice(-1)[0] || "").trim();
     const context = [...(path || []), String(name || "")].join(" ");
+    const propertyPhotoByPath = {
+      "العقارات › بيع العقارات":"photo-1486406146926-c627a92ad1ab",
+      "العقارات › بيع العقارات › شقق سكنية":"photo-1600607687939-ce8a6c25118c",
+      "العقارات › بيع العقارات › فيلات":"photo-1600585154340-be6161a56a0c",
+      "العقارات › بيع العقارات › أراضٍ":"photo-1500382017468-9049fed747ef",
+      "العقارات › إيجار العقارات":"photo-1497366754035-f200968a6e72",
+      "العقارات › إيجار العقارات › سكني":"photo-1600607687920-4e2a09cf159d",
+      "العقارات › إيجار العقارات › تجاري وإداري":"photo-1524758631624-e2822e304c36",
+      "العقارات › العقارات التجارية":"photo-1441986300917-64674bd600d8",
+      "العقارات › العقارات التجارية › محلات":"photo-1441986300917-64674bd600d8",
+      "العقارات › العقارات التجارية › مكاتب ومخازن":"photo-1586528116311-ad8dd3c8310d"
+    };
+    const fullPhotoPath = [...(path || []), name].filter(Boolean).join(" › ");
+    if ((path || [])[0] === "العقارات" && propertyPhotoByPath[fullPhotoPath]) {
+      const assignmentKey = fullPhotoPath;
+      const photoId = komClaimPhoto(assignmentKey, [propertyPhotoByPath[fullPhotoPath]], 0);
+      if (photoId) return "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85";
+    }
     // Main sections and contracting browse cards use individually assigned photos.
     // This prevents sibling cards from colliding when a small photo set is selected by hash.
     const contractingCategoryPhotos = {
@@ -457,7 +475,7 @@
       "الصيانة والترميم والتشغيل":"photo-1581092580497-e0d23cbdf1dc"
     };
     if ((path || [])[0] === "المقاولات" && contractingCategoryPhotos[name]) {
-      const assignmentKey = (path || []).join(" › ") || name;
+      const assignmentKey = [...(path || []), name].filter(Boolean).join(" › ") || name;
       let hash = 0; for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
       const photoId = komClaimPhoto(assignmentKey, [contractingCategoryPhotos[name]], hash);
       return "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85";
@@ -500,7 +518,7 @@
     ];
     const matched = photoSets.find(([pattern]) => pattern.test(leaf)) || photoSets.find(([pattern]) => pattern.test(context));
     const set = matched ? matched[1] : komPhotoFallbackPool;
-    const assignmentKey = (path || []).join(" › ") || context;
+    const assignmentKey = [...(path || []), name].filter(Boolean).join(" › ") || context;
     let hash = 0;
     for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
     const photoId = komClaimPhoto(assignmentKey, set, hash);
