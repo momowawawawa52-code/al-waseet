@@ -30,6 +30,43 @@ const required = [
   ["دهانات داخلية وخارجية", "paint"]
 ];
 
+const additionalNames = [
+  "سيارات جديدة",
+  "سيارات مستعملة",
+  "شاحنات",
+  "معدات نقل",
+  "نقل داخلي",
+  "تخزين وتوزيع",
+  "قطع غيار سيارات",
+  "صيانة دورية",
+  "معدات المصانع",
+  "توريد وتركيب خطوط",
+  "خامات ومكونات",
+  "مواد التعبئة",
+  "أعمال تصنيع",
+  "تدريب مهني متخصص",
+  "مهارات العمل",
+  "دورات هندسية",
+  "دورات إدارية",
+  "مراكز تدريب",
+  "غرف نوم",
+  "أثاث غرف المعيشة",
+  "مكاتب وكراسي",
+  "تجهيز مقرات",
+  "تصميم وتنفيذ",
+  "حجوزات وإقامة",
+  "وحدات سياحية",
+  "تنظيم فعاليات",
+  "تجهيز وتشغيل"
+];
+const additionalStart = navigation.indexOf("const additionalSpecialtyGuides = {");
+const additionalEnd = navigation.indexOf("};", additionalStart);
+assert.ok(additionalStart >= 0 && additionalEnd > additionalStart, "Additional sector specialty guide registry must exist");
+const additionalSource = navigation.slice(additionalStart, additionalEnd);
+for (const name of additionalNames) {
+  assert.ok(additionalSource.includes(JSON.stringify(name) + ":"), "Missing additional sector guide: " + name);
+  assert.ok(css.includes('body[data-page-leaf="' + name + '"]'), "Missing additional sector page identity: " + name);
+}
 const propertyNames = [
   "شقق جاهزة","شقق تحت الإنشاء","فيلات مستقلة","تاون هاوس","أراضٍ سكنية","أراضٍ تجارية",
   "شقق للإيجار","فيلات للإيجار","بيع محلات","إيجار محلات","مكاتب","مخازن"
@@ -86,5 +123,6 @@ console.log(JSON.stringify({
   gypsumBoardAndMarble: true,
   propertySpecialtyGuides: propertyNames.length,
   agricultureSpecialtyGuides: agricultureNames.length,
+  additionalSectorSpecialtyGuides: additionalNames.length,
   workflowIntegrated: true
 }, null, 2));
