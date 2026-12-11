@@ -36,7 +36,9 @@ jobs:
           test -f kom-practical-tools.css
           test -f qa/audit.js
       - name: Run structure, mobile responsiveness, and practical-tools audit
-        run: node qa/audit.js
+        run: |
+          node qa/audit.js
+          node qa/catalog-audit.js
       - name: Set up Deno for Edge Function checks
         uses: denoland/setup-deno@v2
         with:
