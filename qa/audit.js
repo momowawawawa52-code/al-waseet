@@ -6,6 +6,7 @@ const assert = require("node:assert/strict");
 
 const navigation = fs.readFileSync("navigation.js", "utf8");
 const stylesheet = fs.readFileSync("kom-theme.css", "utf8");
+const pageIdentityStyles = fs.readFileSync("kom-page-identities.css", "utf8");
 const html = fs.readFileSync("index.html", "utf8");
 
 function readObject(declaration) {
@@ -48,12 +49,18 @@ for (const [name, nodes] of Object.entries(tree)) {
 }
 
 let braceBalance = 0;
-for (const char of stylesheet) {
+for (const char of stylesheet + pageIdentityStyles) {
   if (char === "{") braceBalance += 1;
   if (char === "}") braceBalance -= 1;
   assert.ok(braceBalance >= 0, "CSS has an unexpected closing brace");
 }
 assert.equal(braceBalance, 0, "CSS braces are unbalanced");
+assert.match(html, /kom-page-identities\.css\?v=/, "Distinct page identity stylesheet must be loaded");
+assert.match(navigation, /data-catalog-search/, "Category and opportunity search controls must be wired");
+assert.match(navigation, /data-page-depth/, "Page depth metadata is required for distinct nested layouts");
+for (const category of ["المقاولات","العقارات","التنمية الزراعية","التجارة","الخدمات","الوظائف","الإعلانات","المزيد"]) {
+  assert.ok(pageIdentityStyles.includes(`data-page-category="${category}"`), "Missing distinct visual identity: " + category);
+}
 assert.match(html, /name="viewport" content="width=device-width,initial-scale=1"/, "Responsive viewport meta tag is required");
 assert.match(stylesheet, /@media\s*\(max-width:\s*760px\)/, "Tablet/mobile breakpoint is required");
 assert.match(stylesheet, /@media\s*\(max-width:\s*420px\)/, "Small-phone breakpoint is required");
@@ -71,6 +78,8 @@ console.log(JSON.stringify({
   categoryNodes: nodeCount,
   leaves: leafCount,
   responsiveViewport: true,
+  distinctSectionIdentity: true,
+  liveCatalogSearch: true,
   mobileBreakpoints: [760, 420, 340],
   touchTargetMinimum: "44px",
   blankArtworkFallback: true
