@@ -514,7 +514,7 @@
       const assignmentKey = path.join(" › ");
       let hash = 0; for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
       const photoId = komClaimPhoto(assignmentKey, [mainSectionPhotos[path[0]]], hash);
-      return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : "";
+      return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : komUniqueArtwork(name, imagePath);
     }
     // Match the most specific category first. The root name "المقاولات"
     // must never force every construction specialty into one shared image set.
@@ -537,7 +537,7 @@
     let hash = 0;
     for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
     const photoId = komClaimPhoto(assignmentKey, set, hash);
-    return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : "";
+    return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : komUniqueArtwork(name, imagePath);
   }
   function collectLeafPaths(nodes, prefix, output) {
     for (const node of nodes || []) {
