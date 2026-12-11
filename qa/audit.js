@@ -59,6 +59,9 @@ assert.match(html, /kom-page-identities\.css\?v=/, "Distinct page identity style
 assert.match(navigation, /data-catalog-search/, "Category and opportunity search controls must be wired");
 assert.match(navigation, /data-catalog-count/, "Live search result counts must be available");
 assert.match(navigation, /function renderSectionOverview\(category,count\)/, "Category-specific workspaces must be rendered");
+assert.match(navigation, /function renderLeafGuide\(category,heading\)/, "Specialty pages must include task-specific guidance");
+assert.match(navigation, /renderLeafGuide\(category,heading\)/, "Specialty guidance must be mounted in leaf pages");
+assert.match(pageIdentityStyles, /\.kom-leaf-guide/, "Specialty guidance panels must be styled");
 assert.match(navigation, /layout:"engineering"/, "Construction workspace profile must exist");
 assert.match(navigation, /layout:"property"/, "Property workspace profile must exist");
 assert.match(navigation, /layout:"agriculture"/, "Agriculture workspace profile must exist");
