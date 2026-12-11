@@ -28,6 +28,9 @@ jobs:
           test -f kom-theme.css
           test -f kom-home-palette.css
           test -f kom-page-identities.css
+          test -f kom-brand-tokens.css
+          test -f icons/kom-icon-registry.json
+          test -f qa/icon-library-audit.js
           test -f kom-practical-tools.js
           test -f kom-practical-tools.css
           test -f kom-ai-client.js
@@ -40,6 +43,7 @@ jobs:
         run: |
           node qa/audit.js
           node qa/catalog-audit.js
+          node qa/icon-library-audit.js
           node qa/backend-audit.js
       - name: Set up Deno for Edge Function checks
         uses: denoland/setup-deno@v2
@@ -59,6 +63,7 @@ jobs:
             kom-theme.css
             kom-home-palette.css
             kom-page-identities.css
+            kom-brand-tokens.css
             kom-practical-tools.js
             kom-practical-tools.css
             kom-ai-client.js
