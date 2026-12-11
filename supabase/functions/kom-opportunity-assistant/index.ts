@@ -3,10 +3,6 @@ import { createClient } from "npm:@supabase/supabase-js@2.95.0";
 import { buildRuleReview, normalizeInput, redactFields } from "./logic.ts";
 
 const ALLOWED_ORIGIN = "https://momowawawawa52-code.github.io";
-const RATE_WINDOW_MS = 60_000;
-const RATE_LIMIT = 8;
-const userWindows = new Map<string, { startedAt: number; count: number }>();
-
 const responseSchema = {
   type: "object",
   additionalProperties: false,
@@ -50,16 +46,36 @@ function json(body: unknown, status: number, origin: string | null) {
   return new Response(JSON.stringify(body), { status, headers: headersFor(origin) });
 }
 
-function rateAllowed(userId: string) {
-  const now = Date.now();
-  const current = userWindows.get(userId);
-  if (!current || now - current.startedAt >= RATE_WINDOW_MS) {
-    userWindows.set(userId, { startedAt: now, count: 1 });
-    return true;
+async function consumePersistentQuota(userId: string, supabaseUrl: string): Promise<boolean | null> {
+  const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
+  const secretKeyName = typeof secretKeys.default === "string" ? secretKeys.default : "";
+  const newSecretKey = secretKeyName ? Deno.env.get(secretKeyName) : null;
+  const legacyServiceRole = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const serverKey = newSecretKey || legacyServiceRole;
+  if (!serverKey) return null;
+
+  const headers: Record<string, string> = {
+    "apikey": serverKey,
+    "Content-Type": "application/json",
+  };
+  // New sb_secret keys are API keys, not JWTs; legacy service_role keys are JWTs.
+  if (!newSecretKey && legacyServiceRole) {
+    headers["Authorization"] = "Bearer " + legacyServiceRole;
   }
-  if (current.count >= RATE_LIMIT) return false;
-  current.count += 1;
-  return true;
+
+  const response = await fetch(supabaseUrl + "/rest/v1/rpc/consume_kom_ai_quota", {
+    method: "POST",
+    headers,
+    signal: AbortSignal.timeout(5_000),
+    body: JSON.stringify({
+      p_user_id: userId,
+      p_minute_limit: 8,
+      p_daily_limit: 30,
+      p_monthly_limit: 300,
+    }),
+  });
+  if (!response.ok) return null;
+  return (await response.json()) === true;
 }
 
 async function runOpenAI(category: string, fields: Record<string, string>, rules: ReturnType<typeof buildRuleReview>) {
@@ -149,7 +165,9 @@ Deno.serve(async (req: Request) => {
     });
     const { data, error } = await supabase.auth.getUser(tokenMatch[1]);
     if (error || !data.user) return json({ error: "invalid_session" }, 401, origin);
-    if (!rateAllowed(data.user.id)) return json({ error: "rate_limit_exceeded" }, 429, origin);
+    const quotaAllowed = await consumePersistentQuota(data.user.id, supabaseUrl);
+    if (quotaAllowed === null) return json({ error: "quota_service_unavailable" }, 503, origin);
+    if (!quotaAllowed) return json({ error: "rate_limit_exceeded" }, 429, origin);
 
     const raw = await req.text();
     if (raw.length > 14_000) return json({ error: "request_too_large" }, 413, origin);
@@ -164,7 +182,6 @@ Deno.serve(async (req: Request) => {
     const redacted = redactFields(normalized.fields);
     const rules = buildRuleReview(normalized.category, redacted.fields, redacted);
     const modelEnabled = Deno.env.get("KOM_AI_ENABLED") === "true" &&
-      Deno.env.get("KOM_AI_DURABLE_LIMIT_READY") === "true" &&
       Boolean(Deno.env.get("OPENAI_API_KEY"));
 
     if (modelEnabled) {
@@ -179,7 +196,10 @@ Deno.serve(async (req: Request) => {
     return json({ ok: true, mode: "rules_only", ai_enabled: false, ...rules, needs_human_verification: true }, 200, origin);
   } catch (error) {
     const message = error instanceof Error ? error.message : "request_failed";
-    const status = message.startsWith("invalid_") || message.includes("too_") || message === "payload_too_large" ? 400 : 400;
-    return json({ error: message }, status, origin);
+    const clientErrors = new Set([
+      "invalid_payload", "invalid_category", "invalid_fields", "invalid_field",
+      "too_many_fields", "field_too_long", "payload_too_large",
+    ]);
+    return json({ error: message }, clientErrors.has(message) ? 400 : 500, origin);
   }
 });
