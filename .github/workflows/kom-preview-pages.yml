@@ -34,6 +34,9 @@ jobs:
           test -f kom-page-identities.css
           test -f kom-practical-tools.js
           test -f kom-practical-tools.css
+          test -f kom-ai-client.js
+          test -f supabase/functions/kom-opportunity-assistant/index.ts
+          test -f supabase/functions/kom-opportunity-assistant/logic.ts
           test -f qa/audit.js
       - name: Run structure, mobile responsiveness, and practical-tools audit
         run: |
@@ -59,6 +62,7 @@ jobs:
             kom-page-identities.css
             kom-practical-tools.js
             kom-practical-tools.css
+            kom-ai-client.js
             manifest.webmanifest
             icons/
           if-no-files-found: error
