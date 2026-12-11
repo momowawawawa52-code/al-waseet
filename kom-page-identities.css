@@ -131,3 +131,11 @@ body[data-page-category="الخدمات"] .kom-catalog-tools{border-radius:28px;
 body[data-page-category="الوظائف"] .kom-catalog-tools{border-radius:10px;background:linear-gradient(100deg,#edf2f8,#fff)}
 body[data-page-category="الإعلانات"] .kom-catalog-tools{border-radius:8px 22px;background:linear-gradient(100deg,#fff0df,#fffaf1)}
 @media(max-width:680px){.kom-catalog-tools{align-items:stretch;flex-direction:column;gap:5px;padding:10px 12px}.kom-catalog-search{max-width:none;width:100%}.kom-tools-note{white-space:normal;padding-inline-start:34px}}
+
+
+/* Live catalog feedback: visible result counts and clear no-match states. */
+.kom-catalog-tools{position:relative;flex-wrap:wrap}
+.kom-catalog-search kbd[data-catalog-count]{min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
+.kom-catalog-empty{flex:0 0 100%;margin:4px 0 0;padding:9px 12px;border-radius:10px;background:#fff0e8;color:#8f2a25;font-size:13px;font-weight:800}
+.kom-catalog-empty[hidden]{display:none!important}
+@media(max-width:680px){.kom-catalog-empty{font-size:12px;padding:8px 10px}}
