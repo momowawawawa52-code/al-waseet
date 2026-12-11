@@ -59,6 +59,8 @@ assert.equal(braceBalance, 0, "CSS braces are unbalanced");
 assert.ok(html.includes("kom-page-identities.css?v="), "Distinct page identity stylesheet must be loaded");
 assert.ok(html.includes("kom-practical-tools.css?v="), "Practical tools stylesheet must be loaded");
 assert.ok(html.includes("kom-practical-tools.js?v="), "Practical tools script must be loaded");
+assert.ok(!navigation.includes('Authorization: "Bearer " + KOM_SUPABASE_KEY'), "A publishable key must never be used as a bearer token");
+assert.ok(navigation.includes("const headers = { apikey: KOM_SUPABASE_KEY };"), "Data API requests must send the publishable key in the apikey header only");
 assert.ok(navigation.includes("data-catalog-search"), "Category and opportunity search controls must be wired");
 assert.ok(navigation.includes("data-catalog-count"), "Live search result counts must be available");
 assert.ok(navigation.includes("function renderSectionOverview(category,count)"), "Category-specific workspaces must be rendered");
