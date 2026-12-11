@@ -7,9 +7,11 @@ const html = fs.readFileSync("index.html", "utf8");
 const navigation = fs.readFileSync("navigation.js", "utf8");
 const identities = fs.readFileSync("kom-page-identities.css", "utf8");
 
-const topNav = html.match(/<div class="top-nav-group">([\\s\\S]*?)<\\/div>/);
-assert.ok(topNav, "Primary category navigation must exist");
-const categories = [...topNav[1].matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+const topNavStart = html.indexOf('<div class="top-nav-group">');
+assert.ok(topNavStart >= 0, "Primary category navigation must exist");
+const topNavEnd = html.indexOf("</div>", topNavStart);
+const topNavMarkup = html.slice(topNavStart, topNavEnd);
+const categories = [...topNavMarkup.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
 assert.ok(categories.length >= 12, "Primary navigation must expose the complete category catalogue");
 assert.equal(new Set(categories).size, categories.length, "Primary category links must be unique");
 
