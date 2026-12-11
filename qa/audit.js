@@ -60,6 +60,8 @@ assert.match(stylesheet, /@media\s*\(max-width:\s*420px\)/, "Small-phone breakpo
 assert.match(stylesheet, /@media\s*\(max-width:\s*340px\)/, "Narrow-phone breakpoint is required");
 assert.match(stylesheet, /min-height:\s*44px/, "Touch-friendly controls are required");
 assert.match(navigation, /function komUniqueArtwork\(/, "Unique artwork fallback is required");
+assert.match(navigation, /const fallbackDrawing = /, "Unmapped specialties need distinct dimensional icon artwork");
+assert.match(navigation, /kind === "category" \? fallbackDrawing/, "Unmapped icon names must use generated artwork, not one repeated generic glyph");
 assert.match(navigation, /: komUniqueArtwork\(name, imagePath\)/, "Photo exhaustion must never leave a blank image");
 assert.match(navigation, /const assignmentKey = imagePath\.join\(" › "\) \|\| context;/, "Image assignment keys must use normalized full paths");
 
