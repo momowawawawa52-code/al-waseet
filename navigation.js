@@ -295,6 +295,7 @@
     const key = String(name || "");
     const fullKey = [...(categoryPath || []), key].join(" › ");
     const icons = [
+      [/^الرئيسية$/, "building"],
       [/^المقاولات$/, "excavator"],
       [/^العقارات$/, "building"],
       [/^التجارة(?: والتوريدات)?$/, "basket"],
