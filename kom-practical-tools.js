@@ -70,8 +70,10 @@
         '" placeholder="' + esc(placeholder) + '"></textarea></label>'
       ).join("") +
       '</div><div class="kom-assistant-status" data-kom-status role="status">أدخل البيانات، وسنوضح لك ما ينقص قبل تجهيز الملخص.</div>' +
-      '<div class="kom-assistant-actions"><button type="submit" class="kom-assistant-primary">تجهيز ملخص المراجعة</button><button type="button" data-kom-clear class="kom-assistant-secondary">مسح الحقول</button></div></form>' +
-      '<div class="kom-assistant-result" data-kom-result hidden><label for="kom-assistant-output">ملخص منظم للمراجعة</label><textarea id="kom-assistant-output" rows="8" readonly></textarea><button type="button" data-kom-copy class="kom-assistant-secondary">نسخ الملخص</button><p>هذا الملخص مسودة تنظيمية فقط، ولا يُعد إثباتًا لصحة الفرصة أو موافقة على نشرها.</p></div>';
+      '<div class="kom-assistant-actions"><button type="submit" class="kom-assistant-primary">تجهيز ملخص المراجعة</button><button type="button" data-kom-ai-review class="kom-assistant-ai">مراجعة مساعدة عبر المنصة</button><button type="button" data-kom-clear class="kom-assistant-secondary">مسح الحقول</button></div>' +
+      '<p class="kom-assistant-ai-status" data-kom-ai-status role="status">المراجعة المتصلة تتطلب تسجيل الدخول، وهي غير مفعلة في نسخة المعاينة.</p></form>' +
+      '<div class="kom-assistant-result" data-kom-result hidden><label for="kom-assistant-output">ملخص منظم للمراجعة</label><textarea id="kom-assistant-output" rows="8" readonly></textarea><button type="button" data-kom-copy class="kom-assistant-secondary">نسخ الملخص</button><p>هذا الملخص مسودة تنظيمية فقط، ولا يُعد إثباتًا لصحة الفرصة أو موافقة على نشرها.</p></div>' +
+      '<div class="kom-assistant-ai-result" data-kom-ai-result hidden><h3 data-kom-ai-mode></h3><p data-kom-ai-summary></p><ul data-kom-ai-missing></ul><ul data-kom-ai-warnings></ul><p>تظل مراجعة المصدر والمستندات وقرار النشر من اختصاص المالك.</p></div>';
 
     anchor.insertAdjacentElement("afterend", panel);
     const form = panel.querySelector("form");
@@ -79,9 +81,21 @@
     const status = panel.querySelector("[data-kom-status]");
     const result = panel.querySelector("[data-kom-result]");
     const output = panel.querySelector("#kom-assistant-output");
+    const aiButton = panel.querySelector("[data-kom-ai-review]");
+    const aiStatus = panel.querySelector("[data-kom-ai-status]");
+    const aiResult = panel.querySelector("[data-kom-ai-result]");
+
+    if (window.KOM_PREVIEW_MODE || !window.KOM_ASSISTANT_API) {
+      aiButton.disabled = true;
+      aiButton.title = "يتاح بعد تفعيل تسجيل الدخول في النسخة التشغيلية";
+    }
 
     function missingFields() {
       return inputs.filter(input => input.dataset.required === "yes" && !input.value.trim());
+    }
+
+    function currentFields() {
+      return Object.fromEntries(inputs.map(input => [input.dataset.komField, input.value.trim()]));
     }
 
     function updateStatus() {
@@ -107,9 +121,53 @@
       output.value = lines.join("\n");
       result.hidden = false;
     });
+
+    aiButton.addEventListener("click", async () => {
+      if (!window.KOM_ASSISTANT_API?.review) {
+        aiStatus.textContent = "المراجعة المتصلة غير متاحة في هذه النسخة.";
+        return;
+      }
+      aiButton.disabled = true;
+      aiStatus.textContent = "جارٍ فحص اكتمال البيانات وإعداد الملاحظات...";
+      aiResult.hidden = true;
+      try {
+        const response = await window.KOM_ASSISTANT_API.review(category, currentFields());
+        panel.querySelector("[data-kom-ai-mode]").textContent =
+          response.mode === "ai_assisted" ? "مراجعة بمساعدة نموذج" : "مراجعة إرشادية بالقواعد";
+        panel.querySelector("[data-kom-ai-summary]").textContent = response.summary || "اكتملت المراجعة الأولية.";
+        const missingList = panel.querySelector("[data-kom-ai-missing]");
+        missingList.replaceChildren();
+        (response.missing_fields || []).forEach(value => {
+          const item = document.createElement("li");
+          item.textContent = "بيانات ناقصة: " + value;
+          missingList.append(item);
+        });
+        const warningList = panel.querySelector("[data-kom-ai-warnings]");
+        warningList.replaceChildren();
+        (response.warnings || []).forEach(value => {
+          const item = document.createElement("li");
+          item.textContent = (value.title || "ملاحظة") + ": " + (value.detail || "");
+          warningList.append(item);
+        });
+        aiResult.hidden = false;
+        aiStatus.textContent = "انتهت المراجعة الأولية. لا تعني موافقة أو اعتمادًا.";
+      } catch (error) {
+        const messages = {
+          preview_mode: "المراجعة المتصلة متوقفة في نسخة المعاينة.",
+          auth_client_unavailable: "لم يتم ربط واجهة تسجيل الدخول بعد.",
+          sign_in_required: "سجّل الدخول أولًا لاستخدام المراجعة المتصلة.",
+          rate_limit_exceeded: "وصلت إلى حد الاستخدام المؤقت. حاول لاحقًا."
+        };
+        aiStatus.textContent = messages[error.message] || "تعذرت المراجعة المتصلة حاليًا. يمكنك استخدام الملخص المحلي.";
+      } finally {
+        aiButton.disabled = Boolean(window.KOM_PREVIEW_MODE);
+      }
+    });
+
     panel.querySelector("[data-kom-clear]").addEventListener("click", () => {
       inputs.forEach(input => { input.value = ""; });
       result.hidden = true;
+      aiResult.hidden = true;
       updateStatus();
     });
     panel.querySelector("[data-kom-copy]").addEventListener("click", async () => {
