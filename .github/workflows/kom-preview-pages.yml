@@ -1,4 +1,4 @@
-name: Publish isolated KOM preview
+name: Build isolated KOM preview artifact
 
 on:
   push:
@@ -8,28 +8,32 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: kom-preview-pages
+  group: kom-preview-artifact
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  package-preview:
+    name: Package preview without touching production Pages
     runs-on: ubuntu-latest
     steps:
       - name: Check out preview branch
         uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Upload static preview
-        uses: actions/upload-pages-artifact@v3
+      - name: Verify preview entry point
+        run: |
+          test -f index.html
+          test -f navigation.js
+          test -f kom-theme.css
+      - name: Upload preview as downloadable artifact
+        uses: actions/upload-artifact@v4
         with:
-          path: .
-      - name: Deploy preview
-        id: deployment
-        uses: actions/deploy-pages@v4
+          name: kom-preview-2026-12-11
+          path: |
+            index.html
+            navigation.js
+            kom-theme.css
+            manifest.webmanifest
+            icons/
+          if-no-files-found: error
+          retention-days: 7
