@@ -1,4 +1,4 @@
-import { buildRuleReview, normalizeInput, redactFields } from "./logic.ts";
+import { CATEGORY_FIELDS, buildRuleReview, normalizeInput, redactFields } from "./logic.ts";
 
 Deno.test("normalizes a valid construction review", () => {
   const input = normalizeInput({
@@ -39,5 +39,17 @@ Deno.test("never treats complete fields as proof of authenticity", () => {
   if (!result.needs_human_verification) throw new Error("human verification must remain required");
   if (!result.summary.includes("لا يثبت") && !result.summary.includes("مبدئيًا")) {
     throw new Error("summary must not claim authenticity");
+  }
+});
+
+
+Deno.test("all additional main sections have dedicated assistant fields", () => {
+  const categories = ["السيارات والنقل","الصناعة والتوريدات","التعليم والتدريب","الأثاث والتجهيزات","السياحة والضيافة","الإعلانات"];
+  for (const category of categories) {
+    const fields = CATEGORY_FIELDS[category];
+    if (!fields || fields.length < 4) throw new Error("missing category-specific fields: " + category);
+    const review = buildRuleReview(category, {});
+    if (review.missing_fields.length !== fields.length) throw new Error("missing fields were not surfaced for: " + category);
+    if (!review.needs_human_verification) throw new Error("human review must remain mandatory for: " + category);
   }
 });
