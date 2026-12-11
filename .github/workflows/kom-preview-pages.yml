@@ -1,0 +1,48 @@
+name: Build isolated KOM preview artifact
+
+on:
+  push:
+    branches:
+      - preview/kom-review-2026-12-11
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kom-preview-artifact
+  cancel-in-progress: true
+
+jobs:
+  package-preview:
+    name: Package preview without touching production Pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out preview branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js for quality checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify preview entry point
+        run: |
+          test -f index.html
+          test -f navigation.js
+          test -f kom-theme.css
+          test -f kom-home-palette.css
+          test -f qa/audit.js
+      - name: Run structure and mobile responsiveness audit
+        run: node qa/audit.js
+      - name: Upload preview as downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kom-preview-2026-12-11
+          path: |
+            index.html
+            navigation.js
+            kom-theme.css
+            kom-home-palette.css
+            manifest.webmanifest
+            icons/
+          if-no-files-found: error
+          retention-days: 7

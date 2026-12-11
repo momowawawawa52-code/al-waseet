@@ -289,28 +289,268 @@
     }
     return {nodes, node};
   }
-  const iconFor = (name) => {
+  // Unified tactile icon language: distinct, full-colour 3D glyphs for every category depth.
+  // Compact custom SVG pictograms with dimensional colour layers (no emoji glyphs).
+  const iconFor = (name, categoryPath = []) => {
     const key = String(name || "");
-    const paths = [
-      [/سيارات|مركبات|نقل/, '<path d="M5 16.5 3.8 12l1.5-4h13.4l1.5 4-1.2 4.5M5 16.5h14M7 16.5v2m10-2v2M5 12h14M7 8l1-3h8l1 3M7.5 13.5h.01M16.5 13.5h.01"/>'],
-      [/صناعة|توريدات|معدات صناعية|خامات|تصنيع/, '<path d="M4 21V10l5 3V8l5 3V5h3v7l3-2v11H4ZM8 17h2m3 0h2m3 0h1"/>'],
-      [/تعليم|تدريب|مدارس|دورات/, '<path d="m3 8 9-5 9 5-9 5-9-5ZM6 10.5v5c3.5 3 8.5 3 12 0v-5M21 8v7"/>'],
-      [/أثاث|تجهيزات|ديكور/, '<path d="M5 12V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M4 12h16v5H4zM6 17v3m12-3v3M8 9h8"/>'],
-      [/سياحة|ضيافة|فنادق|مطاعم/, '<path d="M4 20V7l8-4 8 4v13M8 20v-6h8v6M8 9h.01M16 9h.01M12 9h.01"/>'],
-      [/مقاولات|إنشائية|خرسانة|مباني|هدم|معدات|توريدات|محارة|دهانات|سباكة|كهرباء|تكييف|نجارة|حدادة/, '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-7h6v7M8 10h.01M16 10h.01"/>'],
-      [/عقار|شقق|فيلات|أراض|إيجار|بيع|محلات|مكاتب/, '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>'],
-      [/تجارة|منتج|مورد|عروض|توزيع|وكالات/, '<path d="M3 8h18l-2 12H5L3 8ZM8 8l4-5 4 5M9 12v4M15 12v4"/>'],
-      [/خدمات|صيانة|تصميم|إشراف|تنظيف|نقل|تسويق/, '<path d="m14 7 3-3 3 3-3 3M4 20l9-9 3 3-9 9H4zM13 8l3 3"/>'],
-      [/زراع|محاصيل|بذور|أسمدة|جرارات/, '<path d="M20 4C10 4 5 8 5 15a5 5 0 0 0 5 5c7 0 11-6 10-16ZM4 21c3-5 7-8 12-11"/>'],
-      [/وظائف|مهندس|فني|عمال|محاسب|إداري/, '<path d="M3 8h18v12H3zM8 8V5h8v3M3 13h18M10 13v2h4v-2"/>'],
-      [/إعلان|إعلانات|شركات|طلبات/, '<path d="m3 11 18-5v12L3 13zM7 14l2 7h4l-2-6M21 10v4"/>']
+    const fullKey = [...(categoryPath || []), key].join(" › ");
+    const icons = [
+      [/^الرئيسية$/, "building"],
+      [/^المقاولات$/, "excavator"],
+      [/^العقارات$/, "building"],
+      [/^التجارة(?: والتوريدات)?$/, "basket"],
+      [/^الخدمات$/, "wrench"],
+      [/^التنمية الزراعية$/, "field"],
+      [/^الاستثمار والفرص$|^الاستثمار والأسواق$/, "handshake"],
+      [/^الصناعة(?: والتوريدات)?$/, "factory"],
+      [/^التعليم والتدريب$/, "education"],
+      [/^التكنولوجيا$|^التقنية والذكاء$/, "network"],
+      [/^الصحة$/, "shield"],
+      [/^السياحة$|^السياحة والضيافة$/, "hotel"],
+      [/^المدن الجديدة$/, "building"],
+      [/^الوظائف$/, "briefcase"],
+      [/^الإعلانات$/, "megaphone"],
+      [/^السيارات والنقل$/, "truck"],
+      [/^الأثاث والتجهيزات$/, "sofa"],
+      [/^المزيد$/, "network"],
+      [/^المستلزمات الطبية$/, "shield"],
+      [/^الطاقة والكهرباء$/, "electric"],
+      [/^الاتصالات$/, "network"],
+      [/^المطاعم والكافيهات$/, "hotel"],
+      [/^الملابس والأزياء$/, "documents"],
+      [/^المواد الغذائية$/, "produce"],
+      [/^الأمن والسلامة$/, "fire"],
+      [/^المخازن واللوجستيات$/, "warehouse"],
+      [/شقق سكنية|شقق جاهزة|شقق تحت الإنشاء|شقق للإيجار|سكني/, "apartment"],
+      [/فيلات|تاون هاوس|فيلات مستقلة/, "villa"],
+      [/أراضٍ|أراضي|استصلاح/, "land"],
+      [/محلات|بيع محلات|إيجار محلات/, "shop"],
+      [/مكاتب إدارية|مكاتب/, "office"],
+      [/مخازن|مستودعات/, "warehouse"],
+      [/بيع العقارات|إيجار العقارات|العقارات التجارية|العقارات/, "building"],
+      [/جبس|أسقف معلقة|قواطيع/, "ceiling"],
+      [/رخام|جرانيت|حجر طبيعي/, "stone"],
+      [/سيراميك|بورسلين|بلاط/, "tiles"],
+      [/دهان|نقاشة|طلاء/, "paint"],
+      [/محارة|لياسة/, "trowel"],
+      [/عزل|مائي|حراري/, "shield"],
+      [/ألومنيوم|واجهات زجاج|زجاج/, "window"],
+      [/نجارة|أبواب|أخشاب/, "door"],
+      [/حدادة|تسليح|حديد/, "steel"],
+      [/خرسانة|صب|أسمنت/, "concrete"],
+      [/هدم|إزالة|تكسير/, "demolition"],
+      [/حفر|تربة|خوازيق|أساسات/, "excavator"],
+      [/كهرباء|إنارة|كابلات/, "electric"],
+      [/سباكة|مياه|صرف صحي/, "water"],
+      [/تكييف|تهوية|تبريد/, "cooling"],
+      [/حريق|إنذار|سلامة/, "fire"],
+      [/مصاعد|سلالم كهربائية/, "elevator"],
+      [/طرق|أسفلت|رصف/, "road"],
+      [/بنية تحتية|شبكات/, "network"],
+      [/معدات|آلات|ميكنة/, "gear"],
+      [/سيارات|مركبات|شاحنات/, "car"],
+      [/نقل|لوجستية|توصيل/, "truck"],
+      [/قطع غيار|صيانة سيارات/, "toolbox"],
+      [/مصانع|صناعة|تصنيع|إنتاج/, "factory"],
+      [/خامات|مواد بناء|توريد|موردون|تجار الجملة/, "boxes"],
+      [/تجارة إلكترونية|متاجر|تجزئة|منتجات/, "basket"],
+      [/عروض|طلبات|إعلانات/, "megaphone"],
+      [/شراكات|استثمار|وكالات/, "handshake"],
+      [/تصميم|هندسي|استشارات|إشراف/, "blueprint"],
+      [/صيانة|إصلاح|فحص|معايرة/, "wrench"],
+      [/موارد بشرية|توظيف|سير ذاتية|تعيينات/, "briefcase"],
+      [/إعلان ممول|حملات إعلانية|دعاية|ترويج/, "megaphone"],
+      [/شحن|تخليص جمركي|مستودعات|مراكز توزيع/, "truck"],
+      [/أجهزة منزلية|إلكترونيات|هواتف|حاسبات/, "network"],
+      [/مطابخ|أدوات منزلية|أجهزة كهربائية/, "sofa"],
+      [/طاقة شمسية|ألواح شمسية|مولدات/, "electric"],
+      [/اتصالات|شبكات إنترنت|سنترالات/, "network"],
+      [/مطاعم|كافيهات|وجبات|تموين غذائي/, "hotel"],
+      [/ملابس|أزياء|أحذية|حقائب/, "documents"],
+      [/مستلزمات طبية|معامل|صيدليات|أجهزة طبية/, "shield"],
+      [/رياضي|نوادي|ملاعب|لياقة/, "worker"],
+      [/سياحة داخلية|رحلات|حجوزات|إقامة/, "hotel"],
+      [/زيوت|وقود|بترول|غاز طبيعي/, "factory"],
+      [/تعبئة وتغليف|خطوط إنتاج|ماكينات/, "gear"],
+      [/أبواب وشبابيك|زجاج سيكوريت|كلادينج/, "window"],
+      [/نجيلة|تنسيق حدائق|لاندسكيب/, "field"],
+      [/تنظيف|نظافة/, "cleaning"],
+      [/تسويق|إعلام|تصوير|محتوى/, "camera"],
+      [/إدارة|محاسبة|موارد بشرية|قانونية/, "briefcase"],
+      [/ترجمة|مستندات/, "documents"],
+      [/زراع|استصلاح|أراضٍ زراعية/, "field"],
+      [/محاصيل|حبوب|قمح|ذرة/, "crops"],
+      [/فاكهة|خضر|خضروات/, "produce"],
+      [/حيواني|داجني|دواجن|ألبان/, "livestock"],
+      [/سمكي|أسماك|مزارع سمكية/, "fish"],
+      [/ري|طلمبات|آبار/, "irrigation"],
+      [/بذور|شتلات|مشاتل/, "seedling"],
+      [/أسمدة|مبيدات|وقاية نبات/, "fertilizer"],
+      [/مقاولات|إنشاءات|مباني|هيكل خرساني/, "excavator"],
+      [/تشطيبات|ديكورات|جبس بورد|أسقف معلقة/, "ceiling"],
+      [/رخام|جرانيت|حجر|واجهات حجرية/, "stone"],
+      [/نجارة|أبواب|شبابيك|أخشاب/, "door"],
+      [/دهانات|نقاشة|طلاء|ورق حائط/, "paint"],
+      [/سباكة|صحي|مواسير|محابس/, "water"],
+      [/كهرباء|إنارة|لوحات كهربائية|كابلات/, "electric"],
+      [/تكييف|تهوية|تبريد|دكت/, "cooling"],
+      [/حريق|إطفاء|إنذار|سلامة/, "fire"],
+      [/حفر|ردم|إحلال|خوازيق|نزح مياه/, "excavator"],
+      [/هدم|تكسير|إزالة|مخلفات/, "demolition"],
+      [/خرسانة|أسمنت|صب|شدات/, "concrete"],
+      [/حديد|تسليح|حدادة|قطاعات معدنية/, "steel"],
+      [/طرق|رصف|أسفلت|كباري/, "road"],
+      [/مصاعد|سلالم كهربائية/, "elevator"],
+      [/مساحة|رفع مساحي|توقيع محاور/, "blueprint"],
+      [/زراعة|استصلاح|أراضي زراعية|محاصيل/, "field"],
+      [/توريدات|مستلزمات|مواد بناء|خامات/, "boxes"],
+      [/وظائف|مهندس|فني|عمال|محاسب|إداري|مبيعات/, "worker"],
+      [/تعليم|تدريب|مدارس|دورات/, "education"],
+      [/أثاث|تجهيزات|ديكور|مفروشات/, "sofa"],
+      [/سياحة|ضيافة|فنادق|مطاعم/, "hotel"],
+      [/خدمات/, "service"]
     ];
-    const match = paths.find(([re]) => re.test(key));
-    return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (match ? match[1] : '<path d="M4 5h16v14H4zM8 9h8M8 13h5"/>') + '</svg>';
+    const match = icons.find(([pattern]) => pattern.test(key));
+    const kind = match ? match[1] : "category";
+    const drawings = {
+      apartment:'<path d="M13 52V20l19-10 19 10v32H13Z" fill="#2E72C7"/><path d="M19 49V24l13-7 13 7v25H19Z" fill="#EAF4FF"/><path d="M27 52V36h10v16" fill="#E8A94C"/><path d="M23 29h6v7h-6zm12 0h6v7h-6z" fill="#5B9BD8"/>',
+      villa:'<path d="M7 29 32 9l25 20v24H7Z" fill="#C9783E"/><path d="M13 30 32 15l19 15v19H13Z" fill="#F4D9B7"/><path d="M27 34h11v19H27Z" fill="#4E83B9"/><path d="M17 34h7v8h-7zm23 0h7v8h-7z" fill="#83B9D8"/>',
+      land:'<path d="M8 18 32 8l24 10-24 11Z" fill="#77A94D"/><path d="M8 18v28l24 11V29Z" fill="#B78A45"/><path d="M56 18v28L32 57V29Z" fill="#6E9C48"/><path d="m14 24 17 8v18l-17-8z" fill="#D7B46A"/><path d="m37 32 13-6v16l-13 6z" fill="#9CC46A"/>',
+      shop:'<path d="M11 24h42v29H11Z" fill="#4D83C5"/><path d="M8 23 14 10h36l6 13Z" fill="#D95D50"/><path d="M16 25h32v24H16Z" fill="#F8E9D3"/><path d="M21 31h10v18H21Zm14 0h9v9h-9z" fill="#5C9BC7"/>',
+      office:'<path d="M17 8h30v46H17Z" fill="#4386C5"/><path d="M22 13h20v36H22Z" fill="#E9F4FC"/><path d="M25 17h5v7h-5zm9 0h5v7h-5zm-9 12h5v7h-5zm9 0h5v7h-5z" fill="#6BA8D7"/><path d="M29 42h8v12h-8Z" fill="#DCA35C"/>',
+      warehouse:'<path d="M7 25 32 9l25 16v29H7Z" fill="#577FA8"/><path d="M14 27 32 16l18 11v22H14Z" fill="#E7EEF4"/><path d="M20 34h24v15H20Z" fill="#A7C2D8"/><path d="M25 37h14v12H25Z" fill="#52799C"/>',
+      building:'<path d="M13 8h38v46H13Z" fill="#3D78B8"/><path d="M19 14h26v34H19Z" fill="#E8F2FA"/><path d="M23 19h6v7h-6zm12 0h6v7h-6zm-12 12h6v7h-6zm12 0h6v7h-6z" fill="#6EA5D0"/><path d="M29 42h8v12h-8Z" fill="#DDA14E"/>',
+      ceiling:'<path d="m8 22 24-13 24 13-24 13Z" fill="#73A9D4"/><path d="M8 22v25l24 12V35Z" fill="#DDEBF5"/><path d="M56 22v25L32 59V35Z" fill="#A8C6DD"/><path d="m19 25 13-7 13 7-13 7z" fill="#fff"/>',
+      stone:'<path d="m12 16 31-7 12 13-8 31-31-4-8-19Z" fill="#8798A8"/><path d="m17 20 24-5 8 9-7 23-22-3-6-19Z" fill="#E7E9E6"/><path d="m21 25 8 6-5 9m15-20-5 10 8 7" stroke="#AAB5B8" stroke-width="2" fill="none"/>',
+      tiles:'<path d="m10 19 22-10 22 10-22 11Z" fill="#D7A96C"/><path d="M10 19v27l22 10V30Z" fill="#E8D2B4"/><path d="M54 19v27L32 56V30Z" fill="#B98C5B"/><path d="m19 23 13-6 13 6-13 7z" fill="#FFF5E7"/>',
+      paint:'<path d="M16 13h32v25H16Z" fill="#4D8DC8"/><path d="M21 18h22v15H21Z" fill="#E9F3FA"/><path d="M32 38v12" stroke="#B77939" stroke-width="5"/><path d="M24 51h16" stroke="#B77939" stroke-width="5" stroke-linecap="round"/>',
+      trowel:'<path d="m11 40 27-27 14 14-27 27Z" fill="#8DA9BE"/><path d="m17 40 21-21 8 8-21 21Z" fill="#E9F0F4"/><path d="m11 40-4 14 14-4" fill="#B67A3E"/>',
+      shield:'<path d="M32 7 53 15v16c0 14-9 22-21 27C20 53 11 45 11 31V15Z" fill="#4C8FBD"/><path d="M32 13 47 19v12c0 10-6 17-15 22-9-5-15-12-15-22V19Z" fill="#EAF5FA"/><path d="m23 32 6 6 13-14" stroke="#4E9B73" stroke-width="5" fill="none" stroke-linecap="round"/>',
+      window:'<path d="M10 10h44v44H10Z" fill="#4D83B8"/><path d="M16 16h32v32H16Z" fill="#DDF2FA"/><path d="M31 16v32M16 31h32" stroke="#78B7D2" stroke-width="4"/>',
+      door:'<path d="M15 8h34v48H15Z" fill="#A86D3B"/><path d="M21 13h22v43H21Z" fill="#E6B87C"/><circle cx="38" cy="35" r="2.5" fill="#76502E"/>',
+      steel:'<path d="M13 9h10v46H13zm28 0h10v46H41zM23 18h18v8H23zm0 19h18v8H23z" fill="#8298A9"/><path d="M17 13h2v38h-2zm28 0h2v38h-2z" fill="#EAF0F4"/>',
+      concrete:'<path d="m8 19 24-11 24 11v29L32 59 8 48Z" fill="#8D9AA4"/><path d="m15 22 17-8 17 8v22l-17 8-17-8Z" fill="#DDE2E4"/><path d="m15 22 17 9 17-9M32 31v21" stroke="#AAB5BA" stroke-width="2" fill="none"/>',
+      demolition:'<path d="m10 40 15-25 11 7-15 25Z" fill="#C77A43"/><path d="m28 27 15-13 9 9-15 13Z" fill="#8798A7"/><path d="m19 45 30-8 6 13-32 6Z" fill="#D6B17B"/>',
+      excavator:'<path d="M11 38h31v12H11Z" fill="#E4A33D"/><path d="m17 22 19-9 9 7-4 18H17Z" fill="#F2BD50"/><path d="m40 23 10-8 6 5-11 11" stroke="#6B7F8D" stroke-width="5" fill="none"/><path d="M10 51h36" stroke="#596C79" stroke-width="7" stroke-linecap="round"/>',
+      electric:'<path d="M35 6 15 35h14l-3 23 23-32H34Z" fill="#E6A72E"/><path d="m34 15-11 17h12l-2 13 12-18H33Z" fill="#FFF1B8"/>',
+      water:'<path d="M32 7C24 20 14 30 14 40a18 18 0 0 0 36 0C50 30 40 20 32 7Z" fill="#4E9FCB"/><path d="M22 40c0 7 5 12 12 12" stroke="#EAF8FF" stroke-width="4" fill="none" stroke-linecap="round"/>',
+      cooling:'<circle cx="32" cy="32" r="23" fill="#75B5D6"/><circle cx="32" cy="32" r="5" fill="#F2FAFD"/><path d="M32 27c-12-16-18 1-5 5m10 0c18-10 3-19-5-5m0 10c12 16 18-1 5-5m-10 0C9 47 24 56 32 37" fill="#E8F6FB"/>',
+      fire:'<path d="M32 7c4 13-8 14-3 24 3-7 9-8 9-17 13 12 16 25 8 34-8 10-28 7-32-5-4-11 5-23 18-36Z" fill="#E56C43"/><path d="M32 34c7 7 7 14 0 18-7-4-7-11 0-18Z" fill="#FFD078"/>',
+      elevator:'<path d="M15 7h34v50H15Z" fill="#5D8FB9"/><path d="M21 13h22v38H21Z" fill="#EAF4F9"/><path d="M32 13v38" stroke="#8AB5D1" stroke-width="2"/><path d="m25 25 7-7 7 7m-14 14 7 7 7-7" stroke="#4C86B7" stroke-width="3" fill="none"/>',
+      road:'<path d="M22 8h20l11 48H11Z" fill="#687D8D"/><path d="M30 13h4v9h-4zm0 16h4v9h-4zm0 16h4v8h-4z" fill="#FFF1C7"/>',
+      network:'<circle cx="32" cy="32" r="7" fill="#DFA44E"/><circle cx="13" cy="16" r="6" fill="#5B9CC7"/><circle cx="51" cy="16" r="6" fill="#5B9CC7"/><circle cx="13" cy="49" r="6" fill="#5B9CC7"/><circle cx="51" cy="49" r="6" fill="#5B9CC7"/><path d="m18 20 9 8m19-8-9 8M18 45l9-9m19 9-9-9" stroke="#7896AB" stroke-width="5"/>',
+      gear:'<path d="m27 7 10 0 2 7 6 3 7-3 5 9-5 5v7l5 5-5 9-7-3-6 3-2 7H27l-2-7-6-3-7 3-5-9 5-5v-7l-5-5 5-9 7 3 6-3Z" fill="#7E9BAE"/><circle cx="32" cy="32" r="10" fill="#EAF1F5"/><circle cx="32" cy="32" r="5" fill="#C38C48"/>',
+      car:'<path d="m11 36 5-14h32l5 14 3 3v12H8V39Z" fill="#4C85BD"/><path d="m20 25-4 10h32l-4-10Z" fill="#DDF0FA"/><circle cx="18" cy="49" r="6" fill="#465C6B"/><circle cx="46" cy="49" r="6" fill="#465C6B"/>',
+      truck:'<path d="M7 18h32v30H7Z" fill="#4C87BE"/><path d="M39 28h12l7 10v10H39Z" fill="#D99A45"/><path d="M43 31h7l4 7H43Z" fill="#E8F5FA"/><circle cx="19" cy="49" r="6" fill="#536878"/><circle cx="47" cy="49" r="6" fill="#536878"/>',
+      toolbox:'<path d="M9 22h46v31H9Z" fill="#D58C43"/><path d="M22 22v-8h20v8" stroke="#8E5A30" stroke-width="5" fill="none"/><path d="M9 34h46" stroke="#F6C77B" stroke-width="4"/><rect x="28" y="31" width="8" height="7" rx="2" fill="#704D32"/>',
+      factory:'<path d="M8 54V27l16 9V25l16 10V13h12v41Z" fill="#5B8DB5"/><path d="M43 8h7v13h-7Z" fill="#8DA3B2"/><path d="M15 42h7v7h-7zm14 0h7v7h-7zm14 0h7v7h-7z" fill="#F5D59B"/>',
+      boxes:'<path d="m8 22 15-9 15 9-15 9Z" fill="#D8A15A"/><path d="M8 22v19l15 9V31Z" fill="#B8793D"/><path d="M38 18 51 10l8 5-14 9Z" fill="#E6BD7E"/><path d="M38 18v19l7 5V24Z" fill="#C78E4D"/>',
+      basket:'<path d="M10 25h44l-5 29H15Z" fill="#D99A45"/><path d="m20 25 12-14 12 14" stroke="#9C6734" stroke-width="5" fill="none"/><path d="M18 32h28M22 32l3 16m9-16v16m8-16-3 16" stroke="#FBE4BD" stroke-width="3"/>',
+      megaphone:'<path d="M9 26h13l29-14v40L22 38H9Z" fill="#D76D54"/><path d="M22 38 28 55H17l-5-17Z" fill="#4D86B8"/><path d="M55 23q8 9 0 18" stroke="#E9AE4E" stroke-width="4" fill="none"/>',
+      handshake:'<path d="m7 30 13-13 13 8-9 12-8 6Zm50 0L44 17l-13 8 9 12 8 6Z" fill="#D9A15A"/><path d="m19 35 9-9 8 6 8-6 8 9-18 17Z" fill="#E8B66D"/><path d="m26 34 7 7m1-7 7 7" stroke="#9B6B3F" stroke-width="3"/>',
+      blueprint:'<path d="M10 9h44v46H10Z" fill="#3E78B8"/><path d="M16 15h32v34H16Z" fill="#E9F3F9"/><path d="M21 42V23h20v19M21 32h20M31 23v19" stroke="#5D9BC9" stroke-width="2" fill="none"/>',
+      wrench:'<path d="M40 9a15 15 0 0 0-17 19L9 42a7 7 0 0 0 10 10l14-14A15 15 0 0 0 52 20l-9 9-9-2-2-9Z" fill="#7B95A8"/><path d="m14 44 6 6" stroke="#EAF2F7" stroke-width="3"/>',
+      cleaning:'<path d="m22 12 8-5 25 37-8 5Z" fill="#75A8C5"/><path d="m8 45 28-12 7 14-28 12Z" fill="#E5C47C"/><path d="m14 44 23-9" stroke="#FFF2D5" stroke-width="3"/>',
+      camera:'<path d="M8 19h12l5-7h15l5 7h11v35H8Z" fill="#5B8DBA"/><circle cx="32" cy="36" r="12" fill="#EAF4F9"/><circle cx="32" cy="36" r="7" fill="#77B1D2"/>',
+      briefcase:'<path d="M8 21h48v32H8Z" fill="#4F82B2"/><path d="M21 21v-8h22v8" stroke="#9BB4C5" stroke-width="5" fill="none"/><path d="M8 33h48" stroke="#E8B66C" stroke-width="4"/><rect x="28" y="29" width="8" height="8" rx="2" fill="#F4D7A5"/>',
+      documents:'<path d="M15 8h30v43H15Z" fill="#5B8FBA"/><path d="M21 14h30v42H21Z" fill="#EEF5F9"/><path d="M27 24h18m-18 8h18m-18 8h13" stroke="#78A7C8" stroke-width="3" stroke-linecap="round"/>',
+      field:'<path d="M8 45 32 12l24 33Z" fill="#83AC59"/><path d="M8 45h48v10H8Z" fill="#A47B45"/><path d="M20 45 32 27l12 18" stroke="#D6E3A2" stroke-width="3" fill="none"/>',
+      crops:'<path d="M32 55V17m0 18L18 23m14 20 15-15" stroke="#5E934C" stroke-width="5" fill="none"/><path d="M18 23q-2-13 14-6 0 11-14 6m29-5q-1-13-15-3 1 11 15 3m-29 5q-9 8 3 16 8-7-3-16" fill="#91B85E"/>',
+      produce:'<path d="M32 18c-21-3-27 18-14 32 9 10 27 7 32-5 7-16-3-29-18-27Z" fill="#E58B4D"/><path d="M32 18q0-12 12-12" stroke="#5B984B" stroke-width="5" fill="none"/><path d="M31 20q-9-13-18-5 2 12 18 5Z" fill="#76A95A"/>',
+      livestock:'<path d="M15 23h34v25H15Z" fill="#E7E5D9"/><path d="M11 20 5 12l11 4m32 4 7-8 4 12" fill="#7A6858"/><path d="M20 48v8m23-8v8" stroke="#796B5B" stroke-width="5"/><circle cx="24" cy="33" r="5" fill="#7A6858"/><circle cx="40" cy="33" r="5" fill="#7A6858"/>',
+      fish:'<path d="M8 32q22-25 43 0Q30 57 8 32Z" fill="#5B9DC7"/><path d="m48 32 11-11v22Z" fill="#E1A65B"/><circle cx="22" cy="29" r="3" fill="#fff"/>',
+      irrigation:'<path d="M32 8C24 21 14 31 14 41a18 18 0 0 0 36 0C50 31 40 21 32 8Z" fill="#4D9EC7"/><path d="M7 18q10-10 20 0m10 0q10-10 20 0" stroke="#73B4D3" stroke-width="4" fill="none"/>',
+      seedling:'<path d="M32 55V28" stroke="#6C984D" stroke-width="5"/><path d="M32 34Q8 34 13 14q19-1 19 20Zm0 5q24 0 19-20-19-1-19 20Z" fill="#81B65A"/><path d="M14 55h36" stroke="#A67A48" stroke-width="5" stroke-linecap="round"/>',
+      fertilizer:'<path d="M20 8h24v10l7 8v28H13V26l7-8Z" fill="#6F9F65"/><path d="M20 8h24v10H20Z" fill="#D9E7C7"/><path d="M21 33h22v12H21Z" fill="#E9F2DF"/>',
+      worker:'<circle cx="32" cy="18" r="10" fill="#DDA46A"/><path d="M13 55q2-25 19-25t19 25Z" fill="#4D87B8"/><path d="m19 17 13-10 13 10" stroke="#E4B14E" stroke-width="6" fill="none"/>',
+      education:'<path d="m5 23 27-14 27 14-27 14Z" fill="#4C83B6"/><path d="M15 31v12q17 14 34 0V31L32 40Z" fill="#E8F1F7"/><path d="M55 24v18" stroke="#D5A14F" stroke-width="4"/>',
+      sofa:'<path d="M12 28q0-9 9-9h22q9 0 9 9v7h4v17H8V35h4Z" fill="#6B91AD"/><path d="M16 30q0-5 5-5h22q5 0 5 5v9H16Z" fill="#D9E7EF"/><path d="M14 52v5m36-5v5" stroke="#9B704B" stroke-width="4"/>',
+      hotel:'<path d="M13 10h38v45H13Z" fill="#4C83B5"/><path d="M19 16h26v33H19Z" fill="#F0F4F5"/><path d="M24 21h6v7h-6zm10 0h6v7h-6zm-10 12h6v7h-6zm10 0h6v7h-6z" fill="#D6A15D"/>',
+      service:'<path d="M32 7 39 20l15 2-11 10 3 15-14-7-14 7 3-15L10 22l15-2Z" fill="#DDA34E"/><circle cx="32" cy="31" r="9" fill="#F8E7C4"/>',
+      category:'<path d="m32 7 23 13v24L32 57 9 44V20Z" fill="#5D91B9"/><path d="m32 14 16 9v18l-16 9-16-9V23Z" fill="#E8F2F7"/>'
+    };
+    const iconHash = Array.from(fullKey).reduce((hash, ch) => (hash * 31 + ch.charCodeAt(0)) >>> 0, 7);
+    const iconHue = iconHash % 360;
+    const accentHue = (iconHue + 48 + (iconHash % 53)) % 360;
+    const barHeight = 12 + (iconHash % 18);
+    const barGap = 7 + (iconHash % 5);
+    const fallbackDrawing = '<path d="M32 6 55 19v26L32 58 9 45V19Z" fill="hsl(' + iconHue + ',58%,48%)"/><path d="M32 13 48 22v20L32 51 16 42V22Z" fill="hsl(' + accentHue + ',64%,67%)"/><path d="M19 43V' + (43-barHeight) + 'h7v' + barHeight + 'zm12 0V' + (43-Math.max(9,barHeight-barGap)) + 'h7v' + Math.max(9,barHeight-barGap) + 'zm12 0V' + (43-Math.max(8,barHeight-2*barGap)) + 'h7v' + Math.max(8,barHeight-2*barGap) + 'Z" fill="#FFF7E8"/><circle cx="' + (18+(iconHash%9)) + '" cy="' + (15+(iconHash%7)) + '" r="3" fill="#FFFFFF" opacity=".8"/>';
+    const drawing = kind === "category" ? fallbackDrawing : (drawings[kind] || fallbackDrawing);
+    const markX = 13 + (iconHash % 7) * 5;
+    const markY = 12 + ((iconHash >>> 3) % 6) * 5;
+    const markShape = iconHash % 3;
+    const uniqueMark = markShape === 0
+      ? '<circle cx="' + markX + '" cy="' + markY + '" r="4.2" fill="#FFF7E8" stroke="hsl(' + accentHue + ',55%,35%)" stroke-width="1.5"/>'
+      : markShape === 1
+        ? '<path d="M' + markX + ' ' + (markY-5) + 'l5 5-5 5-5-5Z" fill="#FFF7E8" stroke="hsl(' + accentHue + ',55%,35%)" stroke-width="1.5"/>'
+        : '<rect x="' + (markX-4) + '" y="' + (markY-4) + '" width="8" height="8" rx="2" fill="#FFF7E8" stroke="hsl(' + accentHue + ',55%,35%)" stroke-width="1.5"/>';
+    const identity = '<path d="M8 48 17 53 25 49" fill="none" stroke="hsl(' + iconHue + ',58%,38%)" stroke-width="3" stroke-linecap="round"/>' + uniqueMark;
+    return '<span class="kom-3d-glyph kom-icon-' + kind + '" data-icon-key="' + iconHash + '" style="--icon-hue:' + iconHue + ';--icon-accent:' + accentHue + '" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">' + drawing + identity + '<path d="M12 12 18 9" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".75"/></svg></span>';
   };
+  // Stable per-path image assignment with collision prevention across the whole catalogue.
+  const komPhotoAssignments = new Map();
+  const komUsedPhotoIds = new Set();
+  const komPhotoFallbackPool = [
+    "photo-1600607687939-ce8a6c25118c","photo-1600585154340-be6161a56a0c","photo-1600607687920-4e2a09cf159d",
+    "photo-1600566753086-00f18fb6b3ea","photo-1600607687644-c7171b42498f","photo-1600210492486-724fe5c67fb0",
+    "photo-1616486338812-3dadae4b4ace","photo-1504307651254-35680f356dfd","photo-1503387762-592deb58ef4e",
+    "photo-1581092160562-40aa08e78837","photo-1504917595217-d4dc5ebe6122","photo-1581092580497-e0d23cbdf1dc",
+    "photo-1621905251189-08b45d6a269e","photo-1581092160607-ee22621dd758","photo-1581091226825-a6a2a5aee158",
+    "photo-1556742049-0cfed4f6a45d","photo-1497366754035-f200968a6e72","photo-1521737711867-e3b97375f902",
+    "photo-1522071820081-009f0129c71c","photo-1552664730-d307ca884978","photo-1500382017468-9049fed747ef",
+    "photo-1464226184884-fa280b87c399","photo-1500930287596-c1ecaa373bb2","photo-1492144534655-ae79c964c9d7",
+    "photo-1503376780353-7e6692767b70","photo-1511919884226-fd3cad34687c","photo-1567789884554-0b844b597180",
+    "photo-1566073771259-6a8506099945","photo-1571896349842-33c89424de2d","photo-1517248135467-4c7edcad34c4",
+    "photo-1523240795612-9a054b0db644","photo-1528605248644-14dd04022da1","photo-1516321318423-f06f85e504b3",
+    "photo-1486406146926-c627a92ad1ab","photo-1583847268964-b28dc8f51f92","photo-1600566753190-17f0baa2a6c3"
+  ];
+  function komClaimPhoto(key, preferred, hash) {
+    if (komPhotoAssignments.has(key)) return komPhotoAssignments.get(key);
+    const candidates = [...new Set([...(preferred || []), ...komPhotoFallbackPool])];
+    let chosen = candidates.find(id => !komUsedPhotoIds.has(id));
+    if (!chosen && candidates.length) return "";
+    if (chosen) {
+      komUsedPhotoIds.add(chosen);
+      komPhotoAssignments.set(key, chosen);
+    }
+    return chosen || "photo-1486406146926-c627a92ad1ab";
+  }
+  function komUniqueArtwork(name, path) {
+    const key = [...(path || []), name].filter(Boolean).join(" › ");
+    let hash = 0;
+    for (const ch of key) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    const hueA = hash % 360;
+    const hueB = (hueA + 42 + (hash % 71)) % 360;
+    const label = String(name || "منصة كوم").replace(/[&<>"]/g, "");
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl(' + hueA + ',62%,42%)"/><stop offset="1" stop-color="hsl(' + hueB + ',68%,24%)"/></linearGradient><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".94"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs><rect width="900" height="560" rx="34" fill="url(#g)"/><circle cx="720" cy="120" r="170" fill="#fff" opacity=".10"/><circle cx="160" cy="450" r="210" fill="#fff" opacity=".08"/><path d="M0 430 Q220 340 420 430 T900 400 V560 H0Z" fill="#101828" opacity=".22"/><g fill="url(#p)" stroke="#fff" stroke-opacity=".45" stroke-width="7"><rect x="110" y="210" width="175" height="230" rx="18"/><rect x="325" y="145" width="230" height="295" rx="18"/><rect x="595" y="245" width="185" height="195" rx="18"/></g><g fill="url(#g)" opacity=".72"><path d="M145 250h35v35h-35zm65 0h35v35h-35zm-65 65h35v35h-35zm65 0h35v35h-35z"/><path d="M370 190h42v42h-42zm75 0h42v42h-42zm-75 75h42v42h-42zm75 0h42v42h-42zm-75 75h42v42h-42zm75 0h42v42h-42z"/><path d="M635 280h38v38h-38zm68 0h38v38h-38zm-68 68h38v38h-38zm68 0h38v38h-38z"/></g><path d="M80 470h740" stroke="#fff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round"/><text x="450" y="525" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#fff">' + label + '</text></svg>';
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
   function photoFor(name, path) {
-    const leaf = String((path || []).slice(-1)[0] || name || "").trim();
-    const context = [...(path || []), String(name || "")].join(" ");
+    // Intro panels pass the current route as both path and heading. Normalize
+    // that case so every image key represents one exact category path.
+    const routePath = [...(path || [])];
+    if (name && routePath[routePath.length - 1] === name) routePath.pop();
+    const imagePath = [...routePath, name].filter(Boolean);
+    const leaf = String(name || routePath.slice(-1)[0] || "").trim();
+    const context = imagePath.join(" ");
+    const propertyPhotoByPath = {
+      "العقارات › بيع العقارات":"photo-1486406146926-c627a92ad1ab",
+      "العقارات › بيع العقارات › شقق سكنية":"photo-1600607687939-ce8a6c25118c",
+      "العقارات › بيع العقارات › فيلات":"photo-1600585154340-be6161a56a0c",
+      "العقارات › بيع العقارات › أراضٍ":"photo-1500382017468-9049fed747ef",
+      "العقارات › إيجار العقارات":"photo-1497366754035-f200968a6e72",
+      "العقارات › إيجار العقارات › سكني":"photo-1600607687920-4e2a09cf159d",
+      "العقارات › إيجار العقارات › تجاري وإداري":"photo-1524758631624-e2822e304c36",
+      "العقارات › العقارات التجارية":"photo-1441986300917-64674bd600d8",
+      "العقارات › العقارات التجارية › محلات":"photo-1441986300917-64674bd600d8",
+      "العقارات › العقارات التجارية › مكاتب ومخازن":"photo-1586528116311-ad8dd3c8310d"
+    };
+    const fullPhotoPath = imagePath.join(" › ");
+    if ((path || [])[0] === "العقارات" && propertyPhotoByPath[fullPhotoPath]) {
+      const assignmentKey = fullPhotoPath;
+      const photoId = komClaimPhoto(assignmentKey, [propertyPhotoByPath[fullPhotoPath]], 0);
+      if (photoId) return "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85";
+    }
     // Main sections and contracting browse cards use individually assigned photos.
     // This prevents sibling cards from colliding when a small photo set is selected by hash.
     const contractingCategoryPhotos = {
@@ -326,9 +566,11 @@
       "الصيانة والترميم والتشغيل":"photo-1581092580497-e0d23cbdf1dc"
     };
     if ((path || [])[0] === "المقاولات" && contractingCategoryPhotos[name]) {
-      return "https://images.unsplash.com/" + contractingCategoryPhotos[name] + "?auto=format&fit=crop&w=1100&q=85&category=" + encodeURIComponent(name);
+      const assignmentKey = imagePath.join(" › ") || name;
+      let hash = 0; for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+      const photoId = komClaimPhoto(assignmentKey, [contractingCategoryPhotos[name]], hash);
+      return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : komUniqueArtwork(name, imagePath);
     }
-    if ((path || [])[0] === "المقاولات") return "";
     const mainSectionPhotos = {
       "المقاولات":"photo-1504307651254-35680f356dfd",
       "العقارات":"photo-1600607687939-ce8a6c25118c",
@@ -345,7 +587,10 @@
       "المزيد":"photo-1516321318423-f06f85e504b3"
     };
     if ((path || []).length === 1 && mainSectionPhotos[path[0]]) {
-      return "https://images.unsplash.com/" + mainSectionPhotos[path[0]] + "?auto=format&fit=crop&w=1100&q=85&section=" + encodeURIComponent(path[0]);
+      const assignmentKey = path.join(" › ");
+      let hash = 0; for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+      const photoId = komClaimPhoto(assignmentKey, [mainSectionPhotos[path[0]]], hash);
+      return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : komUniqueArtwork(name, imagePath);
     }
     // Match the most specific category first. The root name "المقاولات"
     // must never force every construction specialty into one shared image set.
@@ -363,10 +608,12 @@
       [/تجارة|منتج|مورد|عروض|توزيع|وكالات|إعلان|شركات|طلبات|خدمات|تصميم|إشراف|تنظيف|تسويق/, ["photo-1556742049-0cfed4f6a45d","photo-1497366754035-f200968a6e72","photo-1521737711867-e3b97375f902"]]
     ];
     const matched = photoSets.find(([pattern]) => pattern.test(leaf)) || photoSets.find(([pattern]) => pattern.test(context));
-    const set = matched ? matched[1] : ["photo-1486406146926-c627a92ad1ab","photo-1497366754035-f200968a6e72"];
+    const set = matched ? matched[1] : komPhotoFallbackPool;
+    const assignmentKey = imagePath.join(" › ") || context;
     let hash = 0;
-    for (const ch of context) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-    return "https://images.unsplash.com/" + set[hash % set.length] + "?auto=format&fit=crop&w=1100&q=85";
+    for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    const photoId = komClaimPhoto(assignmentKey, set, hash);
+    return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : komUniqueArtwork(name, imagePath);
   }
   function collectLeafPaths(nodes, prefix, output) {
     for (const node of nodes || []) {
@@ -425,7 +672,7 @@
     const childCount = (node.children || []).length;
     const description = descriptions[node.name] || (childCount ? "تخصصات فرعية وخدمات مرتبطة بهذا المجال" : "استعرض الفرص المعتمدة في هذا التخصص");
     const meta = childCount ? childCount + " مسارات فرعية" : "عرض الفرص المعتمدة";
-    return '<button class="category subcategory-card ' + (constructionIllustration ? 'construction-icon-card' : 'photo-category') + ' tone-' + (index % 4 + 1) + '" type="button" data-route="' + esc(urlFor([...path,node.name])) + '"' + (photo ? ' style="--category-photo:url(&quot;' + photo + '&quot;)"' : '') + '><span class="category-art">' + iconFor(node.name) + '</span><strong>' + esc(node.name) + '</strong><span class="category-description">' + esc(description) + '</span><small class="category-card-meta">' + meta + '</small><b class="card-arrow">←</b></button>';
+    return '<button class="category subcategory-card ' + (constructionIllustration ? 'construction-icon-card' : 'photo-category') + ' tone-' + (index % 4 + 1) + '" type="button" data-route="' + esc(urlFor([...path,node.name])) + '"' + (photo ? ' style="--category-photo:url(&quot;' + photo + '&quot;)"' : '') + '><span class="category-art">' + iconFor(node.name, [...path,node.name]) + '</span><strong>' + esc(node.name) + '</strong><span class="category-description">' + esc(description) + '</span><small class="category-card-meta">' + meta + '</small><b class="card-arrow">←</b></button>';
   }
   function render() {
     const path = readRoute();
@@ -494,11 +741,11 @@
       const children = node.children || [];
       const route = esc(urlFor(current));
       if (!children.length) {
-        return '<li class="construction-tree-leaf"><button type="button" class="construction-tree-link '+(isCurrent?'is-current':'')+'" data-route="'+route+'"><span class="construction-tree-icon">'+iconFor(node.name)+'</span><span>'+esc(node.name)+'</span></button></li>';
+        return '<li class="construction-tree-leaf"><button type="button" class="construction-tree-link '+(isCurrent?'is-current':'')+'" data-route="'+route+'"><span class="construction-tree-icon">'+iconFor(node.name,current)+'</span><span>'+esc(node.name)+'</span></button></li>';
       }
-      return '<li><details class="construction-tree-branch" '+((isAncestor || isCurrent)?'open':'')+'><summary><span class="construction-tree-icon">'+iconFor(node.name)+'</span><span>'+esc(node.name)+'</span><small>'+children.length+'</small></summary><div class="construction-tree-children"><button type="button" class="construction-tree-link construction-tree-open '+(isCurrent?'is-current':'')+'" data-route="'+route+'">عرض '+esc(node.name)+' <b>←</b></button><ul>'+renderNodes(children,current,depth+1)+'</ul></div></details></li>';
+      return '<li><details class="construction-tree-branch" '+((isAncestor || isCurrent)?'open':'')+'><summary><span class="construction-tree-icon">'+iconFor(node.name,current)+'</span><span>'+esc(node.name)+'</span><small>'+children.length+'</small></summary><div class="construction-tree-children"><button type="button" class="construction-tree-link construction-tree-open '+(isCurrent?'is-current':'')+'" data-route="'+route+'">عرض '+esc(node.name)+' <b>←</b></button><ul>'+renderNodes(children,current,depth+1)+'</ul></div></details></li>';
     }).join("");
-    return '<aside class="construction-tree" aria-label="دليل تخصصات المقاولات"><div class="construction-tree-head"><span>دليل المقاولات</span><strong>انتقل مباشرة للتخصص</strong><small>افتح أي مجموعة لعرض فروعها</small></div><button type="button" class="construction-tree-home" data-route="'+esc(urlFor(["المقاولات"]))+'">🏗️ كل تخصصات المقاولات</button><ul>'+renderNodes(rootNodes,["المقاولات"],0)+'</ul></aside>';
+    return '<aside class="construction-tree" aria-label="دليل تخصصات المقاولات"><div class="construction-tree-head"><span>دليل المقاولات</span><strong>انتقل مباشرة للتخصص</strong><small>افتح أي مجموعة لعرض فروعها</small></div><button type="button" class="construction-tree-home" data-route="'+esc(urlFor(["المقاولات"]))+'"><span class="construction-tree-icon">'+iconFor("المقاولات",["المقاولات"])+'</span> كل تخصصات المقاولات</button><ul>'+renderNodes(rootNodes,["المقاولات"],0)+'</ul></aside>';
   }
   function renderPropertyShortcuts() {
     const shortcuts = [
@@ -511,7 +758,7 @@
   }
   function renderOpportunityCards(items, path) {
     if (!items.length) return '<div class="empty empty-photo-state"><div class="empty-photo" style="background-image:url(&quot;' + photoFor((path || ["منصة كوم"]).slice(-1)[0],path || []) + '&quot;)"></div><div class="empty-copy"><strong>نجهز محتوى هذا التخصص</strong><p>تابعنا قريبًا للاطلاع على محتوى هذا المجال.</p></div></div>';
-    return '<section class="opps">' + items.map(item => '<button class="opp opp-photo-card" type="button" data-opportunity="' + esc(item.id) + '" style="text-align:right;width:100%;cursor:pointer"><span class="opp-photo" style="background-image:url(&quot;' + (item.image || photoFor(item.title || "فرصة",item.categoryPath || path || [])) + '&quot;)"></span><div class="opp-icon">📌</div><div class="opp-copy"><strong>' + esc(item.title) + '</strong><p>' + esc(item.location || "الموقع غير محدد") + '</p><span class="tag ' + (item.isSample ? "sample-tag" : "") + '">' + (item.isSample ? "نموذج توضيحي – غير حقيقي" : "فرصة معتمدة") + '</span></div></button>').join("") + '</section>';
+    return '<section class="opps">' + items.map(item => '<button class="opp opp-photo-card" type="button" data-opportunity="' + esc(item.id) + '" style="text-align:right;width:100%;cursor:pointer"><span class="opp-photo" style="background-image:url(&quot;' + (item.image || photoFor(item.title || "فرصة",item.categoryPath || path || [])) + '&quot;)"></span><div class="opp-icon">' + iconFor(item.title || "فرصة") + '</div><div class="opp-copy"><strong>' + esc(item.title) + '</strong><p>' + esc(item.location || "الموقع غير محدد") + '</p><span class="tag ' + (item.isSample ? "sample-tag" : "") + '">' + (item.isSample ? "نموذج توضيحي – غير حقيقي" : "فرصة معتمدة") + '</span></div></button>').join("") + '</section>';
   }
   function bindPage(path) {
     app.querySelector("[data-back]")?.addEventListener("click",goBack);
@@ -579,14 +826,19 @@
       latest.innerHTML = renderOpportunityCards(featured,[]);
     }
     const quickPaths = [
-      {name:"المقاولات",title:"أبحث عن فرصة مقاولات",desc:"مشروعات وتخصصات ومقاولون",label:"استكشف المقاولات",icon:"🏗️",tone:"build"},
-      {name:"العقارات",title:"أبحث عن عقار",desc:"بيع وإيجار واستثمار",label:"تصفح العقارات",icon:"🏙️",tone:"property"},
-      {name:"التجارة",title:"أبحث عن مورد أو منتج",desc:"توريدات ومنتجات وفرص تجارية",label:"اكتشف التجارة",icon:"📦",tone:"trade"},
-      {name:"الخدمات",title:"أحتاج خدمة متخصصة",desc:"خدمات فنية ومهنية وأعمال",label:"اعثر على خدمة",icon:"🧰",tone:"service"}
+      {name:"المقاولات",title:"أبحث عن فرصة مقاولات",desc:"مشروعات وتخصصات ومقاولون",label:"استكشف المقاولات",tone:"build"},
+      {name:"العقارات",title:"أبحث عن عقار",desc:"بيع وإيجار واستثمار",label:"تصفح العقارات",tone:"property"},
+      {name:"التجارة",title:"أبحث عن مورد أو منتج",desc:"توريدات ومنتجات وفرص تجارية",label:"اكتشف التجارة",tone:"trade"},
+      {name:"الخدمات",title:"أحتاج خدمة متخصصة",desc:"خدمات فنية ومهنية وأعمال",label:"اعثر على خدمة",tone:"service"}
     ].filter(item => tree[item.name]);
-    extra.innerHTML = '<div class="pathways-head"><div><span class="home-eyebrow">ابدأ من احتياجك</span><h2>تدور على إيه النهارده؟</h2><p>اختار وجهتك مباشرة، ومن هنا توصل للتخصص المناسب بخطوات بسيطة.</p></div><span class="pathways-note">تصفح أسرع · أقسام واضحة</span></div><div class="home-pathways">' + quickPaths.map(item => '<button type="button" class="pathway-card pathway-'+item.tone+'" data-cat="'+esc(item.name)+'"><span class="pathway-icon">'+item.icon+'</span><span class="pathway-copy"><b>'+item.title+'</b><small>'+item.desc+'</small><em>'+item.label+' <i>←</i></em></span><span class="pathway-glow"></span></button>').join("") + '</div><div class="home-trust-strip"><span><b>✓</b> فرص ومشاركات بعد المراجعة</span><span><b>⌕</b> بحث يوصلّك للمجال</span><span><b>↗</b> كل تخصص في صفحة مستقلة</span></div>';
+    extra.innerHTML = '<div class="pathways-head"><div><span class="home-eyebrow">ابدأ من احتياجك</span><h2>تدور على إيه النهارده؟</h2><p>اختار وجهتك مباشرة، ومن هنا توصل للتخصص المناسب بخطوات بسيطة.</p></div><span class="pathways-note">تصفح أسرع · أقسام واضحة</span></div><div class="home-pathways">' + quickPaths.map(item => '<button type="button" class="pathway-card pathway-'+item.tone+'" data-cat="'+esc(item.name)+'"><span class="pathway-icon">'+iconFor(item.name,[item.name])+'</span><span class="pathway-copy"><b>'+item.title+'</b><small>'+item.desc+'</small><em>'+item.label+' <i>←</i></em></span><span class="pathway-glow"></span></button>').join("") + '</div><div class="home-trust-strip"><span><b>✓</b> فرص ومشاركات بعد المراجعة</span><span><b>⌕</b> بحث يوصلّك للمجال</span><span><b>↗</b> كل تخصص في صفحة مستقلة</span></div>';
     const side = document.querySelector(".sidebar");
     if (side) {
+      side.querySelectorAll(".navitem").forEach(button => {
+        const label = button.dataset.cat || (button.hasAttribute("data-home") ? "الرئيسية" : button.textContent.trim());
+        const icon = button.querySelector(".navicon");
+        if (icon) icon.innerHTML = iconFor(label,[label]);
+      });
       const known = new Set(Array.from(side.querySelectorAll("[data-cat]")).map(b => b.dataset.cat));
       Object.keys(tree).forEach(name => {
         if (known.has(name)) return;
@@ -648,5 +900,5 @@
   });
   lastRenderedRoute = location.hash || "#الرئيسية";
   render();
-  loadPlatformData();
+  if (!window.KOM_PREVIEW_MODE) loadPlatformData();
 })();

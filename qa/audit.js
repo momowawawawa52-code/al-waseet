@@ -1,0 +1,77 @@
+"use strict";
+
+// Run from the repository root with: node qa/audit.js
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+
+const navigation = fs.readFileSync("navigation.js", "utf8");
+const stylesheet = fs.readFileSync("kom-theme.css", "utf8");
+const html = fs.readFileSync("index.html", "utf8");
+
+function readObject(declaration) {
+  const marker = declaration + " = ";
+  const start = navigation.indexOf(marker);
+  assert.notEqual(start, -1, "Missing declaration: " + declaration);
+  const valueStart = start + marker.length;
+  const end = navigation.indexOf("\n  };", valueStart);
+  assert.notEqual(end, -1, "Could not locate end of " + declaration);
+  return Function('"use strict"; return (' + navigation.slice(valueStart, end + 4) + ");")();
+}
+
+new Function(navigation);
+const tree = readObject("let tree");
+const extended = readObject("const extendedSections");
+for (const [name, nodes] of Object.entries(extended)) {
+  if (!tree[name]) tree[name] = nodes;
+}
+
+let nodeCount = 0;
+let leafCount = 0;
+const errors = [];
+function inspect(nodes, path) {
+  assert.ok(Array.isArray(nodes), "Children must be an array at " + path.join(" / "));
+  const names = new Set();
+  for (const node of nodes) {
+    nodeCount += 1;
+    const current = [...path, node.name];
+    assert.ok(node && typeof node.name === "string" && node.name.trim(), "Unnamed node at " + path.join(" / "));
+    assert.ok(!names.has(node.name), "Duplicate sibling: " + current.join(" / "));
+    names.add(node.name);
+    if (!Array.isArray(node.children) || node.children.length === 0) leafCount += 1;
+    else inspect(node.children, current);
+  }
+}
+
+for (const [name, nodes] of Object.entries(tree)) {
+  assert.ok(Array.isArray(nodes) && nodes.length > 0, "Empty main category: " + name);
+  inspect(nodes, [name]);
+}
+
+let braceBalance = 0;
+for (const char of stylesheet) {
+  if (char === "{") braceBalance += 1;
+  if (char === "}") braceBalance -= 1;
+  assert.ok(braceBalance >= 0, "CSS has an unexpected closing brace");
+}
+assert.equal(braceBalance, 0, "CSS braces are unbalanced");
+assert.match(html, /name="viewport" content="width=device-width,initial-scale=1"/, "Responsive viewport meta tag is required");
+assert.match(stylesheet, /@media\s*\(max-width:\s*760px\)/, "Tablet/mobile breakpoint is required");
+assert.match(stylesheet, /@media\s*\(max-width:\s*420px\)/, "Small-phone breakpoint is required");
+assert.match(stylesheet, /@media\s*\(max-width:\s*340px\)/, "Narrow-phone breakpoint is required");
+assert.match(stylesheet, /min-height:\s*44px/, "Touch-friendly controls are required");
+assert.match(navigation, /function komUniqueArtwork\(/, "Unique artwork fallback is required");
+assert.match(navigation, /const fallbackDrawing = /, "Unmapped specialties need distinct dimensional icon artwork");
+assert.match(navigation, /kind === "category" \? fallbackDrawing/, "Unmapped icon names must use generated artwork, not one repeated generic glyph");
+assert.match(navigation, /: komUniqueArtwork\(name, imagePath\)/, "Photo exhaustion must never leave a blank image");
+assert.match(navigation, /const assignmentKey = imagePath\.join\(" › "\) \|\| context;/, "Image assignment keys must use normalized full paths");
+
+console.log("KOM audit passed");
+console.log(JSON.stringify({
+  mainCategories: Object.keys(tree).length,
+  categoryNodes: nodeCount,
+  leaves: leafCount,
+  responsiveViewport: true,
+  mobileBreakpoints: [760, 420, 340],
+  touchTargetMinimum: "44px",
+  blankArtworkFallback: true
+}, null, 2));
