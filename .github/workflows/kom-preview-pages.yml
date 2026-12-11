@@ -10,10 +10,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: kom-preview-artifact
-  cancel-in-progress: true
-
 jobs:
   package-preview:
     name: Package preview without touching production Pages
