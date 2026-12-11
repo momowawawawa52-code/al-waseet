@@ -413,3 +413,62 @@ body[data-page-leaf="تربية وتسمين"] .leaf-intro,body[data-page-leaf="
 body[data-page-leaf="شبكات ري حديث"] .leaf-intro,body[data-page-leaf="طلمبات وآبار"] .leaf-intro{background:linear-gradient(120deg,#f5f7ed,#dfeae2 58%,#fffdf3)!important;border-radius:8px 22px!important}
 body[data-page-leaf="جرارات وحصادات"] .leaf-intro,body[data-page-leaf="معدات خدمة الأرض"] .leaf-intro{background:linear-gradient(120deg,#fbf5e8,#e9e1d2 58%,#fffdf3)!important;border-radius:22px 8px!important}
 body[data-page-leaf="بذور وتقاوي"] .leaf-intro,body[data-page-leaf="أسمدة ومحسنات تربة"] .leaf-intro,body[data-page-leaf="مستلزمات وقاية نبات"] .leaf-intro{background:linear-gradient(120deg,#f8f5e8,#e4e9d8 58%,#fffdf3)!important;border-radius:8px 20px!important}
+
+
+/* Phase 08 — dedicated page identities and field guides for five additional sectors */
+body[data-page-leaf="سيارات جديدة"],
+body[data-page-leaf="سيارات مستعملة"],
+body[data-page-leaf="شاحنات"],
+body[data-page-leaf="معدات نقل"]{--kom-page-accent:#a83b32;--kom-page-accent-2:#e0b99d}
+body[data-page-leaf="سيارات جديدة"] .leaf-intro,body[data-page-leaf="سيارات مستعملة"] .leaf-intro,body[data-page-leaf="شاحنات"] .leaf-intro,body[data-page-leaf="معدات نقل"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="سيارات جديدة"] .subcategory-card,body[data-page-leaf="سيارات مستعملة"] .subcategory-card,body[data-page-leaf="شاحنات"] .subcategory-card,body[data-page-leaf="معدات نقل"] .subcategory-card{border-bottom:4px solid #a83b32!important}
+body[data-page-leaf="نقل داخلي"],
+body[data-page-leaf="تخزين وتوزيع"]{--kom-page-accent:#9b6544;--kom-page-accent-2:#dfc9a9}
+body[data-page-leaf="نقل داخلي"] .leaf-intro,body[data-page-leaf="تخزين وتوزيع"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="نقل داخلي"] .subcategory-card,body[data-page-leaf="تخزين وتوزيع"] .subcategory-card{border-bottom:4px solid #9b6544!important}
+body[data-page-leaf="قطع غيار سيارات"],
+body[data-page-leaf="صيانة دورية"]{--kom-page-accent:#9a493d;--kom-page-accent-2:#dfbba3}
+body[data-page-leaf="قطع غيار سيارات"] .leaf-intro,body[data-page-leaf="صيانة دورية"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="قطع غيار سيارات"] .subcategory-card,body[data-page-leaf="صيانة دورية"] .subcategory-card{border-bottom:4px solid #9a493d!important}
+body[data-page-leaf="معدات المصانع"],
+body[data-page-leaf="توريد وتركيب خطوط"]{--kom-page-accent:#865a42;--kom-page-accent-2:#d8b99b}
+body[data-page-leaf="معدات المصانع"] .leaf-intro,body[data-page-leaf="توريد وتركيب خطوط"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="معدات المصانع"] .subcategory-card,body[data-page-leaf="توريد وتركيب خطوط"] .subcategory-card{border-bottom:4px solid #865a42!important}
+body[data-page-leaf="خامات ومكونات"],
+body[data-page-leaf="مواد التعبئة"]{--kom-page-accent:#a15b3f;--kom-page-accent-2:#e4c6a6}
+body[data-page-leaf="خامات ومكونات"] .leaf-intro,body[data-page-leaf="مواد التعبئة"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="خامات ومكونات"] .subcategory-card,body[data-page-leaf="مواد التعبئة"] .subcategory-card{border-bottom:4px solid #a15b3f!important}
+body[data-page-leaf="أعمال تصنيع"]{--kom-page-accent:#7b6253;--kom-page-accent-2:#cdb9a5}
+body[data-page-leaf="أعمال تصنيع"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="أعمال تصنيع"] .subcategory-card{border-bottom:4px solid #7b6253!important}
+body[data-page-leaf="تدريب مهني متخصص"],
+body[data-page-leaf="مهارات العمل"],
+body[data-page-leaf="مراكز تدريب"]{--kom-page-accent:#8d563c;--kom-page-accent-2:#e3c9a7}
+body[data-page-leaf="تدريب مهني متخصص"] .leaf-intro,body[data-page-leaf="مهارات العمل"] .leaf-intro,body[data-page-leaf="مراكز تدريب"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="تدريب مهني متخصص"] .subcategory-card,body[data-page-leaf="مهارات العمل"] .subcategory-card,body[data-page-leaf="مراكز تدريب"] .subcategory-card{border-bottom:4px solid #8d563c!important}
+body[data-page-leaf="دورات هندسية"]{--kom-page-accent:#a33c34;--kom-page-accent-2:#e0b99d}
+body[data-page-leaf="دورات هندسية"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="دورات هندسية"] .subcategory-card{border-bottom:4px solid #a33c34!important}
+body[data-page-leaf="دورات إدارية"]{--kom-page-accent:#8b6a48;--kom-page-accent-2:#ddc69f}
+body[data-page-leaf="دورات إدارية"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="دورات إدارية"] .subcategory-card{border-bottom:4px solid #8b6a48!important}
+body[data-page-leaf="غرف نوم"],
+body[data-page-leaf="أثاث غرف المعيشة"]{--kom-page-accent:#a15b43;--kom-page-accent-2:#e7c8a8}
+body[data-page-leaf="غرف نوم"] .leaf-intro,body[data-page-leaf="أثاث غرف المعيشة"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="غرف نوم"] .subcategory-card,body[data-page-leaf="أثاث غرف المعيشة"] .subcategory-card{border-bottom:4px solid #a15b43!important}
+body[data-page-leaf="مكاتب وكراسي"],
+body[data-page-leaf="تجهيز مقرات"]{--kom-page-accent:#8e5943;--kom-page-accent-2:#d7b99e}
+body[data-page-leaf="مكاتب وكراسي"] .leaf-intro,body[data-page-leaf="تجهيز مقرات"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="مكاتب وكراسي"] .subcategory-card,body[data-page-leaf="تجهيز مقرات"] .subcategory-card{border-bottom:4px solid #8e5943!important}
+body[data-page-leaf="تصميم وتنفيذ"]{--kom-page-accent:#ad4938;--kom-page-accent-2:#e8c6a6}
+body[data-page-leaf="تصميم وتنفيذ"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="تصميم وتنفيذ"] .subcategory-card{border-bottom:4px solid #ad4938!important}
+body[data-page-leaf="حجوزات وإقامة"],
+body[data-page-leaf="وحدات سياحية"],
+body[data-page-leaf="تجهيز وتشغيل"]{--kom-page-accent:#a44736;--kom-page-accent-2:#e4c5a4}
+body[data-page-leaf="حجوزات وإقامة"] .leaf-intro,body[data-page-leaf="وحدات سياحية"] .leaf-intro,body[data-page-leaf="تجهيز وتشغيل"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="حجوزات وإقامة"] .subcategory-card,body[data-page-leaf="وحدات سياحية"] .subcategory-card,body[data-page-leaf="تجهيز وتشغيل"] .subcategory-card{border-bottom:4px solid #a44736!important}
+body[data-page-leaf="تنظيم فعاليات"]{--kom-page-accent:#9b5e3f;--kom-page-accent-2:#e5c49e}
+body[data-page-leaf="تنظيم فعاليات"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="تنظيم فعاليات"] .subcategory-card{border-bottom:4px solid #9b5e3f!important}
+@media(max-width:760px){body[data-page-leaf] .kom-leaf-guide{margin-inline:0;padding:14px}}
