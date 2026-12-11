@@ -1814,3 +1814,40 @@ button:hover>.kom-3d-glyph,.home-category-main:hover .kom-3d-glyph,.subcategory-
 .pathway-icon .kom-3d-glyph{width:52px;height:52px}
 .construction-tree-icon .kom-3d-glyph{width:29px;height:29px}
 @media(max-width:650px){.kom-3d-glyph{width:42px;height:42px}.pathway-icon .kom-3d-glyph{width:46px;height:46px}}
+
+
+/* KOM universal subcategory legibility correction */
+body.kom-subpage .subcategory-card.photo-category{
+  color:#493321!important;
+  background:#fff8ed!important;
+  border:1px solid #ead8c2!important;
+  padding:0 14px 16px!important;
+  justify-content:flex-end!important;
+}
+body.kom-subpage .subcategory-card.photo-category:after{
+  display:block!important;
+  inset:0!important;
+  z-index:-1!important;
+  border-radius:inherit!important;
+  background:linear-gradient(180deg,rgba(255,248,237,0) 0%,rgba(255,248,237,.12) 36%,rgba(255,248,237,.97) 58%,#fff8ed 100%)!important;
+}
+body.kom-subpage .subcategory-card.photo-category strong{
+  color:#493321!important;
+  background:#fff8ed!important;
+  text-shadow:none!important;
+  padding:5px 8px!important;
+  border-radius:8px!important;
+  font-weight:950!important;
+}
+body.kom-subpage .subcategory-card.photo-category>span:not(.category-art),
+body.kom-subpage .subcategory-card.photo-category .category-description,
+body.kom-subpage .subcategory-card.photo-category .category-card-meta{
+  color:#796858!important;
+  background:#fff8ed!important;
+  text-shadow:none!important;
+  padding:2px 7px!important;
+  border-radius:6px!important;
+}
+body.kom-subpage .subcategory-card.photo-category .card-arrow{
+  color:#a91524!important;
+}
