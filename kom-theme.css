@@ -1571,3 +1571,42 @@ button,.btn,.navitem,.subcategory-card,.home-specialty-link{-webkit-tap-highligh
   .subpage-categories{grid-template-columns:minmax(0,1fr)!important}
   .home-specialty-list{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Additional phone usability: keep discovery compact without sacrificing touch comfort. */
+@media(max-width:760px){
+  .categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .home-category-group{min-width:0;max-width:100%}
+  .home-category-main{min-width:0;width:100%}
+  .home-category-copy{min-width:0;overflow-wrap:anywhere}
+  .home-specialty-list{min-width:0}
+  .home-specialty-link{min-height:44px;display:flex;align-items:center;gap:7px}
+  .subcategory-card{min-width:0;overflow-wrap:anywhere}
+  .subcategory-card strong{line-height:1.5}
+  .top-actions .btn,.search .btn,.home-hero-actions .btn{min-height:44px}
+  input,select,textarea{min-height:44px;max-width:100%}
+  .opps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opp{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+  body:not(.kom-subpage) .categories{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .home-category-photo{height:116px!important}
+  .home-category-copy strong{font-size:13px;line-height:1.4}
+  .home-category-copy small{font-size:10px;line-height:1.5}
+  .home-specialty-list{grid-template-columns:minmax(0,1fr)!important}
+  .subcategory-card{min-height:148px!important;padding:12px 9px!important}
+  .subcategory-card strong{font-size:13px!important}
+  .category-art{width:50px!important;height:50px!important;min-width:50px}
+  .opps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:340px){
+  body:not(.kom-subpage) .categories,
+  .subpage-categories,.opps{grid-template-columns:minmax(0,1fr)!important}
+  .home-category-photo{height:145px!important}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+  .topbar{min-height:56px!important}
+  .hero{min-height:0!important}
+  .hero-art,.intro-visual{display:none!important}
+  body.kom-subpage .subpage-intro{min-height:0!important}
+}
