@@ -727,7 +727,7 @@
       body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>' + introCopy + '</p><div class="intro-meta"><span>✦ ' + found.nodes.length + ' مسارات رئيسية</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + sectionTitle + '</h2><small>' + found.nodes.length + ' أقسام</small></div>' + renderCategoryTools(found.nodes.length) + '<section class="categories subpage-categories" data-category-grid>' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>' + (path.length === 1 && category === "العقارات" ? renderPropertyShortcuts() : "");
     } else {
       const results = visibleOpportunities().filter(item => pathMatches(item,path));
-      body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>نماذج مصورة توضح شكل الفرص والتفاصيل المرتبطة بهذا التخصص. الفرص الحقيقية لا تظهر إلا بعد اعتمادها.</p><div class="intro-meta"><span>✦ نماذج توضيحية</span><span>◈ الحقيقي بعد الاعتماد</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityTools() + renderOpportunityCards(results,path);
+      body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>نماذج مصورة توضح شكل الفرص والتفاصيل المرتبطة بهذا التخصص. الفرص الحقيقية لا تظهر إلا بعد اعتمادها.</p><div class="intro-meta"><span>✦ نماذج توضيحية</span><span>◈ الحقيقي بعد الاعتماد</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityTools(results.length) + renderOpportunityCards(results,path);
     }
     const pageHead = '<section class="page-head"><span class="kom-page-eyebrow">مساحة متخصصة · ' + esc(category) + '</span><nav aria-label="مسار التنقل" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">' + crumbs.join("") + '</nav><h1>' + esc(heading) + '</h1><p>تابع الاختيار مستوى بعد مستوى حتى تصل إلى الفرصة وتفاصيلها.</p></section>';
     app.innerHTML = category === "المقاولات"
@@ -760,10 +760,10 @@
     return '<section class="property-shortcuts"><div class="property-shortcuts-heading"><span>وصول سريع</span><h2>تصفح حسب نوع العقار</h2><p>اختَر نوع العقار للوصول إلى التفاصيل المتخصصة مباشرة.</p></div><div class="property-shortcut-list">' + shortcuts.map(([label,parent,child]) => '<button type="button" class="property-shortcut" data-route="' + esc(urlFor(["العقارات",parent,child])) + '"><span>' + iconFor(label) + '</span><b>' + esc(label) + '</b><i>←</i></button>').join("") + '</div></section>';
   }
   function renderCategoryTools(count) {
-    return '<section class="kom-catalog-tools" aria-label="أدوات تصفح التخصصات"><label class="kom-catalog-search"><span aria-hidden="true">⌕</span><input type="search" data-catalog-search placeholder="ابحث داخل هذه التخصصات..." autocomplete="off" aria-label="ابحث داخل التخصصات"><kbd>' + count + ' تخصص</kbd></label><span class="kom-tools-note">تصفية فورية داخل القسم الحالي</span></section>';
+    return '<section class="kom-catalog-tools" aria-label="أدوات تصفح التخصصات"><label class="kom-catalog-search"><span aria-hidden="true">⌕</span><input type="search" data-catalog-search placeholder="ابحث داخل هذه التخصصات..." autocomplete="off" aria-label="ابحث داخل التخصصات"><kbd data-catalog-count>' + count + ' تخصص</kbd></label><span class="kom-tools-note">تصفية فورية داخل القسم الحالي</span><p class="kom-catalog-empty" data-catalog-empty hidden>لا توجد تخصصات مطابقة لعبارة البحث.</p></section>';
   }
-  function renderOpportunityTools() {
-    return '<section class="kom-catalog-tools kom-opportunity-tools" aria-label="البحث في الفرص"><label class="kom-catalog-search"><span aria-hidden="true">⌕</span><input type="search" data-catalog-search placeholder="ابحث في الفرص المعروضة..." autocomplete="off" aria-label="ابحث في الفرص"><kbd>بحث</kbd></label><span class="kom-tools-note">تظهر الفرص المنشورة والمعتمدة فقط</span></section>';
+  function renderOpportunityTools(count) {
+    return '<section class="kom-catalog-tools kom-opportunity-tools" aria-label="البحث في الفرص"><label class="kom-catalog-search"><span aria-hidden="true">⌕</span><input type="search" data-catalog-search placeholder="ابحث في الفرص المعروضة..." autocomplete="off" aria-label="ابحث في الفرص"><kbd data-catalog-count>' + count + ' فرصة</kbd></label><span class="kom-tools-note">تظهر الفرص المنشورة والمعتمدة فقط</span><p class="kom-catalog-empty" data-catalog-empty hidden>لا توجد فرص مطابقة لعبارة البحث.</p></section>';
   }
   function renderOpportunityCards(items, path) {
     if (!items.length) return '<div class="empty empty-photo-state"><div class="empty-photo" style="background-image:url(&quot;' + photoFor((path || ["منصة كوم"]).slice(-1)[0],path || []) + '&quot;)"></div><div class="empty-copy"><strong>نجهز محتوى هذا التخصص</strong><p>تابعنا قريبًا للاطلاع على محتوى هذا المجال.</p></div></div>';
@@ -781,9 +781,17 @@
     const catalogSearch = app.querySelector("[data-catalog-search]");
     if (catalogSearch) catalogSearch.addEventListener("input", () => {
       const query = catalogSearch.value.trim().toLocaleLowerCase("ar");
-      app.querySelectorAll("[data-category-grid] .subcategory-card, .opps [data-opportunity]").forEach(cardNode => {
-        cardNode.hidden = Boolean(query) && !cardNode.textContent.toLocaleLowerCase("ar").includes(query);
+      const cards = [...app.querySelectorAll("[data-category-grid] .subcategory-card, .opps [data-opportunity]")];
+      let visible = 0;
+      cards.forEach(cardNode => {
+        const matches = !query || cardNode.textContent.toLocaleLowerCase("ar").includes(query);
+        cardNode.hidden = !matches;
+        if (matches) visible += 1;
       });
+      const count = app.querySelector("[data-catalog-count]");
+      if (count) count.textContent = visible + (app.querySelector("[data-category-grid]") ? " تخصص" : " فرصة");
+      const empty = app.querySelector("[data-catalog-empty]");
+      if (empty) empty.hidden = !query || visible !== 0;
     });
     document.querySelectorAll(".navitem").forEach(button => button.classList.toggle("active",button.dataset.cat===path[0]));
   }
