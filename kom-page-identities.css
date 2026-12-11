@@ -120,7 +120,7 @@ body.kom-subpage[data-page-depth="4"] .page-head{border-radius:14px!important;bo
 .kom-catalog-search>span{font-size:26px;line-height:1}
 .kom-catalog-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#38251f;font:inherit;padding:8px 4px}
 .kom-catalog-search input::placeholder{color:#8b7b6b}
-.kom-catalog-search kbd{white-space:nowrap;padding:5px 9px;border-radius:9px;background:color-mix(in srgb,var(--kom-page-accent) 10%,#fff);color:var(--kom-page-accent);font:700 11px inherit}
+.kom-catalog-search kbd{white-space:nowrap;padding:5px 9px;border-radius:9px;background:color-mix(in srgb,var(--kom-page-accent) 10%,#fff);color:var(--kom-page-accent);font-size:11px;font-weight:700;font-family:inherit}
 .kom-tools-note{font-size:12px;color:#77695c;white-space:nowrap}
 .subcategory-card[hidden],.opps [data-opportunity][hidden]{display:none!important}
 body[data-page-category="المقاولات"] .kom-catalog-tools{border-radius:8px 18px 8px 18px;background:linear-gradient(90deg,#fff8ec,#eef0ef)}
