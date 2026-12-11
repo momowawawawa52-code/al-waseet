@@ -329,3 +329,38 @@ body[data-page-category="السياحة والضيافة"] .section-head{
   .kom-leaf-guide[data-specialty-guide]{border-inline-start-width:4px;border-radius:14px!important}
   .kom-leaf-guide[data-specialty-guide] .kom-leaf-guide-items{gap:7px}
 }
+
+
+/* Phase 08 — page-level identity for the first 19 construction specialties */
+body[data-page-leaf="أسقف جبس بورد"],body[data-page-leaf="قواطيع وحوائط جبس بورد"]{--kom-page-accent:#a65a3d;--kom-page-accent-2:#d6b99c}
+body[data-page-leaf="رخام أرضيات وحوائط"],body[data-page-leaf="جرانيت"]{--kom-page-accent:#8b7566;--kom-page-accent-2:#c9b9a7}
+body[data-page-leaf="سيراميك أرضيات وحوائط"]{--kom-page-accent:#a83b32;--kom-page-accent-2:#d9b8a0}
+body[data-page-leaf="هدم كلي وجزئي"],body[data-page-leaf="تكسير وإزالة خرسانة"]{--kom-page-accent:#98543b;--kom-page-accent-2:#b7a28c}
+body[data-page-leaf="خرسانة مسلحة"],body[data-page-leaf="صب ومعالجة الخرسانة"]{--kom-page-accent:#7d6d60;--kom-page-accent-2:#c8b8a5}
+body[data-page-leaf="تقطيع وتشكيل حديد التسليح"]{--kom-page-accent:#7a6252;--kom-page-accent-2:#b5a79b}
+body[data-page-leaf="محارة داخلية"],body[data-page-leaf="دهانات داخلية وخارجية"]{--kom-page-accent:#a64b3b;--kom-page-accent-2:#e0c3a6}
+body[data-page-leaf="تمديدات وكابلات"]{--kom-page-accent:#b51f2a;--kom-page-accent-2:#e2b15e}
+body[data-page-leaf="شبكات تغذية المياه"]{--kom-page-accent:#4d827e;--kom-page-accent-2:#b7d0c7}
+body[data-page-leaf="تكييف منفصل ومركزي"]{--kom-page-accent:#66858b;--kom-page-accent-2:#c6d5d4}
+body[data-page-leaf="رصف أسفلت وخرسانة"]{--kom-page-accent:#8a6950;--kom-page-accent-2:#c7b59f}
+body[data-page-leaf="رفع مساحي وتوقيع محاور"]{--kom-page-accent:#8a633e;--kom-page-accent-2:#e0c89d}
+body[data-page-leaf="حفر عام وحفر أساسات"],body[data-page-leaf="ردم وإحلال تربة"]{--kom-page-accent:#94613d;--kom-page-accent-2:#d5bd9b}
+body[data-page-leaf="أسقف جبس بورد"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 26px!important}
+body[data-page-leaf="رخام أرضيات وحوائط"] .leaf-intro,body[data-page-leaf="جرانيت"] .leaf-intro{background:linear-gradient(120deg,#fffdf8,#e8e1d8 58%,#f8f2e9)!important;border-radius:26px 8px!important}
+body[data-page-leaf="هدم كلي وجزئي"] .leaf-intro,body[data-page-leaf="تكسير وإزالة خرسانة"] .leaf-intro{background:linear-gradient(120deg,#fff7ed,#e8ddd0 58%,#fffaf2)!important;border-radius:8px 22px 8px 22px!important}
+body[data-page-leaf="خرسانة مسلحة"] .leaf-intro,body[data-page-leaf="صب ومعالجة الخرسانة"] .leaf-intro{background:linear-gradient(120deg,#fffaf2,#e9e4dc 58%,#fffdf8)!important;border-radius:20px 8px!important}
+body[data-page-leaf="تمديدات وكابلات"] .leaf-intro{background:linear-gradient(120deg,#fff8ec,#f1e5d7 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="شبكات تغذية المياه"] .leaf-intro{background:linear-gradient(120deg,#f8f4ed,#e5eeea 58%,#fffdf8)!important;border-radius:22px 8px!important}
+body[data-page-leaf="تكييف منفصل ومركزي"] .leaf-intro{background:linear-gradient(120deg,#fffaf2,#e6eeed 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="رصف أسفلت وخرسانة"] .leaf-intro{background:linear-gradient(120deg,#fff8ed,#e8e1d7 58%,#fffdf8)!important;border-radius:22px 8px!important}
+body[data-page-leaf="أسقف جبس بورد"] .subcategory-card,body[data-page-leaf="قواطيع وحوائط جبس بورد"] .subcategory-card{border-bottom:4px solid #a65a3d!important}
+body[data-page-leaf="رخام أرضيات وحوائط"] .subcategory-card,body[data-page-leaf="جرانيت"] .subcategory-card{border-bottom:4px solid #8b7566!important}
+body[data-page-leaf="هدم كلي وجزئي"] .subcategory-card,body[data-page-leaf="تكسير وإزالة خرسانة"] .subcategory-card{border-bottom:4px solid #98543b!important}
+body[data-page-leaf="خرسانة مسلحة"] .subcategory-card,body[data-page-leaf="صب ومعالجة الخرسانة"] .subcategory-card{border-bottom:4px solid #7d6d60!important}
+body[data-page-leaf="تمديدات وكابلات"] .subcategory-card{border-bottom:4px solid #b51f2a!important}
+body[data-page-leaf="شبكات تغذية المياه"] .subcategory-card{border-bottom:4px solid #4d827e!important}
+body[data-page-leaf="تكييف منفصل ومركزي"] .subcategory-card{border-bottom:4px solid #66858b!important}
+@media(max-width:760px){
+  body[data-page-leaf] .leaf-intro{grid-template-columns:minmax(0,1fr)!important;border-radius:16px!important}
+  body[data-page-leaf] .leaf-intro .intro-visual{min-height:160px!important}
+}
