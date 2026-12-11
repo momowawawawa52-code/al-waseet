@@ -8,6 +8,7 @@ const stylesheet = fs.readFileSync("kom-theme.css", "utf8");
 const pageIdentityStyles = fs.readFileSync("kom-page-identities.css", "utf8");
 const practicalStyles = fs.readFileSync("kom-practical-tools.css", "utf8");
 const practicalTools = fs.readFileSync("kom-practical-tools.js", "utf8");
+const aiClient = fs.readFileSync("kom-ai-client.js", "utf8");
 const html = fs.readFileSync("index.html", "utf8");
 
 function readObject(declaration) {
@@ -22,6 +23,7 @@ function readObject(declaration) {
 
 new Function(navigation);
 new Function(practicalTools);
+new Function(aiClient);
 const tree = readObject("let tree");
 const extended = readObject("const extendedSections");
 for (const [name, nodes] of Object.entries(extended)) {
@@ -97,6 +99,9 @@ assert.ok(navigation.includes('imagePath.join(" › ") || context'), "Image assi
 assert.ok(practicalTools.includes("fieldsByCategory"), "Category-specific preparation fields must exist");
 assert.ok(practicalTools.includes("new MutationObserver(mountAssistant)"), "The assistant must mount on dynamically navigated specialty pages");
 assert.ok(practicalTools.includes("navigator.clipboard.writeText"), "The prepared review summary must support copying");
+assert.ok(aiClient.includes('"apikey": SUPABASE_PUBLISHABLE_KEY'), "Assistant client must use the publishable key in apikey header");
+assert.ok(aiClient.includes('"Authorization": "Bearer " + token'), "Assistant client must use the signed-in user JWT as bearer token");
+assert.ok(!aiClient.includes("SUPABASE_SERVICE_ROLE_KEY"), "Service role keys must never be shipped to the browser");
 assert.ok(practicalTools.includes("لا تنشر ولا تحفظ بياناتك"), "The assistant must disclose that it does not publish or store entered data");
 assert.ok(practicalStyles.includes(".kom-practical-assistant"), "The practical assistant must be styled");
 assert.ok(practicalStyles.includes("max-width:600px"), "The practical assistant must adapt to mobile screens");
