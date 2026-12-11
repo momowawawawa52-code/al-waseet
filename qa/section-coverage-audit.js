@@ -31,6 +31,28 @@ const overviewSource = navigation.slice(overviewStart, overviewEnd);
 const guideSource = navigation.slice(guideStart, guideEnd);
 const coreCategories = categories.filter(name => name !== "المزيد");
 
+const mainPhotosStart = navigation.indexOf("const mainSectionPhotos = {");
+const mainPhotosEnd = navigation.indexOf("};", mainPhotosStart);
+assert.ok(mainPhotosStart >= 0 && mainPhotosEnd > mainPhotosStart,
+  "Main-section image assignments must exist");
+const mainPhotoSource = navigation.slice(mainPhotosStart, mainPhotosEnd);
+const mainPhotoPairs = [...mainPhotoSource.matchAll(/"([^"]+)":"(photo-[^"]+)"/g)];
+const mainPhotoMap = new Map(mainPhotoPairs.map(match => [match[1], match[2]]));
+for (const category of categories) {
+  assert.ok(mainPhotoMap.has(category), "Every main section must have an assigned reference image: " + category);
+}
+assert.equal(new Set(mainPhotoMap.values()).size, categories.length,
+  "Main sections must not reuse the same reference image");
+
+const constructionPhotosStart = navigation.indexOf("const contractingCategoryPhotos = {");
+const constructionPhotosEnd = navigation.indexOf("};", constructionPhotosStart);
+assert.ok(constructionPhotosStart >= 0 && constructionPhotosEnd > constructionPhotosStart,
+  "Construction specialty image assignments must exist");
+const constructionPhotoSource = navigation.slice(constructionPhotosStart, constructionPhotosEnd);
+const constructionPhotoIds = [...constructionPhotoSource.matchAll(/:"(photo-[^"]+)"/g)].map(match => match[1]);
+assert.equal(new Set(constructionPhotoIds).size, constructionPhotoIds.length,
+  "Construction category reference images must be distinct");
+
 for (const category of categories) {
   const key = JSON.stringify(category) + ":";
   assert.ok(treeSource.includes(key) || extendedSource.includes(key),
@@ -55,5 +77,7 @@ console.log(JSON.stringify({
   primaryCategories: categories.length,
   specialistGuides: coreCategories.length,
   dedicatedPageIdentities: categories.length,
+  distinctMainSectionImages: mainPhotoMap.size,
+  distinctConstructionImages: constructionPhotoIds.length,
   sidebarAutoDiscovery: true
 }, null, 2));
