@@ -139,3 +139,47 @@ body[data-page-category="الإعلانات"] .kom-catalog-tools{border-radius:8
 .kom-catalog-empty{flex:0 0 100%;margin:4px 0 0;padding:9px 12px;border-radius:10px;background:#fff0e8;color:#8f2a25;font-size:13px;font-weight:800}
 .kom-catalog-empty[hidden]{display:none!important}
 @media(max-width:680px){.kom-catalog-empty{font-size:12px;padding:8px 10px}}
+
+
+/* Category workspaces: content structure changes with the user's task, not only the accent color. */
+.kom-section-overview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(210px,.65fr);gap:18px;margin:18px 0 22px;padding:20px;border:1px solid color-mix(in srgb,var(--kom-page-accent) 22%,#e8dfd1);border-radius:22px;background:linear-gradient(120deg,#fffdf8,color-mix(in srgb,var(--kom-page-accent) 7%,#fffaf2));box-shadow:0 10px 24px rgba(65,45,29,.06)}
+.kom-overview-label{display:inline-flex;padding:5px 10px;border-radius:999px;background:var(--kom-page-accent);color:#fff;font-size:11px;font-weight:900}
+.kom-overview-copy h2{margin:10px 0 7px;color:var(--kom-page-ink);font-size:clamp(18px,2.2vw,25px);line-height:1.45}
+.kom-overview-copy p{max-width:760px;margin:0;color:#716354;font-size:13px;line-height:1.9}
+.kom-overview-pillars{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.kom-overview-pillars span{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid color-mix(in srgb,var(--kom-page-accent) 17%,#eee3d5);border-radius:11px;background:rgba(255,255,255,.78);color:var(--kom-page-ink);font-size:11px;font-weight:800}
+.kom-overview-pillars b{display:grid;place-items:center;width:20px;height:20px;border-radius:7px;background:var(--kom-page-accent);color:#fff;font-size:10px}
+.kom-overview-metrics{display:grid;grid-template-columns:1fr;align-content:stretch;gap:8px}
+.kom-overview-metrics>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.82);border:1px solid color-mix(in srgb,var(--kom-page-accent) 13%,#eee3d5)}
+.kom-overview-metrics strong{color:var(--kom-page-accent);font-size:20px;font-weight:950}
+.kom-overview-metrics span{color:#756657;font-size:11px;font-weight:800}
+.kom-overview-engineering{border-radius:8px 24px 8px 24px;background:linear-gradient(115deg,#fff7eb,#eef0f0 70%,#fffaf1)}
+.kom-overview-engineering .kom-overview-metrics>div{border-inline-start:4px solid #b7192b;border-radius:5px 12px 12px 5px}
+.kom-overview-property{grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);border-radius:14px 30px;background:linear-gradient(110deg,#f0eadb,#fffaf0 58%,#e7ebdf)}
+.kom-overview-property .kom-overview-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kom-overview-property .kom-overview-pillars span{justify-content:center;flex-direction:column;text-align:center;min-height:72px}
+.kom-overview-agriculture{grid-template-columns:1fr .55fr;border-radius:30px 10px 30px 10px;background:linear-gradient(125deg,#eaf3dc,#fff8e8)}
+.kom-overview-agriculture .kom-overview-metrics{grid-template-columns:1fr 1fr 1fr;align-content:center}
+.kom-overview-agriculture .kom-overview-metrics>div{flex-direction:column;text-align:center;justify-content:center;min-height:90px}
+.kom-overview-supply{border-radius:5px;background:linear-gradient(105deg,#eaf2fa,#fffaf1)}
+.kom-overview-supply .kom-overview-pillars span{border-radius:5px 14px}
+.kom-overview-services{grid-template-columns:.85fr 1.15fr;border-radius:32px;background:linear-gradient(115deg,#e7f4ef,#fffaf1)}
+.kom-overview-services .kom-overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kom-overview-services .kom-overview-metrics>div{flex-direction:column;justify-content:center;text-align:center}
+.kom-overview-careers{border-radius:12px;background:linear-gradient(110deg,#eaf0f8,#fffaf1)}
+.kom-overview-careers .kom-overview-pillars span{border-radius:6px}
+.kom-overview-ads{grid-template-columns:1.2fr .8fr;border-radius:6px 24px 6px 24px;background:linear-gradient(120deg,#fff0df,#fffaf1)}
+.kom-overview-ads .kom-overview-metrics>div{border-bottom:3px solid #d66b32}
+.kom-overview-more{border-radius:26px;background:linear-gradient(115deg,#f1eaf5,#fff8ed)}
+@media(max-width:760px){
+ .kom-section-overview{grid-template-columns:minmax(0,1fr);padding:15px;gap:13px;margin:14px 0 18px}
+ .kom-overview-copy h2{font-size:18px}
+ .kom-overview-copy p{font-size:12px}
+ .kom-overview-pillars{display:grid;grid-template-columns:1fr}
+ .kom-overview-property .kom-overview-pillars{grid-template-columns:1fr}
+ .kom-overview-property .kom-overview-pillars span{flex-direction:row;min-height:0}
+ .kom-overview-metrics,.kom-overview-agriculture .kom-overview-metrics,.kom-overview-services .kom-overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kom-overview-metrics>div{flex-direction:column;justify-content:center;text-align:center;gap:3px;padding:9px 5px;min-width:0}
+ .kom-overview-metrics strong{font-size:17px}
+ .kom-overview-metrics span{font-size:10px;line-height:1.5}
+}
