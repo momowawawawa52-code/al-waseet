@@ -478,7 +478,7 @@
       const assignmentKey = [...(path || []), name].filter(Boolean).join(" › ") || name;
       let hash = 0; for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
       const photoId = komClaimPhoto(assignmentKey, [contractingCategoryPhotos[name]], hash);
-      return "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85";
+      return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : "";
     }
     const mainSectionPhotos = {
       "المقاولات":"photo-1504307651254-35680f356dfd",
@@ -499,7 +499,7 @@
       const assignmentKey = path.join(" › ");
       let hash = 0; for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
       const photoId = komClaimPhoto(assignmentKey, [mainSectionPhotos[path[0]]], hash);
-      return "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85";
+      return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : "";
     }
     // Match the most specific category first. The root name "المقاولات"
     // must never force every construction specialty into one shared image set.
@@ -522,7 +522,7 @@
     let hash = 0;
     for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
     const photoId = komClaimPhoto(assignmentKey, set, hash);
-    return "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85";
+    return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : "";
   }
   function collectLeafPaths(nodes, prefix, output) {
     for (const node of nodes || []) {
