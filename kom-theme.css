@@ -1512,3 +1512,62 @@ body.kom-subpage .subcategory-card.photo-category .card-arrow{color:#fff!importa
   body.kom-subpage .subpage-intro{margin-bottom:18px}
   body.kom-subpage .subcategory-card.photo-category{min-height:154px}
 }
+
+
+/* KOM mobile-first usability pass — small phones, touch targets, no sideways overflow */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+button,a,input,select,textarea{touch-action:manipulation}
+button,.btn,.navitem,.subcategory-card,.home-specialty-link{-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){
+  .topbar{height:auto!important;min-height:64px;padding:9px 12px!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .brand{flex:0 0 auto;font-size:20px}
+  .top-actions{margin-inline-start:auto;display:flex;gap:7px;flex-wrap:nowrap}
+  .top-actions .btn{min-height:42px;padding:8px 11px;font-size:12px;white-space:nowrap}
+  .top-nav{order:3;flex:1 0 100%;width:100%;min-width:0;max-width:100%;overflow:hidden}
+  .top-nav-window{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}
+  .top-nav-window::-webkit-scrollbar{display:none}
+  .top-nav-track{width:max-content;min-width:100%}
+  .layout{width:100%;max-width:100%;grid-template-columns:minmax(0,1fr)!important;gap:12px;padding:12px!important}
+  .sidebar{width:100%;max-width:100%;position:static;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:thin;gap:6px;padding:8px}
+  .navitem{flex:0 0 auto;min-height:44px;min-width:max-content;padding:7px 10px}
+  .content,.construction-main{min-width:0;width:100%;max-width:100%}
+  .search{display:flex;flex-wrap:wrap;gap:7px}
+  .search input{flex:1 1 180px;min-width:0}
+  .search .btn{min-height:44px}
+  .section-head{gap:8px;align-items:flex-start}
+  .category,.subcategory-card,.home-category-group,.pathway-card,.opp{min-width:0}
+  .subcategory-card{min-height:154px}
+  .subpage-intro{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}
+  .intro-visual{display:none!important}
+  .page-head{padding:17px!important}
+  .construction-tree{width:100%;max-width:100%}
+}
+@media(max-width:420px){
+  .topbar{padding:8px 9px!important;gap:7px}
+  .brand{font-size:18px;gap:7px}
+  .brandmark{width:36px;height:36px}
+  .top-actions .btn{font-size:11px;padding:7px 8px;min-height:40px}
+  .layout{padding:9px 8px!important}
+  .hero{padding:21px 16px!important;min-height:0!important}
+  .hero h1{font-size:25px!important;line-height:1.4}
+  .hero p{font-size:13px;line-height:1.8}
+  body:not(.kom-subpage) .categories{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+  .home-category-photo{height:135px!important}
+  .home-specialty-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-specialty-link{min-width:0;overflow-wrap:anywhere}
+  .home-pathways{grid-template-columns:minmax(0,1fr)!important}
+  .pathway-card{min-height:86px}
+  .subpage-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px}
+  .subcategory-card{padding:13px 10px!important;min-height:145px}
+  .category-art{width:56px!important;height:56px!important;min-width:56px}
+  .category-art svg,.kom-3d-glyph svg{width:38px!important;height:38px!important}
+  .intro-copy{min-width:0}
+  .subpage-intro h2{font-size:24px!important}
+}
+@media(max-width:340px){
+  .top-actions .btn{font-size:10px;padding:6px}
+  .subpage-categories{grid-template-columns:minmax(0,1fr)!important}
+  .home-specialty-list{grid-template-columns:minmax(0,1fr)}
+}
