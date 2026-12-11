@@ -167,7 +167,7 @@
   const KOM_SUPABASE_URL = "https://zdjkjixxgsgzcxoyepss.supabase.co";
   const KOM_SUPABASE_KEY = "sb_publishable_ld_ZfDSV9zSmOwuETSRQ3A_yQo5-Nxv";
   async function loadPlatformData() {
-    const headers = { apikey: KOM_SUPABASE_KEY, Authorization: "Bearer " + KOM_SUPABASE_KEY };
+    const headers = { apikey: KOM_SUPABASE_KEY }; // Publishable keys belong in apikey, never in Authorization: Bearer.
     try {
       const [categoryResponse, opportunityResponse] = await Promise.all([
         fetch(KOM_SUPABASE_URL + "/rest/v1/categories?select=id,parent_id,name,icon_key,sort_order,is_active&is_active=eq.true&order=sort_order.asc", {headers}),
