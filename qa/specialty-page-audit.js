@@ -30,6 +30,35 @@ const required = [
   ["دهانات داخلية وخارجية", "paint"]
 ];
 
+const propertyNames = [
+  "شقق جاهزة","شقق تحت الإنشاء","فيلات مستقلة","تاون هاوس","أراضٍ سكنية","أراضٍ تجارية",
+  "شقق للإيجار","فيلات للإيجار","بيع محلات","إيجار محلات","مكاتب","مخازن"
+];
+const agricultureNames = [
+  "أراضٍ مستصلحة","أراضٍ قابلة للاستصلاح","إيجار موسمي","إيجار طويل الأجل",
+  "قمح وذرة ومحاصيل حبوب","محاصيل زيتية وعلفية","إنتاج الخضر","إنتاج الفاكهة",
+  "صوب زراعية","مشاتل وشتلات","تربية وتسمين","مزارع ألبان","مزارع دواجن",
+  "إنتاج بيض","أحواض وتربية أسماك","مستلزمات وأعلاف سمكية","شبكات ري حديث",
+  "طلمبات وآبار","جرارات وحصادات","معدات خدمة الأرض","بذور وتقاوي",
+  "أسمدة ومحسنات تربة","مستلزمات وقاية نبات"
+];
+const propertyStart = navigation.indexOf("const propertySpecialtyGuides = {");
+const propertyEnd = navigation.indexOf("};", propertyStart);
+const agricultureStart = navigation.indexOf("const agricultureSpecialtyGuides = {");
+const agricultureEnd = navigation.indexOf("};", agricultureStart);
+assert.ok(propertyStart >= 0 && propertyEnd > propertyStart, "Property specialty guide registry must exist");
+assert.ok(agricultureStart >= 0 && agricultureEnd > agricultureStart, "Agriculture specialty guide registry must exist");
+const propertySource = navigation.slice(propertyStart, propertyEnd);
+const agricultureSource = navigation.slice(agricultureStart, agricultureEnd);
+for (const name of propertyNames) {
+  assert.ok(propertySource.includes(JSON.stringify(name) + ":"), "Missing property guide: " + name);
+  assert.ok(css.includes('body[data-page-leaf="' + name + '"]'), "Missing property page identity: " + name);
+}
+for (const name of agricultureNames) {
+  assert.ok(agricultureSource.includes(JSON.stringify(name) + ":"), "Missing agriculture guide: " + name);
+  assert.ok(css.includes('body[data-page-leaf="' + name + '"]'), "Missing agriculture page identity: " + name);
+}
+
 const guideStart = navigation.indexOf("const constructionSpecialtyGuides = {");
 const guideEnd = navigation.indexOf("};", guideStart);
 assert.ok(guideStart >= 0 && guideEnd > guideStart, "Construction specialty guide registry must exist");
@@ -55,5 +84,7 @@ console.log(JSON.stringify({
   distinctGuideStyles: [...new Set(required.map(item => item[1]))].length,
   pageLevelIdentitySelectors: required.length,
   gypsumBoardAndMarble: true,
+  propertySpecialtyGuides: propertyNames.length,
+  agricultureSpecialtyGuides: agricultureNames.length,
   workflowIntegrated: true
 }, null, 2));
