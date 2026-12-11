@@ -1328,3 +1328,15 @@ body.kom-subpage .subcategory-card.construction-icon-card .category-art{
   .kom-3d-glyph,.category-art .kom-3d-glyph{font-size:33px}
   .home-specialty-link>span{width:30px!important;height:30px!important;flex-basis:30px!important}
 }
+
+/* Keep photo-led specialty cards compact while retaining the dimensional icon finish */
+body.kom-subpage .subcategory-card.photo-category .category-art{
+  width:50px!important;height:50px!important;min-width:50px;
+  border:1px solid #ffffffa8!important;border-radius:16px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.38),rgba(255,255,255,.13))!important;
+  box-shadow:0 8px 18px rgba(5,18,38,.2),inset 1px 1px 2px #ffffff8a!important;
+  backdrop-filter:blur(7px);
+}
+body.kom-subpage .subcategory-card.photo-category .category-art .kom-3d-glyph{
+  font-size:27px;filter:drop-shadow(0 3px 2px rgba(5,18,38,.45));
+}
