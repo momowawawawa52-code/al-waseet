@@ -57,7 +57,7 @@ for (const char of stylesheet + pageIdentityStyles) {
 assert.equal(braceBalance, 0, "CSS braces are unbalanced");
 assert.match(html, /kom-page-identities\.css\?v=/, "Distinct page identity stylesheet must be loaded");
 assert.match(navigation, /data-catalog-search/, "Category and opportunity search controls must be wired");
-assert.match(navigation, /data-page-depth/, "Page depth metadata is required for distinct nested layouts");
+assert.match(navigation, /dataset\.pageDepth/, "Page depth metadata is required for distinct nested layouts");
 for (const category of ["المقاولات","العقارات","التنمية الزراعية","التجارة","الخدمات","الوظائف","الإعلانات","المزيد"]) {
   assert.ok(pageIdentityStyles.includes(`data-page-category="${category}"`), "Missing distinct visual identity: " + category);
 }
