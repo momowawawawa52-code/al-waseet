@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - preview/kom-review-2026-12-11
+      - work/kom-distinct-section-designs
   workflow_dispatch:
 
 permissions:
@@ -30,6 +31,7 @@ jobs:
           test -f navigation.js
           test -f kom-theme.css
           test -f kom-home-palette.css
+          test -f kom-page-identities.css
           test -f qa/audit.js
       - name: Run structure and mobile responsiveness audit
         run: node qa/audit.js
@@ -42,6 +44,7 @@ jobs:
             navigation.js
             kom-theme.css
             kom-home-palette.css
+            kom-page-identities.css
             manifest.webmanifest
             icons/
           if-no-files-found: error
