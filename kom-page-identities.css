@@ -364,3 +364,52 @@ body[data-page-leaf="تكييف منفصل ومركزي"] .subcategory-card{bord
   body[data-page-leaf] .leaf-intro{grid-template-columns:minmax(0,1fr)!important;border-radius:16px!important}
   body[data-page-leaf] .leaf-intro .intro-visual{min-height:160px!important}
 }
+
+
+/* Phase 08 — property and agricultural leaf page identities */
+body[data-page-leaf="شقق جاهزة"],
+body[data-page-leaf="شقق تحت الإنشاء"],
+body[data-page-leaf="فيلات مستقلة"],
+body[data-page-leaf="تاون هاوس"],
+body[data-page-leaf="أراضٍ سكنية"],
+body[data-page-leaf="أراضٍ تجارية"],
+body[data-page-leaf="شقق للإيجار"],
+body[data-page-leaf="فيلات للإيجار"],
+body[data-page-leaf="بيع محلات"],
+body[data-page-leaf="إيجار محلات"],
+body[data-page-leaf="مكاتب"],
+body[data-page-leaf="مخازن"]{--kom-page-accent:#a43a31;--kom-page-accent-2:#dfc4a5}
+body[data-page-leaf="أراضٍ مستصلحة"],
+body[data-page-leaf="أراضٍ قابلة للاستصلاح"],
+body[data-page-leaf="إيجار موسمي"],
+body[data-page-leaf="إيجار طويل الأجل"],
+body[data-page-leaf="قمح وذرة ومحاصيل حبوب"],
+body[data-page-leaf="محاصيل زيتية وعلفية"],
+body[data-page-leaf="إنتاج الخضر"],
+body[data-page-leaf="إنتاج الفاكهة"],
+body[data-page-leaf="صوب زراعية"],
+body[data-page-leaf="مشاتل وشتلات"],
+body[data-page-leaf="تربية وتسمين"],
+body[data-page-leaf="مزارع ألبان"],
+body[data-page-leaf="مزارع دواجن"],
+body[data-page-leaf="إنتاج بيض"],
+body[data-page-leaf="أحواض وتربية أسماك"],
+body[data-page-leaf="مستلزمات وأعلاف سمكية"],
+body[data-page-leaf="شبكات ري حديث"],
+body[data-page-leaf="طلمبات وآبار"],
+body[data-page-leaf="جرارات وحصادات"],
+body[data-page-leaf="معدات خدمة الأرض"],
+body[data-page-leaf="بذور وتقاوي"],
+body[data-page-leaf="أسمدة ومحسنات تربة"],
+body[data-page-leaf="مستلزمات وقاية نبات"]{--kom-page-accent:#6f8050;--kom-page-accent-2:#d4d9b7}
+body[data-page-leaf="شقق جاهزة"] .leaf-intro,body[data-page-leaf="شقق تحت الإنشاء"] .leaf-intro,body[data-page-leaf="فيلات مستقلة"] .leaf-intro,body[data-page-leaf="تاون هاوس"] .leaf-intro{background:linear-gradient(120deg,#fff8ed,#eee4d8 58%,#fffdf8)!important;border-radius:24px 8px!important}
+body[data-page-leaf="أراضٍ سكنية"] .leaf-intro,body[data-page-leaf="أراضٍ تجارية"] .leaf-intro{background:linear-gradient(120deg,#fffaf0,#eee7d8 58%,#f4f0e5)!important;border-radius:8px 24px!important}
+body[data-page-leaf="شقق للإيجار"] .leaf-intro,body[data-page-leaf="فيلات للإيجار"] .leaf-intro{background:linear-gradient(120deg,#fff8ed,#e9e6dc 58%,#fffdf8)!important;border-radius:16px 8px!important}
+body[data-page-leaf="بيع محلات"] .leaf-intro,body[data-page-leaf="إيجار محلات"] .leaf-intro,body[data-page-leaf="مكاتب"] .leaf-intro,body[data-page-leaf="مخازن"] .leaf-intro{background:linear-gradient(120deg,#fffaf2,#e8e3dc 58%,#fffdf8)!important;border-radius:8px 20px!important}
+body[data-page-leaf="أراضٍ مستصلحة"] .leaf-intro,body[data-page-leaf="أراضٍ قابلة للاستصلاح"] .leaf-intro,body[data-page-leaf="إيجار موسمي"] .leaf-intro,body[data-page-leaf="إيجار طويل الأجل"] .leaf-intro{background:linear-gradient(120deg,#f7f4e7,#e2e8d6 58%,#fffdf3)!important;border-radius:8px 24px!important}
+body[data-page-leaf="قمح وذرة ومحاصيل حبوب"] .leaf-intro,body[data-page-leaf="محاصيل زيتية وعلفية"] .leaf-intro,body[data-page-leaf="إنتاج الخضر"] .leaf-intro,body[data-page-leaf="إنتاج الفاكهة"] .leaf-intro{background:linear-gradient(120deg,#fbf7e9,#e7ebd8 58%,#fffdf3)!important;border-radius:24px 8px!important}
+body[data-page-leaf="صوب زراعية"] .leaf-intro,body[data-page-leaf="مشاتل وشتلات"] .leaf-intro{background:linear-gradient(120deg,#f6f5e8,#e0e9d9 58%,#fffdf3)!important;border-radius:8px 22px!important}
+body[data-page-leaf="تربية وتسمين"] .leaf-intro,body[data-page-leaf="مزارع ألبان"] .leaf-intro,body[data-page-leaf="مزارع دواجن"] .leaf-intro,body[data-page-leaf="إنتاج بيض"] .leaf-intro,body[data-page-leaf="أحواض وتربية أسماك"] .leaf-intro,body[data-page-leaf="مستلزمات وأعلاف سمكية"] .leaf-intro{background:linear-gradient(120deg,#fbf6e9,#e8e9d9 58%,#fffdf3)!important;border-radius:20px 8px!important}
+body[data-page-leaf="شبكات ري حديث"] .leaf-intro,body[data-page-leaf="طلمبات وآبار"] .leaf-intro{background:linear-gradient(120deg,#f5f7ed,#dfeae2 58%,#fffdf3)!important;border-radius:8px 22px!important}
+body[data-page-leaf="جرارات وحصادات"] .leaf-intro,body[data-page-leaf="معدات خدمة الأرض"] .leaf-intro{background:linear-gradient(120deg,#fbf5e8,#e9e1d2 58%,#fffdf3)!important;border-radius:22px 8px!important}
+body[data-page-leaf="بذور وتقاوي"] .leaf-intro,body[data-page-leaf="أسمدة ومحسنات تربة"] .leaf-intro,body[data-page-leaf="مستلزمات وقاية نبات"] .leaf-intro{background:linear-gradient(120deg,#f8f5e8,#e4e9d8 58%,#fffdf3)!important;border-radius:8px 20px!important}
