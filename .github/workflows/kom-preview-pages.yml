@@ -37,6 +37,14 @@ jobs:
           test -f qa/audit.js
       - name: Run structure, mobile responsiveness, and practical-tools audit
         run: node qa/audit.js
+      - name: Set up Deno for Edge Function checks
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check and test the authenticated assistant function
+        run: |
+          deno check supabase/functions/kom-opportunity-assistant/index.ts
+          deno test supabase/functions/kom-opportunity-assistant/logic_test.ts
       - name: Upload preview as downloadable artifact
         uses: actions/upload-artifact@v4
         with:
