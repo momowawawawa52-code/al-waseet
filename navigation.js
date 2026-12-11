@@ -408,7 +408,13 @@
       service:'<path d="M32 7 39 20l15 2-11 10 3 15-14-7-14 7 3-15L10 22l15-2Z" fill="#DDA34E"/><circle cx="32" cy="31" r="9" fill="#F8E7C4"/>',
       category:'<path d="m32 7 23 13v24L32 57 9 44V20Z" fill="#5D91B9"/><path d="m32 14 16 9v18l-16 9-16-9V23Z" fill="#E8F2F7"/>'
     };
-    const drawing = drawings[kind] || drawings.category;
+    const iconHash = Array.from(key).reduce((hash, ch) => (hash * 31 + ch.charCodeAt(0)) >>> 0, 7);
+    const iconHue = iconHash % 360;
+    const accentHue = (iconHue + 48 + (iconHash % 53)) % 360;
+    const barHeight = 12 + (iconHash % 18);
+    const barGap = 7 + (iconHash % 5);
+    const fallbackDrawing = '<path d="M32 6 55 19v26L32 58 9 45V19Z" fill="hsl(' + iconHue + ',58%,48%)"/><path d="M32 13 48 22v20L32 51 16 42V22Z" fill="hsl(' + accentHue + ',64%,67%)"/><path d="M19 43V' + (43-barHeight) + 'h7v' + barHeight + 'zm12 0V' + (43-Math.max(9,barHeight-barGap)) + 'h7v' + Math.max(9,barHeight-barGap) + 'zm12 0V' + (43-Math.max(8,barHeight-2*barGap)) + 'h7v' + Math.max(8,barHeight-2*barGap) + 'Z" fill="#FFF7E8"/><circle cx="' + (18+(iconHash%9)) + '" cy="' + (15+(iconHash%7)) + '" r="3" fill="#FFFFFF" opacity=".8"/>';
+    const drawing = drawings[kind] || fallbackDrawing;
     return '<span class="kom-3d-glyph kom-icon-' + kind + '" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">' + drawing + '<path d="M12 12 18 9" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity=".75"/></svg></span>';
   };
   // Stable per-path image assignment with collision prevention across the whole catalogue.
