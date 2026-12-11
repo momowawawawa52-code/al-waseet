@@ -681,6 +681,7 @@
     document.body.dataset.pageCategory = isHome ? "" : (path[0] === "نتائج البحث" ? "البحث" : path[0]);
     document.body.dataset.pageDepth = isHome ? "0" : String(path.length);
     document.body.dataset.pageLeaf = path.length > 1 ? path[path.length - 1] : "";
+    document.body.dataset.pageIdentity = path.join(" › ").split("").reduce((hash,ch)=>((hash*33)+ch.charCodeAt(0))>>>0,5381).toString(36);
     if (isHome) {
       app.innerHTML = homeMarkup;
       enhanceHome();
@@ -723,10 +724,10 @@
         ? "تصفح البيع والإيجار والعقارات التجارية، وانتقل مباشرة إلى نوع الوحدة أو النشاط الذي تبحث عنه."
         : "اختَر المجال المناسب واستكشف التفاصيل والخدمات، وشاهد نماذج مصورة توضح شكل المحتوى داخل كل تخصص.";
       const sectionTitle = path.length === 1 && category === "العقارات" ? "اختر مسارك العقاري" : (path.length===1 ? "تصفح المجالات" : "التخصصات المتاحة");
-      body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>' + introCopy + '</p><div class="intro-meta"><span>✦ ' + found.nodes.length + ' مسارات رئيسية</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + sectionTitle + '</h2><small>' + found.nodes.length + ' أقسام</small></div><section class="categories subpage-categories">' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>' + (path.length === 1 && category === "العقارات" ? renderPropertyShortcuts() : "");
+      body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>' + introCopy + '</p><div class="intro-meta"><span>✦ ' + found.nodes.length + ' مسارات رئيسية</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + sectionTitle + '</h2><small>' + found.nodes.length + ' أقسام</small></div>' + renderCategoryTools(found.nodes.length) + '<section class="categories subpage-categories" data-category-grid>' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>' + (path.length === 1 && category === "العقارات" ? renderPropertyShortcuts() : "");
     } else {
       const results = visibleOpportunities().filter(item => pathMatches(item,path));
-      body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>نماذج مصورة توضح شكل الفرص والتفاصيل المرتبطة بهذا التخصص. الفرص الحقيقية لا تظهر إلا بعد اعتمادها.</p><div class="intro-meta"><span>✦ نماذج توضيحية</span><span>◈ الحقيقي بعد الاعتماد</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityCards(results,path);
+      body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>نماذج مصورة توضح شكل الفرص والتفاصيل المرتبطة بهذا التخصص. الفرص الحقيقية لا تظهر إلا بعد اعتمادها.</p><div class="intro-meta"><span>✦ نماذج توضيحية</span><span>◈ الحقيقي بعد الاعتماد</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityTools() + renderOpportunityCards(results,path);
     }
     const pageHead = '<section class="page-head"><span class="kom-page-eyebrow">مساحة متخصصة · ' + esc(category) + '</span><nav aria-label="مسار التنقل" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">' + crumbs.join("") + '</nav><h1>' + esc(heading) + '</h1><p>تابع الاختيار مستوى بعد مستوى حتى تصل إلى الفرصة وتفاصيلها.</p></section>';
     app.innerHTML = category === "المقاولات"
@@ -758,6 +759,12 @@
     ];
     return '<section class="property-shortcuts"><div class="property-shortcuts-heading"><span>وصول سريع</span><h2>تصفح حسب نوع العقار</h2><p>اختَر نوع العقار للوصول إلى التفاصيل المتخصصة مباشرة.</p></div><div class="property-shortcut-list">' + shortcuts.map(([label,parent,child]) => '<button type="button" class="property-shortcut" data-route="' + esc(urlFor(["العقارات",parent,child])) + '"><span>' + iconFor(label) + '</span><b>' + esc(label) + '</b><i>←</i></button>').join("") + '</div></section>';
   }
+  function renderCategoryTools(count) {
+    return '<section class="kom-catalog-tools" aria-label="أدوات تصفح التخصصات"><label class="kom-catalog-search"><span aria-hidden="true">⌕</span><input type="search" data-catalog-search placeholder="ابحث داخل هذه التخصصات..." autocomplete="off" aria-label="ابحث داخل التخصصات"><kbd>' + count + ' تخصص</kbd></label><span class="kom-tools-note">تصفية فورية داخل القسم الحالي</span></section>';
+  }
+  function renderOpportunityTools() {
+    return '<section class="kom-catalog-tools kom-opportunity-tools" aria-label="البحث في الفرص"><label class="kom-catalog-search"><span aria-hidden="true">⌕</span><input type="search" data-catalog-search placeholder="ابحث في الفرص المعروضة..." autocomplete="off" aria-label="ابحث في الفرص"><kbd>بحث</kbd></label><span class="kom-tools-note">تظهر الفرص المنشورة والمعتمدة فقط</span></section>';
+  }
   function renderOpportunityCards(items, path) {
     if (!items.length) return '<div class="empty empty-photo-state"><div class="empty-photo" style="background-image:url(&quot;' + photoFor((path || ["منصة كوم"]).slice(-1)[0],path || []) + '&quot;)"></div><div class="empty-copy"><strong>نجهز محتوى هذا التخصص</strong><p>تابعنا قريبًا للاطلاع على محتوى هذا المجال.</p></div></div>';
     return '<section class="opps">' + items.map(item => '<button class="opp opp-photo-card" type="button" data-opportunity="' + esc(item.id) + '" style="text-align:right;width:100%;cursor:pointer"><span class="opp-photo" style="background-image:url(&quot;' + (item.image || photoFor(item.title || "فرصة",item.categoryPath || path || [])) + '&quot;)"></span><div class="opp-icon">' + iconFor(item.title || "فرصة") + '</div><div class="opp-copy"><strong>' + esc(item.title) + '</strong><p>' + esc(item.location || "الموقع غير محدد") + '</p><span class="tag ' + (item.isSample ? "sample-tag" : "") + '">' + (item.isSample ? "نموذج توضيحي – غير حقيقي" : "فرصة معتمدة") + '</span></div></button>').join("") + '</section>';
@@ -771,6 +778,13 @@
       try { navigate(decodeURIComponent(encoded).split("|")); } catch (_) { navigate(["الرئيسية"]); }
     }));
     app.querySelectorAll("[data-opportunity]").forEach(button => button.addEventListener("click",() => navigate([...path,"__opportunity__",button.dataset.opportunity])));
+    const catalogSearch = app.querySelector("[data-catalog-search]");
+    if (catalogSearch) catalogSearch.addEventListener("input", () => {
+      const query = catalogSearch.value.trim().toLocaleLowerCase("ar");
+      app.querySelectorAll("[data-category-grid] .subcategory-card, .opps [data-opportunity]").forEach(cardNode => {
+        cardNode.hidden = Boolean(query) && !cardNode.textContent.toLocaleLowerCase("ar").includes(query);
+      });
+    });
     document.querySelectorAll(".navitem").forEach(button => button.classList.toggle("active",button.dataset.cat===path[0]));
   }
   function enhanceHome() {
