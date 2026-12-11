@@ -43,6 +43,7 @@ jobs:
         run: |
           node qa/audit.js
           node qa/catalog-audit.js
+          node qa/section-coverage-audit.js
           node qa/icon-library-audit.js
           node qa/backend-audit.js
       - name: Set up Deno for Edge Function checks
