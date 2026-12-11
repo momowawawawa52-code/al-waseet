@@ -20,7 +20,7 @@ const extendedStart = navigation.indexOf("const extendedSections = {");
 const overviewStart = navigation.indexOf("const profiles = {");
 const overviewEnd = navigation.indexOf("const p = profiles[category]", overviewStart);
 const guideStart = navigation.indexOf("const guides = {");
-const guideEnd = navigation.indexOf("const g = guides[category]", guideStart);
+const guideEnd = navigation.indexOf("if (!g) return \"\"", guideStart);
 assert.ok(treeStart >= 0 && extendedStart > treeStart, "Base and extended category trees must exist");
 assert.ok(overviewStart >= 0 && overviewEnd > overviewStart, "Main-section profiles must exist");
 assert.ok(guideStart >= 0 && guideEnd > guideStart, "Specialist guides must exist");
