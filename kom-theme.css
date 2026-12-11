@@ -1762,3 +1762,37 @@ button:hover .kom-3d-glyph,.home-category-main:hover .kom-3d-glyph{
     0 4px 0 rgba(123,75,46,.22),0 15px 22px rgba(79,48,32,.25)!important;
 }
 @media(prefers-reduced-motion:reduce){.kom-3d-glyph{transition:none}}
+
+
+/* KOM icon rendering fix: keep the bespoke SVG artwork visible at every depth */
+.category-art .kom-3d-glyph{
+  display:grid!important;place-items:center!important;
+  width:100%!important;height:100%!important;
+  min-width:0!important;flex:0 0 auto!important;
+}
+.category-art .kom-3d-glyph svg,
+.home-specialty-link .kom-3d-glyph svg,
+.construction-tree-icon .kom-3d-glyph svg{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:82%!important;height:82%!important;max-width:58px;max-height:58px;
+  overflow:visible!important;
+}
+.home-specialty-link .kom-3d-glyph{
+  display:grid!important;place-items:center!important;
+  width:34px!important;height:34px!important;flex:0 0 34px!important;
+}
+.home-specialty-link .kom-3d-glyph svg{width:84%!important;height:84%!important}
+.construction-tree-icon .kom-3d-glyph{
+  display:grid!important;place-items:center!important;
+  width:36px!important;height:36px!important;flex:0 0 36px!important;
+}
+.construction-tree-icon .kom-3d-glyph svg{width:84%!important;height:84%!important}
+.kom-3d-glyph svg path,.kom-3d-glyph svg rect,.kom-3d-glyph svg circle{
+  vector-effect:non-scaling-stroke;
+}
+@media(max-width:760px){
+  .category-art .kom-3d-glyph svg{width:84%!important;height:84%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .kom-3d-glyph,button:hover .kom-3d-glyph{transition:none!important;transform:none!important}
+}
