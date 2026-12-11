@@ -16,6 +16,10 @@ assert.ok(registry.items.every(item => item.assetPath === `icons/library/${item.
 const created = registry.items.filter(item => fs.existsSync(item.assetPath));
 const missing = registry.items.filter(item => !fs.existsSync(item.assetPath));
 assert.equal(registry.created, created.length, "Registry created counter must match files present");
+assert.equal(registry.items.filter(item => item.status === "created").length, created.length, "Created statuses must match files present");
+assert.ok(created.every(item => fs.readFileSync(item.assetPath, "utf8").includes("<svg")), "Every created asset must contain SVG markup");
+const createdContents = created.map(item => fs.readFileSync(item.assetPath, "utf8"));
+assert.equal(new Set(createdContents).size, createdContents.length, "Created icon SVG source must not be duplicated");
 console.log("KOM icon registry integrity passed");
 console.log(JSON.stringify({
   required: registry.totalRequired,
@@ -23,5 +27,6 @@ console.log(JSON.stringify({
   uniqueIds: new Set(registry.items.map(item => item.iconId)).size,
   assetsCreated: created.length,
   assetsRemaining: missing.length,
+  distinctCreatedAssets: new Set(createdContents).size,
   phaseStatus: missing.length === 0 ? "ready-for-visual-review" : "in-progress"
 }, null, 2));
