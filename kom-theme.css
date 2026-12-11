@@ -1234,3 +1234,97 @@ body.kom-subpage .photo-intro[data-reference-photo="no"]:before{
   color:#f5c64e;font-size:64px;
   box-shadow:0 18px 35px #061a3e55;
 }
+
+
+/* KOM tactile visual refresh — warm, dimensional iconography and premium cards */
+.category{
+  border:1px solid #e8dfd2!important;
+  background:linear-gradient(145deg,#fffefa 0%,#fff 55%,#fbf4e9 100%)!important;
+  box-shadow:0 7px 18px rgba(78,48,24,.08),inset 0 1px 0 #fff!important;
+}
+.category:before{display:none!important}
+.subcategory-card:not(.photo-category){
+  border:1px solid #e8dfd2!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,#fffefa 0%,#fff 48%,#fbf4e9 100%)!important;
+  box-shadow:0 8px 20px rgba(78,48,24,.08),inset 0 1px 0 #fff!important;
+}
+.subcategory-card:not(.photo-category):before{display:none!important}
+.subcategory-card:not(.photo-category):after{
+  background:radial-gradient(circle,#f0d7b7 0%,#fbf0e2 48%,transparent 74%)!important;
+  opacity:.7!important;
+}
+.category-art{
+  width:76px!important;height:76px!important;min-width:76px;
+  display:grid!important;place-items:center!important;
+  border:0!important;border-radius:22px!important;
+  background:linear-gradient(145deg,#fff 0%,#f8ead8 52%,#ead2b6 100%)!important;
+  box-shadow:8px 10px 18px rgba(91,58,30,.16),inset 2px 2px 3px #fff,inset -2px -3px 5px #d8c0a5!important;
+  transform:perspective(420px) rotateX(7deg) rotateY(-7deg);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s!important;
+}
+.kom-3d-glyph{
+  display:grid;place-items:center;width:100%;height:100%;
+  font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  font-size:37px;line-height:1;
+  filter:drop-shadow(0 3px 1px rgba(75,45,20,.2)) drop-shadow(0 7px 6px rgba(75,45,20,.13));
+  transform:translateY(-2px);
+  user-select:none;
+}
+.category-art .kom-3d-glyph{font-size:39px}
+.category-art svg{display:none!important}
+.category-art i{display:none!important}
+.subcategory-card:not(.photo-category) strong{color:#493321!important;font-weight:950}
+.subcategory-card:not(.photo-category)>span:not(.category-art){color:#8a7867!important}
+.subcategory-card:not(.photo-category) .card-arrow{color:#a87532!important}
+.subcategory-card:not(.photo-category):hover{
+  transform:translateY(-5px)!important;
+  border-color:#d7b68d!important;
+  box-shadow:0 15px 28px rgba(91,58,30,.14)!important;
+}
+.subcategory-card:not(.photo-category):hover .category-art{
+  transform:perspective(420px) rotateX(0) rotateY(0) translateY(-4px) scale(1.06);
+  box-shadow:10px 13px 22px rgba(91,58,30,.2),inset 2px 2px 3px #fff,inset -2px -3px 5px #d8c0a5!important;
+}
+body.kom-subpage .subcategory-card.construction-icon-card{
+  border:1px solid #e8dfd2!important;
+  background:linear-gradient(145deg,#fffefa,#fff 52%,#fbf1e5)!important;
+  box-shadow:0 8px 20px rgba(78,48,24,.09),inset 0 1px 0 #fff!important;
+}
+body.kom-subpage .subcategory-card.construction-icon-card:before{display:none!important}
+body.kom-subpage .subcategory-card.construction-icon-card .category-art{
+  width:78px!important;height:78px!important;
+  color:inherit!important;border:0!important;
+  background:linear-gradient(145deg,#fff,#f8ead8 52%,#ead2b6)!important;
+}
+.home-category-group{
+  border:1px solid #e8dfd2!important;border-radius:20px!important;
+  box-shadow:0 8px 22px rgba(78,48,24,.08),inset 0 1px 0 #fff!important;
+}
+.home-category-group:hover{border-color:#d7b68d!important;box-shadow:0 15px 30px rgba(78,48,24,.14)!important}
+.home-specialty-link{
+  border:1px solid #eee4d8!important;border-radius:13px!important;
+  background:linear-gradient(145deg,#fffefa,#fbf5ec)!important;
+  color:#493b2c!important;
+  box-shadow:0 3px 8px rgba(78,48,24,.055),inset 0 1px 0 #fff!important;
+}
+.home-specialty-link>span{
+  width:34px!important;height:34px!important;flex:0 0 34px!important;
+  border-radius:11px;background:linear-gradient(145deg,#fff,#f2dfc8);
+  box-shadow:3px 4px 8px rgba(91,58,30,.14),inset 1px 1px 2px #fff;
+  color:inherit!important;
+}
+.home-specialty-link>span .kom-3d-glyph{font-size:21px;filter:drop-shadow(0 2px 1px #65432235)}
+.home-specialty-link>b{color:#a87532!important}
+.home-specialty-link:hover{background:linear-gradient(145deg,#fff8ed,#f6e7d5)!important;border-color:#d7b68d!important;color:#6d4323!important}
+.home-category-photo i{
+  border:1px solid #ffffffa8!important;border-radius:16px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.12))!important;
+  box-shadow:0 8px 18px rgba(5,18,38,.22),inset 1px 1px 2px #ffffff8a!important;
+}
+.home-category-photo i .kom-3d-glyph{font-size:27px;filter:drop-shadow(0 3px 2px #071a32a8)}
+@media(max-width:650px){
+  .category-art{width:64px!important;height:64px!important;min-width:64px;border-radius:19px!important}
+  .kom-3d-glyph,.category-art .kom-3d-glyph{font-size:33px}
+  .home-specialty-link>span{width:30px!important;height:30px!important;flex-basis:30px!important}
+}
