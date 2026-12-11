@@ -1851,3 +1851,9 @@ body.kom-subpage .subcategory-card.photo-category .category-card-meta{
 body.kom-subpage .subcategory-card.photo-category .card-arrow{
   color:#a91524!important;
 }
+
+
+/* KOM: restore the custom dimensional SVG pictograms */
+.category-art .kom-3d-glyph{display:grid!important;place-items:center!important}
+.category-art .kom-3d-glyph svg,
+.kom-3d-glyph svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
