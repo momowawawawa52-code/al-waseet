@@ -440,8 +440,13 @@
     return chosen || "photo-1486406146926-c627a92ad1ab";
   }
   function photoFor(name, path) {
-    const leaf = String(name || (path || []).slice(-1)[0] || "").trim();
-    const context = [...(path || []), String(name || "")].join(" ");
+    // Intro panels pass the current route as both path and heading. Normalize
+    // that case so every image key represents one exact category path.
+    const routePath = [...(path || [])];
+    if (name && routePath[routePath.length - 1] === name) routePath.pop();
+    const imagePath = [...routePath, name].filter(Boolean);
+    const leaf = String(name || routePath.slice(-1)[0] || "").trim();
+    const context = imagePath.join(" ");
     const propertyPhotoByPath = {
       "العقارات › بيع العقارات":"photo-1486406146926-c627a92ad1ab",
       "العقارات › بيع العقارات › شقق سكنية":"photo-1600607687939-ce8a6c25118c",
@@ -454,7 +459,7 @@
       "العقارات › العقارات التجارية › محلات":"photo-1441986300917-64674bd600d8",
       "العقارات › العقارات التجارية › مكاتب ومخازن":"photo-1586528116311-ad8dd3c8310d"
     };
-    const fullPhotoPath = [...(path || []), name].filter(Boolean).join(" › ");
+    const fullPhotoPath = imagePath.join(" › ");
     if ((path || [])[0] === "العقارات" && propertyPhotoByPath[fullPhotoPath]) {
       const assignmentKey = fullPhotoPath;
       const photoId = komClaimPhoto(assignmentKey, [propertyPhotoByPath[fullPhotoPath]], 0);
@@ -475,7 +480,7 @@
       "الصيانة والترميم والتشغيل":"photo-1581092580497-e0d23cbdf1dc"
     };
     if ((path || [])[0] === "المقاولات" && contractingCategoryPhotos[name]) {
-      const assignmentKey = [...(path || []), name].filter(Boolean).join(" › ") || name;
+      const assignmentKey = imagePath.join(" › ") || name;
       let hash = 0; for (const ch of assignmentKey) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
       const photoId = komClaimPhoto(assignmentKey, [contractingCategoryPhotos[name]], hash);
       return photoId ? "https://images.unsplash.com/" + photoId + "?auto=format&fit=crop&w=1100&q=85" : "";
