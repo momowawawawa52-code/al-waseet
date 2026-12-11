@@ -302,3 +302,30 @@ body[data-page-category="السياحة والضيافة"] .subcategory-card{
 body[data-page-category="السياحة والضيافة"] .section-head{
  background:#e0ebe2;padding:12px 16px;border-radius:22px;
 }
+
+
+/* Phase 08 — construction specialty-specific page guides */
+.kom-leaf-guide[data-specialty-guide]{
+  position:relative;
+  border-inline-start:5px solid var(--kom-page-accent,#a9322c);
+  box-shadow:0 8px 22px rgba(73,49,31,.06);
+}
+.kom-leaf-guide[data-specialty-guide] .kom-leaf-guide-heading>span{
+  background:linear-gradient(135deg,#b51f2a,#8d2d2a);
+}
+.kom-leaf-gypsum{background:linear-gradient(115deg,#fffaf0 0%,#f1e8da 58%,#fffdf8 100%);border-radius:8px 22px 8px 22px}
+.kom-leaf-marble{background:linear-gradient(115deg,#fffdf8 0%,#eee8df 52%,#f8f1e6 100%);border-radius:22px 8px 22px 8px}
+.kom-leaf-tiles{background:linear-gradient(115deg,#fff8ed,#f1e8dc 55%,#fffdf8);border-radius:10px 20px}
+.kom-leaf-demolition{background:linear-gradient(115deg,#fff6e9,#eadfd1 60%,#fffaf2);border-radius:6px 18px 6px 18px}
+.kom-leaf-concrete{background:linear-gradient(115deg,#fffaf2,#e9e5df 58%,#fffdf8);border-radius:18px 8px}
+.kom-leaf-rebar{background:linear-gradient(115deg,#fff8ed,#e6e5e1 58%,#fffdf8);border-radius:8px 18px}
+.kom-leaf-electrical{background:linear-gradient(115deg,#fffaf0,#f0e5d7 58%,#fffdf8);border-radius:18px 8px}
+.kom-leaf-plumbing{background:linear-gradient(115deg,#f8f4ed,#e7eeeb 58%,#fffdf8);border-radius:8px 18px}
+.kom-leaf-hvac{background:linear-gradient(115deg,#fffaf0,#e7eceb 58%,#fffdf8);border-radius:20px 8px}
+.kom-leaf-roads{background:linear-gradient(115deg,#fff8ed,#e8e2d8 58%,#fffdf8);border-radius:8px 20px}
+.kom-leaf-survey,.kom-leaf-earthwork,.kom-leaf-excavation{background:linear-gradient(115deg,#fffaf0,#eee4d5 58%,#fffdf8);border-radius:18px 8px}
+.kom-leaf-plaster,.kom-leaf-paint{background:linear-gradient(115deg,#fffaf2,#f0e6d9 58%,#fffdf8);border-radius:8px 18px}
+@media(max-width:760px){
+  .kom-leaf-guide[data-specialty-guide]{border-inline-start-width:4px;border-radius:14px!important}
+  .kom-leaf-guide[data-specialty-guide] .kom-leaf-guide-items{gap:7px}
+}
