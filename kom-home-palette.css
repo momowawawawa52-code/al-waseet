@@ -102,3 +102,60 @@ body:not(.kom-subpage) .footer{color:#887866}
   body:not(.kom-subpage) .topbar{background:linear-gradient(105deg,#7f241f,#a9362e 56%,#bd5142)}
   body:not(.kom-subpage) .top-nav-window{border-color:#ffffff35}
 }
+
+
+/* KOM legibility and true royal-red palette refinement */
+:root{
+  --kom-blue:#b51f2a;
+  --kom-navy:#71302a;
+  --kom-gold:#c99b68;
+  --kom-paper:#fff8ed;
+  --kom-ink:#493321;
+  --kom-muted:#796858;
+  --kom-line:#ead8c4;
+}
+body{color:#493321}
+body:not(.kom-subpage) .topbar,
+body.kom-subpage .topbar{
+  background:linear-gradient(105deg,#a91524 0%,#c62835 58%,#d94343 100%)!important;
+  border-bottom:2px solid #e8c9a6!important;
+  box-shadow:0 7px 22px rgba(125,25,32,.16)!important;
+}
+body.kom-subpage .brand{color:#fffaf2!important}
+body.kom-subpage .brandmark{
+  color:#a91524!important;
+  background:linear-gradient(145deg,#fffaf0,#f1ddc5)!important;
+  border-color:#fff8ed!important;
+}
+body.kom-subpage .top-actions .btn{color:#fffaf2!important;background:#ffffff18!important;border-color:#ffffff65!important}
+body.kom-subpage .top-actions .btn.primary{
+  color:#71302a!important;
+  background:linear-gradient(135deg,#fff8ed,#ead2b4)!important;
+  border-color:#f3dfc6!important;
+}
+body.kom-subpage .page-head{
+  color:#493321!important;
+  background:linear-gradient(135deg,#fffdf8 0%,#fff3e4 100%)!important;
+  border-color:#ead8c4!important;
+}
+body.kom-subpage .page-head h1{color:#71302a!important}
+body.kom-subpage .subcategory-card{
+  color:#493321!important;
+  background:linear-gradient(150deg,#fffefa 0%,#fff6e9 100%)!important;
+  border-color:#ead8c4!important;
+}
+body.kom-subpage .subcategory-card strong,
+body.kom-subpage .subcategory-card b{
+  color:#493321!important;
+}
+body.kom-subpage .subcategory-card>span:not(.category-art){
+  color:#796858!important;
+}
+body.kom-subpage .subcategory-card .card-arrow{color:#a91524!important}
+body.kom-subpage .subcategory-card:hover{
+  border-color:#c96b65!important;
+  box-shadow:0 16px 30px rgba(125,35,35,.13)!important;
+}
+body.kom-subpage .subpage-intro{
+  box-shadow:0 18px 42px rgba(91,36,31,.18)!important;
+}
