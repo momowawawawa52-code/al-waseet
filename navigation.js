@@ -171,7 +171,7 @@
     try {
       const [categoryResponse, opportunityResponse] = await Promise.all([
         fetch(KOM_SUPABASE_URL + "/rest/v1/categories?select=id,parent_id,name,icon_key,sort_order,is_active&is_active=eq.true&order=sort_order.asc", {headers}),
-        fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at&status=eq.approved&order=created_at.desc", {headers})
+        fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at,vehicle_type,vehicle_make,vehicle_model,vehicle_class,manufacture_year,vehicle_condition,asking_price,odometer_km,payload_tons,axles,passenger_capacity,transmission,fuel_type,usage_type&status=eq.approved&order=created_at.desc", {headers})
       ]);
       if (!categoryResponse.ok) throw new Error("تعذر تحميل الأقسام: " + categoryResponse.status);
       if (!opportunityResponse.ok) throw new Error("تعذر تحميل الفرص المعتمدة: " + opportunityResponse.status);
@@ -229,6 +229,10 @@
           id:item.id, title:item.title, description:item.description,
           location:[item.site_address,item.city,item.governorate].filter(Boolean).join("، "),
           scope:item.work_scope, paymentTerms:item.payment_terms,
+          vehicleType:item.vehicle_type || "", vehicleMake:item.vehicle_make || "", vehicleModel:item.vehicle_model || "", vehicleClass:item.vehicle_class || "",
+          manufactureYear:item.manufacture_year || "", vehicleCondition:item.vehicle_condition || "", askingPrice:item.asking_price ?? null,
+          odometerKm:item.odometer_km ?? null, payloadTons:item.payload_tons ?? null, axles:item.axles ?? null,
+          passengerCapacity:item.passenger_capacity ?? null, transmission:item.transmission || "", fuelType:item.fuel_type || "", usageType:item.usage_type || "",
           publishedAt:item.created_at, status:item.status,
           categoryPath:categoryPath(item.category_id)
         }));
@@ -753,7 +757,7 @@
       body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>' + introCopy + '</p><div class="intro-meta"><span>✦ ' + found.nodes.length + ' مسارات رئيسية</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + sectionTitle + '</h2><small>' + found.nodes.length + ' أقسام</small></div>' + (path.length === 1 ? renderSectionOverview(category,found.nodes.length) : "") + renderCategoryTools(found.nodes.length) + '<section class="categories subpage-categories" data-category-grid>' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>' + (path.length === 1 && category === "العقارات" ? renderPropertyShortcuts() : "");
     } else {
       const results = visibleOpportunities().filter(item => pathMatches(item,path));
-      body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>نماذج مصورة توضح شكل الفرص والتفاصيل المرتبطة بهذا التخصص. الفرص الحقيقية لا تظهر إلا بعد اعتمادها.</p><div class="intro-meta"><span>✦ نماذج توضيحية</span><span>◈ الحقيقي بعد الاعتماد</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderLeafGuide(category,heading) + renderOpportunityTools(results.length) + renderOpportunityCards(results,path);
+      body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>نماذج مصورة توضح شكل الفرص والتفاصيل المرتبطة بهذا التخصص. الفرص الحقيقية لا تظهر إلا بعد اعتمادها.</p><div class="intro-meta"><span>✦ نماذج توضيحية</span><span>◈ الحقيقي بعد الاعتماد</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderLeafGuide(category,heading) + (isVehicleLeaf(category,heading) ? renderVehicleSearch(results,heading) : "") + renderOpportunityTools(results.length) + renderOpportunityCards(results,path);
     }
     const pageHead = '<section class="page-head"><span class="kom-page-eyebrow">مساحة متخصصة · ' + esc(category) + '</span><nav aria-label="مسار التنقل" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">' + crumbs.join("") + '</nav><h1>' + esc(heading) + '</h1><p>تابع الاختيار مستوى بعد مستوى حتى تصل إلى الفرصة وتفاصيلها.</p></section>';
     app.innerHTML = category === "المقاولات"
@@ -784,6 +788,52 @@
       ["محلات","العقارات التجارية","محلات"]
     ];
     return '<section class="property-shortcuts"><div class="property-shortcuts-heading"><span>وصول سريع</span><h2>تصفح حسب نوع العقار</h2><p>اختَر نوع العقار للوصول إلى التفاصيل المتخصصة مباشرة.</p></div><div class="property-shortcut-list">' + shortcuts.map(([label,parent,child]) => '<button type="button" class="property-shortcut" data-route="' + esc(urlFor(["العقارات",parent,child])) + '"><span>' + iconFor(label) + '</span><b>' + esc(label) + '</b><i>←</i></button>').join("") + '</div></section>';
+  }
+  function isVehicleLeaf(category,heading) {
+    return category==="السيارات والنقل" && ["سيارات جديدة","سيارات مستعملة","شاحنات","معدات نقل"].includes(heading);
+  }
+  function renderVehicleSearch(results,heading) {
+    const c=window.KOM_VEHICLE_CATALOG;
+    if(!c) return "";
+    const truck=heading==="شاحنات", equipment=heading==="معدات نقل";
+    const makes=Object.keys(c.makes).map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+    const years=c.years.map(x=>'<option value="'+x+'">'+x+'</option>').join("");
+    const classes=(truck?c.truckClasses:equipment?c.equipmentTypes:[]).map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+    const title=truck?"ابحث عن الشاحنة المناسبة":equipment?"ابحث عن معدة النقل المناسبة":"ابحث عن السيارة الملاكي المناسبة";
+    return '<section class="kom-vehicle-search" aria-label="بحث متخصص في المركبات"><header><span>بحث حسب المواصفات</span><h2>'+title+'</h2><p>اختر الماركة أولًا، ثم الموديل وسنة الصنع، وأضف المواصفات المناسبة لنوع المركبة.</p></header><div class="kom-vehicle-filter-grid"><label>الماركة<select data-v-make><option value="">كل الماركات</option>'+makes+'</select></label><label>الموديل<select data-v-model disabled><option value="">اختر الماركة أولًا</option></select></label>'+(truck||equipment?'<label>'+(truck?"فئة الشاحنة":"نوع المعدة")+'<select data-v-class><option value="">كل الفئات</option>'+classes+'</select></label>':'')+'<label>من سنة<select data-v-year-from><option value="">أي سنة</option>'+years+'</select></label><label>إلى سنة<select data-v-year-to><option value="">أي سنة</option>'+years+'</select></label><label>الحالة<select data-v-condition><option value="">كل الحالات</option><option value="new">جديدة</option><option value="used">مستعملة</option></select></label><label>السعر من (جنيه)<input data-v-price-min type="number" min="0" inputmode="numeric" placeholder="أقل سعر"></label><label>السعر إلى (جنيه)<input data-v-price-max type="number" min="0" inputmode="numeric" placeholder="أعلى سعر"></label>'+(truck?'<label>الحمولة من (طن)<input data-v-payload-min type="number" min="0" step="0.1" inputmode="decimal" placeholder="أقل حمولة"></label><label>عدد المحاور<select data-v-axles><option value="">أي عدد</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>':equipment?'<label>نوع الاستخدام<select data-v-usage><option value="">كل الاستخدامات</option><option value="commercial">تجاري</option><option value="industrial">صناعي</option><option value="agricultural">زراعي</option><option value="construction">إنشائي</option></select></label>':'<label>الكيلومترات حتى<input data-v-km-max type="number" min="0" inputmode="numeric" placeholder="أقصى كيلومترات"></label><label>ناقل الحركة<select data-v-transmission><option value="">الكل</option><option value="automatic">أوتوماتيك</option><option value="manual">مانيوال</option></select></label><label>نوع الوقود<select data-v-fuel><option value="">الكل</option><option value="petrol">بنزين</option><option value="diesel">ديزل</option><option value="hybrid">هجين</option><option value="electric">كهرباء</option><option value="gas">غاز</option></select></label>')+'</div><div class="kom-vehicle-actions"><button type="button" data-v-reset>مسح الفلاتر</button><strong data-v-count>'+results.length+' نتيجة</strong><small>لا تظهر المطابقة الدقيقة إلا إذا كانت بيانات الإعلان مسجلة.</small></div></section>';
+  }
+  function bindVehicleSearch() {
+    const panel=app.querySelector(".kom-vehicle-search"); if(!panel) return;
+    const make=panel.querySelector("[data-v-make]"), model=panel.querySelector("[data-v-model]");
+    const controls=[...panel.querySelectorAll("select:not([data-v-make]):not([data-v-model]),input")];
+    const cards=[...app.querySelectorAll(".opps [data-opportunity]")], count=panel.querySelector("[data-v-count]");
+    const norm=x=>String(x??"").trim().toLocaleLowerCase("ar");
+    const read=(item,key)=>item[key]??"";
+    const apply=()=>{
+      const f={make:make.value,model:model.value};
+      panel.querySelectorAll("select,input").forEach(el=>{if(el.dataset.vMake||el.dataset.vModel)return;f[el.getAttribute("data-v-"+(el.getAttribute("data-v-class")!==null?"class":el.getAttribute("data-v-year-from")!==null?"year-from":el.getAttribute("data-v-year-to")!==null?"year-to":el.getAttribute("data-v-condition")!==null?"condition":el.getAttribute("data-v-price-min")!==null?"price-min":el.getAttribute("data-v-price-max")!==null?"price-max":el.getAttribute("data-v-km-max")!==null?"km-max":el.getAttribute("data-v-payload-min")!==null?"payload-min":el.getAttribute("data-v-axles")!==null?"axles":el.getAttribute("data-v-usage")!==null?"usage":el.getAttribute("data-v-transmission")!==null?"transmission":"fuel")]=el.value;});
+      let n=0;
+      cards.forEach(card=>{
+        const item=(window.KOM_APPROVED_OPPORTUNITIES||[]).find(x=>String(x.id)===card.dataset.opportunity); if(!item)return;
+        const numeric=(key)=>Number(item[key]||0);
+        const active=Object.values(f).some(v=>v!=="");
+        const match=(!f.make||norm(read(item,"vehicleMake"))===norm(f.make))&&(!f.model||norm(read(item,"vehicleModel"))===norm(f.model))
+          &&(!f.class||norm(read(item,"vehicleClass"))===norm(f.class))
+          &&(!f["year-from"]||numeric("manufactureYear")>=Number(f["year-from"]))&&(!f["year-to"]||numeric("manufactureYear")<=Number(f["year-to"]))
+          &&(!f.condition||read(item,"vehicleCondition")===f.condition)
+          &&(!f["price-min"]||numeric("askingPrice")>=Number(f["price-min"]))&&(!f["price-max"]||numeric("askingPrice")<=Number(f["price-max"]))
+          &&(!f["km-max"]||numeric("odometerKm")<=Number(f["km-max"]))
+          &&(!f["payload-min"]||numeric("payloadTons")>=Number(f["payload-min"]))&&(!f.axles||String(read(item,"axles"))===f.axles)
+          &&(!f.usage||read(item,"usageType")===f.usage)&&(!f.transmission||read(item,"transmission")===f.transmission)&&(!f.fuel||read(item,"fuelType")===f.fuel);
+        const hasData=Boolean(item.vehicleMake||item.vehicleModel||item.manufactureYear||item.vehicleClass||item.vehicleCondition||item.askingPrice!==null||item.odometerKm!==null||item.payloadTons!==null||item.axles!==null);
+        card.hidden=active?(!hasData||!match):false; if(!card.hidden)n++;
+      });
+      count.textContent=n+" نتيجة";
+    };
+    make.addEventListener("change",()=>{const list=make.value?(window.KOM_VEHICLE_CATALOG.makes[make.value]||[]):[];model.innerHTML='<option value="">كل الموديلات</option>'+list.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");model.disabled=!make.value;apply();});
+    model.addEventListener("change",apply);controls.forEach(x=>{x.addEventListener("input",apply);x.addEventListener("change",apply);});
+    panel.querySelector("[data-v-reset]")?.addEventListener("click",()=>{make.value="";model.innerHTML='<option value="">اختر الماركة أولًا</option>';model.disabled=true;controls.forEach(x=>x.value="");cards.forEach(x=>x.hidden=false);count.textContent=cards.length+" نتيجة";});
+    apply();
   }
   function renderLeafGuide(category,heading) {
     const guides = {
@@ -1262,6 +1312,7 @@
       try { navigate(decodeURIComponent(encoded).split("|")); } catch (_) { navigate(["الرئيسية"]); }
     }));
     app.querySelectorAll("[data-opportunity]").forEach(button => button.addEventListener("click",() => navigate([...path,"__opportunity__",button.dataset.opportunity])));
+    bindVehicleSearch();
     const catalogSearch = app.querySelector("[data-catalog-search]");
     if (catalogSearch) catalogSearch.addEventListener("input", () => {
       const query = catalogSearch.value.trim().toLocaleLowerCase("ar");
