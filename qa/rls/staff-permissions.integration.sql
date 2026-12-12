@@ -82,7 +82,7 @@ insert into private.kom_platform_owner_identity(singleton, owner_user_id)
 values (true, '00000000-0000-4000-8000-000000000001');
 -- Add a second admin only after the test fixture has explicitly designated the owner.
 update public.profiles set role = 'admin' where id = '00000000-0000-4000-8000-000000000004';
-\ir ../../supabase/migrations/202612120007_private_opportunity_contacts.sql
+\ir ../../supabase/migrations/20261212000750_private_opportunity_contacts.sql
 \ir ../../supabase/migrations/202612120008_quota_denial_no_consumption.sql
 \ir ../../supabase/migrations/202612120009_atomic_opportunity_submission.sql
 
