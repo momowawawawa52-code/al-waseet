@@ -69,23 +69,7 @@ insert into public.profiles(id, display_name, role) values
 \ir ../../supabase/migrations/202612120006_owner_identity_lock.sql
 \ir ../../supabase/migrations/202612120007_private_opportunity_contacts.sql
 
-insert into public.opportunity_private_contacts(opportunity_id, contact_name, contact_phone)
-values ('00000000-0000-4000-8000-000000000102', 'Private contact', '01012345678');
-select public.test_assert(not has_table_privilege('anon', 'public.opportunity_private_contacts', 'SELECT'),
-  'anon must not select private contacts');
-select public.test_assert(has_table_privilege('authenticated', 'public.opportunity_private_contacts', 'SELECT'),
-  'authenticated select must be restricted by owner-only RLS');
-set role authenticated;
-select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000002', false);
-select public.test_assert((select count(*) from public.opportunity_private_contacts) = 0,
-  'ordinary member must not read private contacts');
-select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000003', false);
-select public.test_assert((select count(*) from public.opportunity_private_contacts) = 0,
-  'moderator must not read private contacts');
-select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
-select public.test_assert((select count(*) from public.opportunity_private_contacts) = 1,
-  'designated owner can read private contacts');
-reset role;
+
 
 -- This is test-only bootstrap data in the disposable database.
 insert into private.kom_platform_owner_identity(singleton, owner_user_id)
@@ -180,6 +164,24 @@ insert into public.opportunities(
 ) values
   ('00000000-0000-4000-8000-000000000101', 1950, 'new', 0, 0, 0, 1, 1, 'request', '{}'::jsonb),
   ('00000000-0000-4000-8000-000000000102', 2100, 'used', 0, 0, 0, 12, 500, 'offer', '{}'::jsonb);
+
+insert into public.opportunity_private_contacts(opportunity_id, contact_name, contact_phone)
+values ('00000000-0000-4000-8000-000000000102', 'Private contact', '01012345678');
+select public.test_assert(not has_table_privilege('anon', 'public.opportunity_private_contacts', 'SELECT'),
+  'anon must not select private contacts');
+select public.test_assert(has_table_privilege('authenticated', 'public.opportunity_private_contacts', 'SELECT'),
+  'authenticated select must be restricted by owner-only RLS');
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000002', false);
+select public.test_assert((select count(*) from public.opportunity_private_contacts) = 0,
+  'ordinary member must not read private contacts');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000003', false);
+select public.test_assert((select count(*) from public.opportunity_private_contacts) = 0,
+  'moderator must not read private contacts');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
+select public.test_assert((select count(*) from public.opportunity_private_contacts) = 1,
+  'designated owner can read private contacts');
+reset role;
 do $boundary$
 begin
   begin
