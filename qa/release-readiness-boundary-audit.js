@@ -19,7 +19,8 @@ assert.ok(backend.includes('Deno.env.get("KOM_AI_ENABLED") === "true"'), "Extern
 assert.ok(ownerLock.includes("Bootstrap the singleton owner row separately"), "Owner identity bootstrap must remain a separate controlled step");
 assert.ok(!/insert\s+into\s+private\.kom_platform_owner_identity/i.test(ownerLock), "No owner identity may be seeded from repository migrations");
 assert.ok(staffPermissions.includes("'content_review', 'member_support', 'reports_view'"), "Staff access must stay within the narrow allowlist");
-assert.ok(!/payments|billing|owner_identity|platform_admin/i.test(staffPermissions), "Staff permission migration must not grant owner or payment controls");
+const permissionConstraint = staffPermissions.match(/check \(permission_key in \(([^)]*)\)\)/i)?.[1] || "";
+assert.equal(permissionConstraint, "'content_review', 'member_support', 'reports_view'", "Staff permission keys must remain limited to the approved allowlist");
 assert.ok(staffRoster.includes("v_target_role not in ('member', 'moderator')"), "Roster management must never promote staff to admin");
 assert.ok(staffRoster.includes("private.has_kom_staff_permission"), "Staff actions must check granular permission grants");
 
