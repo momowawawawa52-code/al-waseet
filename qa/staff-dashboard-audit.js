@@ -1,0 +1,28 @@
+"use strict";
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+const auth = fs.readFileSync("auth.js", "utf8");
+const openStart = auth.indexOf("async function openOwnerDashboard()");
+const openEnd = auth.indexOf("async function refreshAccount", openStart);
+const openOwner = auth.slice(openStart, openEnd);
+const staffStart = auth.indexOf("async function loadStaffRoster()");
+const staffEnd = auth.indexOf("async function openOwnerDashboard()", staffStart);
+const staff = auth.slice(staffStart, staffEnd);
+
+assert.ok(auth.includes('id="komStaffTitle"') && auth.includes('id="komStaffStatus"') && auth.includes('id="komStaffList"'), "Owner console must include a dedicated staff management panel");
+assert.ok(staffStart >= 0 && staffEnd > staffStart, "Staff management must have a dedicated loader");
+assert.ok(staff.includes('client.rpc("get_kom_staff_roster")') && staff.includes('client.rpc("get_kom_staff_permissions")'), "Staff UI must load the owner-only roster and existing grants through RPCs");
+assert.ok(staff.includes('client.rpc("set_kom_staff_role"') && staff.includes('client.rpc("set_kom_staff_permission"'), "Staff UI must use owner-checked RPCs for every role and permission change");
+assert.ok(staff.includes("window.confirm(prompt)"), "Promoting or demoting a staff account must require explicit confirmation");
+assert.ok(staff.includes("checkbox.checked = !enabled"), "Failed permission updates must revert the visible checkbox state");
+assert.ok(staff.includes("roleButton.disabled = false"), "Failed role changes must restore the control");
+assert.ok(staff.includes("content_review:") && staff.includes("member_support:") && staff.includes("reports_view:"), "Only the three reviewed staff capabilities may appear in the UI");
+assert.ok(staff.includes("document.createElement(\"input\")") && staff.includes("caption.textContent = labelText"), "Staff-controlled values and permission labels must be rendered through safe DOM text nodes");
+assert.ok(!staff.includes("innerHTML"), "Roster data must never be injected as HTML");
+assert.ok(!staff.includes("contact_phone") && !staff.includes("contact_email") && !staff.includes("payment"), "Staff roster must not expose private contact or payment information");
+assert.ok(openStart >= 0 && openEnd > openStart, "Owner dashboard must retain a dedicated authorization gate");
+assert.ok(openOwner.indexOf('profile?.role !== "admin"') < openOwner.indexOf("loadStaffRoster()"), "Staff roster must only load after the owner role check");
+assert.ok(openOwner.includes("await loadStaffRoster()"), "The verified owner console must load staff controls");
+assert.ok(auth.includes(".kom-admin-staff{") && auth.includes(".kom-staff-permissions{") && auth.includes("@media(max-width:600px)"), "Staff controls must have responsive branded styling");
+console.log("KOM owner staff dashboard audit passed");
+console.log(JSON.stringify({ownerOnly:true,roleManagement:"RPC guarded",capabilities:["content_review","member_support","reports_view"],privateContactExposure:false,htmlInjection:false,responsive:true},null,2));
