@@ -143,10 +143,8 @@ begin
     set role = 'admin'
     where id = '00000000-0000-4000-8000-000000000002';
     raise exception 'ASSERTION FAILED: member unexpectedly changed their profile role';
-  exception when raise_exception then
-    if sqlerrm = 'ASSERTION FAILED: member unexpectedly changed their profile role' then
-      raise;
-    end if;
+  exception when insufficient_privilege then
+    null;
   end;
 end
 $profile_role_guard$;
