@@ -141,7 +141,8 @@ jobs:
           createdb --host 127.0.0.1 --username postgres kom_category_test
           psql --host 127.0.0.1 --username postgres --dbname kom_category_test --set ON_ERROR_STOP=1 --file qa/category-migration.integration.sql
           psql --host 127.0.0.1 --username postgres --dbname kom_test --set ON_ERROR_STOP=1 --file qa/rls/staff-permissions.integration.sql
-          psql --host 127.0.0.1 --username postgres --dbname kom_test --set ON_ERROR_STOP=1 --file qa/submission-transaction.integration.sql
+          createdb --host 127.0.0.1 --username postgres kom_submission_test
+          psql --host 127.0.0.1 --username postgres --dbname kom_submission_test --set ON_ERROR_STOP=1 --file qa/submission-transaction.integration.sql
       - name: Upload preview as downloadable artifact
         uses: actions/upload-artifact@v4
         with:
