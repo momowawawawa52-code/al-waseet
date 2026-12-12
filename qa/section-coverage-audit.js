@@ -30,6 +30,8 @@ const extendedSource = navigation.slice(extendedStart, navigation.indexOf("};", 
 const overviewSource = navigation.slice(overviewStart, overviewEnd);
 const guideSource = navigation.slice(guideStart, guideEnd);
 const coreCategories = categories.filter(name => name !== "المزيد");
+assert.ok(categories.includes("المنزل والمطبخ والأجهزة"), "Home and kitchen category must be visible in primary navigation");
+assert.ok(extendedSource.includes('"المنزل والمطبخ والأجهزة":['), "Home and kitchen taxonomy root must exist");
 
 const mainPhotosStart = navigation.indexOf("const mainSectionPhotos = {");
 const mainPhotosEnd = navigation.indexOf("};", mainPhotosStart);
