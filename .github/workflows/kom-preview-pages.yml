@@ -72,6 +72,8 @@ jobs:
           test -f supabase/migrations/202612120005_staff_roster_management.sql
           test -f qa/staff-roster-management-audit.js
           test -f supabase/migrations/202612120006_owner_identity_lock.sql
+          test -f supabase/migrations/202612120007_home_appliance_categories.sql
+          test -f qa/category-migration.integration.sql
           test -f qa/owner-identity-lock-audit.js
           test -f qa/staff-access-isolation-audit.js
           test -f qa/rls/staff-permissions.integration.sql
@@ -129,6 +131,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes postgresql-client
+          psql --host 127.0.0.1 --username postgres --dbname kom_test --set ON_ERROR_STOP=1 --file qa/category-migration.integration.sql
           psql --host 127.0.0.1 --username postgres --dbname kom_test --set ON_ERROR_STOP=1 --file qa/rls/staff-permissions.integration.sql
       - name: Upload preview as downloadable artifact
         uses: actions/upload-artifact@v4
@@ -155,6 +158,8 @@ jobs:
             supabase/migrations/202612120004_staff_permission_foundation.sql
             supabase/migrations/202612120005_staff_roster_management.sql
             supabase/migrations/202612120006_owner_identity_lock.sql
+            supabase/migrations/202612120007_home_appliance_categories.sql
+            qa/category-migration.integration.sql
             manifest.webmanifest
             icons/
           if-no-files-found: error
