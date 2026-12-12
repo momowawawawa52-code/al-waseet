@@ -392,16 +392,23 @@
         approve.disabled = true;
         reject.disabled = true;
         status.textContent = "جارٍ حفظ قرار المراجعة...";
-        const { data, error } = await client.from("opportunities")
-          .update({ status: nextStatus, rejection_reason: nextStatus === "rejected" ? rejectionReason : null })
-          .eq("id", item.id).eq("status", "pending").select("id").maybeSingle();
-        if (error || !data?.id) {
-          status.textContent = "لم يُحفظ القرار. لم يتغير وضع الإعلان؛ أعد تحميل القائمة وحاول مرة أخرى.";
+        try {
+          const { data, error } = await client.from("opportunities")
+            .update({ status: nextStatus, rejection_reason: nextStatus === "rejected" ? rejectionReason : null })
+            .eq("id", item.id).eq("status", "pending").select("id").maybeSingle();
+          if (error || !data?.id) {
+            status.textContent = "لم يُحفظ القرار. لم يتغير وضع الإعلان؛ أعد تحميل القائمة وحاول مرة أخرى.";
+            approve.disabled = false;
+            reject.disabled = false;
+            return;
+          }
+          await loadPendingOpportunities();
+        } catch (error) {
+          console.error("KOM moderation decision failed:", error);
+          status.textContent = "تعذر الاتصال أثناء حفظ القرار. لم نؤكد تغيير حالة الإعلان؛ حدّث القائمة قبل إعادة المحاولة.";
           approve.disabled = false;
           reject.disabled = false;
-          return;
         }
-        await loadPendingOpportunities();
       }
       approve.addEventListener("click", () => decide("approved"));
       reject.addEventListener("click", () => decide("rejected"));
