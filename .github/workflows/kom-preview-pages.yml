@@ -51,6 +51,7 @@ jobs:
           test -f qa/staff-permission-foundation-audit.js
           test -f supabase/migrations/202612120005_staff_roster_management.sql
           test -f qa/staff-roster-management-audit.js
+          test -f qa/staff-dashboard-audit.js
           test -f supabase/functions/kom-submit-opportunity/index.ts
           test -f supabase/functions/kom-submit-opportunity/validation.ts
           test -f supabase/functions/kom-submit-opportunity/validation_test.ts
@@ -67,6 +68,7 @@ jobs:
           node qa/submission-flow-audit.js
           node qa/staff-permission-foundation-audit.js
           node qa/staff-roster-management-audit.js
+          node qa/staff-dashboard-audit.js
           node --check navigation.js
           node --check kom-practical-tools.js
           node --check auth.js
