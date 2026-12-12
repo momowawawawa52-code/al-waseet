@@ -123,13 +123,13 @@ values
 create or replace function public.test_assert(p_ok boolean, p_message text)
 returns void
 language plpgsql
-as $
+as $assert$
 begin
   if p_ok is distinct from true then
     raise exception 'ASSERTION FAILED: %', p_message;
   end if;
 end;
-$;
+$assert$;
 
 -- Defense in depth: even if a broad role-column grant is accidentally added,
 -- a normal authenticated user cannot promote their own profile.
