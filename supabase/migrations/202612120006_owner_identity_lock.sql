@@ -12,16 +12,10 @@ alter table private.kom_platform_owner_identity enable row level security;
 revoke all on table private.kom_platform_owner_identity from public, anon, authenticated, service_role;
 grant select on table private.kom_platform_owner_identity to postgres;
 
--- Preserve the existing owner only when the current database has exactly one admin.
--- If there are zero or multiple admins, no identity is guessed; the migration remains
--- fail-closed and requires a separately reviewed manual owner bootstrap.
+-- Bootstrap the singleton owner row separately, after verifying the intended owner
+-- through a controlled, private administrative procedure.
+-- This migration deliberately does not select or seed an owner identity.
 -- Never commit an account UUID to this public repository.
-insert into private.kom_platform_owner_identity(singleton, owner_user_id)
-select true, p.id
-from public.profiles p
-where p.role = 'admin'
-  and (select count(*) from public.profiles where role = 'admin') = 1
-on conflict (singleton) do nothing;
 
 create or replace function private.is_platform_admin()
 returns boolean
