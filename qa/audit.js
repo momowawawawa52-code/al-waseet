@@ -120,3 +120,5 @@ console.log(JSON.stringify({
   touchTargetMinimum: "44px",
   blankArtworkFallback: true
 }, null, 2));
+
+// PWA install/offline assertions are added in the next verified update.
