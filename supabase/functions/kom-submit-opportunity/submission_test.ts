@@ -1,0 +1,180 @@
+import { assertEquals } from "jsr:@std/assert";
+import { handleSubmitOpportunity } from "./index.ts";
+
+type Call = { url: string; method: string; headers: Headers; body: string };
+type Route = (call: Call) => Response | Promise<Response>;
+
+const ENV = [
+  "SUPABASE_URL",
+  "SUPABASE_PUBLISHABLE_KEYS",
+  "SUPABASE_ANON_KEY",
+  "SUPABASE_SECRET_KEYS",
+  "SUPABASE_SERVICE_ROLE_KEY",
+  "KOM_TEST_PUBLISHABLE",
+  "KOM_TEST_SERVER",
+];
+
+async function withHarness(route: Route, run: (calls: Call[]) => Promise<void>) {
+  const prior = new Map(ENV.map((key) => [key, Deno.env.get(key)]));
+  const originalFetch = globalThis.fetch;
+  const calls: Call[] = [];
+  Deno.env.set("SUPABASE_URL", "https://kom-test.invalid");
+  Deno.env.set("SUPABASE_PUBLISHABLE_KEYS", JSON.stringify({ default: "KOM_TEST_PUBLISHABLE" }));
+  Deno.env.set("KOM_TEST_PUBLISHABLE", "publishable-test-key");
+  Deno.env.set("SUPABASE_SECRET_KEYS", JSON.stringify({ default: "KOM_TEST_SERVER" }));
+  Deno.env.set("KOM_TEST_SERVER", "server-only-test-key");
+  Deno.env.delete("SUPABASE_ANON_KEY");
+  Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
+
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    const method = (init?.method || "GET").toUpperCase();
+    const headers = new Headers(init?.headers);
+    const body = typeof init?.body === "string" ? init.body : "";
+    const call = { url, method, headers, body };
+    calls.push(call);
+    return await route(call);
+  }) as typeof fetch;
+
+  try {
+    await run(calls);
+  } finally {
+    globalThis.fetch = originalFetch;
+    for (const key of ENV) {
+      const value = prior.get(key);
+      if (value === undefined) Deno.env.delete(key);
+      else Deno.env.set(key, value);
+    }
+  }
+}
+
+function submissionRequest(payload: Record<string, unknown>, authenticated = true) {
+  const headers = new Headers({
+    Origin: "https://momowawawawa52-code.github.io",
+    "Content-Type": "application/json",
+  });
+  if (authenticated) headers.set("Authorization", "Bearer member-session-token");
+  return new Request("https://kom-test.invalid/submit", {
+    method: "POST",
+    headers,
+    body: JSON.stringify(payload),
+  });
+}
+
+function validPayload() {
+  return {
+    category_id: 1,
+    listing_type: "request",
+    title: "مطلوب مقاول تشطيبات",
+    description: "مطلوب تنفيذ أعمال تشطيب لمشروع سكني قائم بمدينة السادس من أكتوبر.",
+    owner_id: "attacker-controlled-id",
+    status: "approved",
+    private_contact: {
+      name: "مسؤول الموقع",
+      phone: "01012345678",
+      email: "site@example.test",
+    },
+  };
+}
+
+function jsonResponse(value: unknown, status = 200) {
+  return new Response(JSON.stringify(value), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+Deno.test("isolated authenticated opportunity submission contract", async (t) => {
+  await t.step("rejects missing authentication before making any backend request", async () => {
+    await withHarness(() => jsonResponse({}), async (calls) => {
+      const response = await handleSubmitOpportunity(submissionRequest(validPayload(), false));
+      assertEquals(response.status, 401);
+      assertEquals((await response.json()).error, "authentication_required");
+      assertEquals(calls.length, 0);
+    });
+  });
+
+  await t.step("rejects an invalid session before profile or data access", async () => {
+    await withHarness((call) => call.url.endsWith("/auth/v1/user")
+      ? jsonResponse({ message: "invalid token" }, 401)
+      : jsonResponse({}), async (calls) => {
+      const response = await handleSubmitOpportunity(submissionRequest(validPayload()));
+      assertEquals(response.status, 401);
+      assertEquals((await response.json()).error, "invalid_session");
+      assertEquals(calls.length, 1);
+      assertEquals(calls[0].url.endsWith("/auth/v1/user"), true);
+    });
+  });
+
+  await t.step("forces the verified owner and pending status, and separates private contact data", async () => {
+    await withHarness((call) => {
+      if (call.url.endsWith("/auth/v1/user")) return jsonResponse({ id: "verified-member-id" });
+      if (call.url.includes("/rest/v1/profiles?")) return jsonResponse([{ id: "verified-member-id" }]);
+      if (call.url.includes("/rest/v1/categories?")) return jsonResponse([{ id: 1 }]);
+      if (call.url.endsWith("/rest/v1/rpc/consume_kom_submission_quota")) return jsonResponse(true);
+      if (call.url.endsWith("/rest/v1/opportunities") && call.method === "POST") return jsonResponse([{ id: 77 }], 201);
+      if (call.url.endsWith("/rest/v1/opportunity_private_contacts")) return new Response(null, { status: 201 });
+      if (call.url.endsWith("/rest/v1/audit_logs")) return new Response(null, { status: 201 });
+      return new Response("unexpected request", { status: 404 });
+    }, async (calls) => {
+      const response = await handleSubmitOpportunity(submissionRequest(validPayload()));
+      assertEquals(response.status, 201);
+      const result = await response.json();
+      assertEquals(result.status, "pending");
+      assertEquals(result.listing_type, "request");
+
+      const opportunityCall = calls.find((call) => call.url.endsWith("/rest/v1/opportunities") && call.method === "POST");
+      assertEquals(Boolean(opportunityCall), true);
+      const opportunity = JSON.parse(opportunityCall!.body);
+      assertEquals(opportunity.owner_id, "verified-member-id");
+      assertEquals(opportunity.status, "pending");
+      assertEquals(opportunity.listing_type, "request");
+      assertEquals("private_contact" in opportunity, false);
+      assertEquals("contact_phone" in opportunity, false);
+      assertEquals(opportunityCall!.headers.get("Authorization"), "Bearer member-session-token");
+      assertEquals(opportunityCall!.headers.get("apikey"), "publishable-test-key");
+
+      const contactCall = calls.find((call) => call.url.endsWith("/rest/v1/opportunity_private_contacts"));
+      assertEquals(Boolean(contactCall), true);
+      const privateContact = JSON.parse(contactCall!.body);
+      assertEquals(privateContact.contact_phone, "01012345678");
+      assertEquals(privateContact.opportunity_id, 77);
+      assertEquals(contactCall!.headers.get("apikey"), "server-only-test-key");
+      assertEquals(contactCall!.headers.get("Authorization"), null);
+      assertEquals(calls.some((call) => call.url.endsWith("/rest/v1/audit_logs")), true);
+    });
+  });
+
+  await t.step("does not insert when the server-side quota is exhausted", async () => {
+    await withHarness((call) => {
+      if (call.url.endsWith("/auth/v1/user")) return jsonResponse({ id: "verified-member-id" });
+      if (call.url.includes("/rest/v1/profiles?")) return jsonResponse([{ id: "verified-member-id" }]);
+      if (call.url.includes("/rest/v1/categories?")) return jsonResponse([{ id: 1 }]);
+      if (call.url.endsWith("/rest/v1/rpc/consume_kom_submission_quota")) return jsonResponse(false);
+      return new Response("unexpected request", { status: 404 });
+    }, async (calls) => {
+      const response = await handleSubmitOpportunity(submissionRequest(validPayload()));
+      assertEquals(response.status, 429);
+      assertEquals((await response.json()).error, "submission_rate_limit");
+      assertEquals(calls.some((call) => call.url.endsWith("/rest/v1/opportunities") && call.method === "POST"), false);
+    });
+  });
+
+  await t.step("rolls back the public row if private contact storage fails", async () => {
+    await withHarness((call) => {
+      if (call.url.endsWith("/auth/v1/user")) return jsonResponse({ id: "verified-member-id" });
+      if (call.url.includes("/rest/v1/profiles?")) return jsonResponse([{ id: "verified-member-id" }]);
+      if (call.url.includes("/rest/v1/categories?")) return jsonResponse([{ id: 1 }]);
+      if (call.url.endsWith("/rest/v1/rpc/consume_kom_submission_quota")) return jsonResponse(true);
+      if (call.url.endsWith("/rest/v1/opportunities") && call.method === "POST") return jsonResponse([{ id: 77 }], 201);
+      if (call.url.endsWith("/rest/v1/opportunity_private_contacts")) return new Response("write failed", { status: 500 });
+      if (call.url.includes("/rest/v1/opportunities?id=eq.77") && call.method === "DELETE") return new Response(null, { status: 204 });
+      return new Response("unexpected request", { status: 404 });
+    }, async (calls) => {
+      const response = await handleSubmitOpportunity(submissionRequest(validPayload()));
+      assertEquals(response.status, 503);
+      assertEquals((await response.json()).error, "private_contact_save_failed");
+      assertEquals(calls.some((call) => call.method === "DELETE" && call.url.includes("/rest/v1/opportunities?id=eq.77")), true);
+    });
+  });
+});

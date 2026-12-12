@@ -90,3 +90,11 @@ console.log("KOM authenticated submission and owner moderation audit passed");
 assert.ok(submissionValidation.includes("export function isValidPrivateContactPhone"), "Private contact phone validation must be centralized and unit-tested");
 assert.ok(submit.includes("isValidPrivateContactPhone(contactPhone)"), "Submission must reject private contact phone strings with invalid characters or digit counts");
 assert.ok(submissionTests.includes('isValidPrivateContactPhone("----------")') && submissionTests.includes('isValidPrivateContactPhone("1234567890123456")'), "Deno tests must reject separator-only and overlong private contact phones");
+
+const submissionIntegrationTests = fs.readFileSync("supabase/functions/kom-submit-opportunity/submission_test.ts", "utf8");
+assert.ok(submit.includes("export async function handleSubmitOpportunity"), "Submission handler must be directly testable without starting a server");
+assert.ok(submit.includes("if (import.meta.main) Deno.serve(handleSubmitOpportunity)"), "Edge Function server must start only when the module is the entry point");
+assert.ok(workflow.includes("deno test --allow-env supabase/functions/kom-submit-opportunity/validation_test.ts supabase/functions/kom-submit-opportunity/submission_test.ts"), "CI must execute the isolated submission integration tests");
+for (const expected of ["authentication_required","invalid_session","submission_rate_limit","private_contact_save_failed","assertEquals(opportunity.status, \"pending\")","owner_id"]) {
+  assert.ok(submissionIntegrationTests.includes(expected), "Isolated submission tests must cover " + expected);
+}

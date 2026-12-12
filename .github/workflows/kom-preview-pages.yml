@@ -75,7 +75,7 @@ jobs:
           deno check supabase/functions/kom-opportunity-assistant/index.ts
           deno check supabase/functions/kom-submit-opportunity/index.ts
           deno test supabase/functions/kom-opportunity-assistant/logic_test.ts
-          deno test supabase/functions/kom-submit-opportunity/validation_test.ts
+          deno test --allow-env supabase/functions/kom-submit-opportunity/validation_test.ts supabase/functions/kom-submit-opportunity/submission_test.ts
       - name: Upload preview as downloadable artifact
         uses: actions/upload-artifact@v4
         with:

@@ -32,7 +32,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 
-Deno.serve(async (req: Request) => {
+export async function handleSubmitOpportunity(req: Request): Promise<Response> {
   const origin = req.headers.get("origin");
   if (origin && origin !== ALLOWED_ORIGIN) return reply({ error: "origin_not_allowed" }, 403, origin);
   if (req.method === "OPTIONS") return new Response("ok", { status: 204, headers: { ...JSON_HEADERS, "Access-Control-Allow-Origin": ALLOWED_ORIGIN, "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" } });
@@ -217,4 +217,6 @@ Deno.serve(async (req: Request) => {
     console.error("KOM submission error", error);
     return reply({ error: "submission_failed" }, 500, req.headers.get("origin"));
   }
-});
+}
+
+if (import.meta.main) Deno.serve(handleSubmitOpportunity);
