@@ -10,10 +10,14 @@ declare
   v_owner_count integer;
   v_admin_count integer;
 begin
-  select count(*), min(owner_user_id)
-    into v_owner_count, v_owner_id
+  select count(*) into v_owner_count
   from private.kom_platform_owner_identity
   where singleton = true;
+
+  select owner_user_id into v_owner_id
+  from private.kom_platform_owner_identity
+  where singleton = true
+  limit 1;
 
   if v_owner_count <> 1 or v_owner_id is null then
     raise exception using
