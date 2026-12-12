@@ -28,27 +28,6 @@ function serviceHeaders(key: string, legacy: boolean) {
 }
 
 
-async function rollbackPendingOpportunity(
-  supabaseUrl: string,
-  opportunityId: string,
-  publishableKey: string,
-  authHeader: string,
-): Promise<boolean> {
-  try {
-    const response = await fetch(supabaseUrl + "/rest/v1/opportunities?id=eq." + encodeURIComponent(opportunityId), {
-      method: "DELETE",
-      headers: { apikey: publishableKey, Authorization: authHeader, Prefer: "return=representation" },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!response.ok) return false;
-    const deletedRows = await response.json();
-    return Array.isArray(deletedRows) && deletedRows.length === 1 &&
-      String(deletedRows[0]?.id) === opportunityId;
-  } catch (error) {
-    console.error("KOM pending opportunity rollback request failed", error);
-    return false;
-  }
-}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -165,90 +144,46 @@ export async function handleSubmitOpportunity(req: Request): Promise<Response> {
     if (!Array.isArray(categories) || categories.length !== 1) return reply({ error: "category_not_available" }, 400, origin);
 
     const opportunity: Record<string, unknown> = {
-      owner_id: user.id,
       category_id: categoryId,
       listing_type: listingType,
       title,
       description,
       attributes,
-      status: "pending",
       ...optionalFields,
       ...(expectedStartDate ? { expected_start_date: expectedStartDate } : {}),
     };
 
-    // Consume quota only after every field has passed validation, so malformed requests
-    // cannot exhaust a member's submission allowance.
-    const quotaResponse = await fetch(supabaseUrl + "/rest/v1/rpc/consume_kom_submission_quota", {
+    // One server-only RPC commits the quota, pending opportunity, private contact,
+    // and audit event in one PostgreSQL transaction.
+    const submissionResponse = await fetch(supabaseUrl + "/rest/v1/rpc/submit_kom_opportunity", {
       method: "POST",
       headers: adminHeaders,
-      signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({ p_user_id: user.id, p_limit: 5, p_window_seconds: 3600 }),
-    });
-    if (!quotaResponse.ok) return reply({ error: "submission_quota_unavailable" }, 503, origin);
-    if (await quotaResponse.json() !== true) return reply({ error: "submission_rate_limit" }, 429, origin);
-
-    // Insert the public opportunity with the caller's JWT so RLS independently enforces
-    // owner_id = auth.uid() and status = pending. The service credential is never used here.
-    const insertResponse = await fetch(supabaseUrl + "/rest/v1/opportunities", {
-      method: "POST",
-      headers: {
-        apikey: publishableKey,
-        Authorization: authHeader,
-        "Content-Type": "application/json",
-        Prefer: "return=representation",
-      },
-      signal: AbortSignal.timeout(12000),
-      body: JSON.stringify(opportunity),
-    });
-    if (!insertResponse.ok) {
-      console.error("KOM submission insert failed", insertResponse.status, await insertResponse.text());
-      return reply({ error: "submission_save_failed" }, 503, origin);
-    }
-    const insertedRows = await insertResponse.json();
-    const opportunityId = Array.isArray(insertedRows) ? insertedRows[0]?.id : null;
-    if (!opportunityId) return reply({ error: "submission_reference_missing" }, 500, origin);
-
-    if (contactName || contactPhone || contactEmail) {
-      const contactResponse = await fetch(supabaseUrl + "/rest/v1/opportunity_private_contacts", {
-        method: "POST",
-        headers: { ...adminHeaders, Prefer: "return=minimal" },
-        signal: AbortSignal.timeout(10000),
-        body: JSON.stringify({
-          opportunity_id: opportunityId,
+      signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({
+        p_user_id: user.id,
+        p_opportunity: opportunity,
+        p_private_contact: {
           contact_name: contactName,
           contact_phone: contactPhone,
           contact_email: contactEmail,
-        }),
-      });
-      if (!contactResponse.ok) {
-        const rollbackSucceeded = await rollbackPendingOpportunity(supabaseUrl, String(opportunityId), publishableKey, authHeader);
-        console.error("KOM private contact save failed", contactResponse.status, await contactResponse.text());
-        return reply({ error: rollbackSucceeded ? "private_contact_save_failed" : "private_contact_cleanup_required" }, 503, origin);
-      }
-    }
-
-    const auditResponse = await fetch(supabaseUrl + "/rest/v1/audit_logs", {
-      method: "POST",
-      headers: { ...adminHeaders, Prefer: "return=minimal" },
-      signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({
-        actor_id: user.id,
-        action: "opportunity_submitted",
-        entity_type: "opportunity",
-        entity_id: String(opportunityId),
-        details: { listing_type: listingType, category_id: categoryId, status: "pending" },
+        },
       }),
     });
-    if (!auditResponse.ok) {
-      // Do not report a successful submission when its required audit record is missing.
-      // This compensating delete is best-effort; a single SQL transaction remains the
-      // required follow-up to guarantee atomicity across all three records.
-      const rollbackSucceeded = await rollbackPendingOpportunity(supabaseUrl, String(opportunityId), publishableKey, authHeader);
-      if (!rollbackSucceeded) {
-        console.error("KOM submission rollback after audit failure did not complete");
+    if (!submissionResponse.ok) {
+      let failure: Record<string, unknown> = {};
+      try { failure = await submissionResponse.json(); } catch { failure = {}; }
+      if (failure.message === "submission_rate_limit" || failure.details === "submission_rate_limit") {
+        return reply({ error: "submission_rate_limit" }, 429, origin);
       }
-      console.error("KOM submission audit log failed", auditResponse.status);
-      return reply({ error: rollbackSucceeded ? "submission_audit_failed" : "submission_cleanup_required" }, 503, origin);
+      if (failure.message === "profile_required") return reply({ error: "profile_required" }, 403, origin);
+      if (failure.message === "category_not_available") return reply({ error: "category_not_available" }, 400, origin);
+      console.error("KOM atomic submission failed", submissionResponse.status, failure.code || "database_error");
+      return reply({ error: "submission_save_failed" }, 503, origin);
+    }
+    const submissionResult = await submissionResponse.json();
+    const opportunityId = typeof submissionResult === "string" ? submissionResult : submissionResult?.id;
+    if (typeof opportunityId !== "string" || !opportunityId) {
+      return reply({ error: "submission_reference_missing" }, 503, origin);
     }
 
     return reply({ ok: true, id: opportunityId, status: "pending", listing_type: listingType, message: "تم استلام الإعلان وإرساله لمراجعة المالك. لن يظهر للعامة قبل الموافقة." }, 201, origin);
