@@ -70,6 +70,13 @@ export const CATEGORY_FIELDS: Record<string, Array<{ key: string; label: string 
     { key: "inclusions", label: "الخدمات المشمولة والتجهيزات" },
     { key: "terms", label: "السعر وشروط الحجز والإلغاء" },
   ],
+  "المنزل والمطبخ والأجهزة": [
+    { key: "item", label: "نوع المنتج والفئة الفرعية" },
+    { key: "brand_model", label: "الماركة والموديل أو الخامة والمقاس" },
+    { key: "condition", label: "الحالة: جديد أو مستعمل أو مجدد" },
+    { key: "specifications", label: "السعة أو المقاس والمواصفات والملحقات" },
+    { key: "terms", label: "السعر والتوفر والتسليم والضمان" },
+  ],
   "الإعلانات": [
     { key: "ad_type", label: "نوع الإعلان والنشاط أو المنتج" },
     { key: "description", label: "وصف العرض أو الطلب والمواصفات" },
@@ -82,7 +89,7 @@ export const CATEGORY_FIELDS: Record<string, Array<{ key: string; label: string 
 const KNOWN_CATEGORIES = new Set([
   "المقاولات", "العقارات", "التنمية الزراعية", "التجارة", "الخدمات",
   "الوظائف", "الإعلانات", "المزيد", "السيارات والنقل",
-  "الصناعة والتوريدات", "التعليم والتدريب", "الأثاث والتجهيزات", "السياحة والضيافة",
+  "الصناعة والتوريدات", "التعليم والتدريب", "الأثاث والتجهيزات", "السياحة والضيافة", "المنزل والمطبخ والأجهزة",
 ]);
 
 export type KomInput = { category: string; fields: Record<string, string> };
