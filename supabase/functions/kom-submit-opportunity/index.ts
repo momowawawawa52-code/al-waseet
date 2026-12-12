@@ -35,7 +35,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 async function readLimitedBody(req: Request, maxBytes: number): Promise<string | null> {
   const declaredLength = req.headers.get("content-length");
-  if (declaredLength && /^\\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) return null;
+  if (declaredLength && /^\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) return null;
   if (!req.body) return "";
   const reader = req.body.getReader();
   const chunks: Uint8Array[] = [];
