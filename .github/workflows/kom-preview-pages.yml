@@ -53,6 +53,7 @@ jobs:
           test -f qa/staff-roster-management-audit.js
           test -f supabase/migrations/202612120006_owner_identity_lock.sql
           test -f qa/owner-identity-lock-audit.js
+          test -f qa/staff-access-isolation-audit.js
           test -f qa/release-readiness-boundary-audit.js
           test -f qa/staff-dashboard-audit.js
           test -f supabase/functions/kom-submit-opportunity/index.ts
@@ -72,6 +73,7 @@ jobs:
           node qa/staff-permission-foundation-audit.js
           node qa/staff-roster-management-audit.js
           node qa/owner-identity-lock-audit.js
+          node qa/staff-access-isolation-audit.js
           node qa/release-readiness-boundary-audit.js
           node qa/staff-dashboard-audit.js
           node --check navigation.js
