@@ -76,7 +76,11 @@ insert into public.profiles(id, display_name, role) values
 \ir ../../supabase/migrations/202612120004_staff_permission_foundation.sql
 \ir ../../supabase/migrations/202612120005_staff_roster_management.sql
 \ir ../../supabase/migrations/202612120006_owner_identity_lock.sql
--- Add a second admin only after the migration has anchored the unique pre-existing admin.
+-- Disposable CI fixture: explicitly designate the known owner test UUID after the migration.
+-- Production owner bootstrap remains a separate private administrative operation.
+insert into private.kom_platform_owner_identity(singleton, owner_user_id)
+values (true, '00000000-0000-4000-8000-000000000001');
+-- Add a second admin only after the test fixture has explicitly designated the owner.
 update public.profiles set role = 'admin' where id = '00000000-0000-4000-8000-000000000004';
 \ir ../../supabase/migrations/202612120007_private_opportunity_contacts.sql
 \ir ../../supabase/migrations/202612120008_quota_denial_no_consumption.sql
