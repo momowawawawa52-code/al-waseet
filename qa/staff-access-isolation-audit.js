@@ -8,6 +8,7 @@ const ownerSql = fs.readFileSync("supabase/migrations/202612120006_owner_identit
 const dashboard = fs.readFileSync("auth.js", "utf8");
 
 const staffSql = permissionSql + "\n" + rosterSql;
+assert.ok(!/\\b(?:create|alter)\\s+policy\\b/i.test(staffSql), "Staff foundation must not introduce RLS policies before a separately reviewed access-control design");
 const protectedTables = [
   "public.opportunities",
   "public.opportunity_private_contacts",
@@ -35,12 +36,14 @@ assert.ok(permissionSql.includes("p_permission_key not in ('content_review', 'me
 
 const setPermissionStart = permissionSql.indexOf("create or replace function public.set_kom_staff_permission(");
 const setPermissionEnd = permissionSql.indexOf("$function$;", setPermissionStart);
+assert.ok(setPermissionStart >= 0 && setPermissionEnd > setPermissionStart, "Staff permission RPC must have a bounded definition");
 const setPermission = permissionSql.slice(setPermissionStart, setPermissionEnd);
 assert.ok(setPermission.indexOf("if not private.is_platform_admin()") < setPermission.indexOf("insert into private.kom_staff_permissions"), "Only the designated owner may change staff capability records");
 assert.ok(setPermission.includes("staff_permission_granted") && setPermission.includes("staff_permission_revoked"), "Capability changes must be audited");
 
 const setRoleStart = rosterSql.indexOf("create or replace function public.set_kom_staff_role(");
 const setRoleEnd = rosterSql.indexOf("$function$;", setRoleStart);
+assert.ok(setRoleStart >= 0 && setRoleEnd > setRoleStart, "Staff role RPC must have a bounded definition");
 const setRole = rosterSql.slice(setRoleStart, setRoleEnd);
 assert.ok(setRole.indexOf("if not private.is_platform_admin()") < setRole.indexOf("update public.profiles"), "Only the designated owner may change staff roles");
 assert.ok(setRole.includes("v_target_role not in ('member', 'moderator')"), "Staff role changes must never target an admin account");
