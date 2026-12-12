@@ -142,7 +142,7 @@ select public.test_assert(not public.consume_kom_submission_quota(
 -- Vehicle and listing constraints must reject invalid new rows.
 insert into public.opportunities(manufacture_year, vehicle_condition, asking_price, odometer_km, payload_tons, axles, passenger_capacity, listing_type, attributes)
 values (2020, 'used', 1000, 50000, 2.5, 2, 5, 'offer', '{}'::jsonb);
-do $ begin
+do $assert$ begin
   begin insert into public.opportunities(manufacture_year) values (1949); raise exception 'ASSERTION FAILED: invalid vehicle year accepted'; exception when check_violation then null; end;
   begin insert into public.opportunities(vehicle_condition) values ('broken'); raise exception 'ASSERTION FAILED: invalid vehicle condition accepted'; exception when check_violation then null; end;
   begin insert into public.opportunities(asking_price) values (-1); raise exception 'ASSERTION FAILED: negative asking price accepted'; exception when check_violation then null; end;
@@ -152,7 +152,7 @@ do $ begin
   begin insert into public.opportunities(passenger_capacity) values (501); raise exception 'ASSERTION FAILED: invalid passenger capacity accepted'; exception when check_violation then null; end;
   begin insert into public.opportunities(listing_type) values ('unknown'); raise exception 'ASSERTION FAILED: invalid listing type accepted'; exception when check_violation then null; end;
   begin insert into public.opportunities(attributes) values ('[]'::jsonb); raise exception 'ASSERTION FAILED: non-object attributes accepted'; exception when check_violation then null; end;
-end $;
+end $assert$;
 
 -- The owner is recognized only through the fixed owner identity anchor.
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
