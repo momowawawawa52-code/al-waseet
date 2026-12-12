@@ -351,3 +351,21 @@
 - فحص قراءة فقط لحسابات `profiles` وجد حسابًا واحدًا فقط بدور `admin`. قبل التعديل، كانت migration 006 تنشئ مرساة هوية المالك فارغة وتترك `private.is_platform_admin()` يفشل مغلقًا حتى bootstrap يدوي؛ وهذا قد يقفل لوحة المالك بعد تطبيق الترحيل.
 - تم إصلاح migration 006 لتثبت المالك تلقائيًا فقط إذا كان هناك حساب admin واحد بالضبط. إذا كان العدد صفرًا أو أكثر من واحد فلن تختار حسابًا عشوائيًا، وتظل مغلقة لحين مراجعة bootstrap يدوي.
 - عُدّل اختبار PostgreSQL المعزول ليبدأ بمالك admin واحد، ويتحقق من تثبيت هويته، ثم يضيف admin ثانيًا بعد التثبيت ويختبر أنه لا يرث صلاحيات المالك. لا توجد تغييرات على قاعدة manasakom الحية.
+
+
+---
+
+## Continuation checkpoint — 2026-12-13 (free backup + owner activation safety)
+
+- Working branch: `integration/kom-reconciliation-audit-2026-12-12`.
+- Owner identity migration was split safely:
+  - `202612120006_owner_identity_lock.sql` now prepares the private singleton table and role guard without replacing the live admin predicate prematurely.
+  - `202612130001_activate_owner_identity.sql` activates the immutable owner predicate only after an explicit verified bootstrap; it fails closed if the anchor is absent or the linked profile is not admin.
+  - QA seeds a synthetic owner only in the disposable PostgreSQL harness, then runs the activation migration.
+- Updated `qa/owner-identity-lock-audit.js` and `qa/staff-access-isolation-audit.js` to enforce the staged activation boundary.
+- Added `docs/FREE_BACKUP_RESTORE_AND_OWNER_BOOTSTRAP_RUNBOOK.md` with a no-cost logical backup approach, restore-drill requirements, limitations, and owner bootstrap sequence. No production backup was executed because a private database connection string is not available in this workspace; no secrets were requested or committed.
+- Hardened atomic submission date handling and added an integration assertion that invalid dates neither create a listing nor consume quota.
+- Last recorded code checkpoint: `bafd3f9b8880007d5ca02d6d12e7349b032f9566`.
+- Latest CI run at checkpoint creation: [49040954280](https://github.com/momowawawawa52-code/al-waseet/actions/runs/49040954280), running; earlier run exposed a stale staff-isolation assertion that still expected owner activation in migration 006. The assertion was updated to inspect the new gated activation migration. Recheck latest run before declaring green.
+- Production remains unchanged. Do not apply migrations, deploy the submission Edge Function, merge PR #5, or publish until the verified owner bootstrap, real-session tests, backup/restore drill, and explicit release approval are complete.
+- Next: confirm CI is green; inspect migration ordering and restore-drill feasibility; then continue with Edge Function/session integration tests using a free isolated local environment. Device screenshots remain deferred until the preview link is ready, as agreed.
