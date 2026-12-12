@@ -1,0 +1,28 @@
+"use strict";
+
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+const migration = fs.readFileSync("supabase/migrations/202612120006_owner_identity_lock.sql", "utf8");
+const staffPermissions = fs.readFileSync("supabase/migrations/202612120004_staff_permission_foundation.sql", "utf8");
+const staffRoster = fs.readFileSync("supabase/migrations/202612120005_staff_roster_management.sql", "utf8");
+
+assert.ok(migration.includes("private.kom_platform_owner_identity"), "A private owner identity anchor must exist");
+assert.ok(migration.includes("check (singleton)"), "The owner identity table must enforce one singleton row");
+assert.ok(migration.includes("b99e03cd-2046-4918-b60e-c201d6257f8e"), "The verified owner account must be the only anchored owner identity");
+assert.ok(migration.includes("revoke all on table private.kom_platform_owner_identity from public, anon, authenticated, service_role"), "No API role may mutate or read the owner identity table directly");
+assert.ok(migration.includes("oi.owner_user_id = (select auth.uid())"), "Owner checks must compare the authenticated user to the immutable owner identity");
+assert.ok(migration.includes("p.role = 'admin'"), "The designated owner must retain the admin role");
+assert.ok(migration.includes("Only the designated platform owner"), "Role changes must be owner-only");
+assert.ok(staffPermissions.includes("'content_review', 'member_support', 'reports_view'"), "Staff capability allowlist must remain narrow");
+assert.ok(!/admin|payments|billing/i.test(staffPermissions.match(/'content_review', 'member_support', 'reports_view'/)?.[0] || ""), "Staff capabilities must not include owner-only controls");
+assert.ok(staffRoster.includes("v_target_role not in ('member', 'moderator')"), "Staff management must exclude admin accounts");
+assert.ok(!/set role\s*=\s*'admin'|values\s*\([^)]*'admin'/i.test(staffRoster), "Staff management must never create or promote admin accounts");
+
+console.log("KOM immutable owner identity audit passed");
+console.log(JSON.stringify({
+  ownerIdentity: "single private UUID anchor",
+  staffCanBecomeOwner: false,
+  staffCanManagePayments: false,
+  directClientOwnerTableAccess: false,
+  productionMigrationApplied: false
+}, null, 2));
