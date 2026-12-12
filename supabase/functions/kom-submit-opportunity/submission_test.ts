@@ -80,6 +80,27 @@ Deno.test("atomic authenticated opportunity submission contract",async(t)=>{
       assertEquals(response.status,401);assertEquals((await response.json()).error,"invalid_session");assertEquals(calls.length,1);
     });
   });
+  await t.step("bounds streamed request bodies before buffering oversized payloads",async()=>{
+    await withHarness(call=>call.url.endsWith("/auth/v1/user")?jsonResponse({id:"verified-member-id"}):new Response("unexpected",{status:404}),async(calls)=>{
+      const body = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(new Uint8Array(40 * 1024));
+          controller.enqueue(new Uint8Array(40 * 1024));
+          controller.close();
+        }
+      });
+      const request = new Request("https://kom-test.invalid/submit", {
+        method: "POST",
+        headers: { Origin: "https://momowawawawa52-code.github.io", Authorization: "Bearer member-session-token", "Content-Type": "application/json" },
+        body
+      });
+      const response = await handleSubmitOpportunity(request);
+      assertEquals(response.status,413);
+      assertEquals((await response.json()).error,"request_too_large");
+      assertEquals(calls.length,1);
+      assertEquals(calls[0].url.endsWith("/auth/v1/user"),true);
+    });
+  });
   await t.step("uses one server-only transaction and ignores client owner or status",async()=>{
     await withHarness(verifiedRoute,async(calls)=>{
       const response=await handleSubmitOpportunity(submissionRequest(validPayload()));
