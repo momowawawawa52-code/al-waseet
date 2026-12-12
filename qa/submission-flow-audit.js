@@ -39,6 +39,10 @@ assert.ok(auth.includes("loadPendingOpportunities"), "Owner dashboard must load 
 assert.ok(auth.includes('.eq("status", "pending")'), "Moderation queue must show pending items only");
 assert.ok(auth.includes('.update({ status: nextStatus'), "Only owner moderation actions may change publication status");
 assert.ok(auth.includes("opportunity_private_contacts"), "Private contacts are visible only in the owner moderation view");
+assert.ok(auth.includes("Object.entries(item.attributes || {})"), "Owner review must show specialty-specific attributes");
+assert.ok(auth.includes('description.textContent = value'), "Specialty values must be rendered as text, not interpreted as HTML");
+assert.ok(auth.includes("#a52e32") && auth.includes("#fffdf9") && auth.includes("#78372f"), "Owner dashboard must follow the approved red, vanilla and brown palette");
+assert.ok(auth.includes("role !== \"admin\""), "Dashboard access must verify the current profile role before opening");
 assert.ok(workflow.includes("deno check supabase/functions/kom-submit-opportunity/index.ts"), "Submission Edge Function must be type checked in CI");
 assert.ok(index.includes("window.KOM_PREVIEW_MODE=true"), "Preview must remain isolated from production data");
 assert.ok(!index.includes("auth.js"), "Preview must not load the production authentication client");
