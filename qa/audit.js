@@ -111,12 +111,12 @@ const appInstaller = fs.readFileSync("app-install.js", "utf8");
 const appManifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
 assert.ok(html.includes('<script src="./app-install.js?v=kom-pwa-boot-1" defer></script>'), "Home page must load the PWA installer");
 assert.ok(appInstaller.includes('navigator.serviceWorker.register("./service-worker.js")'), "PWA installer must register the service worker");
-assert.ok(serviceWorker.includes('const CACHE_NAME = "kom-pwa-v5";'), "PWA cache version must advance");
+assert.ok(serviceWorker.includes('const CACHE_NAME = "kom-pwa-v6";'), "PWA cache version must advance");
 const pwaCoreStart = serviceWorker.indexOf("const CORE_FILES = [");
 const pwaCoreEnd = serviceWorker.indexOf("\n];", pwaCoreStart);
 assert.ok(pwaCoreStart >= 0 && pwaCoreEnd > pwaCoreStart, "Service worker must define core offline assets");
 const pwaCore = serviceWorker.slice(pwaCoreStart, pwaCoreEnd);
-for (const asset of ["index.html","kom-theme.css","kom-home-palette.css","kom-page-identities.css","kom-brand-tokens.css","kom-practical-tools.css","manifest.webmanifest","icons/app-icon.svg","icons/icon-192.png","icons/icon-512.png","navigation.js","kom-vehicle-catalog.js","kom-ai-client.js","kom-practical-tools.js","app-install.js"]) { assert.ok(pwaCore.includes(JSON.stringify(asset)), "PWA offline core is missing " + asset); }
+for (const asset of ["index.html","kom-theme.css","kom-home-palette.css","kom-page-identities.css","kom-brand-tokens.css","kom-practical-tools.css","manifest.webmanifest","icons/kom-icon-registry.json","icons/app-icon.svg","icons/icon-192.png","icons/icon-512.png","navigation.js","kom-vehicle-catalog.js","kom-ai-client.js","kom-practical-tools.js","app-install.js"]) { assert.ok(pwaCore.includes(JSON.stringify(asset)), "PWA offline core is missing " + asset); }
 assert.ok(serviceWorker.includes("cache.match(request, { ignoreSearch: true })"), "Offline lookup must ignore cache-busting query strings");
 assert.ok(serviceWorker.includes('cache.match(BASE_PATH + "index.html")'), "Offline navigation must fall back to cached home");
 assert.equal(appManifest.start_url, "/al-waseet/", "PWA start URL must match the GitHub Pages project path");
