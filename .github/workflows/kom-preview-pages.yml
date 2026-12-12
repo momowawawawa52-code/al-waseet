@@ -66,6 +66,7 @@ jobs:
           path: |
             index.html
             navigation.js
+            kom-vehicle-catalog.js
             kom-theme.css
             kom-home-palette.css
             kom-page-identities.css
@@ -73,6 +74,8 @@ jobs:
             kom-practical-tools.js
             kom-practical-tools.css
             kom-ai-client.js
+            docs/CATEGORY_SEARCH_STANDARD.md
+            supabase/migrations/202612120002_vehicle_search_fields.sql
             manifest.webmanifest
             icons/
           if-no-files-found: error
