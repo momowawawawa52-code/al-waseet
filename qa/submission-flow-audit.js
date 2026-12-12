@@ -51,6 +51,16 @@ assert.ok(navigation.includes("renderLeafGuide(basePath[0], basePath[basePath.le
 assert.ok(form.includes('window.KOM_PREVIEW_MODE'), "The isolated preview must never send production submissions");
 assert.ok(form.includes("private_contact: privateContact"), "Private contact details must use the separate private payload");
 assert.ok(auth.includes("loadPendingOpportunities"), "Owner dashboard must load pending submissions");
+
+const ownerDashboardStart = auth.indexOf("async function openOwnerDashboard()");
+const ownerDashboardEnd = auth.indexOf("async function refreshAccount", ownerDashboardStart);
+const ownerDashboard = auth.slice(ownerDashboardStart, ownerDashboardEnd);
+assert.ok(ownerDashboardStart >= 0 && ownerDashboardEnd > ownerDashboardStart, "Owner dashboard must have a bounded authorization handler");
+assert.ok(ownerDashboard.includes('profile?.role !== "admin"'), "Only the owner/admin profile may enter the moderation dashboard");
+assert.ok(ownerDashboard.indexOf('profile?.role !== "admin"') < ownerDashboard.indexOf("await loadPendingOpportunities()"), "Pending submissions must not load before the owner role check");
+assert.ok(ownerDashboard.indexOf('profile?.role !== "admin"') < ownerDashboard.indexOf("await loadStaffRoster()"), "Staff roster must not load before the owner role check");
+assert.ok(!ownerDashboard.includes('profile?.role === "moderator"') && !ownerDashboard.includes("has_kom_staff_permission"), "A moderator or unconnected staff capability must never unlock owner moderation");
+
 assert.ok(auth.includes('.eq("status", "pending")'), "Moderation queue must show pending items only");
 assert.ok(auth.includes('.update({ status: nextStatus'), "Only owner moderation actions may change publication status");
 
