@@ -8,6 +8,7 @@ const navigation = fs.readFileSync("navigation.js", "utf8");
 const form = fs.readFileSync("kom-practical-tools.js", "utf8");
 const auth = fs.readFileSync("auth.js", "utf8");
 const workflow = fs.readFileSync(".github/workflows/kom-preview-pages.yml", "utf8");
+const index = fs.readFileSync("index.html", "utf8");
 
 assert.ok(submit.includes("/auth/v1/user"), "Submission endpoint must verify the user session with Auth");
 assert.ok(submit.includes("owner_id: user.id"), "Owner identity must come from the verified session, not request payload");
@@ -33,4 +34,6 @@ assert.ok(auth.includes('.eq("status", "pending")'), "Moderation queue must show
 assert.ok(auth.includes('.update({ status: nextStatus'), "Only owner moderation actions may change publication status");
 assert.ok(auth.includes("opportunity_private_contacts"), "Private contacts are visible only in the owner moderation view");
 assert.ok(workflow.includes("deno check supabase/functions/kom-submit-opportunity/index.ts"), "Submission Edge Function must be type checked in CI");
+assert.ok(index.includes("window.KOM_PREVIEW_MODE=true"), "Preview must remain isolated from production data");
+assert.ok(!index.includes("auth.js"), "Preview must not load the production authentication client");
 console.log("KOM authenticated submission and owner moderation audit passed");
