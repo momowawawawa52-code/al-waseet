@@ -45,6 +45,11 @@ assert.ok(auth.includes('.eq("status", "pending")'), "Moderation queue must show
 assert.ok(auth.includes('.update({ status: nextStatus'), "Only owner moderation actions may change publication status");
 assert.ok(auth.includes("opportunity_private_contacts"), "Private contacts are visible only in the owner moderation view");
 assert.ok(auth.includes("if (contactResult.error)"), "Owner moderation must stop if private contact retrieval fails");
+assert.ok(auth.includes('console.error("KOM moderation decision failed:"'), "Moderation network failures must be recorded for diagnosis");
+assert.ok(auth.includes("تعذر الاتصال أثناء حفظ القرار"), "Moderation must clearly report an uncertain network outcome");
+assert.ok(auth.includes("approve.disabled = false;") && auth.includes("reject.disabled = false;"), "Moderation controls must be recoverable after a failed request");
+assert.ok(auth.includes('.select("id,title,description,listing_type,attributes,created_at,category_id,governorate,city,work_scope,quantity,payment_terms")'), "The public opportunity query must not request private contact fields");
+assert.ok(auth.includes('.select("opportunity_id,contact_name,contact_phone,contact_email,internal_notes")'), "Private contact fields must be fetched only from the protected contacts table");
 assert.ok(auth.includes("أوقفنا المراجعة"), "The owner must be told when private review data is unavailable");
 assert.ok(auth.includes("Object.entries(item.attributes || {})"), "Owner review must show specialty-specific attributes");
 assert.ok(auth.includes('description.textContent = value'), "Specialty values must be rendered as text, not interpreted as HTML");
