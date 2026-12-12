@@ -63,3 +63,10 @@ No migrations were applied, no Auth settings were changed, no Edge Function was 
 - Future staff support must use separate least-privilege permissions (for example, triage metadata only) and must not grant approval/rejection, private-contact reads, audit-log reads, or role management. Owner approval must remain a distinct server-enforced capability.
 - Added static regression checks for: database profile lookup tied to the authenticated user ID; role verification before pending-list/private-contact loading; member-vs-owner UI distinction; and absence of client-side role elevation.
 - These are source-level regression checks, not impersonated-session/RLS integration tests. No staff role was created, no role/policy changed, and no production migration or deployment was performed.
+
+## متابعة عزل صلاحيات الموظفين — 2026-12-12
+- أضيف تدقيق آلي يمنع تغييرات أساس الموظفين من توسيع سياسات الوصول على `opportunities` أو `opportunity_private_contacts` أو `moderation_events` أو `audit_logs`.
+- التدقيق يثبت أن منح القدرات لا يتجاوز المالك، وأن صفة moderator لا تتحول إلى صلاحية اعتماد أو وصول إلى بيانات الاتصال الخاصة.
+- تشغيل 792 السابق نجح، لكن التدقيق الجديد لم يكن ضمن ذلك التشغيل؛ ينتظر نتيجة CI على الالتزام الجديد.
+- تعذر الاتصال بأداة Supabase في هذه الجلسة؛ لا يوجد اختبار حي جديد ولا تغيير في الإنتاج.
+
