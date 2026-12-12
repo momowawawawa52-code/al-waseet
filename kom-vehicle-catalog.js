@@ -33,7 +33,8 @@ const makes={
 "أخرى":["موديل آخر"]
 };
 const truckClasses=["نقل خفيف","نقل متوسط","نقل ثقيل","رأس قاطرة","قلاب","نقل مبرد","سطحة","ناقلة سيارات","صهريج","نقل مخلفات"];
+const busClasses=["ميكروباص","ميني باص","أتوبيس سياحي","أتوبيس نقل عام","أتوبيس مدارس","أتوبيس شركات"];
 const equipmentTypes=["رافعة شوكية","ونش","لودر","حفار","جرار","مقطورة","نصف مقطورة","معدة مناولة","معدة سحب"];
 const years=Array.from({length:new Date().getFullYear()-1979},(_,i)=>String(new Date().getFullYear()-i));
-window.KOM_VEHICLE_CATALOG=Object.freeze({makes,truckClasses,equipmentTypes,years});
+window.KOM_VEHICLE_CATALOG=Object.freeze({makes,truckClasses,busClasses,equipmentTypes,years});
 })();
