@@ -50,6 +50,7 @@ jobs:
       - name: Run structure, mobile responsiveness, and practical-tools audit
         run: |
           node qa/audit.js
+          node qa/brand-contrast-audit.js
           node qa/catalog-audit.js
           node qa/section-coverage-audit.js
           node qa/specialty-page-audit.js
