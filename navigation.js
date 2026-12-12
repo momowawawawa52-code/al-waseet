@@ -172,7 +172,7 @@
     try {
       const [categoryResponse, opportunityResponse] = await Promise.all([
         fetch(KOM_SUPABASE_URL + "/rest/v1/categories?select=id,parent_id,name,icon_key,sort_order,is_active&is_active=eq.true&order=sort_order.asc", {headers}),
-        fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,listing_type,created_at,vehicle_type,vehicle_make,vehicle_model,vehicle_class,manufacture_year,vehicle_condition,asking_price,odometer_km,payload_tons,axles,passenger_capacity,transmission,fuel_type,usage_type&status=eq.approved&order=created_at.desc", {headers}).then(response => response.ok ? response : fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at&status=eq.approved&order=created_at.desc", {headers}))
+        fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,listing_type,created_at,vehicle_type,vehicle_make,vehicle_model,vehicle_class,manufacture_year,vehicle_condition,asking_price,odometer_km,payload_tons,axles,passenger_capacity,transmission,fuel_type,usage_type&status=eq.approved&order=created_at.desc", {headers}).then(response => response.ok ? response : fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,listing_type,created_at&status=eq.approved&order=created_at.desc", {headers}).then(second => second.ok ? second : fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at&status=eq.approved&order=created_at.desc", {headers})))
       ]);
       if (!categoryResponse.ok) throw new Error("تعذر تحميل الأقسام: " + categoryResponse.status);
       if (!opportunityResponse.ok) throw new Error("تعذر تحميل الفرص المعتمدة: " + opportunityResponse.status);
@@ -731,7 +731,7 @@
       return;
     }
     const listingIndex = path.indexOf("__listing__");
-    if (listingIndex >= 0) {
+    if (listingIndex >= 0 && !path.includes("__opportunity__")) {
       const basePath = path.slice(0, listingIndex);
       const selectedType = path[listingIndex + 1] === "request" ? "request" : "offer";
       const results = visibleOpportunities().filter(item => pathStartsWith(item, basePath));
@@ -747,7 +747,7 @@
       if (!item) {
         app.innerHTML = '<section class="page-head"><button class="back" data-back type="button">← رجوع</button><h1>الفرصة غير متاحة</h1></section><div class="empty">قد تكون الفرصة أُغلقت أو لم تعد منشورة.</div>';
       } else {
-        const fields = [["الموقع",item.location],["الجهة",item.company],["نطاق العمل",item.scope],["طريقة الدفع",item.paymentTerms],["تاريخ النشر",item.publishedAt]];
+        const fields = [["نوع الإعلان",listingTypeOf(item) === "request" ? "مطلوب" : "معروض"],["الموقع",item.location],["الجهة",item.company],["نطاق العمل",item.scope],["طريقة الدفع",item.paymentTerms],["تاريخ النشر",item.publishedAt]];
         app.innerHTML = '<section class="page-head"><button class="back" data-back type="button">← رجوع</button><nav aria-label="مسار التنقل">' + (item.categoryPath || []).map((part,index) => '<button class="back" data-detail-crumb="' + index + '">' + esc(part) + '</button>').join(' / ') + '</nav><h1>' + esc(item.title) + '</h1><span class="tag ' + (item.isSample ? "sample-tag" : "") + '">' + (item.isSample ? "نموذج توضيحي – غير حقيقي" : "فرصة معتمدة") + '</span></section><section class="opportunity-detail-visual" style="background-image:url(&quot;' + (item.image || photoFor(item.title,item.categoryPath)) + '&quot;)"></section><section class="page-head"><h2>تفاصيل الفرصة</h2><p>' + esc(item.description || "لا يوجد وصف إضافي.") + '</p><div class="opps">' + fields.map(([label,value]) => '<article class="opp"><div><strong>' + label + '</strong><p>' + money(value) + '</p></div></article>').join("") + '</div></section>';
       }
       if (item && item.categoryPath && item.categoryPath[0] === "المقاولات") {
