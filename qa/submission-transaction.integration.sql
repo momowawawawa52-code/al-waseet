@@ -161,6 +161,30 @@ BEGIN
 END
 $privileges$;
 
+-- Invalid dates must produce a stable validation error before any quota or row write.
+SET ROLE service_role;
+DO $invalid_start_date$
+BEGIN
+  BEGIN
+    PERFORM public.submit_kom_opportunity(
+      '11111111-1111-4111-8111-111111111111',
+      '{"category_id":10,"listing_type":"offer","title":"اختبار تاريخ غير صالح","description":"يجب رفض التاريخ غير الصحيح برسالة تحقق واضحة قبل أي حفظ.","expected_start_date":"2026-02-31"}'::jsonb,
+      '{}'::jsonb
+    );
+    RAISE EXCEPTION 'expected_invalid_start_date_was_not_raised';
+  EXCEPTION WHEN SQLSTATE '22023' THEN
+    IF SQLERRM <> 'invalid_expected_start_date' THEN RAISE; END IF;
+  END;
+  IF (SELECT count(*) FROM private.kom_submission_usage) <> 0 THEN
+    RAISE EXCEPTION 'Invalid date consumed submission quota';
+  END IF;
+  IF (SELECT count(*) FROM public.opportunities) <> 0 THEN
+    RAISE EXCEPTION 'Invalid date created an opportunity';
+  END IF;
+END
+$invalid_start_date$;
+RESET ROLE;
+
 -- Force an audit failure after quota, listing, and private-contact inserts.
 -- The function call must roll every preceding write back as one transaction.
 CREATE OR REPLACE FUNCTION public.kom_test_reject_audit()
