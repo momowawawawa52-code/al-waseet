@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="KOM glossy 3D bus icon">
+<defs>
+<linearGradient id="bus-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffaaa0"/><stop offset=".38" stop-color="#d52b38"/><stop offset="1" stop-color="#771a28"/></linearGradient>
+<linearGradient id="bus-cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffef4"/><stop offset=".62" stop-color="#f2d9ad"/><stop offset="1" stop-color="#c58a56"/></linearGradient>
+<linearGradient id="bus-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7fbff"/><stop offset=".5" stop-color="#79b7cb"/><stop offset="1" stop-color="#345a70"/></linearGradient>
+<linearGradient id="bus-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b9"/><stop offset=".5" stop-color="#d8a44e"/><stop offset="1" stop-color="#89532a"/></linearGradient>
+<filter id="bus-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#4b2924" flood-opacity=".28"/></filter>
+</defs>
+<ellipse cx="91" cy="151" rx="65" ry="10" fill="#704333" opacity=".17"/>
+<g filter="url(#bus-shadow)">
+<path d="M25 50Q25 34 42 34H132Q151 34 155 52L162 125Q163 137 150 140H32Q20 138 21 124Z" fill="url(#bus-red)" stroke="#7c2028" stroke-width="4"/>
+<path d="M35 47Q36 42 45 42H130Q140 42 143 52L146 80H33Z" fill="url(#bus-glass)" stroke="#f6e6cb" stroke-width="4"/>
+<path d="M39 49H69V76H35Z" fill="#d9f5f8" opacity=".72"/><path d="M75 46H105V76H75Z" fill="#d9f5f8" opacity=".72"/><path d="M111 46H135Q139 47 141 55L143 76H111Z" fill="#d9f5f8" opacity=".72"/>
+<path d="M31 87H151L154 120Q155 130 145 132H37Q28 131 29 120Z" fill="url(#bus-cream)" stroke="#8f4a36" stroke-width="3"/>
+<path d="M40 95H141" stroke="#d6a45f" stroke-width="4" stroke-linecap="round"/>
+<path d="M43 106H132" stroke="#b51f2a" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+<path d="M29 119H154" stroke="url(#bus-gold)" stroke-width="7" stroke-linecap="round"/>
+<circle cx="51" cy="137" r="14" fill="#4d332d"/><circle cx="51" cy="137" r="7" fill="url(#bus-gold)" stroke="#fff1d5" stroke-width="2"/>
+<circle cx="132" cy="137" r="14" fill="#4d332d"/><circle cx="132" cy="137" r="7" fill="url(#bus-gold)" stroke="#fff1d5" stroke-width="2"/>
+<path d="M29 55Q36 35 58 36" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+<path d="M150 91h8v13h-8" fill="#fff1b9" stroke="#8f4a36" stroke-width="2"/>
+</g></svg>

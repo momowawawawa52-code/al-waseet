@@ -1,0 +1,160 @@
+name: Build isolated KOM preview artifact
+
+on:
+  push:
+    branches:
+      - preview/kom-review-2026-12-11
+      - work/kom-distinct-section-designs
+      - work/kom-offer-request-foundation
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-preview:
+    name: Package preview without touching production Pages
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: kom_test_password
+          POSTGRES_DB: kom_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d kom_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Check out preview branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js for quality checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify preview entry point and practical tools
+        run: |
+          test -f index.html
+          test -f service-worker.js
+          test -f app-install.js
+          test -f navigation.js
+          test -f kom-theme.css
+          test -f kom-home-palette.css
+          test -f kom-page-identities.css
+          test -f kom-brand-tokens.css
+          test -f icons/kom-icon-registry.json
+          test -f qa/icon-library-audit.js
+          test -f qa/brand-page-palette-audit.js
+          test -f kom-practical-tools.js
+          test -f kom-practical-tools.css
+          test -f kom-ai-client.js
+          test -f supabase/functions/kom-opportunity-assistant/index.ts
+          test -f supabase/functions/kom-opportunity-assistant/logic.ts
+          test -f supabase/migrations/202612120001_kom_ai_usage_quota.sql
+          test -f qa/backend-audit.js
+          test -f qa/audit.js
+          test -f qa/pwa-offline-icon-audit.js
+          test -f qa/navigation-history-audit.js
+          test -f qa/navigation-route-codec-audit.js
+          test -f kom-vehicle-catalog.js
+          test -f supabase/migrations/202612120002_vehicle_search_fields.sql
+          test -f qa/vehicle-search-audit.js
+          test -f supabase/migrations/202612120003_listing_intent.sql
+          test -f qa/listing-intent-audit.js
+          test -f qa/submission-flow-audit.js
+          test -f supabase/migrations/202612120004_staff_permission_foundation.sql
+          test -f qa/staff-permission-foundation-audit.js
+          test -f qa/staff-permission-boundary-audit.js
+          test -f supabase/migrations/202612120005_staff_roster_management.sql
+          test -f qa/staff-roster-management-audit.js
+          test -f supabase/migrations/202612120006_owner_identity_lock.sql
+          test -f qa/owner-identity-lock-audit.js
+          test -f qa/staff-access-isolation-audit.js
+          test -f qa/rls/staff-permissions.integration.sql
+          test -f qa/release-readiness-boundary-audit.js
+          test -f docs/PHASE_13_PREVIEW_CHECKLIST.md
+          test -f qa/staff-dashboard-audit.js
+          test -f supabase/functions/kom-submit-opportunity/index.ts
+          test -f supabase/functions/kom-submit-opportunity/validation.ts
+          test -f supabase/functions/kom-submit-opportunity/validation_test.ts
+      - name: Run structure, mobile responsiveness, and practical-tools audit
+        run: |
+          node qa/audit.js
+          node qa/pwa-offline-icon-audit.js
+          node qa/navigation-history-audit.js
+          node qa/navigation-route-codec-audit.js
+          node qa/brand-contrast-audit.js
+          node qa/brand-page-palette-audit.js
+          node qa/catalog-audit.js
+          node qa/section-coverage-audit.js
+          node qa/specialty-page-audit.js
+          node qa/vehicle-search-audit.js
+          node qa/listing-intent-audit.js
+          node qa/submission-flow-audit.js
+          node qa/staff-permission-foundation-audit.js
+          node qa/staff-permission-boundary-audit.js
+          node qa/staff-roster-management-audit.js
+          node qa/owner-identity-lock-audit.js
+          node qa/staff-access-isolation-audit.js
+          node qa/release-readiness-boundary-audit.js
+          node qa/staff-dashboard-audit.js
+          node --check navigation.js
+          node --check service-worker.js
+          node --check app-install.js
+          node --check kom-practical-tools.js
+          node --check auth.js
+          node qa/icon-library-audit.js
+          node qa/icon-rendering-audit.js
+          node qa/closed-sample-status-audit.js
+          node qa/offer-request-sample-coverage-audit.js
+          node qa/photo-assignment-audit.js
+          node qa/backend-audit.js
+      - name: Set up Deno for Edge Function checks
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check and test the authenticated assistant function
+        run: |
+          deno check supabase/functions/kom-opportunity-assistant/index.ts
+          deno check supabase/functions/kom-submit-opportunity/index.ts
+          deno test supabase/functions/kom-opportunity-assistant/logic_test.ts
+          deno test --allow-env supabase/functions/kom-submit-opportunity/validation_test.ts supabase/functions/kom-submit-opportunity/submission_test.ts
+      - name: Run isolated PostgreSQL owner and staff authorization tests
+        env:
+          PGPASSWORD: kom_test_password
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+          psql --host 127.0.0.1 --username postgres --dbname kom_test --set ON_ERROR_STOP=1 --file qa/rls/staff-permissions.integration.sql
+      - name: Upload preview as downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kom-preview-2026-12-11
+          path: |
+            index.html
+            service-worker.js
+            app-install.js
+            navigation.js
+            kom-vehicle-catalog.js
+            kom-theme.css
+            kom-home-palette.css
+            kom-page-identities.css
+            kom-brand-tokens.css
+            kom-practical-tools.js
+            kom-practical-tools.css
+            auth.js
+            kom-ai-client.js
+            docs/CATEGORY_SEARCH_STANDARD.md
+            docs/PHASE_13_PREVIEW_CHECKLIST.md
+            supabase/migrations/202612120002_vehicle_search_fields.sql
+            supabase/migrations/202612120003_listing_intent.sql
+            supabase/migrations/202612120004_staff_permission_foundation.sql
+            supabase/migrations/202612120005_staff_roster_management.sql
+            supabase/migrations/202612120006_owner_identity_lock.sql
+            manifest.webmanifest
+            icons/
+          if-no-files-found: error
+          retention-days: 7
