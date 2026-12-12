@@ -3,7 +3,7 @@
   "brand": "منصة كوم",
   "approvedStyle": "glossy-3d-royal-red-vanilla-royal-brown",
   "totalRequired": 601,
-  "created": 190,
+  "created": 195,
   "items": [
     {
       "iconId": "kom-9e4qtf",
@@ -858,7 +858,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1eyc2vt.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-aglif1",
@@ -867,7 +867,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-aglif1.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1x9hn1o",
@@ -876,7 +876,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1x9hn1o.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1g87c9d",
@@ -885,7 +885,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1g87c9d.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-xga16u",
@@ -894,7 +894,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-xga16u.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-14so5mx",
