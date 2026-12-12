@@ -479,3 +479,22 @@ body[data-page-leaf="تنظيم فعاليات"] .subcategory-card{border-bottom
 .kom-vehicle-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kom-vehicle-filter-grid label{display:grid;gap:7px;color:#71302a;font-weight:700;font-size:.9rem}.kom-vehicle-filter-grid select,.kom-vehicle-filter-grid input{width:100%;min-width:0;min-height:44px;padding:9px 11px;border:1px solid #e7d7c8;border-radius:11px;background:#fff;color:#39251f;font:inherit}.kom-vehicle-filter-grid select:focus,.kom-vehicle-filter-grid input:focus{outline:3px solid rgba(181,31,42,.18);border-color:#b51f2a}.kom-vehicle-filter-grid select:disabled{background:#f4eee6;color:#9a8c80}
 .kom-vehicle-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.kom-vehicle-actions button{border:0;border-radius:10px;padding:10px 16px;background:#b51f2a;color:#fff;font:inherit;font-weight:800}.kom-vehicle-actions strong{color:#71302a}.kom-vehicle-actions small{flex-basis:100%;color:#77675d;line-height:1.6}
 @media(max-width:760px){.kom-vehicle-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kom-vehicle-search{padding:15px;border-radius:16px}}@media(max-width:390px){.kom-vehicle-filter-grid{grid-template-columns:1fr}}
+
+/* Home, kitchen and household appliances — phase 08 taxonomy expansion */
+
+body[data-page-category="المنزل والمطبخ والأجهزة"]{
+ --kom-page-accent:#b51f2a;--kom-page-accent-2:#b88c60;--kom-page-wash:#fff6e9;--kom-page-ink:#49352b;
+}
+body[data-page-category="المنزل والمطبخ والأجهزة"] .subpage-intro{
+ grid-template-columns:1fr 1fr!important;background:linear-gradient(120deg,#fff8eb 0%,#f4e5d1 55%,#fffdf8 100%)!important;border-radius:24px 10px 24px 10px!important;
+}
+body[data-page-category="المنزل والمطبخ والأجهزة"] .intro-visual{min-height:270px;border-radius:18px 38px 18px 18px;background-size:cover;background-position:center}
+body[data-page-category="المنزل والمطبخ والأجهزة"] .subcategory-card{background:linear-gradient(145deg,#fffefa,#f7eadb)!important;border-bottom:4px solid #b51f2a!important;border-radius:18px!important}
+body[data-page-category="المنزل والمطبخ والأجهزة"] .section-head{background:#f2e4d4;padding:12px 16px;border-radius:14px}
+body[data-page-leaf="ثلاجات"],body[data-page-leaf="غسالات"],body[data-page-leaf="بوتاجازات وأفران"],body[data-page-leaf="تكييفات"],body[data-page-leaf="تلفزيونات وشاشات"],body[data-page-leaf="خلاطات ومحضرات طعام"]{--kom-page-accent:#a52b31;--kom-page-accent-2:#d7aa75}
+body[data-page-leaf="ثلاجات"] .leaf-intro,body[data-page-leaf="غسالات"] .leaf-intro,body[data-page-leaf="بوتاجازات وأفران"] .leaf-intro,body[data-page-leaf="تكييفات"] .leaf-intro,body[data-page-leaf="تلفزيونات وشاشات"] .leaf-intro,body[data-page-leaf="خلاطات ومحضرات طعام"] .leaf-intro{background:linear-gradient(120deg,#fff8eb,#f1e2d1 60%,#fffdf8)!important;border-radius:10px 24px!important}
+body[data-page-leaf="ثلاجات"] .subcategory-card,body[data-page-leaf="غسالات"] .subcategory-card,body[data-page-leaf="بوتاجازات وأفران"] .subcategory-card,body[data-page-leaf="تكييفات"] .subcategory-card,body[data-page-leaf="تلفزيونات وشاشات"] .subcategory-card,body[data-page-leaf="خلاطات ومحضرات طعام"] .subcategory-card{border-bottom:4px solid #a52b31!important}
+body[data-page-leaf="حلل وطاسات"],body[data-page-leaf="أطقم أطباق"],body[data-page-leaf="أكواب وفناجين"],body[data-page-leaf="ملاعق وشوك وسكاكين مائدة"]{--kom-page-accent:#8a583b;--kom-page-accent-2:#c9a06e}
+body[data-page-leaf="حلل وطاسات"] .leaf-intro,body[data-page-leaf="أطقم أطباق"] .leaf-intro,body[data-page-leaf="أكواب وفناجين"] .leaf-intro,body[data-page-leaf="ملاعق وشوك وسكاكين مائدة"] .leaf-intro{background:linear-gradient(120deg,#fffaf0,#efe1ce 60%,#fffdf8)!important;border-radius:24px 10px!important}
+body[data-page-leaf="حلل وطاسات"] .subcategory-card,body[data-page-leaf="أطقم أطباق"] .subcategory-card,body[data-page-leaf="أكواب وفناجين"] .subcategory-card,body[data-page-leaf="ملاعق وشوك وسكاكين مائدة"] .subcategory-card{border-bottom:4px solid #8a583b!important}
+@media(max-width:760px){body[data-page-category="المنزل والمطبخ والأجهزة"] .subpage-intro{grid-template-columns:1fr!important}body[data-page-category="المنزل والمطبخ والأجهزة"] .intro-visual{min-height:190px}}
