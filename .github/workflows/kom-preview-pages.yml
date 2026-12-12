@@ -47,6 +47,8 @@ jobs:
           test -f qa/listing-intent-audit.js
           test -f qa/submission-flow-audit.js
           test -f supabase/functions/kom-submit-opportunity/index.ts
+          test -f supabase/functions/kom-submit-opportunity/validation.ts
+          test -f supabase/functions/kom-submit-opportunity/validation_test.ts
       - name: Run structure, mobile responsiveness, and practical-tools audit
         run: |
           node qa/audit.js
