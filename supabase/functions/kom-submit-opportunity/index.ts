@@ -108,6 +108,19 @@ export async function handleSubmitOpportunity(req: Request): Promise<Response> {
       return reply({ error: "invalid_contact_email" }, 400, origin);
     }
 
+    const optionalFields: Record<string, string> = {};
+    for (const field of ["governorate", "city", "site_address", "work_scope", "quantity", "payment_terms"]) {
+      const value = boundedText(body[field], field === "site_address" ? 240 : 500, field);
+      if (value && containsPrivateOrPaymentData(value)) return reply({ error: "private_data_in_" + field }, 400, origin);
+      if (value) optionalFields[field] = value;
+    }
+    let expectedStartDate: string | undefined;
+    try {
+      expectedStartDate = parseExpectedStartDate(body.expected_start_date);
+    } catch {
+      return reply({ error: "invalid_expected_start_date" }, 400, origin);
+    }
+
     const { key: serverKey, legacy } = getServerKey();
     if (!serverKey) return reply({ error: "submission_service_unavailable" }, 503, origin);
     const adminHeaders = serviceHeaders(serverKey, legacy);
@@ -136,18 +149,9 @@ export async function handleSubmitOpportunity(req: Request): Promise<Response> {
       description,
       attributes,
       status: "pending",
+      ...optionalFields,
+      ...(expectedStartDate ? { expected_start_date: expectedStartDate } : {}),
     };
-    for (const field of ["governorate", "city", "site_address", "work_scope", "quantity", "payment_terms"]) {
-      const value = boundedText(body[field], field === "site_address" ? 240 : 500, field);
-      if (value && containsPrivateOrPaymentData(value)) return reply({ error: "private_data_in_" + field }, 400, origin);
-      if (value) opportunity[field] = value;
-    }
-    try {
-      const expectedStartDate = parseExpectedStartDate(body.expected_start_date);
-      if (expectedStartDate) opportunity.expected_start_date = expectedStartDate;
-    } catch {
-      return reply({ error: "invalid_expected_start_date" }, 400, origin);
-    }
 
     // Consume quota only after every field has passed validation, so malformed requests
     // cannot exhaust a member's submission allowance.
