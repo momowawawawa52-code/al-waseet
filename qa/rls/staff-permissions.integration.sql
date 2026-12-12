@@ -86,6 +86,38 @@ update public.profiles set role = 'admin' where id = '00000000-0000-4000-8000-00
 \ir ../../supabase/migrations/202612120008_quota_denial_no_consumption.sql
 \ir ../../supabase/migrations/202612120009_atomic_opportunity_submission.sql
 
+-- Mirror the live opportunity SELECT/UPDATE boundary in this disposable database.
+-- Members may edit their own pending listings, but only the designated owner may
+-- approve/reject any listing. Staff and unanchored admins do not inherit that power.
+alter table public.opportunities enable row level security;
+grant select, update on public.opportunities to authenticated;
+create policy opportunities_read_approved_or_owner_or_admin
+  on public.opportunities for select to authenticated
+  using (
+    status = 'approved'
+    or owner_id = (select auth.uid())
+    or (select private.is_platform_admin())
+  );
+create policy opportunities_update_owner_pending_or_admin
+  on public.opportunities for update to authenticated
+  using (
+    (owner_id = (select auth.uid()) and status = 'pending')
+    or (select private.is_platform_admin())
+  )
+  with check (
+    (owner_id = (select auth.uid()) and status = 'pending')
+    or (select private.is_platform_admin())
+  );
+
+insert into public.opportunities(id, owner_id, title, description, status)
+values
+  ('00000000-0000-4000-8000-000000000201', '00000000-0000-4000-8000-000000000002',
+   'Member pending fixture', 'Pending listing owned by the ordinary member test account.', 'pending'),
+  ('00000000-0000-4000-8000-000000000202', '00000000-0000-4000-8000-000000000003',
+   'Staff pending fixture', 'Pending listing owned by the staff test account.', 'pending'),
+  ('00000000-0000-4000-8000-000000000203', '00000000-0000-4000-8000-000000000002',
+   'Unanchored admin fixture', 'Pending listing used to test the unanchored admin account.', 'pending');
+
 
 
 create or replace function public.test_assert(p_ok boolean, p_message text)
