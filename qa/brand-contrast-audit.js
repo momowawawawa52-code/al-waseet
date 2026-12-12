@@ -6,7 +6,7 @@ const tokens = fs.readFileSync("kom-brand-tokens.css", "utf8");
 const palette = fs.readFileSync("kom-home-palette.css", "utf8");
 
 function cssColor(source, variable) {
-  const match = source.match(new RegExp(variable.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&") + "\\s*:\\s*(#[0-9a-fA-F]{6})"));
+  const match = source.match(new RegExp(variable + "\\s*:\\s*(#[0-9a-fA-F]{6})"));
   assert.ok(match, "Missing color token " + variable);
   return match[1];
 }
