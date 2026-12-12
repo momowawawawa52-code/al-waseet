@@ -144,6 +144,10 @@ jobs:
           psql --host 127.0.0.1 --username postgres --dbname kom_test --set ON_ERROR_STOP=1 --file qa/rls/staff-permissions.integration.sql
           createdb --host 127.0.0.1 --username postgres kom_submission_test
           psql --host 127.0.0.1 --username postgres --dbname kom_submission_test --set ON_ERROR_STOP=1 --file qa/submission-transaction.integration.sql
+      - name: Run isolated PostgreSQL backup and restore drill
+        env:
+          PGPASSWORD: kom_test_password
+        run: bash qa/backup-restore-smoke.sh
       - name: Upload preview as downloadable artifact
         uses: actions/upload-artifact@v4
         with:
