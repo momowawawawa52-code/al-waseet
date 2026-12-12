@@ -4,8 +4,15 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 
 const source = fs.readFileSync("navigation.js", "utf8");
-assert.ok(source.includes('status:"closed",listingType:"offer"'),
+const start = source.indexOf("  function sampleOpportunities() {");
+const end = source.indexOf("  const visibleOpportunities", start);
+assert.ok(start >= 0 && end > start, "Sample opportunity generator must exist");
+const generator = source.slice(start, end);
+assert.ok(generator.includes('status:"closed"'),
   "All generated illustrative listings must be stored with closed status");
+assert.ok(generator.includes('listingType:"offer"') &&
+          generator.includes('listingType:"request"'),
+  "Illustrative listings must cover both listing directions");
 assert.ok(source.includes('(item.isSample ? "مغلقة" : "فرصة معتمدة")'),
   "Illustrative listing detail pages must show the agreed closed label");
 assert.ok(source.includes('(item.isSample ? "مغلقة" : "إعلان معتمد")'),
