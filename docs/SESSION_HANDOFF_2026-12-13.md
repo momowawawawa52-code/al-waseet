@@ -21,7 +21,7 @@
 - فرع المصالحة: integration/kom-reconciliation-audit-2026-12-12.
 - آخر نقطة حفظ كود أساسية معروفة: dc8794e23409b5dc46b84161baef25edcce20826.
 - نقطة حفظ سجل الاستمرارية الأول: 2155becd792033803fe4c57a10f6252d0ffac8e2.
-- آخر تحديث لتقرير الاختبارات: f3c0bd0697c19b7dcb8dae761fa0b09086773614.
+- آخر تحديث لتقرير الاختبارات: 89f2ef57ceba0c37ca16b029f6aee5b5fb3265aa.
 - آخر تغييرات برمجية اجتازت CI: حد قراءة stream لطلبات الإرسال واختبارات تجاوز الحجم، وتصحيح Content-Length، وإزالة تعارض إصدار migration وإضافة تدقيق فريدية الإصدارات. آخر SHA اختُبر: d0b449ea9970c36a125cc5a32f1b4b81da7f5b60.
 - CI ناجح: 49033602357، جميع خطوات Node وDeno وPostgreSQL المعزولة ورفع المعاينة نجحت. Artifact ID 16641897444 (575,839 bytes).
 - ترحيل بيانات الاتصال الخاصّة أصبح `20261212000750_private_opportunity_contacts.sql`؛ لا توجد أرقام migrations مكررة ضمن الملفات العشرة.
@@ -42,6 +42,15 @@
 - حماية كلمات المرور المسرّبة مؤجلة؛ تتطلب Pro وفق المراجعة السابقة، ولن تتم ترقية مدفوعة.
 - لا توجد مصفوفة صلاحيات موظفين نهائية مختبرة بجلسات منفصلة حقيقية.
 - اختبارات CI الآلية نجحت على commit المذكور، لكنها لا تعادل اختبارًا يدويًا على هاتف المستخدم وكمبيوتره.
+
+## مطابقة الإنتاج الأخيرة — قراءة فقط
+- فحص Supabase الحي للمشروع `zdjkjixxgsgzcxoyepss` أكد أن الوظيفة المنشورة الوحيدة هي `kom-opportunity-assistant`؛ `kom-submit-opportunity` غير منشورة.
+- سجل migrations الحي يحتوي 7 ترحيلات فقط حتى `20261211225557`. الترحيلات `listing_intent` و`private_opportunity_contacts` و`atomic_opportunity_submission` و`owner_identity_lock` لم تطبق.
+- `public.submit_kom_opportunity` و`private.kom_platform_owner_identity` وRPC `set_kom_staff_role` غير موجودة على الإنتاج.
+- profiles يحتوي admin واحدًا فقط، وauthenticated لديه UPDATE على `profiles.display_name` فقط. RLS مفعّل على opportunities وopportunity_private_contacts.
+- `private.is_platform_admin()` الحية تعتمد على role=admin ولا تستخدم مرساة هوية المالك؛ ترحيل owner identity lock لا يزال staged.
+- واجهة نموذج الفرص تستدعي `kom-submit-opportunity`، لذا الإرسال الجديد غير جاهز على الإنتاج حتى اعتماد ترحيلات القاعدة ونشر الوظيفة.
+- كل ما سبق قراءة فقط؛ لم تتغير قاعدة الإنتاج أو Auth أو Edge Functions أو البيانات. لا تطبيق/نشر قبل backup موثوق وخطة رجوع واختبارات وموافقة المالك.
 
 ## الدمج والنشر
 - PR #5: https://github.com/momowawawawa52-code/al-waseet/pull/5 — مفتوح Draft وغير مدمج؛ 240 commit و85 ملفًا، ولا توجد مراجعات GitHub مسجلة وقت الفحص. لا تدمجه تلقائيًا.
