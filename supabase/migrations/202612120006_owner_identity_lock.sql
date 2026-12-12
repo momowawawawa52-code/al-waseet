@@ -1,6 +1,5 @@
 -- Immutable owner identity anchor for KOM.
 -- Staged development migration only. Do not apply to production without explicit owner approval.
--- The UUID was verified against the sole live admin profile and the configured owner account.
 -- Keep this identity fixed; staff remain moderators and cannot inherit owner authority.
 
 create table if not exists private.kom_platform_owner_identity (
