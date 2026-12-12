@@ -23,6 +23,8 @@ assert.ok(submit.includes("remove_private_contact_or_direct_payment_details"), "
 assert.ok(submit.includes("category_not_available"), "The category must be verified as active");
 assert.ok(!submit.includes("SUPABASE_SERVICE_ROLE_KEY ="), "Service credentials must not be hardcoded");
 assert.ok(migration.includes("attributes jsonb not null default '{}'::jsonb"), "Specialty-specific attributes must be stored as JSON");
+assert.equal((migration.match(/\\bdo \\$\\$/g) || []).length, (migration.match(/\\n\\$\\$;/g) || []).length, "Every SQL DO block must use a balanced $ delimiter");
+assert.ok(!/\\bdo \\$\\n/.test(migration), "SQL DO blocks must not use an incomplete dollar-quote delimiter");
 assert.ok(migration.includes("private.kom_submission_usage"), "Submission rate counters must be private");
 assert.ok(migration.includes("revoke all on table private.kom_submission_usage from public, anon, authenticated"), "Client roles must not read or alter quota counters");
 assert.ok(migration.includes("grant execute on function public.consume_kom_submission_quota"), "Only the server role receives quota RPC execution");
