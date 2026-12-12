@@ -32,6 +32,7 @@ jobs:
           test -f kom-brand-tokens.css
           test -f icons/kom-icon-registry.json
           test -f qa/icon-library-audit.js
+          test -f qa/brand-page-palette-audit.js
           test -f kom-practical-tools.js
           test -f kom-practical-tools.css
           test -f kom-ai-client.js
@@ -53,6 +54,7 @@ jobs:
         run: |
           node qa/audit.js
           node qa/brand-contrast-audit.js
+          node qa/brand-page-palette-audit.js
           node qa/catalog-audit.js
           node qa/section-coverage-audit.js
           node qa/specialty-page-audit.js

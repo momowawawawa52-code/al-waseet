@@ -502,3 +502,53 @@ body[data-page-leaf="حلل وطاسات"] .subcategory-card,body[data-page-leaf
 body[data-page-leaf="مفروشات وأطقم سرير"],body[data-page-leaf="نجف ووحدات إضاءة"]{--kom-page-accent:#9b5540;--kom-page-accent-2:#d9b27f}
 body[data-page-leaf="مفروشات وأطقم سرير"] .leaf-intro,body[data-page-leaf="نجف ووحدات إضاءة"] .leaf-intro{background:linear-gradient(120deg,#fff8eb,#f0e1cf 60%,#fffdf8)!important;border-radius:18px 10px!important}
 body[data-page-leaf="مفروشات وأطقم سرير"] .subcategory-card,body[data-page-leaf="نجف ووحدات إضاءة"] .subcategory-card{border-bottom:4px solid #9b5540!important}
+
+
+/* Final brand guardrail: all section identities stay inside royal red, vanilla,
+   warm brown, terracotta and restrained silver. Layout identities remain intact. */
+body[data-page-category="المقاولات"]{--kom-page-accent:#b7192b;--kom-page-accent-2:#a8b2bb;--kom-page-wash:#f6eee5;--kom-page-ink:#382820}
+body[data-page-category="العقارات"]{--kom-page-accent:#8b5638;--kom-page-accent-2:#c99b68;--kom-page-wash:#f5f0e4;--kom-page-ink:#40352a}
+body[data-page-category="التنمية الزراعية"]{--kom-page-accent:#9a542e;--kom-page-accent-2:#d3a16b;--kom-page-wash:#f7ecdd;--kom-page-ink:#493321}
+body[data-page-category="التجارة"]{--kom-page-accent:#a52b31;--kom-page-accent-2:#d7aa75;--kom-page-wash:#f8eee3;--kom-page-ink:#493321}
+body[data-page-category="الخدمات"]{--kom-page-accent:#8c4b36;--kom-page-accent-2:#c9a06e;--kom-page-wash:#f6ece2;--kom-page-ink:#493321}
+body[data-page-category="الوظائف"]{--kom-page-accent:#71302a;--kom-page-accent-2:#d5a24a;--kom-page-wash:#f2e9dd;--kom-page-ink:#493321}
+body[data-page-category="الإعلانات"]{--kom-page-accent:#c65b24;--kom-page-accent-2:#e4b34c;--kom-page-wash:#fff0df;--kom-page-ink:#553522}
+body[data-page-category="المزيد"]{--kom-page-accent:#76513d;--kom-page-accent-2:#bd8b60;--kom-page-wash:#f2e9dd;--kom-page-ink:#44354c}
+body[data-page-category="البحث"]{--kom-page-accent:#bd1728;--kom-page-accent-2:#c99b68;--kom-page-wash:#fff4df;--kom-page-ink:#38251f}
+body[data-page-category="السيارات والنقل"]{--kom-page-accent:#9b3b2f;--kom-page-accent-2:#c99b68;--kom-page-wash:#f6ece2;--kom-page-ink:#493321}
+body[data-page-category="الصناعة والتوريدات"]{--kom-page-accent:#8a4b36;--kom-page-accent-2:#b7a18a;--kom-page-wash:#f3e9dd;--kom-page-ink:#493321}
+body[data-page-category="التعليم والتدريب"]{--kom-page-accent:#9b5540;--kom-page-accent-2:#d5a24a;--kom-page-wash:#f6eee3;--kom-page-ink:#493321}
+body[data-page-category="الأثاث والتجهيزات"]{--kom-page-accent:#8a583b;--kom-page-accent-2:#d9b27f;--kom-page-wash:#f5ede1;--kom-page-ink:#493321}
+body[data-page-category="السياحة والضيافة"]{--kom-page-accent:#a05236;--kom-page-accent-2:#d8aa78;--kom-page-wash:#f7ede1;--kom-page-ink:#493321}
+body[data-page-category="المنزل والمطبخ والأجهزة"]{--kom-page-accent:#a52b31;--kom-page-accent-2:#c99b68;--kom-page-wash:#f7ecdf;--kom-page-ink:#493321}
+body.kom-subpage .page-head,body.kom-subpage .subpage-intro,body.kom-subpage .leaf-intro,
+body.kom-subpage .kom-section-overview,body.kom-subpage .kom-leaf-guide,body.kom-subpage .kom-catalog-tools{
+ background:linear-gradient(118deg,#fffaf1 0%,color-mix(in srgb,var(--kom-page-accent) 7%,#fffaf1) 58%,color-mix(in srgb,var(--kom-page-accent-2) 10%,#fffaf1) 100%)!important;
+ color:var(--kom-page-ink)!important;
+}
+body.kom-subpage .subcategory-card,body.kom-subpage .opp,body[data-page-leaf] .subcategory-card{
+ background:linear-gradient(150deg,#fffefa 0%,#fff3e3 100%)!important;
+ border-color:color-mix(in srgb,var(--kom-page-accent) 28%,#ead8c4)!important;
+ border-bottom-color:var(--kom-page-accent)!important;color:var(--kom-page-ink)!important;
+}
+body.kom-subpage .subcategory-card strong,body.kom-subpage .subcategory-card b,
+body.kom-subpage .kom-overview-copy h2,body.kom-subpage .kom-leaf-guide-heading h2{color:var(--kom-page-ink)!important}
+body.kom-subpage .page-head h1,body.kom-subpage .section-head h2,
+body.kom-subpage .subpage-intro .intro-kicker,body.kom-subpage .kom-catalog-search,
+body.kom-subpage .kom-catalog-search kbd{color:var(--kom-page-accent)!important}
+body.kom-subpage .section-head{background:linear-gradient(100deg,#fff8ec,color-mix(in srgb,var(--kom-page-accent) 7%,#fff8ec))!important;border-color:color-mix(in srgb,var(--kom-page-accent) 24%,#ead8c4)!important}
+body.kom-subpage .kom-overview-pillars span,body.kom-subpage .kom-overview-metrics>div,
+body.kom-subpage .kom-leaf-guide-items>div{background:rgba(255,255,255,.86)!important;border-color:color-mix(in srgb,var(--kom-page-accent) 18%,#ead8c4)!important;color:var(--kom-page-ink)!important}
+body.kom-subpage .kom-overview-pillars b,body.kom-subpage .kom-overview-label,
+body.kom-subpage .kom-leaf-guide-heading>span,body.kom-subpage .kom-leaf-guide-items b{background:var(--kom-page-accent)!important;color:#fff!important}
+body.kom-subpage .kom-overview-metrics strong{color:var(--kom-page-accent)!important}
+body[data-page-leaf] .leaf-intro{background:linear-gradient(118deg,#fffaf1 0%,color-mix(in srgb,var(--kom-page-accent) 7%,#fffaf1) 58%,color-mix(in srgb,var(--kom-page-accent-2) 10%,#fffaf1) 100%)!important}
+body[data-page-category] .kom-overview-engineering,body[data-page-category] .kom-overview-property,
+body[data-page-category] .kom-overview-agriculture,body[data-page-category] .kom-overview-supply,
+body[data-page-category] .kom-overview-services,body[data-page-category] .kom-overview-careers,
+body[data-page-category] .kom-overview-ads,body[data-page-category] .kom-overview-more,
+body[data-page-category] .kom-leaf-execution,body[data-page-category] .kom-leaf-property,
+body[data-page-category] .kom-leaf-land,body[data-page-category] .kom-leaf-supply,
+body[data-page-category] .kom-leaf-service,body[data-page-category] .kom-leaf-career{
+ background:linear-gradient(118deg,#fffaf1 0%,color-mix(in srgb,var(--kom-page-accent) 7%,#fffaf1) 58%,color-mix(in srgb,var(--kom-page-accent-2) 10%,#fffaf1) 100%)!important;
+}
