@@ -260,13 +260,13 @@ Deno.test("isolated authenticated opportunity submission contract", async (t) =>
       assertEquals(titleResponse.status, 400);
       assertEquals((await titleResponse.json()).error, "invalid_title");
 
-      const invalidField = validPayload();
+      const invalidField: Record<string, unknown> = validPayload();
       invalidField.governorate = 42;
       const fieldResponse = await handleSubmitOpportunity(submissionRequest(invalidField));
       assertEquals(fieldResponse.status, 400);
       assertEquals((await fieldResponse.json()).error, "invalid_governorate");
 
-      const invalidAttributes = validPayload();
+      const invalidAttributes: Record<string, unknown> = validPayload();
       invalidAttributes.attributes = [] as unknown as Record<string, unknown>;
       const attributesResponse = await handleSubmitOpportunity(submissionRequest(invalidAttributes));
       assertEquals(attributesResponse.status, 400);
