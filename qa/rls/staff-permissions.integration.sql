@@ -420,6 +420,22 @@ end
 $staff_approval$;
 reset role;
 
+-- A service-role API context without an authenticated owner identity cannot change profile roles.
+set role service_role;
+select set_config('request.jwt.claim.sub', '', false);
+do $service_role_role_guard$
+begin
+  begin
+    update public.profiles set role = 'member'
+    where id = '00000000-0000-4000-8000-000000000004';
+    raise exception 'ASSERTION FAILED: service role without owner identity changed a profile role';
+  exception when insufficient_privilege then
+    null;
+  end;
+end
+$service_role_role_guard$;
+reset role;
+
 -- A different profile marked admin is not the anchored owner and cannot approve.
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000004', false);
