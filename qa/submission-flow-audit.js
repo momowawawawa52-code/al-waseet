@@ -63,7 +63,7 @@ assert.ok(moderationDecision.includes("if (nextStatus === \"rejected\" && reject
 assert.ok(moderationDecision.indexOf("rejectionReason.length < 5") < moderationDecision.indexOf(".update({ status: nextStatus"), "Invalid rejection reasons must be rejected before the status update");
 assert.ok(moderationDecision.includes("if (error || !data?.id)"), "A failed update or stale pending row must never be reported as a saved decision");
 assert.ok(moderationDecision.indexOf("if (error || !data?.id)") < moderationDecision.indexOf("await loadPendingOpportunities()"), "The moderation queue must refresh only after a confirmed row update");
-assert.ok((moderationDecision.match(/approve\\.disabled = false;/g) || []).length >= 2 && (moderationDecision.match(/reject\\.disabled = false;/g) || []).length >= 2, "Both moderation controls must recover after database and network failures");
+assert.ok(moderationDecision.split("approve.disabled = false;").length - 1 >= 2 && moderationDecision.split("reject.disabled = false;").length - 1 >= 2, "Both moderation controls must recover after database and network failures");
 assert.ok(moderationDecision.includes("لم يُحفظ القرار") && moderationDecision.includes("لم نؤكد تغيير حالة الإعلان"), "Uncertain moderation outcomes must be communicated without claiming success");
 
 assert.ok(auth.includes("opportunity_private_contacts"), "Private contacts are visible only in the owner moderation view");
