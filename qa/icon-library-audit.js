@@ -27,6 +27,11 @@ for (const item of rootItems) {
 assert.ok(created.every(item => fs.readFileSync(item.assetPath, "utf8").includes("<svg")), "Every created asset must contain SVG markup");
 const createdContents = created.map(item => fs.readFileSync(item.assetPath, "utf8"));
 assert.equal(new Set(createdContents).size, createdContents.length, "Created icon SVG source must not be duplicated");
+const constructionBranchIcons = registry.items.filter(item => item.depth === 1 && item.categoryPath.startsWith("المقاولات › ") && item.status === "created");
+for (const item of constructionBranchIcons) {
+  assert.ok(navigation.includes(JSON.stringify(item.categoryPath) + ":" + JSON.stringify(item.iconId)), "Construction branch icon is not wired into navigation: " + item.categoryName);
+}
+
 console.log("KOM icon registry integrity passed");
 console.log(JSON.stringify({
   required: registry.totalRequired,
@@ -34,6 +39,7 @@ console.log(JSON.stringify({
   uniqueIds: new Set(registry.items.map(item => item.iconId)).size,
   assetsCreated: created.length,
   assetsRemaining: missing.length,
+  constructionBranchAssetsWired: constructionBranchIcons.length,
   distinctCreatedAssets: new Set(createdContents).size,
   phaseStatus: missing.length === 0 ? "ready-for-visual-review" : "in-progress"
 }, null, 2));
