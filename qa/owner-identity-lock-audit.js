@@ -19,6 +19,7 @@ assert.ok(migration.includes("oi.owner_user_id = (select auth.uid())"), "Owner c
 assert.ok(migration.includes("p.role = 'admin'"), "The designated owner must retain the admin role");
 assert.ok(migration.toLowerCase().includes("designated platform owner"), "Role changes must be owner-only");
 assert.ok(migration.includes("create trigger profiles_guard_role_change") && migration.includes("before update of role on public.profiles") && migration.includes("execute function private.guard_profile_role()"), "Role-change guard must be attached to profiles as a trigger");
+assert.ok(migration.includes("current_setting('role', true)") && migration.includes("coalesce(current_setting('role', true), 'none') not in ('none', 'postgres', 'supabase_admin')"), "API roles without an authenticated owner identity must not bypass the role-change guard");
 assert.ok(staffPermissions.includes("'content_review', 'member_support', 'reports_view'"), "Staff capability allowlist must remain narrow");
 assert.ok(!/admin|payments|billing/i.test(staffPermissions.match(/'content_review', 'member_support', 'reports_view'/)?.[0] || ""), "Staff capabilities must not include owner-only controls");
 assert.ok(staffRoster.includes("v_target_role not in ('member', 'moderator')"), "Staff management must exclude admin accounts");
