@@ -28,3 +28,26 @@ Scope: read-only inspection of the connected Supabase project used by the curren
 ## Change boundary
 
 This review is documentation only. It does not apply migrations, modify database policies, change Auth settings, assign roles, or deploy the site.
+
+## تحقق قراءة إضافي — 2026-12-12
+
+تمت إعادة قراءة حالة المشروع المرتبط بفرع المعاينة عبر أدوات Supabase، دون أي كتابة أو تغيير:
+
+- المشروع الحالي النشط: `manasakom`، مرجعه `zdjkjixxgsgzcxoyepss`، وقاعدة PostgreSQL 17.12.0.002.
+- جداول `profiles` و`categories` و`opportunities` و`moderation_events` و`audit_logs` و`opportunity_private_contacts` كلها مفعّل عليها RLS.
+- السياسات الحالية تؤكد أن الفرص الجديدة تبدأ `pending`، والقراءة العامة للفرص المنشورة `approved` فقط، وتعديل/اعتماد الحالة مقصور على فحص `private.is_platform_admin()`.
+- بيانات الاتصال الخاصة محمية بسياسة admin-only.
+- صلاحيات تحديث جدول profiles للمستخدم المصادق تقتصر على عمود `display_name`؛ لا توجد صلاحية UPDATE على عمود `role` للمستخدمين المصادقين.
+- جدول `private.kom_ai_usage` لا يملك سياسات RLS، ولا توجد له منح صلاحيات لـ`anon` أو `authenticated`; الوصول الجدولي مقتصر على `service_role` و`postgres`. ظهور تحذير RLS-without-policy لهذا الجدول متوقع ومقصود، وليس سببًا لإضافة سياسة عامة.
+- سجل الترحيلات يؤكد أن ترحيل `kom_ai_usage_quota` موجود بالفعل في قاعدة المشروع (الإصدار `20261211225557`). لا تعِد تطبيقه.
+- أعمدة المركبات المنظمة المقترحة غير موجودة بعد في جدول `opportunities`; ملف ترحيل المركبات ما زال تغييرًا منفصلًا ولم يُطبق.
+
+## نتائج Advisor الحالية
+1. تحذير واحد يحتاج قرار مالك: حماية كلمات المرور المسربة معطلة. يلزم تفعيلها من إعدادات Auth في نافذة تغيير مع اختبار تسجيل الدخول/إنشاء الحساب؛ لم يتم تغييرها.
+2. ملاحظة معلوماتية: جدول `private.kom_ai_usage` عليه RLS دون سياسات؛ هذا مقصود مع غياب منح العميل.
+3. لا تمنح دور `moderator` لأي مستخدم حاليًا. لا توجد مصفوفة صلاحيات موظفين دقيقة موثقة/مختبرة؛ إدارة المنصة تبقى للمالك فقط حتى استكمالها.
+
+## ما لم يُختبر
+- لم تُنشأ حسابات اختبار إضافية ولم تُجر اختبارات فعلية بجلسات منفصلة للمالك والعضو والمشرف.
+- لم يتم تغيير إعداد Auth أو سياسات RLS أو الأدوار أو أي بيانات.
+- لم يُنفذ اختبار واجهة على هاتف فعلي أو كمبيوتر فعلي.
