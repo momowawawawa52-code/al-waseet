@@ -25,6 +25,8 @@ jobs:
       - name: Verify preview entry point and practical tools
         run: |
           test -f index.html
+          test -f service-worker.js
+          test -f app-install.js
           test -f navigation.js
           test -f kom-theme.css
           test -f kom-home-palette.css
@@ -77,6 +79,8 @@ jobs:
           node qa/release-readiness-boundary-audit.js
           node qa/staff-dashboard-audit.js
           node --check navigation.js
+          node --check service-worker.js
+          node --check app-install.js
           node --check kom-practical-tools.js
           node --check auth.js
           node qa/icon-library-audit.js
@@ -101,6 +105,8 @@ jobs:
           name: kom-preview-2026-12-11
           path: |
             index.html
+            service-worker.js
+            app-install.js
             navigation.js
             kom-vehicle-catalog.js
             kom-theme.css
