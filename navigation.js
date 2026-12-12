@@ -811,7 +811,7 @@
     const read=(item,key)=>item[key]??"";
     const apply=()=>{
       const f={make:make.value,model:model.value};
-      panel.querySelectorAll("select,input").forEach(el=>{if(el.dataset.vMake||el.dataset.vModel)return;f[el.getAttribute("data-v-"+(el.getAttribute("data-v-class")!==null?"class":el.getAttribute("data-v-year-from")!==null?"year-from":el.getAttribute("data-v-year-to")!==null?"year-to":el.getAttribute("data-v-condition")!==null?"condition":el.getAttribute("data-v-price-min")!==null?"price-min":el.getAttribute("data-v-price-max")!==null?"price-max":el.getAttribute("data-v-km-max")!==null?"km-max":el.getAttribute("data-v-payload-min")!==null?"payload-min":el.getAttribute("data-v-axles")!==null?"axles":el.getAttribute("data-v-usage")!==null?"usage":el.getAttribute("data-v-transmission")!==null?"transmission":"fuel")]=el.value;});
+      [["class","class"],["year-from","year-from"],["year-to","year-to"],["condition","condition"],["price-min","price-min"],["price-max","price-max"],["km-max","km-max"],["payload-min","payload-min"],["axles","axles"],["usage","usage"],["transmission","transmission"],["fuel","fuel"]].forEach(([key,attr])=>{const el=panel.querySelector("[data-v-"+attr+"]");f[key]=el?el.value:"";});
       let n=0;
       cards.forEach(card=>{
         const item=(window.KOM_APPROVED_OPPORTUNITIES||[]).find(x=>String(x.id)===card.dataset.opportunity); if(!item)return;
