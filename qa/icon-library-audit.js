@@ -32,7 +32,7 @@ for (const item of constructionBranchIcons) {
   assert.ok(navigation.includes(JSON.stringify(item.categoryPath) + ":" + JSON.stringify(item.iconId)), "Construction branch icon is not wired into navigation: " + item.categoryName);
 }
 
-const allCreatedBranchIcons = registry.items.filter(item => item.depth > 0 && item.depth <= 2 && item.status === "created");
+const allCreatedBranchIcons = registry.items.filter(item => item.depth > 0 && item.depth <= 3 && item.status === "created");
 for (const item of allCreatedBranchIcons) {
   assert.ok(navigation.includes(JSON.stringify(item.categoryPath) + ":" + JSON.stringify(item.iconId)), "Created branch icon is not wired into navigation: " + item.categoryName);
 }
