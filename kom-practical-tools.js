@@ -104,7 +104,7 @@
     panel.setAttribute("aria-label", "مساعد إعداد بيانات الإعلان");
     panel.innerHTML =
       '<div class="kom-assistant-heading"><span class="kom-assistant-mark" aria-hidden="true">✦</span><div><span class="kom-assistant-kicker">أداة عملية داخل منصة كوم</span><h2>مساعد إعداد بيانات الفرصة</h2><p>رتّب المعلومات الأساسية قبل إرسالها للمراجعة. الأداة لا تنشر ولا تحفظ بياناتك.</p></div></div>' +
-      '<form class="kom-assistant-form" novalidate><div class="kom-assistant-fields">' +
+      '<form class="kom-assistant-form" novalidate><label class="kom-assistant-intent"><span>نوع الإعلان</span><select data-kom-listing-type><option value="offer">معروض — لدي سلعة أو خدمة أو فرصة</option><option value="request">مطلوب — أبحث عن سلعة أو خدمة أو فرصة</option></select><small>اختر اتجاه الإعلان، ثم استكمل بيانات التخصص.</small></label><div class="kom-assistant-fields">' +
       fields.map(([key,label,required,placeholder]) =>
         '<label class="kom-assistant-field"><span>' + esc(label) + (required ? ' <b>*</b>' : '') +
         '</span><textarea rows="2" data-kom-field="' + esc(key) + '" data-required="' + (required ? "yes" : "no") +
@@ -152,7 +152,8 @@
     form.addEventListener("submit", event => {
       event.preventDefault();
       updateStatus();
-      const lines = ["منصة كوم — ملخص بيانات للمراجعة", "القسم: " + category, ""];
+      const listingType = panel.querySelector("[data-kom-listing-type]")?.value || "offer";
+      const lines = ["منصة كوم — ملخص بيانات للمراجعة", "القسم: " + category, "نوع الإعلان: " + (listingType === "request" ? "مطلوب" : "معروض"), ""];
       inputs.forEach(input => {
         const label = input.closest("label")?.querySelector("span")?.textContent.replace("*","").trim() || input.dataset.komField;
         lines.push(label + ": " + (input.value.trim() || "غير مستكمل"));
