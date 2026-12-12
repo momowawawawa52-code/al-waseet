@@ -41,10 +41,16 @@ security definer
 set search_path = ''
 as $function$
 begin
-  if (select auth.uid()) is not null
-     and new.role is distinct from old.role
-     and not private.is_platform_admin() then
-    raise exception 'Profile role can only be changed by the designated platform owner';
+  if new.role is distinct from old.role
+     and (
+       ((select auth.uid()) is not null and not private.is_platform_admin())
+       or (
+         (select auth.uid()) is null
+         and coalesce(current_setting('role', true), 'none') not in ('none', 'postgres', 'supabase_admin')
+       )
+     ) then
+    raise insufficient_privilege using
+      message = 'Profile role can only be changed by the designated platform owner';
   end if;
   new.updated_at := now();
   return new;
