@@ -3,7 +3,7 @@
   "brand": "منصة كوم",
   "approvedStyle": "glossy-3d-royal-red-vanilla-royal-brown",
   "totalRequired": 601,
-  "created": 451,
+  "created": 491,
   "items": [
     {
       "iconId": "kom-9e4qtf",
@@ -3729,7 +3729,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-f8hm2l.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-8wvg4e",
@@ -3738,7 +3738,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-8wvg4e.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-18w5ihi",
@@ -3747,7 +3747,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-18w5ihi.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-77q049",
@@ -3756,7 +3756,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-77q049.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-byeboj",
@@ -3765,7 +3765,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-byeboj.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1em1vfc",
@@ -3774,7 +3774,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-1em1vfc.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-tmanj4",
@@ -3783,7 +3783,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-tmanj4.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-qu8rm7",
@@ -3792,7 +3792,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-qu8rm7.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-ifycq7",
@@ -3819,7 +3819,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-d1tp9k.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1kfkpgv",
@@ -3828,7 +3828,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1kfkpgv.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-16eisfx",
@@ -3837,7 +3837,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-16eisfx.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-2t44lc",
@@ -3846,7 +3846,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-2t44lc.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1xnmzfe",
@@ -3855,7 +3855,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1xnmzfe.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1bmhyr8",
@@ -3864,7 +3864,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1bmhyr8.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1l9vann",
@@ -3882,7 +3882,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-125p5xr.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-job15a",
@@ -3891,7 +3891,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-job15a.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-8jiwux",
@@ -3900,7 +3900,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-8jiwux.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1s03n4h",
@@ -3909,7 +3909,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-1s03n4h.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-kzmcxd",
@@ -3918,7 +3918,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-kzmcxd.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1wfehoj",
@@ -3927,7 +3927,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1wfehoj.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1diol3c",
@@ -3936,7 +3936,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-1diol3c.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-170vx7v",
@@ -3945,7 +3945,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-170vx7v.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1y8h7cx",
@@ -3954,7 +3954,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1y8h7cx.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-17stuug",
@@ -3972,7 +3972,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-j7ndy.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-kvget8",
@@ -3981,7 +3981,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-kvget8.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-io1a02",
@@ -3990,7 +3990,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-io1a02.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-19vdwkw",
@@ -3999,7 +3999,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-19vdwkw.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-beta5m",
@@ -4008,7 +4008,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-beta5m.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-18udk1m",
@@ -4017,7 +4017,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-18udk1m.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-103a8dm",
@@ -4026,7 +4026,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-103a8dm.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1s9018e",
@@ -4035,7 +4035,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1s9018e.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1ttdp34",
@@ -4044,7 +4044,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1ttdp34.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1xhwo2t",
@@ -4062,7 +4062,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-1k9cav9.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-r6pgob",
@@ -4071,7 +4071,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-r6pgob.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-j31o6d",
@@ -4080,7 +4080,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-j31o6d.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1l5z88s",
@@ -4098,7 +4098,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-3ydh9l.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1rgy5dt",
@@ -4107,7 +4107,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1rgy5dt.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1t7d3ig",
@@ -4116,7 +4116,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1t7d3ig.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-7rcknh",
@@ -4125,7 +4125,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-7rcknh.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-ebg58y",
@@ -4134,7 +4134,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-ebg58y.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-2ry9md",
