@@ -3,7 +3,7 @@
   "brand": "منصة كوم",
   "approvedStyle": "glossy-3d-royal-red-vanilla-royal-brown",
   "totalRequired": 601,
-  "created": 539,
+  "created": 547,
   "items": [
     {
       "iconId": "kom-9e4qtf",
@@ -4656,7 +4656,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-y9rbev.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-7art64",
@@ -4665,7 +4665,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-7art64.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-6dv2i5",
@@ -4674,7 +4674,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-6dv2i5.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-15n3y5d",
@@ -4683,7 +4683,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-15n3y5d.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1358hai",
@@ -4692,7 +4692,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1358hai.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-7uat5d",
@@ -4701,7 +4701,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-7uat5d.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1meu2ra",
@@ -4719,7 +4719,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-12uo3k4.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1jqfkzc",
@@ -4728,7 +4728,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1jqfkzc.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1lmjqju",
