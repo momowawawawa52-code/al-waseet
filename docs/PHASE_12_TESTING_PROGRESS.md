@@ -201,3 +201,11 @@
 - Artifact: `kom-preview-2026-12-11`، ID `16641897444`، الحجم 575,839 بايت، غير منتهي الصلاحية وقت التحقق.
 - كانت هناك تشغيلات وسيطة فاشلة أثناء ضبط نمط التدقيق؛ تم إصلاح النمطين الرقمي وامتداد `.sql` قبل الالتزام النهائي الناجح. لا نعتمد التشغيل الفاشل `49033544676`.
 - تظل المرحلة 12 مفتوحة: الاختبارات المعزولة لا تعادل جلسات Supabase حقيقية منفصلة، والاختبار اليدوي على هاتف وكمبيوتر لم يُنفذ. لا دمج ولا نشر ولا migrations إنتاجية.
+## مطابقة آمنة مع حالة Supabase الإنتاجية — 2026-12-13 (قراءة فقط)
+- فُحص المشروع الحي `zdjkjixxgsgzcxoyepss` دون أي كتابة. قائمة Edge Functions أظهرت `kom-opportunity-assistant` فقط (ACTIVE، verify_jwt=true)؛ لا توجد وظيفة منشورة باسم `kom-submit-opportunity` حتى وقت الفحص.
+- سجل migrations الحي يحتوي 7 إصدارات فقط حتى `20261211225557_kom_ai_usage_quota`; لا يحتوي ترحيلات listing intent أو private contacts أو atomic submission أو owner identity lock.
+- استعلامات الكتالوج أكدت أن `public.submit_kom_opportunity(uuid,jsonb,jsonb)` غير موجودة، وجدول `private.kom_platform_owner_identity` غير موجود، وRPC `set_kom_staff_role` غير موجود.
+- عدد الأدوار في profiles: admin واحد فقط. صلاحية UPDATE الممنوحة إلى authenticated على profiles مقصورة على `display_name` فقط. RLS مفعّل على opportunities وopportunity_private_contacts.
+- الدالة الحية `private.is_platform_admin()` ما زالت تعتمد على `profiles.role='admin'` ولا تستخدم مرساة هوية المالك؛ ترحيل owner identity lock لا يزال staged. لا توجد حاليًا حسابات admin إضافية وفق العدّ الحي، لكن لا نصف مرساة المالك بأنها مفعّلة.
+- نموذج الواجهة يستدعي `kom-submit-opportunity`؛ لذلك مسار إرسال الفرص الجديد لن يعمل على الإنتاج حتى تجهيز واعتماد ترحيلات القاعدة ونشر Edge Function بالتسلسل الآمن.
+- لا تغييرات على قاعدة الإنتاج أو Auth أو Edge Functions أو البيانات. لا تطبق أي migration ولا تنشر الوظيفة قبل backup موثوق وخطة رجوع واختبارات منفصلة وموافقة المالك.
