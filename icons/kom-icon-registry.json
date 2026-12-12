@@ -3,7 +3,7 @@
   "brand": "منصة كوم",
   "approvedStyle": "glossy-3d-royal-red-vanilla-royal-brown",
   "totalRequired": 601,
-  "created": 21,
+  "created": 31,
   "items": [
     {
       "iconId": "kom-9e4qtf",
@@ -192,7 +192,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-qsy9oc.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-gq1h71",
@@ -201,7 +201,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-gq1h71.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-3nvlbm",
@@ -210,7 +210,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-3nvlbm.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-gyackp",
@@ -219,7 +219,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-gyackp.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-n6nqek",
@@ -228,7 +228,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-n6nqek.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-114xljj",
@@ -237,7 +237,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-114xljj.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1xnu2j2",
@@ -246,7 +246,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-1xnu2j2.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1u17nd0",
@@ -255,7 +255,7 @@
       "depth": 1,
       "assetPath": "icons/library/kom-1u17nd0.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-1gyd7sr",
@@ -264,7 +264,7 @@
       "depth": 2,
       "assetPath": "icons/library/kom-1gyd7sr.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-eqsxwl",
@@ -273,7 +273,7 @@
       "depth": 3,
       "assetPath": "icons/library/kom-eqsxwl.svg",
       "format": "svg",
-      "status": "planned"
+      "status": "created"
     },
     {
       "iconId": "kom-cl3k7z",
