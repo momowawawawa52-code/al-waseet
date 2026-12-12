@@ -57,9 +57,14 @@ begin
 end;
 $function$;
 
+-- Preserve the existing all-column trigger semantics: the live schema uses
+-- profiles_guard_role (BEFORE UPDATE), which also maintains updated_at when a
+-- profile display field changes. The previous staged name did not match production
+-- and would have left the old trigger in place while adding a duplicate role trigger.
 drop trigger if exists profiles_guard_role_change on public.profiles;
-create trigger profiles_guard_role_change
-  before update of role on public.profiles
+drop trigger if exists profiles_guard_role on public.profiles;
+create trigger profiles_guard_role
+  before update on public.profiles
   for each row execute function private.guard_profile_role();
 
 comment on table private.kom_platform_owner_identity is
