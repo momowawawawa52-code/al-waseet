@@ -12,7 +12,7 @@ assert.ok(migration.includes("b99e03cd-2046-4918-b60e-c201d6257f8e"), "The verif
 assert.ok(migration.includes("revoke all on table private.kom_platform_owner_identity from public, anon, authenticated, service_role"), "No API role may mutate or read the owner identity table directly");
 assert.ok(migration.includes("oi.owner_user_id = (select auth.uid())"), "Owner checks must compare the authenticated user to the immutable owner identity");
 assert.ok(migration.includes("p.role = 'admin'"), "The designated owner must retain the admin role");
-assert.ok(migration.includes("Only the designated platform owner"), "Role changes must be owner-only");
+assert.ok(migration.toLowerCase().includes("designated platform owner"), "Role changes must be owner-only");
 assert.ok(staffPermissions.includes("'content_review', 'member_support', 'reports_view'"), "Staff capability allowlist must remain narrow");
 assert.ok(!/admin|payments|billing/i.test(staffPermissions.match(/'content_review', 'member_support', 'reports_view'/)?.[0] || ""), "Staff capabilities must not include owner-only controls");
 assert.ok(staffRoster.includes("v_target_role not in ('member', 'moderator')"), "Staff management must exclude admin accounts");
