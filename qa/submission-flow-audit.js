@@ -39,6 +39,8 @@ assert.ok(auth.includes("loadPendingOpportunities"), "Owner dashboard must load 
 assert.ok(auth.includes('.eq("status", "pending")'), "Moderation queue must show pending items only");
 assert.ok(auth.includes('.update({ status: nextStatus'), "Only owner moderation actions may change publication status");
 assert.ok(auth.includes("opportunity_private_contacts"), "Private contacts are visible only in the owner moderation view");
+assert.ok(auth.includes("if (contactResult.error)"), "Owner moderation must stop if private contact retrieval fails");
+assert.ok(auth.includes("أوقفنا المراجعة"), "The owner must be told when private review data is unavailable");
 assert.ok(auth.includes("Object.entries(item.attributes || {})"), "Owner review must show specialty-specific attributes");
 assert.ok(auth.includes('description.textContent = value'), "Specialty values must be rendered as text, not interpreted as HTML");
 assert.ok(auth.includes("#a52e32") && auth.includes("#fffdf9") && auth.includes("#78372f"), "Owner dashboard must follow the approved red, vanilla and brown palette");
