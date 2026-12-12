@@ -5,7 +5,7 @@ const directory = "supabase/migrations";
 const files = readdirSync(directory).filter((name) => name.endsWith(".sql"));
 const seen = new Map();
 for (const file of files) {
-  const match = file.match(/^(\\d{12,14})_[a-z0-9_]+\\.sql$/);
+  const match = file.match(/^(\d{12,14})_[a-z0-9_]+\\.sql$/);
   assert.ok(match, `Migration filename has an invalid numeric version: ${file}`);
   const version = match[1];
   assert.ok(!seen.has(version), `Duplicate Supabase migration version ${version}: ${seen.get(version)} and ${file}`);
