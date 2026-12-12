@@ -20,7 +20,7 @@ assert.ok(submit.includes('listing_type: listingType'), "The endpoint must prese
 assert.ok(submit.includes("consume_kom_submission_quota"), "Submission endpoint must enforce a server-side rate limit");
 assert.ok(submit.indexOf("invalid_expected_start_date") < submit.indexOf("consume_kom_submission_quota"), "All date validation must finish before consuming the submission quota");
 const submissionValidation = fs.readFileSync("supabase/functions/kom-submit-opportunity/validation.ts", "utf8");
-assert.ok(submit.includes('import { boundedText, containsPrivateOrPaymentData, normalizeArabicDigits, parseExpectedStartDate }'), "Submission must use all shared, unit-tested validation helpers");
+assert.ok(submit.includes("boundedText, containsPrivateOrPaymentData, isValidPrivateContactPhone, parseExpectedStartDate"), "Submission must use all shared, unit-tested validation helpers");
 assert.ok(submit.includes("parseExpectedStartDate(body.expected_start_date)"), "Submission must validate optional dates with the shared date parser");
 assert.ok(submissionValidation.includes("parsedDate.toISOString().slice(0, 10) !== date"), "Expected start dates must be valid calendar dates, not merely parseable strings");
 assert.ok(submissionValidation.includes("export function containsPrivateOrPaymentData"), "Public listing privacy validation must be a shared tested helper");
