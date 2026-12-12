@@ -4,8 +4,11 @@ export function normalizeArabicDigits(value: string): string {
 
 export function containsPrivateOrPaymentData(value: string): boolean {
   const normalized = normalizeArabicDigits(value);
-  return /(?:\+?20[\s-]?)?0?1[0125][\s-]?\d{8}/.test(normalized) ||
-    /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(normalized) ||
+  // Accept local and +20 formats, including common spaces, dots, dashes and parentheses.
+  // Separators may appear between digit groups, but a longer digit sequence must not match.
+  const egyptianMobile = /(?<!\\d)(?:(?:\\+?20)[\\s().-]*0?1[0125]|0?1[0125])(?:[\\s().-]*\\d){8}(?!\\d)/;
+  return egyptianMobile.test(normalized) ||
+    /\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b/i.test(normalized) ||
     /(?:فودافون\s*كاش|انستا\s*باي|instapay|vodafone\s*cash|واتساب|whatsapp|رقم\s*(?:الموبايل|الهاتف|الحساب|المحفظة)|بيانات\s*(?:الحساب|المحفظة)|IBAN|حساب\s*بنكي)/i.test(normalized);
 }
 

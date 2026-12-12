@@ -25,10 +25,19 @@ Deno.test("rejects impossible calendar dates and malformed date strings", () => 
   assertThrows(() => parseExpectedStartDate("2028/02/29"), Error, "invalid_expected_start_date");
   assertThrows(() => parseExpectedStartDate("2028-02-30"), Error, "invalid_expected_start_date");
 });
-Deno.test("detects Egyptian mobile numbers including Arabic-Indic digits", () => {
+Deno.test("detects Egyptian mobile numbers in local, international, and formatted forms", () => {
   assertEquals(containsPrivateOrPaymentData("اتصل على 01012345678"), true);
   assertEquals(containsPrivateOrPaymentData("اتصل على ٠١٠١٢٣٤٥٦٧٨"), true);
   assertEquals(containsPrivateOrPaymentData("رقم دولي +20 1012345678"), true);
+  assertEquals(containsPrivateOrPaymentData("رقم 010 1234 5678"), true);
+  assertEquals(containsPrivateOrPaymentData("رقم 010-1234-5678"), true);
+  assertEquals(containsPrivateOrPaymentData("رقم (010) 1234.5678"), true);
+  assertEquals(containsPrivateOrPaymentData("رقم +20 (10) 1234-5678"), true);
+  assertEquals(containsPrivateOrPaymentData("رقم ٠١٠-١٢٣٤-٥٦٧٨"), true);
+});
+Deno.test("does not match partial numbers inside longer digit sequences", () => {
+  assertEquals(containsPrivateOrPaymentData("رقم 9910123456789"), false);
+  assertEquals(containsPrivateOrPaymentData("رقم 010123456789"), false);
 });
 Deno.test("detects email and direct-payment/contact channel details", () => {
   assertEquals(containsPrivateOrPaymentData("owner@example.com"), true);

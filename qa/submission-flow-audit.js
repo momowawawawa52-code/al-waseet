@@ -26,6 +26,9 @@ assert.ok(submissionValidation.includes("parsedDate.toISOString().slice(0, 10) !
 assert.ok(submissionValidation.includes("export function containsPrivateOrPaymentData"), "Public listing privacy validation must be a shared tested helper");
 assert.ok(submissionValidation.includes("vodafone") && submissionValidation.includes("instapay"), "Shared privacy validation must detect direct payment channels");
 assert.ok(submissionValidation.includes("0?1[0125]"), "Shared privacy validation must detect Egyptian mobile numbers");
+const submissionTests = fs.readFileSync("supabase/functions/kom-submit-opportunity/validation_test.ts", "utf8");
+assert.ok(submissionTests.includes("010 1234 5678") && submissionTests.includes("010-1234-5678"), "Deno tests must cover spaced and dashed Egyptian mobile formats");
+assert.ok(submissionTests.includes("9910123456789") && submissionTests.includes("010123456789"), "Deno tests must reject longer digit strings that merely contain a mobile-like substring");
 assert.ok(submissionValidation.includes("/^") && submissionValidation.includes("\\d{4}-\\d{2}-\\d{2}") && submissionValidation.includes("$/"), "Expected start dates must use the strict anchored ISO date format");
 assert.ok(submit.indexOf('for (const field of ["governorate"') < submit.indexOf("consume_kom_submission_quota"), "Optional listing fields must be validated before consuming quota");
 assert.ok(submit.includes("opportunity_private_contacts"), "Private contact details must be stored separately");
