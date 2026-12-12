@@ -80,6 +80,8 @@ insert into public.profiles(id, display_name, role) values
 -- Production owner bootstrap remains a separate private administrative operation.
 insert into private.kom_platform_owner_identity(singleton, owner_user_id)
 values (true, '00000000-0000-4000-8000-000000000001');
+-- Activate the immutable owner predicate only after the disposable fixture is verified.
+\ir ../../supabase/migrations/202612130001_activate_owner_identity.sql
 -- Add a second admin only after the test fixture has explicitly designated the owner.
 update public.profiles set role = 'admin' where id = '00000000-0000-4000-8000-000000000004';
 \ir ../../supabase/migrations/20261212000750_private_opportunity_contacts.sql
