@@ -107,7 +107,8 @@ revoke all on function public.submit_kom_opportunity(uuid, jsonb, jsonb) from pu
 grant execute on function public.submit_kom_opportunity(uuid, jsonb, jsonb) to service_role;
 grant select on public.profiles, public.categories to service_role;
 grant select, insert on public.opportunities to service_role;
-grant insert on public.opportunity_private_contacts, public.audit_logs to service_role;
+grant select, insert on public.audit_logs to service_role;
+grant insert on public.opportunity_private_contacts to service_role;
 grant usage, select on sequence public.audit_logs_id_seq to service_role;
 
 comment on function public.submit_kom_opportunity(uuid, jsonb, jsonb) is
