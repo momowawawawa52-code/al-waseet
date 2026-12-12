@@ -3,6 +3,7 @@
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const migration = fs.readFileSync("supabase/migrations/202612120006_owner_identity_lock.sql", "utf8");
+const activation = fs.readFileSync("supabase/migrations/202612130001_activate_owner_identity.sql", "utf8");
 const staffPermissions = fs.readFileSync("supabase/migrations/202612120004_staff_permission_foundation.sql", "utf8");
 const staffRoster = fs.readFileSync("supabase/migrations/202612120005_staff_roster_management.sql", "utf8");
 const ownerUi = fs.readFileSync("auth.js", "utf8");
@@ -12,11 +13,14 @@ assert.ok(migration.includes("check (singleton)"), "The owner identity table mus
 assert.ok(!/\b[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/i.test(migration), "No account UUID may be committed to the public migration");
 assert.ok(!/insert\s+into\s+private\.kom_platform_owner_identity/i.test(migration), "Migration must not guess or automatically seed the platform owner");
 assert.ok(migration.includes("Bootstrap the singleton owner row separately"), "Owner identity bootstrap must remain a separate controlled step");
+assert.ok(activation.includes("owner_anchor_preflight"), "Owner identity activation must run a bootstrap preflight");
 assert.ok(!/count\(\*\) from public\.profiles where role = 'admin'\) = 1/.test(migration), "Migration must not infer owner identity from the current admin count");
 assert.ok(!/values\s*\(\s*true\s*,\s*['"][0-9a-f-]{36}/i.test(migration), "Owner UUID must never be hard-coded in the public migration");
 assert.ok(migration.includes("revoke all on table private.kom_platform_owner_identity from public, anon, authenticated, service_role"), "No API role may mutate or read the owner identity table directly");
-assert.ok(migration.includes("oi.owner_user_id = (select auth.uid())"), "Owner checks must compare the authenticated user to the immutable owner identity");
-assert.ok(migration.includes("p.role = 'admin'"), "The designated owner must retain the admin role");
+assert.ok(!/create or replace function private\\.is_platform_admin/i.test(migration), "Owner admin checks must not switch before verified bootstrap");
+assert.ok(activation.includes("oi.owner_user_id = (select auth.uid())"), "Activated owner checks must compare the authenticated user to the immutable owner identity");
+assert.ok(activation.includes("p.role = 'admin'"), "The designated owner must retain the admin role");
+assert.ok(activation.includes("owner_identity_not_bootstrapped_exactly_once") && activation.includes("verified_owner_profile_missing_or_not_admin"), "Activation must fail closed until exactly one verified admin owner is bootstrapped");
 assert.ok(migration.toLowerCase().includes("designated platform owner"), "Role changes must be owner-only");
 assert.ok(migration.includes("drop trigger if exists profiles_guard_role on public.profiles"), "Migration must reconcile the actual live trigger name");
 assert.ok(migration.includes("create trigger profiles_guard_role") && migration.includes("before update on public.profiles") && migration.includes("execute function private.guard_profile_role()"), "Owner guard must replace the existing all-column profile trigger without losing updated_at behavior");
