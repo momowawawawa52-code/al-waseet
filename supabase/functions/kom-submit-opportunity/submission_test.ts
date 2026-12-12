@@ -232,7 +232,7 @@ Deno.test("isolated authenticated opportunity submission contract", async (t) =>
       if (call.url.endsWith("/rest/v1/opportunities") && call.method === "POST") return jsonResponse([{ id: 77 }], 201);
       if (call.url.endsWith("/rest/v1/opportunity_private_contacts")) return new Response(null, { status: 201 });
       if (call.url.endsWith("/rest/v1/audit_logs")) return new Response("audit unavailable", { status: 500 });
-      if (call.url.includes("/rest/v1/opportunities?id=eq.77") && call.method === "DELETE") return new Response(null, { status: 204 });
+      if (call.url.includes("/rest/v1/opportunities?id=eq.77") && call.method === "DELETE") return jsonResponse([{ id: 77 }]);
       return new Response("unexpected request", { status: 404 });
     }, async (calls) => {
       const response = await handleSubmitOpportunity(submissionRequest(validPayload()));
