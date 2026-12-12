@@ -33,6 +33,35 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
+async function readLimitedBody(req: Request, maxBytes: number): Promise<string | null> {
+  const declaredLength = req.headers.get("content-length");
+  if (declaredLength && /^\\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) return null;
+  if (!req.body) return "";
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel("request body exceeds limit");
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const body = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(body);
+}
 
 export async function handleSubmitOpportunity(req: Request): Promise<Response> {
   const origin = req.headers.get("origin");
@@ -60,8 +89,8 @@ export async function handleSubmitOpportunity(req: Request): Promise<Response> {
     const user = await authResponse.json();
     if (!user?.id) return reply({ error: "invalid_session" }, 401, origin);
 
-    const raw = await req.text();
-    if (raw.length > 22000) return reply({ error: "request_too_large" }, 413, origin);
+    const raw = await readLimitedBody(req, 64 * 1024);
+    if (raw === null || raw.length > 22000) return reply({ error: "request_too_large" }, 413, origin);
     let body: unknown;
     try { body = JSON.parse(raw); } catch { return reply({ error: "invalid_json" }, 400, origin); }
     if (!isRecord(body)) return reply({ error: "invalid_payload" }, 400, origin);
