@@ -72,9 +72,9 @@
     .kom-admin-hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(255,215,100,.3);border-radius:50%;left:-90px;bottom:-205px;box-shadow:0 0 0 22px rgba(255,255,255,.045),0 0 0 48px rgba(255,255,255,.035)}
     .kom-admin-brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:900;color:#fff}
     .kom-admin-brand small{display:block;font-size:11px;font-weight:600;color:#ffe2c8;letter-spacing:.5px}
-    .kom-admin-crown{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#fff4e4,#e8c4a8);color:#78372f;font-size:27px;box-shadow:0 4px 0 #b57b09,0 8px 16px #061a3e66}
+    .kom-admin-crown{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#fff4e4,#e8c4a8);color:#78372f;font-size:27px;box-shadow:0 4px 0 #b57b09,0 8px 16px #71302a66}
     .kom-admin-close{position:absolute;left:24px;top:24px;width:38px;height:38px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff18;color:#fff;font-size:18px;cursor:pointer}
-    .kom-admin-close:hover{background:#f4b51c;color:#102b55;border-color:#f4b51c}
+    .kom-admin-close:hover{background:#f4b51c;color:#78372f;border-color:#f4b51c}
     .kom-admin-hero-copy{position:relative;z-index:1;margin-top:22px}
     .kom-admin-eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;color:#ffd96d}
     .kom-admin-hero-copy h2{margin:4px 0 3px!important;color:#fff!important;font-size:clamp(25px,4vw,34px)!important}
@@ -84,13 +84,13 @@
     .kom-admin-status{display:flex;align-items:center;gap:12px;margin:0 0 24px!important;padding:13px 16px!important;border:1px solid #c8e9d4!important;border-radius:14px!important;background:linear-gradient(100deg,#e8f8ef,#f7fffa)!important;color:#17643a!important}
     .kom-admin-status>span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#1f9d61;color:#fff;font-size:18px;font-weight:900}
     .kom-admin-status strong,.kom-admin-status small{display:block}.kom-admin-status small{font-size:11px;font-weight:500;opacity:.8}
-    .kom-admin-section-title{display:flex;justify-content:space-between;align-items:center;margin:0 2px 13px;color:#102b55;font-weight:900}
+    .kom-admin-section-title{display:flex;justify-content:space-between;align-items:center;margin:0 2px 13px;color:#78372f;font-weight:900}
     .kom-admin-section-title small{color:#8795aa;font-size:11px;font-weight:600}
     .kom-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-    .kom-admin-tile{min-height:105px;display:flex;align-items:center;gap:13px;padding:17px!important;border:1px solid #dce6f4!important;border-radius:17px!important;background:linear-gradient(145deg,#fff,#f8faff)!important;box-shadow:0 7px 18px rgba(16,43,85,.07)!important;position:relative;overflow:hidden}
+    .kom-admin-tile{min-height:105px;display:flex;align-items:center;gap:13px;padding:17px!important;border:1px solid #dce6f4!important;border-radius:17px!important;background:linear-gradient(145deg,#fff,#f8faff)!important;box-shadow:0 7px 18px rgba(85,48,35,.07)!important;position:relative;overflow:hidden}
     .kom-admin-tile:before{content:"";position:absolute;inset:0 0 0 auto;width:4px;background:linear-gradient(#f4b51c,#e6a20c)}
     .kom-admin-tile-icon{flex:0 0 49px;width:49px;height:49px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#fff0bd,#f4b51c);box-shadow:0 4px 0 #d59a12,0 7px 13px rgba(192,135,10,.18);font-size:23px}
-    .kom-admin-tile strong{display:block;color:#102b55!important;font-size:14px;margin-bottom:4px}
+    .kom-admin-tile strong{display:block;color:#78372f!important;font-size:14px;margin-bottom:4px}
     .kom-admin-tile span{display:block;color:#71809a!important;font-size:11px;line-height:1.6}
     .kom-admin-tile>b{margin-right:auto;align-self:flex-start;color:#d7e1ef;font-size:17px}
     .kom-admin-security{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px 16px;border:1px solid #f0d98e;border-radius:15px;background:linear-gradient(100deg,#fff8df,#fffdf5)}
@@ -227,7 +227,7 @@
     .kom-admin-moderation{margin-top:24px;padding:18px;border:1px solid #dce6f4;border-radius:18px;background:#fff}
     .kom-pending-status{padding:10px 12px;border-radius:10px;background:#f4f7fc;color:#53657d;font-size:13px;line-height:1.7}
     .kom-pending-card{margin:12px 0;padding:15px;border:1px solid #e2e8f0;border-radius:14px;background:#fffdf9}
-    .kom-pending-card h3{margin:0 0 7px;color:#102b55;font-size:16px}
+    .kom-pending-card h3{margin:0 0 7px;color:#78372f;font-size:16px}
     .kom-pending-meta{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0;color:#63748b;font-size:12px}
     .kom-pending-chip{padding:4px 9px;border-radius:99px;background:#f2f5fa;color:#41536b}
     .kom-pending-description{white-space:pre-wrap;overflow-wrap:anywhere;color:#4e5d70;font-size:13px;line-height:1.8}
