@@ -65,4 +65,14 @@ assert.ok(auth.includes("role !== \"admin\""), "Dashboard access must verify the
 assert.ok(workflow.includes("deno check supabase/functions/kom-submit-opportunity/index.ts"), "Submission Edge Function must be type checked in CI");
 assert.ok(index.includes("window.KOM_PREVIEW_MODE=true"), "Preview must remain isolated from production data");
 assert.ok(!index.includes("auth.js"), "Preview must not load the production authentication client");
+const ownerGateStart = auth.indexOf("async function openOwnerDashboard()");
+const ownerGateEnd = auth.indexOf("async function refreshAccount", ownerGateStart);
+const ownerGate = auth.slice(ownerGateStart, ownerGateEnd);
+assert.ok(ownerGateStart >= 0 && ownerGateEnd > ownerGateStart, "Owner dashboard must have a dedicated authorization gate");
+assert.ok(ownerGate.includes('.select("role,display_name").eq("id", user.id)'), "Owner authorization must load the signed-in user's database profile");
+assert.ok(ownerGate.includes('profile?.role !== "admin"'), "Only the platform owner/admin role may open the moderation dashboard");
+assert.ok(ownerGate.indexOf('profile?.role !== "admin"') < ownerGate.indexOf("loadPendingOpportunities()"), "Pending listings and private contacts must not be loaded before the owner role check");
+assert.ok(auth.includes('const isAdmin = profile?.role === "admin"'), "Account UI must distinguish the owner role from ordinary member accounts");
+assert.ok(auth.includes("صلاحية المدير لا تُمنح إلا بعد التحقق الإداري"), "Self-service signup must not claim or grant admin privileges");
+assert.ok(!/\.update\(\s*\{\s*role\s*:/i.test(auth), "The browser client must never assign or elevate profile roles");
 console.log("KOM authenticated submission and owner moderation audit passed");
