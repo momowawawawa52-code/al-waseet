@@ -1290,17 +1290,20 @@
       "معدات ثقيلة":"معدات ثقيلة لمواقع العمل – نموذج توضيحي",
       "مكاتب إدارية":"مساحة إدارية مجهزة – نموذج عرض"
     };
-    return leaves.map((categoryPath,index) => {
+    return leaves.flatMap((categoryPath,index) => {
       const leaf = categoryPath[categoryPath.length-1];
       const title = specialTitles[leaf] || (leaf + " – نموذج توضيحي للعرض");
-      return {
-        id:"demo-kom-"+index,title,
+      const shared = {
         description:"بيانات وصورة توضيحية لشرح شكل الإعلان وطريقة عرض تفاصيله داخل منصة كوم. هذا النموذج ليس عرضًا حقيقيًا ولا يمثل جهة أو مشروعًا قائمًا.",
         location:"نموذج عرض – مصر",company:"بيانات توضيحية",
         scope:"نطاق العمل المعروض لأغراض تجربة التصميم فقط",
         paymentTerms:"غير منطبق – نموذج توضيحي",publishedAt:"نموذج عرض",
-        status:"closed",listingType:"offer",categoryPath,image:photoFor(title,categoryPath),isSample:true
+        status:"closed",categoryPath,image:photoFor(title,categoryPath),isSample:true
       };
+      return [
+        {id:"demo-kom-"+index+"-offer",title,...shared,listingType:"offer"},
+        {id:"demo-kom-"+index+"-request",title:"طلب "+leaf+" – نموذج توضيحي",...shared,listingType:"request"}
+      ];
     });
   }
   const visibleOpportunities = () => [...approvedOpportunities(), ...sampleOpportunities()];
