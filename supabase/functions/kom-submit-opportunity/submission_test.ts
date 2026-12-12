@@ -84,6 +84,45 @@ function jsonResponse(value: unknown, status = 200) {
   });
 }
 
+Deno.test("submission endpoint transport boundary contract", async (t) => {
+  await t.step("rejects unapproved browser origins before backend access", async () => {
+    await withHarness(() => new Response("unexpected request", { status: 500 }), async (calls) => {
+      const response = await handleSubmitOpportunity(new Request("https://kom-test.invalid/submit", {
+        method: "POST",
+        headers: { Origin: "https://attacker.invalid", "Content-Type": "application/json" },
+        body: JSON.stringify(validPayload()),
+      }));
+      assertEquals(response.status, 403);
+      assertEquals((await response.json()).error, "origin_not_allowed");
+      assertEquals(calls.length, 0);
+      assertEquals(response.headers.get("Access-Control-Allow-Origin"), null);
+    });
+  });
+  await t.step("rejects unsupported methods without backend access", async () => {
+    await withHarness(() => new Response("unexpected request", { status: 500 }), async (calls) => {
+      const response = await handleSubmitOpportunity(new Request("https://kom-test.invalid/submit", {
+        method: "GET",
+        headers: { Origin: "https://momowawawawa52-code.github.io" },
+      }));
+      assertEquals(response.status, 405);
+      assertEquals((await response.json()).error, "method_not_allowed");
+      assertEquals(calls.length, 0);
+    });
+  });
+  await t.step("answers preflight only for the approved browser origin", async () => {
+    await withHarness(() => new Response("unexpected request", { status: 500 }), async (calls) => {
+      const response = await handleSubmitOpportunity(new Request("https://kom-test.invalid/submit", {
+        method: "OPTIONS",
+        headers: { Origin: "https://momowawawawa52-code.github.io" },
+      }));
+      assertEquals(response.status, 204);
+      assertEquals(response.headers.get("Access-Control-Allow-Origin"), "https://momowawawawa52-code.github.io");
+      assertEquals(response.headers.get("Access-Control-Allow-Methods"), "POST, OPTIONS");
+      assertEquals(calls.length, 0);
+    });
+  });
+});
+
 Deno.test("isolated authenticated opportunity submission contract", async (t) => {
   await t.step("rejects missing authentication before making any backend request", async () => {
     await withHarness(() => jsonResponse({}), async (calls) => {
