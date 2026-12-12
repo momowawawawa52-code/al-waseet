@@ -25,7 +25,7 @@ assert.ok(submit.includes("parseExpectedStartDate(body.expected_start_date)"), "
 assert.ok(submissionValidation.includes("parsedDate.toISOString().slice(0, 10) !== date"), "Expected start dates must be valid calendar dates, not merely parseable strings");
 assert.ok(submissionValidation.includes("export function containsPrivateOrPaymentData"), "Public listing privacy validation must be a shared tested helper");
 assert.ok(submissionValidation.includes("vodafone") && submissionValidation.includes("instapay"), "Shared privacy validation must detect direct payment channels");
-assert.ok(submissionValidation.includes("01[0125]"), "Shared privacy validation must detect Egyptian mobile numbers");
+assert.ok(submissionValidation.includes("0?1[0125]"), "Shared privacy validation must detect Egyptian mobile numbers");
 assert.ok(submissionValidation.includes("/^") && submissionValidation.includes("\\d{4}-\\d{2}-\\d{2}") && submissionValidation.includes("$/"), "Expected start dates must use the strict anchored ISO date format");
 assert.ok(submit.indexOf('for (const field of ["governorate"') < submit.indexOf("consume_kom_submission_quota"), "Optional listing fields must be validated before consuming quota");
 assert.ok(submit.includes("opportunity_private_contacts"), "Private contact details must be stored separately");
