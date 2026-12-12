@@ -53,3 +53,14 @@ Deno.test("all additional main sections have dedicated assistant fields", () => 
     if (!review.needs_human_verification) throw new Error("human review must remain mandatory for: " + category);
   }
 });
+
+Deno.test("reviews leaf-specific specialty fields instead of requiring unrelated root fields", () => {
+  const result = buildRuleReview("المقاولات", {
+    specialty_a: "نوع اللوح ومقاومة الرطوبة",
+    specialty_b: "المساحة والمناسيب",
+    specialty_c: "قطاعات التعليق والتدعيم",
+    specialty_d: "فتحات الإضاءة والتكييف",
+  });
+  if (result.missing_fields.length !== 0) throw new Error("complete specialty fields were not recognized");
+  if (!result.needs_human_verification) throw new Error("specialty review must still require human verification");
+});
