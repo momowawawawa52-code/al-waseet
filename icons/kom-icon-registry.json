@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "brand": "منصة كوم",
   "approvedStyle": "glossy-3d-royal-red-vanilla-royal-brown",
-  "totalRequired": 600,
-  "created": 20,
+  "totalRequired": 601,
+  "created": 21,
   "items": [
     {
       "iconId": "kom-9e4qtf",
@@ -4846,6 +4846,15 @@
       "assetPath": "icons/library/kom-ctpnsj.svg",
       "format": "svg",
       "status": "planned"
+    },
+    {
+      "iconId": "kom-1qzxhi2",
+      "categoryPath": "السيارات والنقل › السيارات والمركبات › مركبات تجارية › حافلات وميكروباصات",
+      "categoryName": "حافلات وميكروباصات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1qzxhi2.svg",
+      "format": "svg",
+      "status": "created"
     },
     {
       "iconId": "kom-1a0mvca",
