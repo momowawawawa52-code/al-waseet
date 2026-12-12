@@ -45,6 +45,7 @@ jobs:
           test -f qa/audit.js
           test -f qa/pwa-offline-icon-audit.js
           test -f qa/navigation-history-audit.js
+          test -f qa/navigation-route-codec-audit.js
           test -f kom-vehicle-catalog.js
           test -f supabase/migrations/202612120002_vehicle_search_fields.sql
           test -f qa/vehicle-search-audit.js
@@ -68,6 +69,7 @@ jobs:
           node qa/audit.js
           node qa/pwa-offline-icon-audit.js
           node qa/navigation-history-audit.js
+          node qa/navigation-route-codec-audit.js
           node qa/brand-contrast-audit.js
           node qa/brand-page-palette-audit.js
           node qa/catalog-audit.js
