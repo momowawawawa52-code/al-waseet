@@ -11,11 +11,20 @@ create schema private;
 
 -- Minimal disposable fixtures required by the staged quota/listing migrations.
 create table auth.users (id uuid primary key);
+create table public.categories (id bigint primary key, is_active boolean not null default true);
+insert into public.categories(id, is_active) values (1, true);
+
 create table public.opportunities (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid,
-  category_id uuid,
+  category_id bigint,
+  listing_type text,
+  attributes jsonb not null default '{}'::jsonb,
+  title text not null default 'Fixture title',
+  description text not null default 'Fixture description',
   status text not null default 'pending',
+  governorate text, city text, site_address text, work_scope text, quantity text, payment_terms text,
+  expected_start_date date,
   created_at timestamptz not null default now()
 );
 insert into auth.users(id) values
@@ -69,6 +78,7 @@ insert into public.profiles(id, display_name, role) values
 \ir ../../supabase/migrations/202612120006_owner_identity_lock.sql
 \ir ../../supabase/migrations/202612120007_private_opportunity_contacts.sql
 \ir ../../supabase/migrations/202612120008_quota_denial_no_consumption.sql
+\ir ../../supabase/migrations/202612120009_atomic_opportunity_submission.sql
 
 
 
@@ -345,3 +355,75 @@ select public.test_assert(
 );
 
 rollback;
+
+
+-- Atomic transaction: quota, opportunity, private contact, and audit log commit together.
+select public.test_assert(
+  not has_function_privilege('anon', 'public.submit_kom_opportunity(uuid,jsonb,jsonb)', 'EXECUTE')
+  and not has_function_privilege('authenticated', 'public.submit_kom_opportunity(uuid,jsonb,jsonb)', 'EXECUTE')
+  and has_function_privilege('service_role', 'public.submit_kom_opportunity(uuid,jsonb,jsonb)', 'EXECUTE'),
+  'only service_role can execute atomic submission RPC');
+
+set role service_role;
+do $atomic_success$
+declare v_id uuid;
+begin
+  v_id := public.submit_kom_opportunity(
+    '00000000-0000-4000-8000-000000000002',
+    '{"category_id":1,"listing_type":"request","title":"مطلوب مقاول تشطيبات","description":"مطلوب تنفيذ أعمال تشطيب لمشروع سكني قائم بمدينة السادس من أكتوبر.","attributes":{"work_type":"finishing"},"status":"approved","owner_id":"00000000-0000-4000-8000-000000000001"}'::jsonb,
+    '{"contact_name":"Site manager","contact_phone":"01012345678","contact_email":"site@example.test"}'::jsonb
+  );
+  perform public.test_assert((select owner_id='00000000-0000-4000-8000-000000000002' and status='pending' and listing_type='request' from public.opportunities where id=v_id),
+    'atomic RPC forces verified owner and pending status');
+  perform public.test_assert((select contact_phone='01012345678' from public.opportunity_private_contacts where opportunity_id=v_id),
+    'private contact is stored separately');
+  perform public.test_assert((select count(*)=1 from public.audit_logs where entity_id=v_id::text and action='opportunity_submitted'),
+    'audit event is stored in the same transaction');
+end
+$atomic_success$;
+reset role;
+
+-- Force audit failure and prove that the listing, contact and quota all roll back.
+create or replace function public.test_reject_kom_submission_audit()
+returns trigger language plpgsql as $$
+begin
+  if new.action = 'opportunity_submitted' then raise exception 'forced audit failure'; end if;
+  return new;
+end;
+$$;
+create trigger test_reject_kom_submission_audit
+before insert on public.audit_logs
+for each row execute function public.test_reject_kom_submission_audit();
+
+set role service_role;
+do $atomic_rollback$
+declare v_before integer; v_after integer;
+begin
+  select coalesce(request_count,0) into v_before
+  from private.kom_submission_usage
+  where user_id='00000000-0000-4000-8000-000000000002'
+    and window_start=to_timestamp(floor(extract(epoch from now())/3600)*3600);
+  begin
+    perform public.submit_kom_opportunity(
+      '00000000-0000-4000-8000-000000000002',
+      '{"category_id":1,"listing_type":"offer","title":"فرصة مقاولات تجريبية","description":"تفاصيل كافية لاختبار التراجع الذري عند فشل سجل المراجعة.","attributes":{}}'::jsonb,
+      '{"contact_name":"Rollback test","contact_phone":"01012345678"}'::jsonb
+    );
+    raise exception 'ASSERTION FAILED: audit failure did not abort submission';
+  exception when others then
+    if sqlerrm = 'ASSERTION FAILED: audit failure did not abort submission' then raise; end if;
+  end;
+  select coalesce(request_count,0) into v_after
+  from private.kom_submission_usage
+  where user_id='00000000-0000-4000-8000-000000000002'
+    and window_start=to_timestamp(floor(extract(epoch from now())/3600)*3600);
+  perform public.test_assert(v_after=v_before, 'quota counter rolls back with failed submission');
+  perform public.test_assert(not exists(select 1 from public.opportunities where title='فرصة مقاولات تجريبية'),
+    'opportunity row rolls back after audit failure');
+  perform public.test_assert(not exists(select 1 from public.opportunity_private_contacts c join public.opportunities o on o.id=c.opportunity_id where o.title='فرصة مقاولات تجريبية'),
+    'private contact row rolls back after audit failure');
+end
+$atomic_rollback$;
+reset role;
+drop trigger test_reject_kom_submission_audit on public.audit_logs;
+drop function public.test_reject_kom_submission_audit();
