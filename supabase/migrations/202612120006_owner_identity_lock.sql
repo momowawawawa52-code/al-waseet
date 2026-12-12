@@ -17,22 +17,10 @@ grant select on table private.kom_platform_owner_identity to postgres;
 -- This migration deliberately does not select or seed an owner identity.
 -- Never commit an account UUID to this public repository.
 
-create or replace function private.is_platform_admin()
-returns boolean
-language sql
-stable
-security definer
-set search_path = ''
-as $function$
-  select exists (
-    select 1
-    from private.kom_platform_owner_identity oi
-    join public.profiles p on p.id = oi.owner_user_id
-    where oi.singleton = true
-      and oi.owner_user_id = (select auth.uid())
-      and p.role = 'admin'
-  );
-$function$;
+-- IMPORTANT: keep the existing production admin-check function active until the
+-- owner UUID is verified and inserted. Activation is a separate later migration
+-- (202612130001_activate_owner_identity.sql), applied only after controlled bootstrap.
+-- This avoids locking the legitimate owner out if the identity row is not seeded.
 
 create or replace function private.guard_profile_role()
 returns trigger
