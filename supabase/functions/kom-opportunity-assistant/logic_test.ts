@@ -44,7 +44,7 @@ Deno.test("never treats complete fields as proof of authenticity", () => {
 
 
 Deno.test("all additional main sections have dedicated assistant fields", () => {
-  const categories = ["السيارات والنقل","الصناعة والتوريدات","التعليم والتدريب","الأثاث والتجهيزات","السياحة والضيافة","الإعلانات"];
+  const categories = ["السيارات والنقل","الصناعة والتوريدات","التعليم والتدريب","الأثاث والتجهيزات","السياحة والضيافة","الإعلانات","المنزل والمطبخ والأجهزة"];
   for (const category of categories) {
     const fields = CATEGORY_FIELDS[category];
     if (!fields || fields.length < 4) throw new Error("missing category-specific fields: " + category);
