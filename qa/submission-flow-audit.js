@@ -64,6 +64,11 @@ assert.ok(auth.includes("أوقفنا المراجعة"), "The owner must be tol
 assert.ok(auth.includes("Object.entries(item.attributes || {})"), "Owner review must show specialty-specific attributes");
 assert.ok(auth.includes('description.textContent = value'), "Specialty values must be rendered as text, not interpreted as HTML");
 assert.ok(auth.includes("#a52e32") && auth.includes("#fffdf9") && auth.includes("#78372f"), "Owner dashboard must follow the approved red, vanilla and brown palette");
+const moderationStyles = auth.slice(auth.indexOf(".kom-admin-moderation{"), auth.indexOf('document.head.appendChild(moderationStyle)'));
+assert.ok(moderationStyles.includes("border:1px solid #ead7c4") && moderationStyles.includes("background:#fff3e5"),
+  "Dynamically injected moderation queue styles must use the approved vanilla and warm-brown palette");
+assert.ok(!/#dce6f4|#f4f7fc|#e2e8f0|#f2f5fa|#d8e1ed|#53657d|#63748b/.test(moderationStyles),
+  "Moderation queue must not reintroduce the rejected cool-blue palette");
 assert.ok(!auth.includes("background:rgba(5,20,48,.82)!important") && !auth.includes("background:#f4f7fc!important"), "Late owner-dashboard overrides must not reintroduce the rejected navy/blue palette");
 assert.ok(auth.includes("background:rgba(55,20,17,.76)!important") && auth.includes("background:#fffdf9!important"), "Owner dashboard overlay and card must retain the approved warm palette");
 const finalOwnerStyles = auth.slice(auth.indexOf("/* Unified owner console styling */"));
