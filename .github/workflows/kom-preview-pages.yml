@@ -49,6 +49,8 @@ jobs:
           test -f qa/submission-flow-audit.js
           test -f supabase/migrations/202612120004_staff_permission_foundation.sql
           test -f qa/staff-permission-foundation-audit.js
+          test -f supabase/migrations/202612120005_staff_roster_management.sql
+          test -f qa/staff-roster-management-audit.js
           test -f supabase/functions/kom-submit-opportunity/index.ts
           test -f supabase/functions/kom-submit-opportunity/validation.ts
           test -f supabase/functions/kom-submit-opportunity/validation_test.ts
@@ -64,6 +66,7 @@ jobs:
           node qa/listing-intent-audit.js
           node qa/submission-flow-audit.js
           node qa/staff-permission-foundation-audit.js
+          node qa/staff-roster-management-audit.js
           node --check navigation.js
           node --check kom-practical-tools.js
           node --check auth.js
@@ -103,6 +106,7 @@ jobs:
             supabase/migrations/202612120002_vehicle_search_fields.sql
             supabase/migrations/202612120003_listing_intent.sql
             supabase/migrations/202612120004_staff_permission_foundation.sql
+            supabase/migrations/202612120005_staff_roster_management.sql
             manifest.webmanifest
             icons/
           if-no-files-found: error
