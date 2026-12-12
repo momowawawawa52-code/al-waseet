@@ -69,14 +69,9 @@ end;
 $$;
 
 -- The owner is recognized only through the fixed owner identity anchor.
-select public.test_assert(
-  private.is_platform_admin(),
-  'owner identity anchor must authorize the designated owner'
-) where current_setting('request.jwt.claim.sub', true) is null;
-
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
 select public.test_assert(private.is_platform_admin(), 'designated owner must be admin');
-select public.test_assert(not private.has_kom_staff_permission('content_review') is false,
+select public.test_assert(private.has_kom_staff_permission('content_review'),
   'owner must pass the staff helper through owner authority');
 
 -- A different account with an admin profile must not inherit owner authority.
