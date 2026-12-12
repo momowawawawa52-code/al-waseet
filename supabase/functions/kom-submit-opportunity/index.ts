@@ -37,10 +37,13 @@ async function rollbackPendingOpportunity(
   try {
     const response = await fetch(supabaseUrl + "/rest/v1/opportunities?id=eq." + encodeURIComponent(opportunityId), {
       method: "DELETE",
-      headers: { apikey: publishableKey, Authorization: authHeader },
+      headers: { apikey: publishableKey, Authorization: authHeader, Prefer: "return=representation" },
       signal: AbortSignal.timeout(8000),
     });
-    return response.ok;
+    if (!response.ok) return false;
+    const deletedRows = await response.json();
+    return Array.isArray(deletedRows) && deletedRows.length === 1 &&
+      String(deletedRows[0]?.id) === opportunityId;
   } catch (error) {
     console.error("KOM pending opportunity rollback request failed", error);
     return false;
