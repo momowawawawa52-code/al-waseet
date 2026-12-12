@@ -207,7 +207,7 @@
       const description = inputs.map(input => {
         const label = input.closest("label")?.querySelector("span")?.textContent.replace("*","").trim() || input.dataset.komField;
         return label + ": " + input.value.trim();
-      }).join("\\n");
+      }).join("\n");
       if (description.length < 20) {
         submitStatus.textContent = "أضف تفاصيل كافية للإعلان قبل الإرسال.";
         return;
