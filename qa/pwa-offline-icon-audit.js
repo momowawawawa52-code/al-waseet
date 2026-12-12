@@ -15,6 +15,7 @@ assert.equal(registry.created, 601, "All approved icons must be present in the r
 assert.equal(assets.length, 601, "Every approved icon must have a registry entry");
 assert.equal(validAssets.length, 601, "Every approved icon must point to a safe library SVG path");
 assert.equal(new Set(validAssets).size, 601, "Offline icon paths must be unique");
+assert.ok(worker.includes('const CACHE_NAME = "kom-pwa-v6";'), "Offline asset changes must activate a fresh cache version");
 assert.ok(worker.includes('BASE_PATH + "icons/kom-icon-registry.json"'), "Service worker must precache the icon registry");
 assert.ok(worker.includes("const registry = await registryResponse.json()"), "Service worker must parse the approved icon registry");
 assert.ok(worker.includes("index += 24"), "Icon downloads must be bounded in batches");
