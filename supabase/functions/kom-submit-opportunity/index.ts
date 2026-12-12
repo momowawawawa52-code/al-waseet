@@ -27,6 +27,26 @@ function serviceHeaders(key: string, legacy: boolean) {
   return headers;
 }
 
+
+async function rollbackPendingOpportunity(
+  supabaseUrl: string,
+  opportunityId: string,
+  publishableKey: string,
+  authHeader: string,
+): Promise<boolean> {
+  try {
+    const response = await fetch(supabaseUrl + "/rest/v1/opportunities?id=eq." + encodeURIComponent(opportunityId), {
+      method: "DELETE",
+      headers: { apikey: publishableKey, Authorization: authHeader },
+      signal: AbortSignal.timeout(8000),
+    });
+    return response.ok;
+  } catch (error) {
+    console.error("KOM pending opportunity rollback request failed", error);
+    return false;
+  }
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
@@ -198,13 +218,9 @@ export async function handleSubmitOpportunity(req: Request): Promise<Response> {
         }),
       });
       if (!contactResponse.ok) {
-        await fetch(supabaseUrl + "/rest/v1/opportunities?id=eq." + encodeURIComponent(opportunityId), {
-          method: "DELETE",
-          headers: { apikey: publishableKey, Authorization: authHeader },
-          signal: AbortSignal.timeout(8000),
-        });
+        const rollbackSucceeded = await rollbackPendingOpportunity(supabaseUrl, String(opportunityId), publishableKey, authHeader);
         console.error("KOM private contact save failed", contactResponse.status, await contactResponse.text());
-        return reply({ error: "private_contact_save_failed" }, 503, origin);
+        return reply({ error: rollbackSucceeded ? "private_contact_save_failed" : "private_contact_cleanup_required" }, 503, origin);
       }
     }
 
@@ -224,16 +240,12 @@ export async function handleSubmitOpportunity(req: Request): Promise<Response> {
       // Do not report a successful submission when its required audit record is missing.
       // This compensating delete is best-effort; a single SQL transaction remains the
       // required follow-up to guarantee atomicity across all three records.
-      const rollbackResponse = await fetch(supabaseUrl + "/rest/v1/opportunities?id=eq." + encodeURIComponent(opportunityId), {
-        method: "DELETE",
-        headers: { apikey: publishableKey, Authorization: authHeader },
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!rollbackResponse.ok) {
-        console.error("KOM submission rollback after audit failure failed", rollbackResponse.status);
+      const rollbackSucceeded = await rollbackPendingOpportunity(supabaseUrl, String(opportunityId), publishableKey, authHeader);
+      if (!rollbackSucceeded) {
+        console.error("KOM submission rollback after audit failure did not complete");
       }
       console.error("KOM submission audit log failed", auditResponse.status);
-      return reply({ error: "submission_audit_failed" }, 503, origin);
+      return reply({ error: rollbackSucceeded ? "submission_audit_failed" : "submission_cleanup_required" }, 503, origin);
     }
 
     return reply({ ok: true, id: opportunityId, status: "pending", listing_type: listingType, message: "تم استلام الإعلان وإرساله لمراجعة المالك. لن يظهر للعامة قبل الموافقة." }, 201, origin);
