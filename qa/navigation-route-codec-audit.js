@@ -13,7 +13,7 @@ assert.ok(urlStart > readEnd && urlEnd > urlStart, "Route encoder must be presen
 
 const readExpression = source.slice(readStart + "const readRoute = ".length, readEnd);
 const urlExpression = source.slice(urlStart + "const urlFor = ".length, urlEnd);
-const readRoute = new Function("location", "return (" + readExpression + ");");
+const readRoute = location => new Function("location", "return (" + readExpression + ")();")(location);
 const urlFor = new Function("return (" + urlExpression + ");")();
 
 const roundTripCases = [
