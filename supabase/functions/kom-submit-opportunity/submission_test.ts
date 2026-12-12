@@ -222,6 +222,29 @@ Deno.test("isolated authenticated opportunity submission contract", async (t) =>
     });
   });
 
+
+  await t.step("does not report success when audit logging fails and attempts to remove the pending listing", async () => {
+    await withHarness((call) => {
+      if (call.url.endsWith("/auth/v1/user")) return jsonResponse({ id: "verified-member-id" });
+      if (call.url.includes("/rest/v1/profiles?")) return jsonResponse([{ id: "verified-member-id" }]);
+      if (call.url.includes("/rest/v1/categories?")) return jsonResponse([{ id: 1 }]);
+      if (call.url.endsWith("/rest/v1/rpc/consume_kom_submission_quota")) return jsonResponse(true);
+      if (call.url.endsWith("/rest/v1/opportunities") && call.method === "POST") return jsonResponse([{ id: 77 }], 201);
+      if (call.url.endsWith("/rest/v1/opportunity_private_contacts")) return new Response(null, { status: 201 });
+      if (call.url.endsWith("/rest/v1/audit_logs")) return new Response("audit unavailable", { status: 500 });
+      if (call.url.includes("/rest/v1/opportunities?id=eq.77") && call.method === "DELETE") return new Response(null, { status: 204 });
+      return new Response("unexpected request", { status: 404 });
+    }, async (calls) => {
+      const response = await handleSubmitOpportunity(submissionRequest(validPayload()));
+      assertEquals(response.status, 503);
+      assertEquals((await response.json()).error, "submission_audit_failed");
+      const rollbackCall = calls.find((call) => call.method === "DELETE" && call.url.includes("/rest/v1/opportunities?id=eq.77"));
+      assertEquals(Boolean(rollbackCall), true);
+      assertEquals(rollbackCall!.headers.get("Authorization"), "Bearer member-session-token");
+      assertEquals(calls.some((call) => call.url.endsWith("/rest/v1/audit_logs")), true);
+    });
+  });
+
   await t.step("requires a profile before category lookup or quota consumption", async () => {
     await withHarness((call) => {
       if (call.url.endsWith("/auth/v1/user")) return jsonResponse({ id: "verified-member-id" });

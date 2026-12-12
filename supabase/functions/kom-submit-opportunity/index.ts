@@ -220,7 +220,21 @@ export async function handleSubmitOpportunity(req: Request): Promise<Response> {
         details: { listing_type: listingType, category_id: categoryId, status: "pending" },
       }),
     });
-    if (!auditResponse.ok) console.error("KOM submission audit log failed", auditResponse.status);
+    if (!auditResponse.ok) {
+      // Do not report a successful submission when its required audit record is missing.
+      // This compensating delete is best-effort; a single SQL transaction remains the
+      // required follow-up to guarantee atomicity across all three records.
+      const rollbackResponse = await fetch(supabaseUrl + "/rest/v1/opportunities?id=eq." + encodeURIComponent(opportunityId), {
+        method: "DELETE",
+        headers: { apikey: publishableKey, Authorization: authHeader },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!rollbackResponse.ok) {
+        console.error("KOM submission rollback after audit failure failed", rollbackResponse.status);
+      }
+      console.error("KOM submission audit log failed", auditResponse.status);
+      return reply({ error: "submission_audit_failed" }, 503, origin);
+    }
 
     return reply({ ok: true, id: opportunityId, status: "pending", listing_type: listingType, message: "تم استلام الإعلان وإرساله لمراجعة المالك. لن يظهر للعامة قبل الموافقة." }, 201, origin);
   } catch (error) {
