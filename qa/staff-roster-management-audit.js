@@ -4,6 +4,16 @@ const assert = require("node:assert/strict");
 const migration = fs.readFileSync("supabase/migrations/202612120005_staff_roster_management.sql", "utf8");
 
 assert.ok(migration.includes("public.get_kom_staff_roster()"), "Owner-only staff roster RPC must exist");
+const rosterStart = migration.indexOf("create or replace function public.get_kom_staff_roster()");
+const rosterEnd = migration.indexOf("$function$;", rosterStart);
+assert.ok(rosterStart >= 0 && rosterEnd > rosterStart, "Roster RPC must have a bounded function body");
+const rosterFunction = migration.slice(rosterStart, rosterEnd);
+assert.ok(rosterFunction.indexOf("if not private.is_platform_admin()") < rosterFunction.indexOf("return query"), "Roster authorization must run before any account rows are queried");
+assert.ok(rosterFunction.indexOf("if not private.is_platform_admin()") < rosterFunction.indexOf("select p.id"), "No roster fields may be read before the owner check");
+assert.ok(rosterFunction.includes("where p.role in ('member', 'moderator')") && rosterFunction.includes("limit 200"), "Roster query must be limited to ordinary members and moderators, with a hard row cap");
+assert.ok(migration.includes("revoke all on function public.get_kom_staff_roster() from public, anon"), "Anonymous callers must not execute the roster RPC");
+assert.ok(migration.includes("grant execute on function public.get_kom_staff_roster() to authenticated"), "Authenticated callers must still pass the owner check");
+
 assert.ok(migration.includes("Only the platform owner can view the staff roster"), "Only owner may list accounts");
 assert.ok(migration.includes("where p.role in ('member', 'moderator')"), "Roster must exclude owner/admin accounts");
 assert.ok(migration.includes("limit 200"), "Roster must be bounded");
