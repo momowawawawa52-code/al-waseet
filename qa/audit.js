@@ -106,6 +106,22 @@ assert.ok(practicalTools.includes("لا يتم إرسالها أو حفظها إ
 assert.ok(practicalStyles.includes(".kom-practical-assistant"), "The practical assistant must be styled");
 assert.ok(practicalStyles.includes("max-width:600px"), "The practical assistant must adapt to mobile screens");
 
+const serviceWorker = fs.readFileSync("service-worker.js", "utf8");
+const appInstaller = fs.readFileSync("app-install.js", "utf8");
+const appManifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+assert.ok(html.includes('<script src="./app-install.js?v=kom-pwa-boot-1" defer></script>'), "Home page must load the PWA installer");
+assert.ok(appInstaller.includes('navigator.serviceWorker.register("./service-worker.js")'), "PWA installer must register the service worker");
+assert.ok(serviceWorker.includes('const CACHE_NAME = "kom-pwa-v5";'), "PWA cache version must advance");
+const pwaCoreStart = serviceWorker.indexOf("const CORE_FILES = [");
+const pwaCoreEnd = serviceWorker.indexOf("\n];", pwaCoreStart);
+assert.ok(pwaCoreStart >= 0 && pwaCoreEnd > pwaCoreStart, "Service worker must define core offline assets");
+const pwaCore = serviceWorker.slice(pwaCoreStart, pwaCoreEnd);
+for (const asset of ["index.html","kom-theme.css","kom-home-palette.css","kom-page-identities.css","kom-brand-tokens.css","kom-practical-tools.css","manifest.webmanifest","icons/app-icon.svg","icons/icon-192.png","icons/icon-512.png","navigation.js","kom-vehicle-catalog.js","kom-ai-client.js","kom-practical-tools.js","app-install.js"]) { assert.ok(pwaCore.includes(JSON.stringify(asset)), "PWA offline core is missing " + asset); }
+assert.ok(serviceWorker.includes("cache.match(request, { ignoreSearch: true })"), "Offline lookup must ignore cache-busting query strings");
+assert.ok(serviceWorker.includes('cache.match(BASE_PATH + "index.html")'), "Offline navigation must fall back to cached home");
+assert.equal(appManifest.start_url, "/al-waseet/", "PWA start URL must match the GitHub Pages project path");
+assert.equal(appManifest.scope, "/al-waseet/", "PWA scope must match the GitHub Pages project path");
+
 console.log("KOM audit passed");
 console.log(JSON.stringify({
   mainCategories: Object.keys(tree).length,
@@ -121,4 +137,3 @@ console.log(JSON.stringify({
   blankArtworkFallback: true
 }, null, 2));
 
-// PWA install/offline assertions are added in the next verified update.
