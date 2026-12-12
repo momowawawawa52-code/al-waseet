@@ -16,7 +16,7 @@ export function boundedText(value: unknown, max: number, field: string, required
 export function parseExpectedStartDate(value: unknown): string | null {
   if (!value) return null;
   const date = boundedText(value, 10, "expected_start_date");
-  if (!date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) {
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) {
     throw new Error("invalid_expected_start_date");
   }
   const parsedDate = new Date(date + "T00:00:00.000Z");
