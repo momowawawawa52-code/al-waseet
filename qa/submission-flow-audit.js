@@ -31,6 +31,7 @@ assert.ok(navigation.includes("KOM_CATEGORY_ID_BY_PATH"), "The selected category
 assert.ok(navigation.includes('data-kom-category-path='), "The submission form must be scoped to the selected category branch");
 assert.ok(form.includes('functions.invoke("kom-submit-opportunity"'), "The form must call the authenticated submission endpoint");
 assert.ok(form.includes("specialtyLabels"), "Leaf forms must use the selected specialty guide fields");
+assert.ok(form.includes("المنزل والمطبخ والأجهزة"), "Household goods must have dedicated root-level offer/request fields");
 assert.ok(navigation.includes("renderLeafGuide(basePath[0], basePath[basePath.length - 1])"), "Offer/request result pages must retain the matching specialty guide");
 assert.ok(form.includes('window.KOM_PREVIEW_MODE'), "The isolated preview must never send production submissions");
 assert.ok(form.includes("private_contact: privateContact"), "Private contact details must use the separate private payload");
