@@ -68,6 +68,7 @@ insert into public.profiles(id, display_name, role) values
 \ir ../../supabase/migrations/202612120005_staff_roster_management.sql
 \ir ../../supabase/migrations/202612120006_owner_identity_lock.sql
 \ir ../../supabase/migrations/202612120007_private_opportunity_contacts.sql
+\ir ../../supabase/migrations/202612120008_quota_denial_no_consumption.sql
 
 
 
@@ -118,6 +119,11 @@ select public.test_assert(public.consume_kom_ai_quota(
 select public.test_assert(not public.consume_kom_ai_quota(
   '00000000-0000-4000-8000-000000000002', 2, 10, 10),
   'third AI quota request exceeds the minute limit');
+select public.test_assert(
+  (select count(*) = 3 and bool_and(request_count = 2)
+   from private.kom_ai_usage
+   where user_id = '00000000-0000-4000-8000-000000000002'),
+  'denied AI request rolls back all three quota counters');
 select public.test_assert(public.consume_kom_submission_quota(
   '00000000-0000-4000-8000-000000000002', 2, 3600),
   'first submission quota request is accepted');
@@ -127,6 +133,10 @@ select public.test_assert(public.consume_kom_submission_quota(
 select public.test_assert(not public.consume_kom_submission_quota(
   '00000000-0000-4000-8000-000000000002', 2, 3600),
   'third submission request exceeds the hourly limit');
+select public.test_assert(
+  (select request_count = 2 from private.kom_submission_usage
+   where user_id = '00000000-0000-4000-8000-000000000002'),
+  'denied submission request does not increment the quota counter');
 reset role;
 
 select public.test_assert(not public.consume_kom_ai_quota(
