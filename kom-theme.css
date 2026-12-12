@@ -1,9 +1,9 @@
 /* KOM visual system — unified reference implementation */
 :root{
-  --kom-blue:#1746a2;--kom-navy:#102b55;--kom-gold:#f4b51c;
-  --kom-paper:#f4f7fd;--kom-white:#fff;--kom-ink:#172b4d;
-  --kom-muted:#687b98;--kom-line:#dce5f3;
-  --kom-shadow:0 12px 32px rgba(16,43,85,.09);
+  --kom-blue:#B51F2A;--kom-navy:#71302A;--kom-gold:#C99B68;
+  --kom-paper:#FFF8ED;--kom-white:#FFFEFA;--kom-ink:#493321;
+  --kom-muted:#796858;--kom-line:#EAD8C4;
+  --kom-shadow:0 12px 32px rgba(91,45,30,.09);
 }
 html{scroll-behavior:smooth}
 body{background:linear-gradient(180deg,#f8faff 0%,#f0f4fb 100%);color:var(--kom-ink)}
@@ -1858,3 +1858,10 @@ body.kom-subpage .subcategory-card.photo-category .card-arrow{
 .category-art .kom-3d-glyph svg,
 .kom-3d-glyph svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
 
+
+
+/* First approved custom icon assets — dimensional SVG category glyphs */
+.kom-3d-glyph.kom-icon-asset{display:inline-flex;align-items:center;justify-content:center;width:clamp(3.25rem,7vw,4.75rem);height:clamp(3.25rem,7vw,4.75rem);flex:0 0 auto;overflow:visible;}
+.kom-3d-glyph.kom-icon-asset img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 7px rgba(91,48,36,.2));}
+.subcategory-card .kom-3d-glyph.kom-icon-asset{width:clamp(3.1rem,6vw,4.25rem);height:clamp(3.1rem,6vw,4.25rem);}
+@media(max-width:640px){.subcategory-card .kom-3d-glyph.kom-icon-asset{width:3.25rem;height:3.25rem;}}
