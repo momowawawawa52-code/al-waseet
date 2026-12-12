@@ -4,12 +4,14 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 
 const workflow = fs.readFileSync(".github/workflows/kom-preview-pages.yml", "utf8");
+const auth = fs.readFileSync("auth.js", "utf8");
 const backend = fs.readFileSync("supabase/functions/kom-opportunity-assistant/index.ts", "utf8");
 const ownerLock = fs.readFileSync("supabase/migrations/202612120006_owner_identity_lock.sql", "utf8");
 const staffPermissions = fs.readFileSync("supabase/migrations/202612120004_staff_permission_foundation.sql", "utf8");
 const staffRoster = fs.readFileSync("supabase/migrations/202612120005_staff_roster_management.sql", "utf8");
 
 assert.ok(workflow.includes("Upload preview as downloadable artifact"), "Workflow must produce an isolated review artifact");
+assert.ok(!auth.includes("}\\\\n    .kom-admin-overlay[hidden]"), "Owner console CSS must use a real line break between rules");
 assert.ok(!/supabase\s+(db\s+push|migration\s+up)|supabase.com\/dashboard|pages\/deploy@|peaceiris\/actions-gh-pages/i.test(workflow),
   "Preview workflow must not mutate Supabase or publish production Pages");
 assert.ok(!/OPENAI_API_KEY\s*[:=]/i.test(workflow), "Workflow must not inject an external model secret");
@@ -23,6 +25,7 @@ assert.ok(staffRoster.includes("private.has_kom_staff_permission"), "Staff actio
 
 console.log("KOM release boundary audit passed");
 console.log(JSON.stringify({
+  ownerConsoleStylesheetBoundary: "verified",
   previewOnly: true,
   productionDatabaseMutation: false,
   productionPagesDeployment: false,
