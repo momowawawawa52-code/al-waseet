@@ -45,3 +45,10 @@ No migrations were applied, no Auth settings were changed, no Edge Function was 
 
 - GitHub Actions run #301 completed successfully on checkpoint commit `0f10a53e15f821b34338e88a813505ad31630c57`: structure/mobile/practical-tools audits, brand and submission-flow audits, JavaScript syntax checks, Deno type checks/tests, and preview artifact upload all passed. Run: https://github.com/momowawawawa52-code/al-waseet/actions/runs/48911519536
 - Artifact `kom-preview-2026-12-11` was uploaded (157,625 bytes; artifact ID `16588789879`). This is a downloadable preview package, not a live deployment.
+
+## Read-only policy verification — 2026-12-12
+- Queried `pg_policies` on the connected project without modifying it. The opportunities table has: public/approved reads plus owner reads and platform-admin reads; authenticated inserts require `owner_id = auth.uid()` and `status = 'pending'`; owner updates/deletes are limited to their own pending rows, with the platform-admin path separate.
+- `opportunity_private_contacts` has an authenticated admin-only ALL policy. `moderation_events` is admin-only; `audit_logs` has admin-only SELECT.
+- The policies call `private.is_platform_admin()`, whose current definition checks that the caller's profile row has `role = 'admin'`. A read-only count returned one current admin profile. This confirms the present live account setup has a single admin, but the authorization model is role-based rather than a permanent owner-identity allowlist. Do not grant the admin role to delegated staff; a future granular staff-role design must separate viewing/triage from approval and private-contact access before staff access is introduced.
+- The dashboard verifies the profile role before opening, fetches public opportunity fields separately from private contacts, and stops the review if private-contact retrieval errors. These checks were code-reviewed; no impersonation/session tests against multiple real users were performed.
+- No live RLS policy, role, profile, Auth setting, migration, or Edge Function was changed during this read-only verification.
