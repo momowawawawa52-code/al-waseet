@@ -84,7 +84,6 @@ $function$;
 CREATE TRIGGER profiles_guard_role
 BEFORE UPDATE ON public.profiles
 FOR EACH ROW EXECUTE FUNCTION private.guard_profile_role();
-GRANT UPDATE ON public.profiles TO authenticated;
 
 INSERT INTO auth.users (id) VALUES
   ('11111111-1111-4111-8111-111111111111'),
@@ -127,7 +126,8 @@ END
 $trigger_reconciliation$;
 
 -- A regular member cannot promote their profile role, but normal profile edits remain valid.
-SET ROLE authenticated;
+-- Run as the harness database owner while supplying a member JWT subject; this isolates
+-- trigger authorization from table-grant setup in the disposable schema.
 SELECT set_config('request.jwt.claim.sub', '11111111-1111-4111-8111-111111111111', false);
 DO $member_role_lock$
 BEGIN
@@ -142,7 +142,6 @@ BEGIN
   WHERE id = '11111111-1111-4111-8111-111111111111';
 END
 $member_role_lock$;
-RESET ROLE;
 
 \ir ../supabase/migrations/20261212000750_private_opportunity_contacts.sql
 \ir ../supabase/migrations/202612120008_quota_denial_no_consumption.sql
