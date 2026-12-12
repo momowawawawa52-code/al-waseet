@@ -1,9 +1,9 @@
 /* KOM visual system — unified reference implementation */
 :root{
-  --kom-blue:#1746a2;--kom-navy:#102b55;--kom-gold:#f4b51c;
-  --kom-paper:#f4f7fd;--kom-white:#fff;--kom-ink:#172b4d;
-  --kom-muted:#687b98;--kom-line:#dce5f3;
-  --kom-shadow:0 12px 32px rgba(16,43,85,.09);
+  --kom-blue:#B51F2A;--kom-navy:#71302A;--kom-gold:#C99B68;
+  --kom-paper:#FFF8ED;--kom-white:#FFFEFA;--kom-ink:#493321;
+  --kom-muted:#796858;--kom-line:#EAD8C4;
+  --kom-shadow:0 12px 32px rgba(91,45,30,.09);
 }
 html{scroll-behavior:smooth}
 body{background:linear-gradient(180deg,#f8faff 0%,#f0f4fb 100%);color:var(--kom-ink)}
