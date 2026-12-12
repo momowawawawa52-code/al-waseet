@@ -1,5 +1,4 @@
 import { readdirSync } from "node:fs";
-import { join } from "node:path";
 import assert from "node:assert/strict";
 
 const directory = "supabase/migrations";
