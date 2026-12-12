@@ -79,7 +79,7 @@ assert.ok(pageIdentityStyles.includes(".kom-section-overview"), "Distinct sectio
 assert.ok(pageIdentityStyles.includes(".kom-overview-agriculture"), "Agriculture workspace must have a distinct layout");
 assert.ok(pageIdentityStyles.includes(".kom-overview-property"), "Property workspace must have a distinct layout");
 assert.ok(navigation.includes("data-catalog-empty"), "No-match feedback must be available");
-assert.ok(navigation.includes("renderOpportunityTools(results.length)"), "Opportunity search must receive its initial result count");
+assert.ok(navigation.includes('renderOpportunityTools(results.length, "all", path)') && navigation.includes("renderOpportunityTools(results.length, selectedType, basePath)"), "Opportunity search must receive its initial result count at leaf and branch paths");
 assert.ok(pageIdentityStyles.includes(".kom-catalog-empty"), "No-match feedback must be visibly styled");
 assert.ok(navigation.includes("dataset.pageDepth"), "Page depth metadata is required for distinct nested layouts");
 for (const category of ["المقاولات","العقارات","التنمية الزراعية","التجارة","الخدمات","الوظائف","الإعلانات","المزيد"]) {
