@@ -8,7 +8,10 @@ const ownerSql = fs.readFileSync("supabase/migrations/202612120006_owner_identit
 const dashboard = fs.readFileSync("auth.js", "utf8");
 
 const staffSql = permissionSql + "\n" + rosterSql;
-assert.ok(!/\\b(?:create|alter)\\s+policy\\b/i.test(staffSql), "Staff foundation must not introduce RLS policies before a separately reviewed access-control design");
+const policyDeclarationPattern = /\b(?:create|alter)\s+policy\b/i;
+assert.ok(policyDeclarationPattern.test("create policy staff_test on public.opportunities"), "Policy audit matcher must detect a policy declaration");
+assert.ok(!policyDeclarationPattern.test("comment on table public.opportunities is 'policy review pending'"), "Policy audit matcher must ignore ordinary comments");
+assert.ok(!policyDeclarationPattern.test(staffSql), "Staff foundation must not introduce RLS policies before a separately reviewed access-control design");
 const protectedTables = [
   "public.opportunities",
   "public.opportunity_private_contacts",
@@ -50,7 +53,9 @@ assert.ok(setRole.includes("v_target_role not in ('member', 'moderator')"), "Sta
 assert.ok(setRole.includes("delete from private.kom_staff_permissions"), "Removing staff status must revoke every staff capability");
 
 assert.ok(ownerSql.includes("oi.owner_user_id = (select auth.uid())"), "Owner authority must be bound to the designated owner identity");
-assert.ok(!/insert\\s+into\\s+private\\.kom_platform_owner_identity/i.test(ownerSql), "Owner identity must be bootstrapped outside the repository after account verification");
+const ownerBootstrapPattern = /\binsert\s+into\s+private\.kom_platform_owner_identity\b/i;
+assert.ok(ownerBootstrapPattern.test("insert into private.kom_platform_owner_identity (owner_user_id) values ('verified-at-runtime')"), "Owner bootstrap matcher must detect an embedded identity insert");
+assert.ok(!ownerBootstrapPattern.test(ownerSql), "Owner identity must be bootstrapped outside the repository after account verification");
 assert.ok(ownerSql.includes("private.is_platform_admin()"), "Owner identity migration must provide the single database authorization predicate");
 
 const openStart = dashboard.indexOf("async function openOwnerDashboard()");
