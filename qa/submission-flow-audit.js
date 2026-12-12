@@ -23,7 +23,7 @@ const submissionValidation = fs.readFileSync("supabase/functions/kom-submit-oppo
 assert.ok(submit.includes('import { boundedText, normalizeArabicDigits, parseExpectedStartDate }'), "Submission must use the shared, unit-tested validation helpers");
 assert.ok(submit.includes("parseExpectedStartDate(body.expected_start_date)"), "Submission must validate optional dates with the shared date parser");
 assert.ok(submissionValidation.includes("parsedDate.toISOString().slice(0, 10) !== date"), "Expected start dates must be valid calendar dates, not merely parseable strings");
-assert.ok(submissionValidation.includes(String.raw\`/^\d{4}-\d{2}-\d{2}$/\`), "Expected start dates must use the strict ISO date format");
+assert.ok(submissionValidation.includes("/^\\d{4}-\\d{2}-\\d{2}$/"), "Expected start dates must use the strict ISO date format");
 assert.ok(submit.indexOf('for (const field of ["governorate"') < submit.indexOf("consume_kom_submission_quota"), "Optional listing fields must be validated before consuming quota");
 assert.ok(submit.includes("opportunity_private_contacts"), "Private contact details must be stored separately");
 assert.ok(submit.includes("remove_private_contact_or_direct_payment_details"), "Public content must reject contact/payment bypass details");
