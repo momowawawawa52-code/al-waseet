@@ -1,0 +1,36 @@
+"use strict";
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+
+const submit = fs.readFileSync("supabase/functions/kom-submit-opportunity/index.ts", "utf8");
+const migration = fs.readFileSync("supabase/migrations/202612120003_listing_intent.sql", "utf8");
+const navigation = fs.readFileSync("navigation.js", "utf8");
+const form = fs.readFileSync("kom-practical-tools.js", "utf8");
+const auth = fs.readFileSync("auth.js", "utf8");
+const workflow = fs.readFileSync(".github/workflows/kom-preview-pages.yml", "utf8");
+
+assert.ok(submit.includes("/auth/v1/user"), "Submission endpoint must verify the user session with Auth");
+assert.ok(submit.includes("owner_id: user.id"), "Owner identity must come from the verified session, not request payload");
+assert.ok(submit.includes('status: "pending"'), "Every new opportunity must start pending");
+assert.ok(submit.includes('listing_type: listingType'), "The endpoint must preserve offer/request direction");
+assert.ok(submit.includes("consume_kom_submission_quota"), "Submission endpoint must enforce a server-side rate limit");
+assert.ok(submit.includes("opportunity_private_contacts"), "Private contact details must be stored separately");
+assert.ok(submit.includes("remove_private_contact_or_direct_payment_details"), "Public content must reject contact/payment bypass details");
+assert.ok(submit.includes("category_not_available"), "The category must be verified as active");
+assert.ok(!submit.includes("SUPABASE_SERVICE_ROLE_KEY ="), "Service credentials must not be hardcoded");
+assert.ok(migration.includes("attributes jsonb not null default '{}'::jsonb"), "Specialty-specific attributes must be stored as JSON");
+assert.ok(migration.includes("private.kom_submission_usage"), "Submission rate counters must be private");
+assert.ok(migration.includes("revoke all on table private.kom_submission_usage from public, anon, authenticated"), "Client roles must not read or alter quota counters");
+assert.ok(migration.includes("grant execute on function public.consume_kom_submission_quota"), "Only the server role receives quota RPC execution");
+assert.ok(!migration.includes("security definer"), "Submission quota function must not bypass RLS with SECURITY DEFINER");
+assert.ok(navigation.includes("KOM_CATEGORY_ID_BY_PATH"), "The selected category path must resolve to a real database category ID");
+assert.ok(navigation.includes('data-kom-category-path='), "The submission form must be scoped to the selected category branch");
+assert.ok(form.includes('functions.invoke("kom-submit-opportunity"'), "The form must call the authenticated submission endpoint");
+assert.ok(form.includes('window.KOM_PREVIEW_MODE'), "The isolated preview must never send production submissions");
+assert.ok(form.includes("private_contact: privateContact"), "Private contact details must use the separate private payload");
+assert.ok(auth.includes("loadPendingOpportunities"), "Owner dashboard must load pending submissions");
+assert.ok(auth.includes('.eq("status", "pending")'), "Moderation queue must show pending items only");
+assert.ok(auth.includes('.update({ status: nextStatus'), "Only owner moderation actions may change publication status");
+assert.ok(auth.includes("opportunity_private_contacts"), "Private contacts are visible only in the owner moderation view");
+assert.ok(workflow.includes("deno check supabase/functions/kom-submit-opportunity/index.ts"), "Submission Edge Function must be type checked in CI");
+console.log("KOM authenticated submission and owner moderation audit passed");
