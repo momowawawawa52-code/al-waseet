@@ -12,9 +12,16 @@ alter table private.kom_platform_owner_identity enable row level security;
 revoke all on table private.kom_platform_owner_identity from public, anon, authenticated, service_role;
 grant select on table private.kom_platform_owner_identity to postgres;
 
--- Bootstrap the singleton owner row separately through the Supabase SQL editor
--- after verifying the owner account. Never commit an account UUID to this public repository.
--- Until that secure bootstrap is completed, private.is_platform_admin() fails closed.
+-- Preserve the existing owner only when the current database has exactly one admin.
+-- If there are zero or multiple admins, no identity is guessed; the migration remains
+-- fail-closed and requires a separately reviewed manual owner bootstrap.
+-- Never commit an account UUID to this public repository.
+insert into private.kom_platform_owner_identity(singleton, owner_user_id)
+select true, p.id
+from public.profiles p
+where p.role = 'admin'
+  and (select count(*) from public.profiles where role = 'admin') = 1
+on conflict (singleton) do nothing;
 
 create or replace function private.is_platform_admin()
 returns boolean
