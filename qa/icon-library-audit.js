@@ -20,6 +20,9 @@ assert.equal(registry.items.filter(item => item.status === "created").length, cr
 const rootItems = registry.items.filter(item => item.depth === 0);
 assert.equal(rootItems.length, 13, "All 13 main sections must have registered icons");
 assert.ok(rootItems.every(item => fs.existsSync(item.assetPath)), "Every main section must have a real SVG icon");
+for (const item of rootItems) {
+  assert.ok(navigation.includes(JSON.stringify(item.categoryPath) + ":" + JSON.stringify(item.iconId)), "Main section icon is not wired into navigation: " + item.categoryName);
+}
 assert.ok(created.every(item => fs.readFileSync(item.assetPath, "utf8").includes("<svg")), "Every created asset must contain SVG markup");
 const createdContents = created.map(item => fs.readFileSync(item.assetPath, "utf8"));
 assert.equal(new Set(createdContents).size, createdContents.length, "Created icon SVG source must not be duplicated");
