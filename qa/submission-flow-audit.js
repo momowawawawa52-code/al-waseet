@@ -86,3 +86,7 @@ assert.ok(auth.includes('const isAdmin = profile?.role === "admin"'), "Account U
 assert.ok(auth.includes("صلاحية المدير لا تُمنح إلا بعد التحقق الإداري"), "Self-service signup must not claim or grant admin privileges");
 assert.ok(!/\.update\(\s*\{\s*role\s*:/i.test(auth), "The browser client must never assign or elevate profile roles");
 console.log("KOM authenticated submission and owner moderation audit passed");
+
+assert.ok(submissionValidation.includes("export function isValidPrivateContactPhone"), "Private contact phone validation must be centralized and unit-tested");
+assert.ok(submit.includes("isValidPrivateContactPhone(contactPhone)"), "Submission must reject private contact phone strings with invalid characters or digit counts");
+assert.ok(submissionTests.includes('isValidPrivateContactPhone("----------")') && submissionTests.includes('isValidPrivateContactPhone("1234567890123456")'), "Deno tests must reject separator-only and overlong private contact phones");

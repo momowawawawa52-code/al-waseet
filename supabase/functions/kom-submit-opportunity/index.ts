@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { boundedText, containsPrivateOrPaymentData, normalizeArabicDigits, parseExpectedStartDate } from "./validation.ts";
+import { boundedText, containsPrivateOrPaymentData, isValidPrivateContactPhone, parseExpectedStartDate } from "./validation.ts";
 
 const ALLOWED_ORIGIN = "https://momowawawawa52-code.github.io";
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Vary": "Origin" };

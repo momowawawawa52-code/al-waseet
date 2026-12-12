@@ -35,3 +35,10 @@ export function parseExpectedStartDate(value: unknown): string | null {
   }
   return date;
 }
+
+export function isValidPrivateContactPhone(value: string): boolean {
+  const normalized = normalizeArabicDigits(value).trim();
+  if (!/^[+0-9()\\s.-]{1,32}$/.test(normalized)) return false;
+  const digitCount = normalized.replace(/\\D/g, "").length;
+  return digitCount >= 8 && digitCount <= 15;
+}

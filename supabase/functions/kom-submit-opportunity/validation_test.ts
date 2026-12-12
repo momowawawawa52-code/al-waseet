@@ -1,5 +1,5 @@
 import { assertEquals, assertThrows } from "jsr:@std/assert";
-import { boundedText, containsPrivateOrPaymentData, normalizeArabicDigits, parseExpectedStartDate } from "./validation.ts";
+import { boundedText, containsPrivateOrPaymentData, isValidPrivateContactPhone, normalizeArabicDigits, parseExpectedStartDate } from "./validation.ts";
 
 Deno.test("normalizes Arabic-Indic digits without changing other characters", () => {
   assertEquals(normalizeArabicDigits("٠١٢٣٤٥٦٧٨٩"), "0123456789");
@@ -47,4 +47,16 @@ Deno.test("detects email and direct-payment/contact channel details", () => {
 });
 Deno.test("does not flag ordinary project descriptions without contact details", () => {
   assertEquals(containsPrivateOrPaymentData("مطلوب مقاول تشطيبات لمشروع سكني بمدينة 6 أكتوبر"), false);
+});
+
+Deno.test("validates private contact phones by allowed characters and digit count", () => {
+  assertEquals(isValidPrivateContactPhone("01012345678"), true);
+  assertEquals(isValidPrivateContactPhone("+20 (10) 1234-5678"), true);
+  assertEquals(isValidPrivateContactPhone("٠١٠١٢٣٤٥٦٧٨"), true);
+  assertEquals(isValidPrivateContactPhone("12345678"), true);
+  assertEquals(isValidPrivateContactPhone("1234567"), false);
+  assertEquals(isValidPrivateContactPhone("1234567890123456"), false);
+  assertEquals(isValidPrivateContactPhone("----------"), false);
+  assertEquals(isValidPrivateContactPhone("+()"), false);
+  assertEquals(isValidPrivateContactPhone("01012abc678"), false);
 });
