@@ -55,7 +55,9 @@ assert.ok(setRole.includes("delete from private.kom_staff_permissions"), "Removi
 assert.ok(ownerSql.includes("oi.owner_user_id = (select auth.uid())"), "Owner authority must be bound to the designated owner identity");
 const ownerBootstrapPattern = /\binsert\s+into\s+private\.kom_platform_owner_identity\b/i;
 assert.ok(ownerBootstrapPattern.test("insert into private.kom_platform_owner_identity (owner_user_id) values ('verified-at-runtime')"), "Owner bootstrap matcher must detect an embedded identity insert");
-assert.ok(ownerSql.includes("count(*) from public.profiles where role = 'admin') = 1"), "Owner identity may auto-bootstrap only when exactly one existing admin is present");
+assert.ok(!ownerBootstrapPattern.test(ownerSql), "Owner identity migration must not automatically select or seed an admin account");
+assert.ok(ownerSql.includes("Bootstrap the singleton owner row separately"), "Owner identity bootstrap must remain a separate controlled step");
+assert.ok(!ownerSql.includes("count(*) from public.profiles where role = 'admin') = 1"), "Owner identity migration must not infer ownership from the admin count");
 assert.ok(!/values\s*\(\s*true\s*,\s*['"][0-9a-f-]{36}/i.test(ownerSql), "Owner identity migration must not hard-code a user UUID");
 assert.ok(ownerSql.includes("private.is_platform_admin()"), "Owner identity migration must provide the single database authorization predicate");
 
