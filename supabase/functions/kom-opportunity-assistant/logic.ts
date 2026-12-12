@@ -151,12 +151,17 @@ export function buildRuleReview(
   fields: Record<string, string>,
   privacy: { privateContactFound?: boolean; paymentDetailsFound?: boolean } = {},
 ) {
-  const required = CATEGORY_FIELDS[category] ?? [
-    { key: "details", label: "التفاصيل الأساسية" },
-    { key: "location", label: "الموقع أو نطاق الخدمة" },
-    { key: "terms", label: "الشروط والمواعيد" },
-    { key: "proof", label: "معلومات التحقق المتاحة" },
-  ];
+  const specialtyKeys = Object.keys(fields)
+    .filter((key) => /^specialty_[a-f]$/.test(key))
+    .sort();
+  const required = specialtyKeys.length
+    ? specialtyKeys.map((key, index) => ({ key, label: "التفصيل التخصصي " + (index + 1) }))
+    : (CATEGORY_FIELDS[category] ?? [
+        { key: "details", label: "التفاصيل الأساسية" },
+        { key: "location", label: "الموقع أو نطاق الخدمة" },
+        { key: "terms", label: "الشروط والمواعيد" },
+        { key: "proof", label: "معلومات التحقق المتاحة" },
+      ]);
   const missing = required.filter((field) => !String(fields[field.key] ?? "").trim());
   const warnings: KomWarning[] = [];
 
