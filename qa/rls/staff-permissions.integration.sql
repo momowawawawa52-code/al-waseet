@@ -68,7 +68,7 @@ insert into public.profiles(id, display_name, role) values
   ('00000000-0000-4000-8000-000000000001', 'Owner test', 'admin'),
   ('00000000-0000-4000-8000-000000000002', 'Member test', 'member'),
   ('00000000-0000-4000-8000-000000000003', 'Staff test', 'member'),
-  ('00000000-0000-4000-8000-000000000004', 'Other admin test', 'admin');
+  ('00000000-0000-4000-8000-000000000004', 'Other admin test', 'member');
 
 \ir ../../supabase/migrations/202612120001_kom_ai_usage_quota.sql
 \ir ../../supabase/migrations/202612120002_vehicle_search_fields.sql
@@ -76,15 +76,13 @@ insert into public.profiles(id, display_name, role) values
 \ir ../../supabase/migrations/202612120004_staff_permission_foundation.sql
 \ir ../../supabase/migrations/202612120005_staff_roster_management.sql
 \ir ../../supabase/migrations/202612120006_owner_identity_lock.sql
+-- Add a second admin only after the migration has anchored the unique pre-existing admin.
+update public.profiles set role = 'admin' where id = '00000000-0000-4000-8000-000000000004';
 \ir ../../supabase/migrations/202612120007_private_opportunity_contacts.sql
 \ir ../../supabase/migrations/202612120008_quota_denial_no_consumption.sql
 \ir ../../supabase/migrations/202612120009_atomic_opportunity_submission.sql
 
 
-
--- This is test-only bootstrap data in the disposable database.
-insert into private.kom_platform_owner_identity(singleton, owner_user_id)
-values (true, '00000000-0000-4000-8000-000000000001');
 
 create or replace function public.test_assert(p_ok boolean, p_message text)
 returns void
@@ -266,6 +264,11 @@ select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001
 select public.test_assert(private.is_platform_admin(), 'designated owner must be admin');
 select public.test_assert(private.has_kom_staff_permission('content_review'),
   'owner must pass the staff helper through owner authority');
+
+select public.test_assert(
+  (select owner_user_id = '00000000-0000-4000-8000-000000000001'
+   from private.kom_platform_owner_identity where singleton = true),
+  'migration anchors the sole existing admin as platform owner');
 
 -- A different account with an admin profile must not inherit owner authority.
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000004', false);
