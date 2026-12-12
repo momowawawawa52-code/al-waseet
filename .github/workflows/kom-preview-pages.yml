@@ -76,6 +76,7 @@ jobs:
           test -f supabase/migrations/20261212000750_private_opportunity_contacts.sql
           test -f supabase/migrations/202612120008_quota_denial_no_consumption.sql
           test -f supabase/migrations/202612120009_atomic_opportunity_submission.sql
+          test -f supabase/migrations/202612130001_activate_owner_identity.sql
           test -f qa/migration-version-audit.js
           test -f qa/category-migration.integration.sql
           test -f qa/submission-transaction.integration.sql
@@ -172,6 +173,7 @@ jobs:
             supabase/migrations/20261212000750_private_opportunity_contacts.sql
             supabase/migrations/202612120008_quota_denial_no_consumption.sql
             supabase/migrations/202612120009_atomic_opportunity_submission.sql
+            supabase/migrations/202612130001_activate_owner_identity.sql
             supabase/functions/kom-submit-opportunity/
             qa/category-migration.integration.sql
             qa/submission-transaction.integration.sql
