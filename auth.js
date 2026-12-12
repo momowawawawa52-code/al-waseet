@@ -66,8 +66,8 @@
     .kom-account-chip{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 17px!important;max-width:220px!important;border:1px solid #d9a69a!important;border-radius:13px!important;background:linear-gradient(135deg,#fff7ec 0%,#f0d9c6 48%,#d9b39a 100%)!important;color:#78372f!important;font-size:13px!important;font-weight:900!important;box-shadow:0 4px 0 #a97b68,0 9px 18px rgba(120,55,47,.16)!important;transition:transform .2s,box-shadow .2s}
     .kom-account-chip:before{content:"♛";font-size:17px;color:#78372f}
     .kom-account-chip:hover{background:linear-gradient(135deg,#fffaf2,#f3e0cf 52%,#dfbda5)!important;transform:translateY(-2px);box-shadow:0 6px 0 #a97b68,0 13px 22px rgba(120,55,47,.2)!important}
-    .kom-admin-overlay{padding:14px!important;background:rgba(5,20,48,.82)!important;backdrop-filter:blur(12px)!important}
-    .kom-admin-card{width:min(100%,900px)!important;max-height:94vh!important;padding:0!important;overflow:auto!important;border:1px solid #dfbca7!important;border-radius:25px!important;background:#f4f7fc!important;box-shadow:0 35px 100px rgba(0,0,0,.42)!important}
+    .kom-admin-overlay{padding:14px!important;background:rgba(55,20,17,.76)!important;backdrop-filter:blur(12px)!important}
+    .kom-admin-card{width:min(100%,900px)!important;max-height:94vh!important;padding:0!important;overflow:auto!important;border:1px solid #dfbca7!important;border-radius:25px!important;background:#fffdf9!important;box-shadow:0 28px 80px rgba(55,20,17,.28)!important}
     .kom-admin-hero{min-height:220px;position:relative;overflow:hidden;padding:23px 30px 27px;background:radial-gradient(circle at 82% 30%,rgba(255,220,190,.28),transparent 23%),linear-gradient(115deg,#78252b 0%,#a52e32 58%,#c34a43 100%);color:#fff}
     .kom-admin-hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(255,215,100,.3);border-radius:50%;left:-90px;bottom:-205px;box-shadow:0 0 0 22px rgba(255,255,255,.045),0 0 0 48px rgba(255,255,255,.035)}
     .kom-admin-brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:900;color:#fff}
