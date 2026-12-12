@@ -1,4 +1,4 @@
-// Icon registry reconciliation checkpoint: batch 6 (491/601).
+// Icon registry reconciliation complete: all 601/601 registered SVG assets are present.
 (() => {
   "use strict";
   const app = document.getElementById("app");

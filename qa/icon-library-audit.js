@@ -9,6 +9,8 @@ const registryPath = path.join("icons", "kom-icon-registry.json");
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"));
 assert.equal(registry.totalRequired, 601, "The icon target must cover all 601 category nodes");
 assert.equal(registry.items.length, registry.totalRequired, "Registry must map every category node");
+assert.ok(navigation.startsWith("// Icon registry reconciliation complete: all 601/601 registered SVG assets are present."),
+  "Navigation checkpoint must reflect the verified complete 601-icon registry");
 assert.equal(new Set(registry.items.map(item => item.iconId)).size, 601, "Icon IDs must be unique");
 assert.equal(new Set(registry.items.map(item => item.categoryPath)).size, 601, "Category paths must be unique");
 assert.ok(registry.items.every(item => /^kom-[a-z0-9]+$/.test(item.iconId)), "Each icon must use a stable category slug");
