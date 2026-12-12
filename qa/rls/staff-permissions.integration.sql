@@ -378,6 +378,52 @@ begin
 end $$;
 reset role;
 
+-- A moderator with content-review capability still cannot approve a listing.
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000003', false);
+do $staff_approval$
+begin
+  begin
+    update public.opportunities
+    set status = 'approved'
+    where id = '00000000-0000-4000-8000-000000000202';
+    raise exception 'ASSERTION FAILED: moderator unexpectedly approved a pending listing';
+  exception when insufficient_privilege then
+    null;
+  end;
+end
+$staff_approval$;
+reset role;
+
+-- A different profile marked admin is not the anchored owner and cannot approve.
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000004', false);
+do $unanchored_admin$
+declare v_rows integer;
+begin
+  update public.opportunities
+  set status = 'approved'
+  where id = '00000000-0000-4000-8000-000000000203';
+  get diagnostics v_rows = row_count;
+  if v_rows <> 0 then
+    raise exception 'ASSERTION FAILED: unanchored admin unexpectedly changed opportunity status';
+  end if;
+end
+$unanchored_admin$;
+reset role;
+
+-- The designated owner alone can approve the pending member listing.
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
+update public.opportunities
+set status = 'approved'
+where id = '00000000-0000-4000-8000-000000000201';
+select public.test_assert(
+  (select status = 'approved' from public.opportunities
+   where id = '00000000-0000-4000-8000-000000000201'),
+  'designated owner can approve a pending listing');
+reset role;
+
 -- Anonymous callers cannot execute authenticated capability helpers or owner RPCs.
 set role anon;
 select set_config('request.jwt.claim.sub', '', false);
