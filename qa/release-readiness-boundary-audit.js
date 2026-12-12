@@ -1,0 +1,33 @@
+"use strict";
+
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+
+const workflow = fs.readFileSync(".github/workflows/kom-preview-pages.yml", "utf8");
+const backend = fs.readFileSync("supabase/functions/kom-opportunity-assistant/index.ts", "utf8");
+const ownerLock = fs.readFileSync("supabase/migrations/202612120006_owner_identity_lock.sql", "utf8");
+const staffPermissions = fs.readFileSync("supabase/migrations/202612120004_staff_permission_foundation.sql", "utf8");
+const staffRoster = fs.readFileSync("supabase/migrations/202612120005_staff_roster_management.sql", "utf8");
+
+assert.ok(workflow.includes("Upload preview as downloadable artifact"), "Workflow must produce an isolated review artifact");
+assert.ok(!/supabase\s+(db\s+push|migration\s+up)|supabase.com\/dashboard|pages\/deploy@|peaceiris\/actions-gh-pages/i.test(workflow),
+  "Preview workflow must not mutate Supabase or publish production Pages");
+assert.ok(!/OPENAI_API_KEY\s*[:=]/i.test(workflow), "Workflow must not inject an external model secret");
+assert.ok(backend.includes('Deno.env.get("KOM_AI_ENABLED") === "true"'), "External AI must remain explicitly opt-in");
+assert.ok(ownerLock.includes("Bootstrap the singleton owner row separately"), "Owner identity bootstrap must remain a separate controlled step");
+assert.ok(!/insert\s+into\s+private\.kom_platform_owner_identity/i.test(ownerLock), "No owner identity may be seeded from repository migrations");
+assert.ok(staffPermissions.includes("'content_review', 'member_support', 'reports_view'"), "Staff access must stay within the narrow allowlist");
+assert.ok(!/payments|billing|owner_identity|platform_admin/i.test(staffPermissions), "Staff permission migration must not grant owner or payment controls");
+assert.ok(staffRoster.includes("v_target_role not in ('member', 'moderator')"), "Roster management must never promote staff to admin");
+assert.ok(staffRoster.includes("private.has_kom_staff_permission"), "Staff actions must check granular permission grants");
+
+console.log("KOM release boundary audit passed");
+console.log(JSON.stringify({
+  previewOnly: true,
+  productionDatabaseMutation: false,
+  productionPagesDeployment: false,
+  externalAiDefault: "disabled",
+  ownerIdentityBootstrap: "separate verified step",
+  staffAuthority: "limited allowlist; no owner or payment controls",
+  liveRlsAndMobileE2e: "still required before release"
+}, null, 2));
