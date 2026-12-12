@@ -75,7 +75,7 @@ assert.ok(payloadMatch, "Canonical taxonomy JSON payload is missing");
 const actual = JSON.parse(payloadMatch[1]);
 
 assert.equal(Object.keys(tree).length, 13, "Expected 13 main sections");
-assert.equal(expected.length, 600, "Expected exactly 600 taxonomy nodes including main sections");
+assert.equal(expected.length, 601, "Expected 601 taxonomy nodes after adding buses and minibuses");
 assert.equal(actual.length, expected.length, "Seed file must contain every catalogue node");
 assert.equal(new Set(expected.map(item => item.path)).size, expected.length, "Catalogue paths must be unique");
 assert.equal(new Set(expected.map(item => item.slug)).size, expected.length, "Stable category slugs must be unique");
