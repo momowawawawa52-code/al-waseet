@@ -1,5 +1,5 @@
 import { assertEquals, assertThrows } from "jsr:@std/assert";
-import { boundedText, normalizeArabicDigits, parseExpectedStartDate } from "./validation.ts";
+import { boundedText, containsPrivateOrPaymentData, normalizeArabicDigits, parseExpectedStartDate } from "./validation.ts";
 
 Deno.test("normalizes Arabic-Indic digits without changing other characters", () => {
   assertEquals(normalizeArabicDigits("٠١٢٣٤٥٦٧٨٩"), "0123456789");
@@ -24,4 +24,18 @@ Deno.test("rejects impossible calendar dates and malformed date strings", () => 
   assertThrows(() => parseExpectedStartDate("2028-13-01"), Error, "invalid_expected_start_date");
   assertThrows(() => parseExpectedStartDate("2028/02/29"), Error, "invalid_expected_start_date");
   assertThrows(() => parseExpectedStartDate("2028-02-30"), Error, "invalid_expected_start_date");
+});
+Deno.test("detects Egyptian mobile numbers including Arabic-Indic digits", () => {
+  assertEquals(containsPrivateOrPaymentData("اتصل على 01012345678"), true);
+  assertEquals(containsPrivateOrPaymentData("اتصل على ٠١٠١٢٣٤٥٦٧٨"), true);
+  assertEquals(containsPrivateOrPaymentData("رقم دولي +20 1012345678"), true);
+});
+Deno.test("detects email and direct-payment/contact channel details", () => {
+  assertEquals(containsPrivateOrPaymentData("owner@example.com"), true);
+  assertEquals(containsPrivateOrPaymentData("الدفع عبر فودافون كاش"), true);
+  assertEquals(containsPrivateOrPaymentData("تواصل عبر WhatsApp"), true);
+  assertEquals(containsPrivateOrPaymentData("التحويل على IBAN"), true);
+});
+Deno.test("does not flag ordinary project descriptions without contact details", () => {
+  assertEquals(containsPrivateOrPaymentData("مطلوب مقاول تشطيبات لمشروع سكني بمدينة 6 أكتوبر"), false);
 });
