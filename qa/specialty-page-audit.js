@@ -104,6 +104,8 @@ const guideSource = navigation.slice(guideStart, guideEnd);
 assert.ok(navigation.includes('data-specialty-guide="'), "Rendered leaf guide must expose its specialty identity");
 assert.ok(navigation.includes("specialtyRegistry[heading] || additionalSpecialtyGuides[heading] || guides[category]"),
   "Specialty pages must prefer their exact guide over generic category fallback");
+assert.ok(navigation.includes('renderLeafGuide(category,heading) + renderListingShortcuts(path)'),
+  "Every specialty leaf page must expose direct offer and request routes");
 
 for (const [name, kind] of required) {
   assert.ok(guideSource.includes(JSON.stringify(name) + ":"),
