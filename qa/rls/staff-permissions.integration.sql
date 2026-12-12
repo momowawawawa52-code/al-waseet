@@ -181,6 +181,42 @@ begin
     raise exception 'ASSERTION FAILED: non-object attributes update accepted';
   exception when check_violation then null;
   end;
+  begin
+    update public.opportunities set vehicle_condition = 'broken'
+    where id = '00000000-0000-4000-8000-000000000102';
+    raise exception 'ASSERTION FAILED: invalid vehicle condition update accepted';
+  exception when check_violation then null;
+  end;
+  begin
+    update public.opportunities set asking_price = -1
+    where id = '00000000-0000-4000-8000-000000000102';
+    raise exception 'ASSERTION FAILED: negative asking price update accepted';
+  exception when check_violation then null;
+  end;
+  begin
+    update public.opportunities set odometer_km = -1
+    where id = '00000000-0000-4000-8000-000000000102';
+    raise exception 'ASSERTION FAILED: negative odometer update accepted';
+  exception when check_violation then null;
+  end;
+  begin
+    update public.opportunities set payload_tons = -1
+    where id = '00000000-0000-4000-8000-000000000102';
+    raise exception 'ASSERTION FAILED: negative payload update accepted';
+  exception when check_violation then null;
+  end;
+  begin
+    update public.opportunities set axles = 13
+    where id = '00000000-0000-4000-8000-000000000102';
+    raise exception 'ASSERTION FAILED: invalid axle count update accepted';
+  exception when check_violation then null;
+  end;
+  begin
+    update public.opportunities set passenger_capacity = 501
+    where id = '00000000-0000-4000-8000-000000000102';
+    raise exception 'ASSERTION FAILED: invalid passenger capacity update accepted';
+  exception when check_violation then null;
+  end;
 end
 $boundary$;
 
