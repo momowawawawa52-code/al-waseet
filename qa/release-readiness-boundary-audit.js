@@ -11,7 +11,7 @@ const staffPermissions = fs.readFileSync("supabase/migrations/202612120004_staff
 const staffRoster = fs.readFileSync("supabase/migrations/202612120005_staff_roster_management.sql", "utf8");
 
 assert.ok(workflow.includes("Upload preview as downloadable artifact"), "Workflow must produce an isolated review artifact");
-assert.ok(!auth.includes("}\\\\n    .kom-admin-overlay[hidden]"), "Owner console CSS must use a real line break between rules");
+assert.ok(!auth.includes(String.raw`}\n    .kom-admin-overlay[hidden]`), "Owner console CSS must use a real line break between rules");
 assert.ok(!/supabase\s+(db\s+push|migration\s+up)|supabase.com\/dashboard|pages\/deploy@|peaceiris\/actions-gh-pages/i.test(workflow),
   "Preview workflow must not mutate Supabase or publish production Pages");
 assert.ok(!/OPENAI_API_KEY\s*[:=]/i.test(workflow), "Workflow must not inject an external model secret");
