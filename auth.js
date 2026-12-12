@@ -101,19 +101,19 @@
 
   style.textContent += `
     /* Unified owner console styling */
-    .kom-admin-overlay{background:rgba(8,24,53,.78)!important;backdrop-filter:blur(10px)!important}
-    .kom-admin-card{width:min(100%,940px)!important;border:1px solid #f4c64d!important;border-radius:26px!important;background:#f4f7fd!important;box-shadow:0 30px 90px rgba(5,20,48,.38)!important}
-    .kom-admin-hero{min-height:225px!important;padding:26px 32px 30px!important;background:radial-gradient(circle at 78% 25%,rgba(244,181,28,.3),transparent 25%),linear-gradient(118deg,#102b55,#1746a2 62%,#2d6bd0)!important}
+    .kom-admin-overlay{background:rgba(55,20,17,.76)!important;backdrop-filter:blur(10px)!important}
+    .kom-admin-card{width:min(100%,940px)!important;border:1px solid #ead7c4!important;border-radius:26px!important;background:#fffdf9!important;box-shadow:0 28px 80px rgba(55,20,17,.28)!important}
+    .kom-admin-hero{min-height:225px!important;padding:26px 32px 30px!important;background:radial-gradient(circle at 78% 25%,rgba(255,220,190,.28),transparent 25%),linear-gradient(118deg,#78252b,#a52e32 62%,#c34a43)!important}
     .kom-admin-hero:after{border-color:rgba(255,221,125,.32)!important}
-    .kom-admin-brand{font-size:18px!important}.kom-admin-crown{background:linear-gradient(145deg,#fff2bd,#f4b51c)!important;box-shadow:0 4px 0 #b77b08,0 9px 16px #061a3e55!important}
+    .kom-admin-brand{font-size:18px!important}.kom-admin-crown{background:linear-gradient(145deg,#fff2bd,#f4b51c)!important;box-shadow:0 4px 0 #a97b68,0 9px 16px rgba(55,20,17,.18)!important}
     .kom-admin-eyebrow{color:#ffe08a!important;letter-spacing:2.2px!important}
     .kom-admin-hero-copy h2{font-size:clamp(27px,4vw,36px)!important}
     .kom-admin-body{padding:25px 30px 30px!important}
-    .kom-admin-section-title{font-size:16px!important;color:#102b55!important}
+    .kom-admin-section-title{font-size:16px!important;color:#78372f!important}
     .kom-admin-grid{gap:15px!important}
-    .kom-admin-tile{min-height:112px!important;border:1px solid #dce5f3!important;border-radius:18px!important;background:linear-gradient(145deg,#fff,#f7faff)!important;box-shadow:0 8px 19px rgba(16,43,85,.07)!important}
-    .kom-admin-tile:before{width:5px!important;background:linear-gradient(#f4b51c,#d99308)!important}
-    .kom-admin-tile-icon{width:53px!important;height:53px!important;flex-basis:53px!important;border-radius:16px!important;background:linear-gradient(145deg,#fff1b8,#f4b51c)!important;box-shadow:0 4px 0 #d39a13,0 8px 14px rgba(190,132,10,.18)!important}
+    .kom-admin-tile{min-height:112px!important;border:1px solid #ead7c4!important;border-radius:18px!important;background:linear-gradient(145deg,#fffdf9,#f8eee3)!important;box-shadow:0 8px 19px rgba(85,48,35,.07)!important}
+    .kom-admin-tile:before{width:5px!important;background:linear-gradient(#c34a43,#a52e32)!important}
+    .kom-admin-tile-icon{width:53px!important;height:53px!important;flex-basis:53px!important;border-radius:16px!important;background:linear-gradient(145deg,#fff4e7,#e8c4a8)!important;box-shadow:0 4px 0 #b57b68,0 8px 14px rgba(120,55,47,.15)!important}
     .kom-admin-tile strong{font-size:15px!important}.kom-admin-tile span{font-size:12px!important}
     .kom-admin-security{border:1px solid #efd98f!important;border-radius:16px!important;background:linear-gradient(100deg,#fff5d2,#fffdf5)!important;padding:16px 18px!important}
     .kom-account-chip{border-radius:14px!important}
