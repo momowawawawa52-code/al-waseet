@@ -22,7 +22,8 @@ assert.ok(staffPermissions.includes("'content_review', 'member_support', 'report
 const permissionConstraint = staffPermissions.match(/check \(permission_key in \(([^)]*)\)\)/i)?.[1] || "";
 assert.equal(permissionConstraint, "'content_review', 'member_support', 'reports_view'", "Staff permission keys must remain limited to the approved allowlist");
 assert.ok(staffRoster.includes("v_target_role not in ('member', 'moderator')"), "Roster management must never promote staff to admin");
-assert.ok(staffRoster.includes("private.has_kom_staff_permission"), "Staff actions must check granular permission grants");
+assert.ok(staffPermissions.includes("create or replace function private.has_kom_staff_permission"), "Granular staff permission helper must be defined");
+assert.ok(staffRoster.includes("if not private.is_platform_admin()"), "Staff roster and role management must remain owner-only");
 
 console.log("KOM release boundary audit passed");
 console.log(JSON.stringify({
