@@ -215,12 +215,173 @@
           <article class="kom-admin-tile"><div class="kom-admin-tile-icon">⚙️</div><div><strong>إعدادات المنصة</strong><span>إعدادات التشغيل والتحكم</span></div><b>03</b></article>
           <article class="kom-admin-tile"><div class="kom-admin-tile-icon">💳</div><div><strong>المدفوعات والتقارير</strong><span>تجهيز الإدارة المالية والتقارير</span></div><b>04</b></article>
         </div>
-        <div class="kom-admin-security"><span>🛡️</span><p><strong>أنت المتحكم الرئيسي في المنصة</strong><small>لن يتم نشر أي فرصة أو إعلان قبل مراجعتك وموافقتك. أدوات الإدارة الفعلية ما زالت قيد الربط.</small></p></div>
+        <section class="kom-admin-moderation" aria-labelledby="komPendingTitle">
+          <div class="kom-admin-section-title"><span id="komPendingTitle">الإعلانات قيد المراجعة</span><small>المعروض والمطلوب معًا</small></div>
+          <p class="kom-pending-status" id="komPendingStatus" role="status">جارٍ تحميل قائمة المراجعة...</p>
+          <div class="kom-pending-list" id="komPendingList"></div>
+        </section>
+        <div class="kom-admin-security"><span>🛡️</span><p><strong>أنت المتحكم الرئيسي في المنصة</strong><small>لن يتم نشر أي فرصة أو إعلان قبل مراجعتك وموافقتك. جميع قرارات النشر تسجل في سجل المراجعة.</small></p></div>
       </div>
     </section>`;
   document.body.appendChild(adminOverlay);
+  const moderationStyle = document.createElement("style");
+  moderationStyle.textContent = `
+    .kom-admin-moderation{margin-top:24px;padding:18px;border:1px solid #dce6f4;border-radius:18px;background:#fff}
+    .kom-pending-status{padding:10px 12px;border-radius:10px;background:#f4f7fc;color:#53657d;font-size:13px;line-height:1.7}
+    .kom-pending-card{margin:12px 0;padding:15px;border:1px solid #e2e8f0;border-radius:14px;background:#fffdf9}
+    .kom-pending-card h3{margin:0 0 7px;color:#102b55;font-size:16px}
+    .kom-pending-meta{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0;color:#63748b;font-size:12px}
+    .kom-pending-chip{padding:4px 9px;border-radius:99px;background:#f2f5fa;color:#41536b}
+    .kom-pending-description{white-space:pre-wrap;overflow-wrap:anywhere;color:#4e5d70;font-size:13px;line-height:1.8}
+    .kom-pending-contact{margin:10px 0;padding:10px;border-radius:10px;background:#fff7e5;color:#6b4a14;font-size:12px;line-height:1.8}
+    .kom-pending-reason{width:100%;min-height:65px;margin:8px 0;padding:9px;border:1px solid #d8e1ed;border-radius:9px;font:inherit;resize:vertical}
+    .kom-pending-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .kom-pending-actions button{border:0;border-radius:9px;padding:10px 15px;font:inherit;font-weight:800;cursor:pointer}
+    .kom-pending-approve{background:#176b43;color:#fff}
+    .kom-pending-reject{background:#a52b2b;color:#fff}
+    .kom-pending-actions button:disabled{opacity:.55;cursor:wait}
+    @media(max-width:600px){.kom-admin-moderation{padding:12px}.kom-pending-card{padding:12px}.kom-pending-actions{display:grid;grid-template-columns:1fr 1fr}}
+  `;
+  document.head.appendChild(moderationStyle);
   adminOverlay.querySelector("#komAdminClose").addEventListener("click", () => { adminOverlay.hidden = true; });
   adminOverlay.addEventListener("click", event => { if (event.target === adminOverlay) adminOverlay.hidden = true; });
+
+  async function loadPendingOpportunities() {
+    const status = adminOverlay.querySelector("#komPendingStatus");
+    const list = adminOverlay.querySelector("#komPendingList");
+    status.textContent = "جارٍ تحميل الإعلانات التي تنتظر قرار المالك...";
+    list.replaceChildren();
+
+    let response = await client.from("opportunities")
+      .select("id,title,description,listing_type,attributes,created_at,category_id,governorate,city,work_scope,quantity,payment_terms")
+      .eq("status", "pending").order("created_at", { ascending: true }).limit(50);
+    let rows = response.data;
+    if (response.error && /listing_type|attributes|column/i.test(response.error.message || "")) {
+      response = await client.from("opportunities")
+        .select("id,title,description,created_at,category_id,governorate,city,work_scope,quantity,payment_terms")
+        .eq("status", "pending").order("created_at", { ascending: true }).limit(50);
+      rows = (response.data || []).map(item => ({ ...item, listing_type: "offer", attributes: {} }));
+    }
+    if (response.error) {
+      status.textContent = "تعذر تحميل قائمة المراجعة. تحقق من صلاحية المدير واتصال قاعدة البيانات.";
+      return;
+    }
+    if (!rows || !rows.length) {
+      status.textContent = "لا توجد إعلانات قيد المراجعة حاليًا.";
+      return;
+    }
+
+    const ids = rows.map(item => item.id);
+    const contactResult = await client.from("opportunity_private_contacts")
+      .select("opportunity_id,contact_name,contact_phone,contact_email,internal_notes")
+      .in("opportunity_id", ids);
+    const contacts = new Map((contactResult.data || []).map(item => [item.opportunity_id, item]));
+    status.textContent = "عدد الإعلانات المنتظرة: " + rows.length + ". لا يظهر أي إعلان للعامة قبل اعتمادك.";
+
+    rows.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "kom-pending-card";
+      const title = document.createElement("h3");
+      title.textContent = item.title || "إعلان بلا عنوان";
+      card.append(title);
+
+      const meta = document.createElement("div");
+      meta.className = "kom-pending-meta";
+      const intent = document.createElement("span");
+      intent.className = "kom-pending-chip";
+      intent.textContent = item.listing_type === "request" ? "مطلوب" : "معروض";
+      const category = document.createElement("span");
+      category.className = "kom-pending-chip";
+      category.textContent = "رقم التصنيف: " + item.category_id;
+      const date = document.createElement("span");
+      date.className = "kom-pending-chip";
+      date.textContent = item.created_at ? new Date(item.created_at).toLocaleString("ar-EG") : "تاريخ غير محدد";
+      meta.append(intent, category, date);
+      card.append(meta);
+
+      const description = document.createElement("p");
+      description.className = "kom-pending-description";
+      description.textContent = item.description || "لا يوجد وصف.";
+      card.append(description);
+
+      const details = [
+        ["المحافظة", item.governorate], ["المدينة", item.city],
+        ["نطاق العمل", item.work_scope], ["الكمية", item.quantity],
+        ["شروط الدفع", item.payment_terms]
+      ].filter(([,value]) => value);
+      if (details.length) {
+        const detailBox = document.createElement("p");
+        detailBox.className = "kom-pending-description";
+        detailBox.textContent = details.map(([label,value]) => label + ": " + value).join("\n");
+        card.append(detailBox);
+      }
+
+      const privateContact = contacts.get(item.id);
+      if (privateContact) {
+        const contactBox = document.createElement("div");
+        contactBox.className = "kom-pending-contact";
+        const privateTitle = document.createElement("strong");
+        privateTitle.textContent = "بيانات تواصل خاصة — للمالك فقط";
+        contactBox.append(privateTitle);
+        const contactText = document.createElement("p");
+        contactText.textContent = [
+          privateContact.contact_name && "الاسم: " + privateContact.contact_name,
+          privateContact.contact_phone && "الهاتف: " + privateContact.contact_phone,
+          privateContact.contact_email && "البريد: " + privateContact.contact_email,
+          privateContact.internal_notes && "ملاحظات: " + privateContact.internal_notes
+        ].filter(Boolean).join(" • ");
+        contactBox.append(contactText);
+        card.append(contactBox);
+      }
+
+      const reason = document.createElement("textarea");
+      reason.className = "kom-pending-reason";
+      reason.maxLength = 500;
+      reason.placeholder = "سبب الرفض (مطلوب عند اختيار رفض الإعلان)";
+      reason.setAttribute("aria-label", "سبب رفض الإعلان");
+      card.append(reason);
+
+      const actions = document.createElement("div");
+      actions.className = "kom-pending-actions";
+      const approve = document.createElement("button");
+      approve.type = "button";
+      approve.className = "kom-pending-approve";
+      approve.textContent = "موافقة ونشر";
+      const reject = document.createElement("button");
+      reject.type = "button";
+      reject.className = "kom-pending-reject";
+      reject.textContent = "رفض الإعلان";
+      actions.append(approve, reject);
+      card.append(actions);
+
+      async function decide(nextStatus) {
+        const rejectionReason = reason.value.trim();
+        if (nextStatus === "rejected" && rejectionReason.length < 5) {
+          reason.focus();
+          reason.setCustomValidity("اكتب سببًا واضحًا للرفض (5 أحرف على الأقل).");
+          reason.reportValidity();
+          return;
+        }
+        reason.setCustomValidity("");
+        approve.disabled = true;
+        reject.disabled = true;
+        status.textContent = "جارٍ حفظ قرار المراجعة...";
+        const { data, error } = await client.from("opportunities")
+          .update({ status: nextStatus, rejection_reason: nextStatus === "rejected" ? rejectionReason : null })
+          .eq("id", item.id).eq("status", "pending").select("id").maybeSingle();
+        if (error || !data?.id) {
+          status.textContent = "لم يُحفظ القرار. لم يتغير وضع الإعلان؛ أعد تحميل القائمة وحاول مرة أخرى.";
+          approve.disabled = false;
+          reject.disabled = false;
+          return;
+        }
+        await loadPendingOpportunities();
+      }
+      approve.addEventListener("click", () => decide("approved"));
+      reject.addEventListener("click", () => decide("rejected"));
+      list.append(card);
+    });
+  }
 
   async function openOwnerDashboard() {
     const { data: sessionData } = await client.auth.getSession();
@@ -236,6 +397,7 @@
     adminOverlay.querySelector("#komAdminWelcome").textContent =
       "مرحبًا " + (profile.display_name || "بمالك المنصة") + " — أنت داخل لوحة إدارة منصة كوم.";
     adminOverlay.hidden = false;
+    await loadPendingOpportunities();
   }
 
   async function refreshAccount(user) {
