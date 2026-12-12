@@ -60,6 +60,7 @@ jobs:
           test -f qa/owner-identity-lock-audit.js
           test -f qa/staff-access-isolation-audit.js
           test -f qa/release-readiness-boundary-audit.js
+          test -f docs/PHASE_13_PREVIEW_CHECKLIST.md
           test -f qa/staff-dashboard-audit.js
           test -f supabase/functions/kom-submit-opportunity/index.ts
           test -f supabase/functions/kom-submit-opportunity/validation.ts
@@ -124,6 +125,7 @@ jobs:
             auth.js
             kom-ai-client.js
             docs/CATEGORY_SEARCH_STANDARD.md
+            docs/PHASE_13_PREVIEW_CHECKLIST.md
             supabase/migrations/202612120002_vehicle_search_fields.sql
             supabase/migrations/202612120003_listing_intent.sql
             supabase/migrations/202612120004_staff_permission_foundation.sql
