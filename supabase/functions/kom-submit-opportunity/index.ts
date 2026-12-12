@@ -142,15 +142,6 @@ Deno.serve(async (req: Request) => {
     const categories = await categoryResponse.json();
     if (!Array.isArray(categories) || categories.length !== 1) return reply({ error: "category_not_available" }, 400, origin);
 
-    const quotaResponse = await fetch(supabaseUrl + "/rest/v1/rpc/consume_kom_submission_quota", {
-      method: "POST",
-      headers: adminHeaders,
-      signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({ p_user_id: user.id, p_limit: 5, p_window_seconds: 3600 }),
-    });
-    if (!quotaResponse.ok) return reply({ error: "submission_quota_unavailable" }, 503, origin);
-    if (await quotaResponse.json() !== true) return reply({ error: "submission_rate_limit" }, 429, origin);
-
     const opportunity: Record<string, unknown> = {
       owner_id: user.id,
       category_id: categoryId,
@@ -170,8 +161,23 @@ Deno.serve(async (req: Request) => {
       if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) {
         return reply({ error: "invalid_expected_start_date" }, 400, origin);
       }
+      const parsedDate = new Date(date + "T00:00:00.000Z");
+      if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
+        return reply({ error: "invalid_expected_start_date" }, 400, origin);
+      }
       opportunity.expected_start_date = date;
     }
+
+    // Consume quota only after every field has passed validation, so malformed requests
+    // cannot exhaust a member's submission allowance.
+    const quotaResponse = await fetch(supabaseUrl + "/rest/v1/rpc/consume_kom_submission_quota", {
+      method: "POST",
+      headers: adminHeaders,
+      signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({ p_user_id: user.id, p_limit: 5, p_window_seconds: 3600 }),
+    });
+    if (!quotaResponse.ok) return reply({ error: "submission_quota_unavailable" }, 503, origin);
+    if (await quotaResponse.json() !== true) return reply({ error: "submission_rate_limit" }, 429, origin);
 
     // Insert the public opportunity with the caller's JWT so RLS independently enforces
     // owner_id = auth.uid() and status = pending. The service credential is never used here.
