@@ -213,7 +213,12 @@ Deno.test("isolated authenticated opportunity submission contract", async (t) =>
       const response = await handleSubmitOpportunity(submissionRequest(validPayload()));
       assertEquals(response.status, 503);
       assertEquals((await response.json()).error, "private_contact_save_failed");
-      assertEquals(calls.some((call) => call.method === "DELETE" && call.url.includes("/rest/v1/opportunities?id=eq.77")), true);
+      const rollbackCall = calls.find((call) => call.method === "DELETE" && call.url.includes("/rest/v1/opportunities?id=eq.77"));
+      assertEquals(Boolean(rollbackCall), true);
+      assertEquals(rollbackCall!.headers.get("Authorization"), "Bearer member-session-token");
+      assertEquals(rollbackCall!.headers.get("apikey"), "publishable-test-key");
+      assertEquals(rollbackCall!.headers.get("apikey") === "server-only-test-key", false);
+      assertEquals(calls.some((call) => call.url.endsWith("/rest/v1/audit_logs")), false);
     });
   });
 
