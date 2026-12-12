@@ -136,3 +136,20 @@ assert.ok(submissionIntegrationTests.includes("profile_required"), "Isolated sub
 assert.ok(submissionIntegrationTests.includes("category_not_available"), "Isolated submission tests must cover inactive categories");
 assert.ok(submissionIntegrationTests.includes("invalid_contact_phone"), "Isolated submission tests must cover malformed private phone data");
 assert.ok(submissionIntegrationTests.includes("remove_private_contact_or_direct_payment_details"), "Isolated submission tests must cover public contact leakage");
+
+const pendingLoaderStart = auth.indexOf("function loadPendingOpportunities()");
+const pendingLoaderEnd = auth.indexOf("async function loadStaffRoster()", pendingLoaderStart);
+const pendingLoader = auth.slice(pendingLoaderStart, pendingLoaderEnd);
+assert.ok(pendingLoaderStart >= 0 && pendingLoaderEnd > pendingLoaderStart, "Pending moderation loader must have a bounded implementation");
+const publicOpportunitySelect = pendingLoader.match(/\.select\("([^"]+)"\)/);
+assert.ok(publicOpportunitySelect, "Moderation must explicitly select public opportunity fields");
+for (const privateField of ["contact_name", "contact_phone", "contact_email", "internal_notes"]) {
+  assert.ok(!publicOpportunitySelect[1].split(",").includes(privateField), "Public opportunity query must never select private field " + privateField);
+}
+const privateContactQueryIndex = pendingLoader.indexOf('client.from("opportunity_private_contacts")');
+const ownerPrivateLabelIndex = pendingLoader.indexOf("بيانات تواصل خاصة — للمالك فقط");
+assert.ok(privateContactQueryIndex > pendingLoader.indexOf('.eq("status", "pending")'), "Private contact lookup must be limited to the already-filtered pending owner queue");
+assert.ok(ownerPrivateLabelIndex > privateContactQueryIndex, "Private contact values must be displayed only in the explicitly owner-labelled review block");
+assert.ok(pendingLoader.includes("contactText.textContent = ["), "Private contact details must be rendered as text, never injected as HTML");
+assert.ok(pendingLoader.includes("if (contactResult.error)") && pendingLoader.indexOf("if (contactResult.error)") < pendingLoader.indexOf("rows.forEach(item =>"), "The owner review queue must fail closed before rendering cards if private contacts cannot be retrieved");
+assert.ok(!pendingLoader.includes("console.log(") && !pendingLoader.includes("console.info("), "Private contact data must not be written to informational browser logs");
