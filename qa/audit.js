@@ -102,7 +102,7 @@ assert.ok(practicalTools.includes("navigator.clipboard.writeText"), "The prepare
 assert.ok(aiClient.includes('"apikey": SUPABASE_PUBLISHABLE_KEY'), "Assistant client must use the publishable key in apikey header");
 assert.ok(aiClient.includes('"Authorization": "Bearer " + token'), "Assistant client must use the signed-in user JWT as bearer token");
 assert.ok(!aiClient.includes("SUPABASE_SERVICE_ROLE_KEY"), "Service role keys must never be shipped to the browser");
-assert.ok(practicalTools.includes("لا تنشر ولا تحفظ بياناتك"), "The assistant must disclose that it does not publish or store entered data");
+assert.ok(practicalTools.includes("لا يتم إرسالها أو حفظها إلا بعد ضغطك على زر الإرسال") && practicalTools.includes("قيد المراجعة حتى موافقة المالك"), "The assistant must disclose explicit submission and owner approval");
 assert.ok(practicalStyles.includes(".kom-practical-assistant"), "The practical assistant must be styled");
 assert.ok(practicalStyles.includes("max-width:600px"), "The practical assistant must adapt to mobile screens");
 
