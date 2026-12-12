@@ -74,6 +74,8 @@ jobs:
           test -f supabase/migrations/202612120006_owner_identity_lock.sql
           test -f supabase/migrations/202612120007_home_appliance_categories.sql
           test -f supabase/migrations/20261212000750_private_opportunity_contacts.sql
+          test -f supabase/migrations/202612120008_quota_denial_no_consumption.sql
+          test -f supabase/migrations/202612120009_atomic_opportunity_submission.sql
           test -f qa/migration-version-audit.js
           test -f qa/category-migration.integration.sql
           test -f qa/owner-identity-lock-audit.js
@@ -85,6 +87,7 @@ jobs:
           test -f supabase/functions/kom-submit-opportunity/index.ts
           test -f supabase/functions/kom-submit-opportunity/validation.ts
           test -f supabase/functions/kom-submit-opportunity/validation_test.ts
+          test -f supabase/functions/kom-submit-opportunity/submission_test.ts
       - name: Run structure, mobile responsiveness, and practical-tools audit
         run: |
           node qa/migration-version-audit.js
@@ -163,6 +166,10 @@ jobs:
             supabase/migrations/202612120005_staff_roster_management.sql
             supabase/migrations/202612120006_owner_identity_lock.sql
             supabase/migrations/202612120007_home_appliance_categories.sql
+            supabase/migrations/20261212000750_private_opportunity_contacts.sql
+            supabase/migrations/202612120008_quota_denial_no_consumption.sql
+            supabase/migrations/202612120009_atomic_opportunity_submission.sql
+            supabase/functions/kom-submit-opportunity/
             qa/category-migration.integration.sql
             manifest.webmanifest
             icons/
