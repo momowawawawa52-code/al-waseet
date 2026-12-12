@@ -61,6 +61,9 @@ insert into public.profiles(id, display_name, role) values
   ('00000000-0000-4000-8000-000000000003', 'Staff test', 'member'),
   ('00000000-0000-4000-8000-000000000004', 'Other admin test', 'admin');
 
+\ir ../../supabase/migrations/202612120001_kom_ai_usage_quota.sql
+\ir ../../supabase/migrations/202612120002_vehicle_search_fields.sql
+\ir ../../supabase/migrations/202612120003_listing_intent.sql
 \ir ../../supabase/migrations/202612120004_staff_permission_foundation.sql
 \ir ../../supabase/migrations/202612120005_staff_roster_management.sql
 \ir ../../supabase/migrations/202612120006_owner_identity_lock.sql
