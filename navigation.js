@@ -739,7 +739,7 @@
       const selectedType = path[listingIndex + 1] === "request" ? "request" : "offer";
       const results = visibleOpportunities().filter(item => pathStartsWith(item, basePath));
       const heading = selectedType === "request" ? "الطلبات المطلوبة" : "المعروض";
-      app.innerHTML = '<section class="page-head"><button class="back" data-back type="button">← رجوع</button><nav aria-label="مسار التنقل">' + basePath.map(part => '<span>' + esc(part) + '</span>').join(' / ') + '</nav><h1>' + heading + ' · ' + esc(basePath[basePath.length - 1] || "منصة كوم") + '</h1><p>تصفح الإعلانات المعتمدة في هذا المسار.</p></section>' + renderOpportunityTools(results.length, selectedType, basePath) + renderOpportunityCards(results, basePath);
+      app.innerHTML = '<section class="page-head"><button class="back" data-back type="button">← رجوع</button><nav aria-label="مسار التنقل">' + basePath.map(part => '<span>' + esc(part) + '</span>').join(' / ') + '</nav><h1>' + heading + ' · ' + esc(basePath[basePath.length - 1] || "منصة كوم") + '</h1><p>تصفح الإعلانات المعتمدة في هذا المسار.</p></section>' + (basePath.length > 1 ? renderLeafGuide(basePath[0], basePath[basePath.length - 1]) : "") + renderOpportunityTools(results.length, selectedType, basePath) + renderOpportunityCards(results, basePath);
       bindPage(path);
       return;
     }
