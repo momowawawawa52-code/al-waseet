@@ -92,12 +92,17 @@
     if (!anchor || app.querySelector(".kom-practical-assistant")) return;
 
     const category = document.body.dataset.pageCategory || "";
-    const fields = fieldsByCategory[category] || [
-      ["details","التفاصيل الأساسية",true,"اكتب التفاصيل بوضوح"],
-      ["location","الموقع أو نطاق الخدمة",true,"المحافظة والمنطقة"],
-      ["terms","الشروط والمواعيد",true,"اذكر الشروط المهمة"],
-      ["proof","معلومات التحقق المتاحة",false,"ما الذي يمكن مراجعته؟"]
-    ];
+    const specialtyLabels = [...app.querySelectorAll(".kom-leaf-guide-items span")]
+      .map(node => node.textContent.trim()).filter(Boolean).slice(0, 6);
+    const specialtyKeys = ["specialty_a","specialty_b","specialty_c","specialty_d","specialty_e","specialty_f"];
+    const fields = specialtyLabels.length
+      ? specialtyLabels.map((label,index) => [specialtyKeys[index],label,true,"أدخل بيانات " + label])
+      : (fieldsByCategory[category] || [
+          ["details","التفاصيل الأساسية",true,"اكتب التفاصيل بوضوح"],
+          ["location","الموقع أو نطاق الخدمة",true,"المحافظة والمنطقة"],
+          ["terms","الشروط والمواعيد",true,"اذكر الشروط المهمة"],
+          ["proof","معلومات التحقق المتاحة",false,"ما الذي يمكن مراجعته؟"]
+        ]);
 
     const panel = document.createElement("section");
     panel.className = "kom-practical-assistant";
