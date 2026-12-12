@@ -79,7 +79,8 @@ declare
   v_window timestamptz;
   v_count integer;
 begin
-  if p_user_id is null or p_limit < 1 or p_window_seconds < 60 or p_window_seconds > 86400 then
+  if p_user_id is null or p_limit is null or p_window_seconds is null
+     or p_limit < 1 or p_window_seconds < 60 or p_window_seconds > 86400 then
     return false;
   end if;
 

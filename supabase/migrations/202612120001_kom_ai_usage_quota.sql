@@ -31,7 +31,8 @@ DECLARE
   v_day_count integer;
   v_month_count integer;
 BEGIN
-  IF p_user_id IS NULL OR p_minute_limit < 1 OR p_daily_limit < 1 OR p_monthly_limit < 1 THEN
+  IF p_user_id IS NULL OR p_minute_limit IS NULL OR p_daily_limit IS NULL OR p_monthly_limit IS NULL
+     OR p_minute_limit < 1 OR p_daily_limit < 1 OR p_monthly_limit < 1 THEN
     RETURN false;
   END IF;
 

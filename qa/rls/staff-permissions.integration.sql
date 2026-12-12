@@ -126,6 +126,34 @@ select public.test_assert(not public.consume_kom_submission_quota(
   'third submission request exceeds the hourly limit');
 reset role;
 
+select public.test_assert(not public.consume_kom_ai_quota(
+  '00000000-0000-4000-8000-000000000002', null, 10, 10),
+  'AI quota rejects a null minute limit');
+select public.test_assert(not public.consume_kom_ai_quota(
+  '00000000-0000-4000-8000-000000000002', 2, null, 10),
+  'AI quota rejects a null daily limit');
+select public.test_assert(not public.consume_kom_submission_quota(
+  '00000000-0000-4000-8000-000000000002', null, 3600),
+  'submission quota rejects a null limit');
+select public.test_assert(not public.consume_kom_submission_quota(
+  '00000000-0000-4000-8000-000000000002', 2, null),
+  'submission quota rejects a null window');
+
+-- Vehicle and listing constraints must reject invalid new rows.
+insert into public.opportunities(manufacture_year, vehicle_condition, asking_price, odometer_km, payload_tons, axles, passenger_capacity, listing_type, attributes)
+values (2020, 'used', 1000, 50000, 2.5, 2, 5, 'offer', '{}'::jsonb);
+do $ begin
+  begin insert into public.opportunities(manufacture_year) values (1949); raise exception 'ASSERTION FAILED: invalid vehicle year accepted'; exception when check_violation then null; end;
+  begin insert into public.opportunities(vehicle_condition) values ('broken'); raise exception 'ASSERTION FAILED: invalid vehicle condition accepted'; exception when check_violation then null; end;
+  begin insert into public.opportunities(asking_price) values (-1); raise exception 'ASSERTION FAILED: negative asking price accepted'; exception when check_violation then null; end;
+  begin insert into public.opportunities(odometer_km) values (-1); raise exception 'ASSERTION FAILED: negative odometer accepted'; exception when check_violation then null; end;
+  begin insert into public.opportunities(payload_tons) values (-1); raise exception 'ASSERTION FAILED: negative payload accepted'; exception when check_violation then null; end;
+  begin insert into public.opportunities(axles) values (13); raise exception 'ASSERTION FAILED: invalid axle count accepted'; exception when check_violation then null; end;
+  begin insert into public.opportunities(passenger_capacity) values (501); raise exception 'ASSERTION FAILED: invalid passenger capacity accepted'; exception when check_violation then null; end;
+  begin insert into public.opportunities(listing_type) values ('unknown'); raise exception 'ASSERTION FAILED: invalid listing type accepted'; exception when check_violation then null; end;
+  begin insert into public.opportunities(attributes) values ('[]'::jsonb); raise exception 'ASSERTION FAILED: non-object attributes accepted'; exception when check_violation then null; end;
+end $;
+
 -- The owner is recognized only through the fixed owner identity anchor.
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
 select public.test_assert(private.is_platform_admin(), 'designated owner must be admin');
