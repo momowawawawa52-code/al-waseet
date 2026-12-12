@@ -26,3 +26,6 @@ The submission Edge Function validates public title, description, attributes, an
 - Staged migration and tests updated in branch `integration/kom-reconciliation-audit-2026-12-12`.
 - Full CI run after these changes: pending verification; do not mark this correction as passed until the workflow completes successfully.
 - Production migration, owner bootstrap, real Auth sessions, backup/restore, and rollback test: not performed and remain release gates.
+
+## Owner bootstrap sequencing gate
+The live RLS policies and moderation functions call `private.is_platform_admin()`. Migration `202612120006_owner_identity_lock.sql` replaces that function so it returns true only when the authenticated UUID matches the singleton owner row. Because the migration deliberately does not seed an account UUID, applying it before the owner row exists would temporarily make the current admin fail owner checks, including moderation/private-contact access. Production rollout must therefore create/verify the singleton owner row and switch the function in one controlled transaction or an equivalently atomic deployment sequence. Do not apply the migration as a standalone production step and then plan to seed the owner later. The owner UUID must be verified from the trusted Auth account and supplied privately at deployment time; never add it to Git.
