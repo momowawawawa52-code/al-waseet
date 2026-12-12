@@ -13,6 +13,13 @@ assert.ok(navigation.startsWith("// Icon registry reconciliation complete: all 6
   "Navigation checkpoint must reflect the verified complete 601-icon registry");
 assert.equal(new Set(registry.items.map(item => item.iconId)).size, 601, "Icon IDs must be unique");
 assert.equal(new Set(registry.items.map(item => item.categoryPath)).size, 601, "Category paths must be unique");
+const iconMapStart = navigation.indexOf("const initialIconAssets = {");
+const iconMapEnd = navigation.indexOf("};", iconMapStart);
+assert.ok(iconMapStart >= 0 && iconMapEnd > iconMapStart, "Runtime icon asset map must exist");
+const runtimeIconMap = navigation.slice(iconMapStart, iconMapEnd);
+const runtimeIconPaths = [...runtimeIconMap.matchAll(/"([^"]+)":"kom-[a-z0-9]+"/g)].map(match => match[1]);
+assert.equal(runtimeIconPaths.length, registry.items.length, "Runtime icon map must contain exactly one entry per registered category");
+assert.equal(new Set(runtimeIconPaths).size, runtimeIconPaths.length, "Runtime icon map must not contain duplicate category paths");
 assert.ok(registry.items.every(item => /^kom-[a-z0-9]+$/.test(item.iconId)), "Each icon must use a stable category slug");
 assert.ok(registry.items.every(item => item.assetPath === `icons/library/${item.iconId}.svg`), "Asset paths must follow the canonical naming rule");
 
