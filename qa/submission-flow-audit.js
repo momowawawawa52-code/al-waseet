@@ -18,6 +18,9 @@ assert.ok(!submit.includes("headers: { ...adminHeaders, Prefer: \"return=represe
 assert.ok(submit.includes('status: "pending"'), "Every new opportunity must start pending");
 assert.ok(submit.includes('listing_type: listingType'), "The endpoint must preserve offer/request direction");
 assert.ok(submit.includes("consume_kom_submission_quota"), "Submission endpoint must enforce a server-side rate limit");
+assert.ok(submit.indexOf("invalid_expected_start_date") < submit.indexOf("consume_kom_submission_quota"), "All date validation must finish before consuming the submission quota");
+assert.ok(submit.includes('parsedDate.toISOString().slice(0, 10) !== date'), "Expected start dates must be valid calendar dates, not merely parseable strings");
+assert.ok(submit.indexOf('for (const field of ["governorate"') < submit.indexOf("consume_kom_submission_quota"), "Optional listing fields must be validated before consuming quota");
 assert.ok(submit.includes("opportunity_private_contacts"), "Private contact details must be stored separately");
 assert.ok(submit.includes("remove_private_contact_or_direct_payment_details"), "Public content must reject contact/payment bypass details");
 assert.ok(submit.includes("category_not_available"), "The category must be verified as active");
