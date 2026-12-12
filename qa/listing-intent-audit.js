@@ -11,6 +11,16 @@ assert.ok(navigation.includes('urlFor([...path,"__listing__","request"])'));
 assert.ok(navigation.includes('data-listing-filter="'));
 assert.ok(navigation.includes('data-listing-type="'));
 assert.ok(navigation.includes('listingType:item.listing_type === "request" ? "request" : "offer"'));
+assert.ok(navigation.includes("const visibleOpportunities = () => [...approvedOpportunities(), ...sampleOpportunities()]"),
+  "Closed illustrative listings must remain visible alongside live approved listings");
+assert.ok(navigation.includes('status:"closed"') && navigation.includes('item.isSample ? "مغلقة" : "إعلان معتمد"'),
+  "Illustrative listings must be clearly labelled closed rather than presented as live opportunities");
+assert.ok(navigation.includes('cardNode.dataset.listingType === activeListingFilter'),
+  "Offer/request filters must actually hide cards from the opposite listing direction");
+assert.ok(navigation.includes('path[listingIndex + 1] === "request" ? "request" : "offer"'),
+  "Direct request routes must open with the request filter selected");
+assert.ok(navigation.includes('renderOpportunityCards(results, basePath)'),
+  "Offer/request routes must render the matching category's opportunities");
 assert.ok(navigation.includes('status=eq.approved'));
 assert.ok(practical.includes('data-kom-listing-type'));
 assert.ok(practical.includes('"نوع الإعلان: " + (listingType === "request" ? "مطلوب" : "معروض")'));
