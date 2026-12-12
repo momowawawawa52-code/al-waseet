@@ -277,6 +277,10 @@
     const contactResult = await client.from("opportunity_private_contacts")
       .select("opportunity_id,contact_name,contact_phone,contact_email,internal_notes")
       .in("opportunity_id", ids);
+    if (contactResult.error) {
+      status.textContent = "تعذر تحميل بيانات التواصل الخاصة بأمان. أوقفنا المراجعة حتى لا تتخذ قرارًا دون الاطلاع على البيانات المتاحة للمالك.";
+      return;
+    }
     const contacts = new Map((contactResult.data || []).map(item => [item.opportunity_id, item]));
     status.textContent = "عدد الإعلانات المنتظرة: " + rows.length + ". لا يظهر أي إعلان للعامة قبل اعتمادك.";
 
