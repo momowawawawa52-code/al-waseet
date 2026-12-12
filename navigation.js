@@ -254,12 +254,17 @@
   const listingTypeOf = item => item && item.listingType === "request" ? "request" : "offer";
   const money = value => value ? esc(value) : "غير محدد";
   const readRoute = () => {
-    let parts;
-    try { parts = decodeURIComponent(location.hash.slice(1) || "الرئيسية").split("|"); }
-    catch (_) { parts = ["الرئيسية"]; }
-    return parts.filter(Boolean);
+    const raw = location.hash.slice(1) || encodeURIComponent("الرئيسية");
+    try {
+      // New hashes keep route separators literal and encode each segment independently.
+      // Legacy hashes encoded the entire joined path; continue to read those bookmarks.
+      const segments = raw.includes("|") ? raw.split("|") : decodeURIComponent(raw).split("|");
+      return segments.map(segment => decodeURIComponent(segment)).filter(Boolean);
+    } catch (_) {
+      return ["الرئيسية"];
+    }
   };
-  const urlFor = parts => "#" + encodeURIComponent(parts.join("|"));
+  const urlFor = parts => "#" + parts.map(part => encodeURIComponent(String(part))).join("|");
   // Professional route controller: browser history, scroll restoration, and smooth page transitions.
   let lastRenderedRoute = location.hash || "#الرئيسية";
   function paintRoute(restoreY = null) {
