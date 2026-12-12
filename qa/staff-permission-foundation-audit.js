@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const migration = fs.readFileSync("supabase/migrations/202612120004_staff_permission_foundation.sql", "utf8");
 
 assert.ok(migration.includes("private.kom_staff_permissions"), "Staff grants must be stored in the private schema");
-assert.ok(migration.includes("ENABLE ROW LEVEL SECURITY"), "Staff permission storage must enable RLS");
+assert.ok(/alter table private\\.kom_staff_permissions enable row level security/i.test(migration), "Staff permission storage must enable RLS");
 assert.ok(migration.includes("revoke all on table private.kom_staff_permissions from public, anon, authenticated"), "Clients must not access staff grants directly");
 assert.ok(migration.includes("primary key (staff_user_id, permission_key)"), "Each staff member may have at most one grant per capability");
 assert.ok(migration.includes("p.role = 'moderator'"), "Permission checks must require the moderator role");
