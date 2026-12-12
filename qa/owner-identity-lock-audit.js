@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const migration = fs.readFileSync("supabase/migrations/202612120006_owner_identity_lock.sql", "utf8");
 const staffPermissions = fs.readFileSync("supabase/migrations/202612120004_staff_permission_foundation.sql", "utf8");
 const staffRoster = fs.readFileSync("supabase/migrations/202612120005_staff_roster_management.sql", "utf8");
+const ownerUi = fs.readFileSync("auth.js", "utf8");
 
 assert.ok(migration.includes("private.kom_platform_owner_identity"), "A private owner identity anchor must exist");
 assert.ok(migration.includes("check (singleton)"), "The owner identity table must enforce one singleton row");
@@ -22,6 +23,14 @@ assert.ok(staffPermissions.includes("'content_review', 'member_support', 'report
 assert.ok(!/admin|payments|billing/i.test(staffPermissions.match(/'content_review', 'member_support', 'reports_view'/)?.[0] || ""), "Staff capabilities must not include owner-only controls");
 assert.ok(staffRoster.includes("v_target_role not in ('member', 'moderator')"), "Staff management must exclude admin accounts");
 assert.ok(!/set role\s*=\s*'admin'|values\s*\([^)]*'admin'/i.test(staffRoster), "Staff management must never create or promote admin accounts");
+
+
+assert.ok(ownerUi.includes('if (error || profile?.role !== "admin")'), "Owner dashboard must stop when the profile role cannot be verified");
+assert.ok(ownerUi.includes('.eq("status", "pending").order("created_at"'), "Moderation queue must load pending opportunities only");
+assert.ok(ownerUi.includes('.eq("id", item.id).eq("status", "pending").select("id").maybeSingle()'), "Moderation decisions must use a pending-only compare-and-set update");
+assert.ok(ownerUi.includes("approve.disabled = true;") && ownerUi.includes("reject.disabled = true;"), "Both moderation actions must be disabled while a decision is in flight");
+assert.ok(ownerUi.includes('client.from("opportunity_private_contacts")'), "Private contact details must be read from the dedicated private table");
+assert.ok(ownerUi.includes('client.rpc("get_kom_staff_roster")'), "Staff roster must be loaded through the owner-checked RPC");
 
 console.log("KOM immutable owner identity audit passed");
 console.log(JSON.stringify({
