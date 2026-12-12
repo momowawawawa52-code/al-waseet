@@ -330,6 +330,23 @@ begin
 end $$;
 reset role;
 
+-- An ordinary member cannot approve their own pending listing.
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000002', false);
+do $member_approval$
+begin
+  begin
+    update public.opportunities
+    set status = 'approved'
+    where id = '00000000-0000-4000-8000-000000000201';
+    raise exception 'ASSERTION FAILED: ordinary member unexpectedly approved a pending listing';
+  exception when insufficient_privilege then
+    null;
+  end;
+end
+$member_approval$;
+reset role;
+
 -- Owner promotes an ordinary account, then grants one explicit capability.
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
 select public.test_assert(public.set_kom_staff_role('00000000-0000-4000-8000-000000000003', true),
