@@ -17,6 +17,7 @@ assert.ok(migration.includes("revoke all on table private.kom_platform_owner_ide
 assert.ok(migration.includes("oi.owner_user_id = (select auth.uid())"), "Owner checks must compare the authenticated user to the immutable owner identity");
 assert.ok(migration.includes("p.role = 'admin'"), "The designated owner must retain the admin role");
 assert.ok(migration.toLowerCase().includes("designated platform owner"), "Role changes must be owner-only");
+assert.ok(/create trigger profiles_guard_role_change[\\s\\S]*before update of role on public\\.profiles[\\s\\S]*execute function private\\.guard_profile_role\\(\\)/i.test(migration), "Role-change guard must be attached to profiles as a trigger");
 assert.ok(staffPermissions.includes("'content_review', 'member_support', 'reports_view'"), "Staff capability allowlist must remain narrow");
 assert.ok(!/admin|payments|billing/i.test(staffPermissions.match(/'content_review', 'member_support', 'reports_view'/)?.[0] || ""), "Staff capabilities must not include owner-only controls");
 assert.ok(staffRoster.includes("v_target_role not in ('member', 'moderator')"), "Staff management must exclude admin accounts");
