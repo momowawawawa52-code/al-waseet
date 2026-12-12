@@ -15,6 +15,19 @@ jobs:
   package-preview:
     name: Package preview without touching production Pages
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: kom_test_password
+          POSTGRES_DB: kom_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d kom_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Check out preview branch
         uses: actions/checkout@v4
@@ -60,6 +73,7 @@ jobs:
           test -f supabase/migrations/202612120006_owner_identity_lock.sql
           test -f qa/owner-identity-lock-audit.js
           test -f qa/staff-access-isolation-audit.js
+          test -f qa/rls/staff-permissions.integration.sql
           test -f qa/release-readiness-boundary-audit.js
           test -f docs/PHASE_13_PREVIEW_CHECKLIST.md
           test -f qa/staff-dashboard-audit.js
@@ -108,6 +122,13 @@ jobs:
           deno check supabase/functions/kom-submit-opportunity/index.ts
           deno test supabase/functions/kom-opportunity-assistant/logic_test.ts
           deno test --allow-env supabase/functions/kom-submit-opportunity/validation_test.ts supabase/functions/kom-submit-opportunity/submission_test.ts
+      - name: Run isolated PostgreSQL owner and staff authorization tests
+        env:
+          PGPASSWORD: kom_test_password
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+          psql --host 127.0.0.1 --username postgres --dbname kom_test --set ON_ERROR_STOP=1 --file qa/rls/staff-permissions.integration.sql
       - name: Upload preview as downloadable artifact
         uses: actions/upload-artifact@v4
         with:
