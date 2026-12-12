@@ -31,3 +31,16 @@
 .kom-assistant-ai-result h3{margin:0 0 8px;color:#9c342c;font-size:13px}
 .kom-assistant-ai-result p,.kom-assistant-ai-result li{font-size:11px;line-height:1.75}
 .kom-assistant-ai-result ul{margin:7px 0;padding-right:19px}
+
+
+/* Secure offer/request submission controls */
+.kom-assistant-extra-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.kom-assistant-form input[data-kom-title],.kom-assistant-extra-fields input,.kom-assistant-private input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #dfcdbb;border-radius:11px;background:#fff;color:#51352f;font:inherit}
+.kom-assistant-private{margin:14px 0;padding:13px 15px;border:1px solid #e8d7c6;border-radius:13px;background:#fffaf4}
+.kom-assistant-private summary{color:#71302a;font-weight:900;cursor:pointer}
+.kom-assistant-private p{color:#75675d;font-size:12px;line-height:1.7}
+.kom-assistant-submit{border:1px solid #9e202a;border-radius:11px;padding:12px 17px;background:linear-gradient(135deg,#c52b35,#9d1e29);color:#fff;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #791720}
+.kom-assistant-submit:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.kom-assistant-submit-status{padding:10px 12px;border-radius:10px;background:#fff7e8;color:#71502a;font-size:12px;line-height:1.7}
+.kom-assistant-submit-status[aria-live="polite"]{min-height:34px}
+@media(max-width:620px){.kom-assistant-extra-fields{grid-template-columns:1fr}}
