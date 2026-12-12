@@ -66,6 +66,7 @@ jobs:
           node --check auth.js
           node qa/icon-library-audit.js
           node qa/icon-rendering-audit.js
+          node qa/closed-sample-status-audit.js
           node qa/backend-audit.js
       - name: Set up Deno for Edge Function checks
         uses: denoland/setup-deno@v2
