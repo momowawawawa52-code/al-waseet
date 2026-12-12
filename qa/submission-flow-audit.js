@@ -98,3 +98,8 @@ assert.ok(workflow.includes("deno test --allow-env supabase/functions/kom-submit
 for (const expected of ["authentication_required","invalid_session","submission_rate_limit","private_contact_save_failed","assertEquals(opportunity.status, \"pending\")","owner_id"]) {
   assert.ok(submissionIntegrationTests.includes(expected), "Isolated submission tests must cover " + expected);
 }
+
+assert.ok(submissionIntegrationTests.includes("profile_required"), "Isolated submission tests must cover missing profiles");
+assert.ok(submissionIntegrationTests.includes("category_not_available"), "Isolated submission tests must cover inactive categories");
+assert.ok(submissionIntegrationTests.includes("invalid_contact_phone"), "Isolated submission tests must cover malformed private phone data");
+assert.ok(submissionIntegrationTests.includes("remove_private_contact_or_direct_payment_details"), "Isolated submission tests must cover public contact leakage");

@@ -177,4 +177,52 @@ Deno.test("isolated authenticated opportunity submission contract", async (t) =>
       assertEquals(calls.some((call) => call.method === "DELETE" && call.url.includes("/rest/v1/opportunities?id=eq.77")), true);
     });
   });
+
+  await t.step("requires a profile before category lookup or quota consumption", async () => {
+    await withHarness((call) => {
+      if (call.url.endsWith("/auth/v1/user")) return jsonResponse({ id: "verified-member-id" });
+      if (call.url.includes("/rest/v1/profiles?")) return jsonResponse([]);
+      return new Response("unexpected request", { status: 404 });
+    }, async (calls) => {
+      const response = await handleSubmitOpportunity(submissionRequest(validPayload()));
+      assertEquals(response.status, 403);
+      assertEquals((await response.json()).error, "profile_required");
+      assertEquals(calls.some((call) => call.url.includes("/rest/v1/categories?")), false);
+      assertEquals(calls.some((call) => call.url.endsWith("/rest/v1/rpc/consume_kom_submission_quota")), false);
+    });
+  });
+
+  await t.step("rejects inactive categories before consuming quota", async () => {
+    await withHarness((call) => {
+      if (call.url.endsWith("/auth/v1/user")) return jsonResponse({ id: "verified-member-id" });
+      if (call.url.includes("/rest/v1/profiles?")) return jsonResponse([{ id: "verified-member-id" }]);
+      if (call.url.includes("/rest/v1/categories?")) return jsonResponse([]);
+      return new Response("unexpected request", { status: 404 });
+    }, async (calls) => {
+      const response = await handleSubmitOpportunity(submissionRequest(validPayload()));
+      assertEquals(response.status, 400);
+      assertEquals((await response.json()).error, "category_not_available");
+      assertEquals(calls.some((call) => call.url.endsWith("/rest/v1/rpc/consume_kom_submission_quota")), false);
+    });
+  });
+
+  await t.step("rejects malformed private contact and public contact leakage before quota use", async () => {
+    await withHarness((call) => call.url.endsWith("/auth/v1/user")
+      ? jsonResponse({ id: "verified-member-id" })
+      : new Response("unexpected request", { status: 404 }), async (calls) => {
+      const invalidPhone = validPayload();
+      invalidPhone.private_contact.phone = "----------";
+      const phoneResponse = await handleSubmitOpportunity(submissionRequest(invalidPhone));
+      assertEquals(phoneResponse.status, 400);
+      assertEquals((await phoneResponse.json()).error, "invalid_contact_phone");
+
+      const leakedContact = validPayload();
+      leakedContact.description = "تواصل عبر WhatsApp على رقم 01012345678 للتنسيق.";
+      const publicResponse = await handleSubmitOpportunity(submissionRequest(leakedContact));
+      assertEquals(publicResponse.status, 400);
+      assertEquals((await publicResponse.json()).error, "remove_private_contact_or_direct_payment_details");
+      assertEquals(calls.length, 2);
+    });
+  });
+
 });
