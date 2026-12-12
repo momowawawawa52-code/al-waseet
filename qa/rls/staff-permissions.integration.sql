@@ -354,8 +354,6 @@ select public.test_assert(
   'role and capability changes must be audited'
 );
 
-rollback;
-
 
 -- Atomic transaction: quota, opportunity, private contact, and audit log commit together.
 select public.test_assert(
@@ -427,3 +425,6 @@ $atomic_rollback$;
 reset role;
 drop trigger test_reject_kom_submission_audit on public.audit_logs;
 drop function public.test_reject_kom_submission_audit();
+
+
+rollback;
