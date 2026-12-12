@@ -438,39 +438,26 @@
   async function loadStaffRoster() {
     const status = adminOverlay.querySelector("#komStaffStatus");
     const list = adminOverlay.querySelector("#komStaffList");
-    status.textContent = "جارٍ تحميل الأعضاء وصلاحيات فريق العمل...";
+    status.textContent = "جارٍ تحميل قائمة الأعضاء وفريق العمل...";
     list.replaceChildren();
 
-    const [rosterResult, permissionsResult] = await Promise.all([
-      client.rpc("get_kom_staff_roster"),
-      client.rpc("get_kom_staff_permissions")
-    ]);
-    if (rosterResult.error || permissionsResult.error) {
-      console.error("KOM staff roster load failed:", rosterResult.error || permissionsResult.error);
-      status.textContent = "تعذر تحميل فريق العمل. تأكد من مراجعة وتطبيق ترحيلات صلاحيات الموظفين قبل تفعيل هذه الإدارة.";
+    const { data: rosterData, error } = await client.rpc("get_kom_staff_roster");
+    if (error) {
+      console.error("KOM staff roster load failed:", error);
+      status.textContent = "تعذر تحميل فريق العمل. تأكد من مراجعة ترحيلات إدارة الموظفين قبل تفعيلها.";
       return;
     }
 
-    const roster = rosterResult.data || [];
-    const grants = new Map();
-    (permissionsResult.data || []).forEach(item => {
-      if (!grants.has(item.staff_user_id)) grants.set(item.staff_user_id, new Set());
-      grants.get(item.staff_user_id).add(item.permission_key);
-    });
-    status.textContent = "الحسابات المعروضة: " + roster.length + " — لا يحصل أي موظف على صلاحيات إلا باختيارك.";
+    const roster = rosterData || [];
+    status.textContent = "الحسابات المعروضة: " + roster.length +
+      " — تعيين صفة الموظف لا يمنحه صلاحيات تشغيلية؛ صلاحيات الوظائف ما زالت متوقفة لحين ربطها واختبارها أمنيًا.";
     if (!roster.length) {
       const empty = document.createElement("p");
       empty.className = "kom-staff-empty";
-      empty.textContent = "لا توجد حسابات أعضاء حاليًا. عند وجود حساب موثوق يمكنك تعيينه موظفًا من هنا.";
+      empty.textContent = "لا توجد حسابات أعضاء حاليًا. عند وجود حساب موثوق يمكنك تعيينه ضمن فريق العمل.";
       list.append(empty);
       return;
     }
-
-    const permissionLabels = {
-      content_review: "مراجعة المحتوى",
-      member_support: "خدمة الأعضاء",
-      reports_view: "الاطلاع على التقارير"
-    };
 
     roster.forEach(member => {
       const card = document.createElement("article");
@@ -484,27 +471,27 @@
       const meta = document.createElement("small");
       meta.className = "kom-staff-meta";
       meta.textContent = "ID: " + String(member.staff_user_id).slice(0, 8) + " • " +
-        (member.role === "moderator" ? "موظف" : "عضو");
+        (member.role === "moderator" ? "ضمن فريق العمل" : "عضو");
       identity.append(name, meta);
 
       const roleButton = document.createElement("button");
       roleButton.type = "button";
       roleButton.className = "kom-staff-role-toggle" + (member.role === "member" ? " is-member" : "");
-      roleButton.textContent = member.role === "moderator" ? "إلغاء صفة الموظف" : "تعيين موظف";
+      roleButton.textContent = member.role === "moderator" ? "إزالة من فريق العمل" : "إضافة لفريق العمل";
       roleButton.addEventListener("click", async () => {
         const makeStaff = member.role !== "moderator";
         const prompt = makeStaff
-          ? "هل تريد تعيين هذا الحساب موظفًا؟ لن يحصل على أي صلاحيات إضافية حتى تختارها."
-          : "هل تريد إلغاء صفة الموظف وسحب جميع صلاحياته؟";
+          ? "هل تريد إضافة هذا الحساب إلى قائمة فريق العمل؟ لن يحصل على أي صلاحيات تشغيلية."
+          : "هل تريد إزالة هذا الحساب من فريق العمل؟";
         if (!window.confirm(prompt)) return;
         roleButton.disabled = true;
-        const { error } = await client.rpc("set_kom_staff_role", {
+        const { error: updateError } = await client.rpc("set_kom_staff_role", {
           p_staff_user_id: member.staff_user_id,
           p_make_staff: makeStaff
         });
-        if (error) {
-          console.error("KOM staff role update failed:", error);
-          status.textContent = "تعذر تحديث صفة الموظف. لم نؤكد حفظ التغيير؛ أعد تحميل القائمة.";
+        if (updateError) {
+          console.error("KOM staff role update failed:", updateError);
+          status.textContent = "تعذر تحديث عضوية فريق العمل. لم نؤكد حفظ التغيير؛ أعد تحميل القائمة.";
           roleButton.disabled = false;
           return;
         }
@@ -513,45 +500,12 @@
       head.append(identity, roleButton);
       card.append(head);
 
-      if (member.role === "moderator") {
-        const permissions = document.createElement("div");
-        permissions.className = "kom-staff-permissions";
-        const memberGrants = grants.get(member.staff_user_id) || new Set();
-        Object.entries(permissionLabels).forEach(([permissionKey, labelText]) => {
-          const label = document.createElement("label");
-          label.className = "kom-staff-permission";
-          const checkbox = document.createElement("input");
-          checkbox.type = "checkbox";
-          checkbox.checked = memberGrants.has(permissionKey);
-          checkbox.addEventListener("change", async () => {
-            const enabled = checkbox.checked;
-            checkbox.disabled = true;
-            const { error } = await client.rpc("set_kom_staff_permission", {
-              p_staff_user_id: member.staff_user_id,
-              p_permission_key: permissionKey,
-              p_enabled: enabled
-            });
-            if (error) {
-              console.error("KOM staff permission update failed:", error);
-              checkbox.checked = !enabled;
-              status.textContent = "تعذر حفظ الصلاحية. أعد المحاولة بعد التحقق من الاتصال.";
-            } else {
-              status.textContent = "تم تحديث صلاحية " + labelText + " لهذا الموظف.";
-            }
-            checkbox.disabled = false;
-          });
-          const caption = document.createElement("span");
-          caption.textContent = labelText;
-          label.append(checkbox, caption);
-          permissions.append(label);
-        });
-        card.append(permissions);
-      } else {
-        const note = document.createElement("p");
-        note.className = "kom-staff-empty";
-        note.textContent = "عضو عادي — لا توجد له صلاحيات إدارية.";
-        card.append(note);
-      }
+      const note = document.createElement("p");
+      note.className = "kom-staff-empty";
+      note.textContent = member.role === "moderator"
+        ? "صلاحيات مراجعة المحتوى وخدمة الأعضاء والتقارير غير مفعّلة بعد. لن نعرض مفاتيح صلاحيات قبل ربطها فعليًا بسياسات الوصول واختبارها."
+        : "عضو عادي — لا توجد له صلاحيات إدارية.";
+      card.append(note);
       list.append(card);
     });
   }
