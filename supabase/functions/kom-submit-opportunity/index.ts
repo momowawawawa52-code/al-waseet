@@ -95,7 +95,7 @@ Deno.serve(async (req: Request) => {
     const contactName = boundedText(privateInput.name, 100, "contact_name");
     const contactPhone = boundedText(privateInput.phone, 32, "contact_phone");
     const contactEmail = boundedText(privateInput.email, 254, "contact_email");
-    if (contactPhone && !/^[+0-9()\s-]{8,32}$/.test(normalizeArabicDigits(contactPhone))) {
+    if (contactPhone && !isValidPrivateContactPhone(contactPhone)) {
       return reply({ error: "invalid_contact_phone" }, 400, origin);
     }
     if (contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
