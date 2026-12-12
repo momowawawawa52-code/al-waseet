@@ -172,7 +172,7 @@
     try {
       const [categoryResponse, opportunityResponse] = await Promise.all([
         fetch(KOM_SUPABASE_URL + "/rest/v1/categories?select=id,parent_id,name,icon_key,sort_order,is_active&is_active=eq.true&order=sort_order.asc", {headers}),
-        fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at,vehicle_type,vehicle_make,vehicle_model,vehicle_class,manufacture_year,vehicle_condition,asking_price,odometer_km,payload_tons,axles,passenger_capacity,transmission,fuel_type,usage_type&status=eq.approved&order=created_at.desc", {headers}).then(response => response.ok ? response : fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at&status=eq.approved&order=created_at.desc", {headers}))
+        fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,listing_type,created_at,vehicle_type,vehicle_make,vehicle_model,vehicle_class,manufacture_year,vehicle_condition,asking_price,odometer_km,payload_tons,axles,passenger_capacity,transmission,fuel_type,usage_type&status=eq.approved&order=created_at.desc", {headers}).then(response => response.ok ? response : fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at&status=eq.approved&order=created_at.desc", {headers}))
       ]);
       if (!categoryResponse.ok) throw new Error("تعذر تحميل الأقسام: " + categoryResponse.status);
       if (!opportunityResponse.ok) throw new Error("تعذر تحميل الفرص المعتمدة: " + opportunityResponse.status);
@@ -227,7 +227,7 @@
       window.KOM_APPROVED_OPPORTUNITIES = opportunities
         .filter(item => item.status === "approved")
         .map(item => ({
-          id:item.id, title:item.title, description:item.description,
+          id:item.id, title:item.title, description:item.description, listingType:item.listing_type === "request" ? "request" : "offer",
           location:[item.site_address,item.city,item.governorate].filter(Boolean).join("، "),
           scope:item.work_scope, paymentTerms:item.payment_terms,
           vehicleType:item.vehicle_type || "", vehicleMake:item.vehicle_make || "", vehicleModel:item.vehicle_model || "", vehicleClass:item.vehicle_class || "",
@@ -246,6 +246,8 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const approvedOpportunities = () => (Array.isArray(window.KOM_APPROVED_OPPORTUNITIES) ? window.KOM_APPROVED_OPPORTUNITIES : []).filter(item => item && item.status === "approved" && item.id && item.title);
   const pathMatches = (item, path) => Array.isArray(item.categoryPath) && item.categoryPath.length === path.length && item.categoryPath.every((part,index) => part === path[index]);
+  const pathStartsWith = (item, path) => Array.isArray(item.categoryPath) && path.length <= item.categoryPath.length && path.every((part,index) => part === item.categoryPath[index]);
+  const listingTypeOf = item => item && item.listingType === "request" ? "request" : "offer";
   const money = value => value ? esc(value) : "غير محدد";
   const readRoute = () => {
     let parts;
@@ -680,7 +682,7 @@
         location:"نموذج عرض – مصر",company:"بيانات توضيحية",
         scope:"نطاق العمل المعروض لأغراض تجربة التصميم فقط",
         paymentTerms:"غير منطبق – نموذج توضيحي",publishedAt:"نموذج عرض",
-        status:"sample",categoryPath,image:photoFor(title,categoryPath),isSample:true
+        status:"sample",listingType:"offer",categoryPath,image:photoFor(title,categoryPath),isSample:true
       };
     });
   }
@@ -728,6 +730,16 @@
       bindPage(path);
       return;
     }
+    const listingIndex = path.indexOf("__listing__");
+    if (listingIndex >= 0) {
+      const basePath = path.slice(0, listingIndex);
+      const selectedType = path[listingIndex + 1] === "request" ? "request" : "offer";
+      const results = visibleOpportunities().filter(item => pathStartsWith(item, basePath));
+      const heading = selectedType === "request" ? "الطلبات المطلوبة" : "المعروض";
+      app.innerHTML = '<section class="page-head"><button class="back" data-back type="button">← رجوع</button><nav aria-label="مسار التنقل">' + basePath.map(part => '<span>' + esc(part) + '</span>').join(' / ') + '</nav><h1>' + heading + ' · ' + esc(basePath[basePath.length - 1] || "منصة كوم") + '</h1><p>تصفح الإعلانات المعتمدة في هذا المسار.</p></section>' + renderOpportunityTools(results.length, selectedType) + renderOpportunityCards(results, basePath);
+      bindPage(path);
+      return;
+    }
     const detailIndex = path.indexOf("__opportunity__");
     if (detailIndex >= 0) {
       const opportunityId = path[detailIndex + 1];
@@ -757,7 +769,7 @@
         ? "تصفح البيع والإيجار والعقارات التجارية، وانتقل مباشرة إلى نوع الوحدة أو النشاط الذي تبحث عنه."
         : "اختَر المجال المناسب واستكشف التفاصيل والخدمات، وشاهد نماذج مصورة توضح شكل المحتوى داخل كل تخصص.";
       const sectionTitle = path.length === 1 && category === "العقارات" ? "اختر مسارك العقاري" : (path.length===1 ? "تصفح المجالات" : "التخصصات المتاحة");
-      body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>' + introCopy + '</p><div class="intro-meta"><span>✦ ' + found.nodes.length + ' مسارات رئيسية</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + sectionTitle + '</h2><small>' + found.nodes.length + ' أقسام</small></div>' + (path.length === 1 ? renderSectionOverview(category,found.nodes.length) : "") + renderCategoryTools(found.nodes.length) + '<section class="categories subpage-categories" data-category-grid>' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>' + (path.length === 1 && category === "العقارات" ? renderPropertyShortcuts() : "");
+      body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>' + introCopy + '</p><div class="intro-meta"><span>✦ ' + found.nodes.length + ' مسارات رئيسية</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + sectionTitle + '</h2><small>' + found.nodes.length + ' أقسام</small></div>' + (path.length === 1 ? renderSectionOverview(category,found.nodes.length) : "") + renderListingShortcuts(path) + renderCategoryTools(found.nodes.length) + '<section class="categories subpage-categories" data-category-grid>' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>' + (path.length === 1 && category === "العقارات" ? renderPropertyShortcuts() : "");
     } else {
       const results = visibleOpportunities().filter(item => pathMatches(item,path));
       body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>نماذج مصورة توضح شكل الفرص والتفاصيل المرتبطة بهذا التخصص. الفرص الحقيقية لا تظهر إلا بعد اعتمادها.</p><div class="intro-meta"><span>✦ نماذج توضيحية</span><span>◈ الحقيقي بعد الاعتماد</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderLeafGuide(category,heading) + (isVehicleLeaf(category,heading) ? renderVehicleSearch(results,heading) : "") + renderOpportunityTools(results.length) + renderOpportunityCards(results,path);
@@ -1323,12 +1335,16 @@
   function renderCategoryTools(count) {
     return '<section class="kom-catalog-tools" aria-label="أدوات تصفح التخصصات"><label class="kom-catalog-search"><span aria-hidden="true">⌕</span><input type="search" data-catalog-search placeholder="ابحث داخل هذه التخصصات..." autocomplete="off" aria-label="ابحث داخل التخصصات"><kbd data-catalog-count>' + count + ' تخصص</kbd></label><span class="kom-tools-note">تصفية فورية داخل القسم الحالي</span><p class="kom-catalog-empty" data-catalog-empty hidden>لا توجد تخصصات مطابقة لعبارة البحث.</p></section>';
   }
-  function renderOpportunityTools(count) {
-    return '<section class="kom-catalog-tools kom-opportunity-tools" aria-label="البحث في الفرص"><label class="kom-catalog-search"><span aria-hidden="true">⌕</span><input type="search" data-catalog-search placeholder="ابحث في الفرص المعروضة..." autocomplete="off" aria-label="ابحث في الفرص"><kbd data-catalog-count>' + count + ' فرصة</kbd></label><span class="kom-tools-note">تظهر الفرص المنشورة والمعتمدة فقط</span><p class="kom-catalog-empty" data-catalog-empty hidden>لا توجد فرص مطابقة لعبارة البحث.</p></section>';
+  function renderListingShortcuts(path) {
+    return '<section class="kom-listing-shortcuts" aria-label="المعروض والمطلوب"><div><span>سوق واحد لاتجاهين</span><h2>ماذا تبحث عنه في هذا القسم؟</h2><p>تصفح العروض المتاحة أو الطلبات المنشورة بعد اعتمادها.</p></div><div class="kom-listing-shortcut-actions"><button type="button" data-route="' + esc(urlFor([...path,"__listing__","offer"])) + '" class="kom-listing-shortcut is-offer"><b>المعروض</b><span>سلع وخدمات وفرص متاحة</span><i>←</i></button><button type="button" data-route="' + esc(urlFor([...path,"__listing__","request"])) + '" class="kom-listing-shortcut is-request"><b>المطلوب</b><span>طلبات السلع والخدمات والفرص</span><i>←</i></button></div></section>';
+  }
+  function renderOpportunityTools(count, selectedType = "all") {
+    const filters = [["all","الكل"],["offer","المعروض"],["request","المطلوب"]];
+    return '<section class="kom-catalog-tools kom-opportunity-tools" aria-label="البحث والتصفية في المعروض والمطلوب"><label class="kom-catalog-search"><span aria-hidden="true">⌕</span><input type="search" data-catalog-search placeholder="ابحث في الإعلانات المعتمدة..." autocomplete="off" aria-label="ابحث في الإعلانات"><kbd data-catalog-count>' + count + ' إعلان</kbd></label><div class="kom-listing-filter" role="group" aria-label="نوع الإعلان">' + filters.map(([value,label]) => '<button type="button" data-listing-filter="' + value + '" aria-pressed="' + (selectedType === value) + '">' + label + '</button>').join("") + '</div><span class="kom-tools-note">تظهر الإعلانات التي اعتمدتها الإدارة فقط</span><p class="kom-catalog-empty" data-catalog-empty hidden>لا توجد نتائج مطابقة.</p></section>';
   }
   function renderOpportunityCards(items, path) {
-    if (!items.length) return '<div class="empty empty-photo-state"><div class="empty-photo" style="background-image:url(&quot;' + photoFor((path || ["منصة كوم"]).slice(-1)[0],path || []) + '&quot;)"></div><div class="empty-copy"><strong>نجهز محتوى هذا التخصص</strong><p>تابعنا قريبًا للاطلاع على محتوى هذا المجال.</p></div></div>';
-    return '<section class="opps">' + items.map(item => '<button class="opp opp-photo-card" type="button" data-opportunity="' + esc(item.id) + '" style="text-align:right;width:100%;cursor:pointer"><span class="opp-photo" style="background-image:url(&quot;' + (item.image || photoFor(item.title || "فرصة",item.categoryPath || path || [])) + '&quot;)"></span><div class="opp-icon">' + iconFor(item.title || "فرصة") + '</div><div class="opp-copy"><strong>' + esc(item.title) + '</strong><p>' + esc(item.location || "الموقع غير محدد") + '</p><span class="tag ' + (item.isSample ? "sample-tag" : "") + '">' + (item.isSample ? "نموذج توضيحي – غير حقيقي" : "فرصة معتمدة") + '</span></div></button>').join("") + '</section>';
+    if (!items.length) return '<div class="empty empty-photo-state"><div class="empty-photo" style="background-image:url(&quot;' + photoFor((path || ["منصة كوم"]).slice(-1)[0],path || []) + '&quot;)"></div><div class="empty-copy"><strong>لا توجد إعلانات معتمدة في هذا المسار حاليًا</strong><p>يمكن أن تظهر هنا عروض أو طلبات بعد إرسالها وموافقة الإدارة.</p></div></div>';
+    return '<section class="opps">' + items.map(item => '<button class="opp opp-photo-card" type="button" data-opportunity="' + esc(item.id) + '" data-listing-type="' + listingTypeOf(item) + '" style="text-align:right;width:100%;cursor:pointer"><span class="opp-photo" style="background-image:url(&quot;' + (item.image || photoFor(item.title || "فرصة",item.categoryPath || path || [])) + '&quot;)"></span><div class="opp-icon">' + iconFor(item.title || "فرصة") + '</div><div class="opp-copy"><strong>' + esc(item.title) + '</strong><p>' + esc(item.location || "الموقع غير محدد") + '</p><span class="kom-listing-intent kom-listing-intent-' + listingTypeOf(item) + '">' + (listingTypeOf(item) === "request" ? "مطلوب" : "معروض") + '</span><span class="tag ' + (item.isSample ? "sample-tag" : "") + '">' + (item.isSample ? "نموذج توضيحي – غير حقيقي" : "إعلان معتمد") + '</span></div></button>').join("") + '</section>';
   }
   function bindPage(path) {
     app.querySelector("[data-back]")?.addEventListener("click",goBack);
@@ -1341,20 +1357,30 @@
     app.querySelectorAll("[data-opportunity]").forEach(button => button.addEventListener("click",() => navigate([...path,"__opportunity__",button.dataset.opportunity])));
     bindVehicleSearch();
     const catalogSearch = app.querySelector("[data-catalog-search]");
-    if (catalogSearch) catalogSearch.addEventListener("input", () => {
-      const query = catalogSearch.value.trim().toLocaleLowerCase("ar");
+    const listingFilters = [...app.querySelectorAll("[data-listing-filter]")];
+    let activeListingFilter = listingFilters.find(button => button.getAttribute("aria-pressed") === "true")?.dataset.listingFilter || "all";
+    const applyCatalogFilters = () => {
+      const query = (catalogSearch?.value || "").trim().toLocaleLowerCase("ar");
       const cards = [...app.querySelectorAll("[data-category-grid] .subcategory-card, .opps [data-opportunity]")];
       let visible = 0;
       cards.forEach(cardNode => {
-        const matches = !query || cardNode.textContent.toLocaleLowerCase("ar").includes(query);
-        cardNode.hidden = !matches;
-        if (matches) visible += 1;
+        const textMatches = !query || cardNode.textContent.toLocaleLowerCase("ar").includes(query);
+        const typeMatches = !cardNode.hasAttribute("data-listing-type") || activeListingFilter === "all" || cardNode.dataset.listingType === activeListingFilter;
+        cardNode.hidden = !(textMatches && typeMatches);
+        if (!cardNode.hidden) visible += 1;
       });
       const count = app.querySelector("[data-catalog-count]");
-      if (count) count.textContent = visible + (app.querySelector("[data-category-grid]") ? " تخصص" : " فرصة");
+      if (count) count.textContent = visible + (app.querySelector("[data-category-grid]") ? " تخصص" : " إعلان");
       const empty = app.querySelector("[data-catalog-empty]");
-      if (empty) empty.hidden = !query || visible !== 0;
-    });
+      if (empty) empty.hidden = (!query && activeListingFilter === "all") || visible !== 0;
+      listingFilters.forEach(button => button.setAttribute("aria-pressed",String(button.dataset.listingFilter === activeListingFilter)));
+    };
+    catalogSearch?.addEventListener("input", applyCatalogFilters);
+    listingFilters.forEach(button => button.addEventListener("click", () => {
+      activeListingFilter = button.dataset.listingFilter || "all";
+      applyCatalogFilters();
+    }));
+    if (catalogSearch || listingFilters.length) applyCatalogFilters();
     document.querySelectorAll(".navitem").forEach(button => button.classList.toggle("active",button.dataset.cat===path[0]));
   }
   function enhanceHome() {
