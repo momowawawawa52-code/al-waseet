@@ -26,11 +26,11 @@ begin
       check (listing_type in ('offer', 'request')) not valid;
   end if;
 end
-$;
+$$;
 
 alter table public.opportunities validate constraint opportunities_listing_type_check;
 
-do $
+do $$
 begin
   if not exists (
     select 1 from pg_constraint
@@ -42,7 +42,7 @@ begin
       check (jsonb_typeof(attributes) = 'object') not valid;
   end if;
 end
-$;
+$$;
 
 alter table public.opportunities validate constraint opportunities_attributes_object_check;
 
