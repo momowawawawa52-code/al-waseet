@@ -47,34 +47,32 @@
     @media(max-width:560px){.kom-auth-card{padding:18px}.kom-auth-actions{flex-direction:column}}
   `;
   style.textContent += `
-    /* Unified royal-blue and bright-gold theme */
-    .kom-auth-overlay,.kom-admin-overlay{background:rgba(8,25,57,.72);backdrop-filter:blur(8px)}
-    .kom-auth-card,.kom-admin-card{background:linear-gradient(145deg,#fff 0%,#f3f7ff 100%);border:1px solid #d9e6fa;box-shadow:0 28px 80px rgba(5,24,61,.32);color:#142746}
-    .kom-auth-card h2,.kom-admin-head h2,.kom-admin-tile strong{color:#102b55}
-    .kom-auth-sub,.kom-auth-note,.kom-admin-tile span{color:#64748b}
-    .kom-auth-tabs button{border-color:#d9e6fa;color:#1746a2;background:#fff}
-    .kom-auth-tabs button.active{background:linear-gradient(135deg,#2465d5,#102b55);border-color:#1746a2;color:#fff}
-    .kom-auth-card input{border-color:#cfddf1;color:#142746;background:#fff}
-    .kom-auth-card input:focus{outline:3px solid #2465d52b;border-color:#3973d0}
-    .kom-auth-message{background:#fff4cf;color:#745200;border:1px solid #f1dc98}
+    /* Platform-approved royal red, vanilla and royal brown identity */
+    .kom-auth-overlay,.kom-admin-overlay{background:rgba(55,20,17,.72);backdrop-filter:blur(8px)}
+    .kom-auth-card,.kom-admin-card{background:linear-gradient(145deg,#fffdf9 0%,#f8eee3 100%);border:1px solid #ead7c4;box-shadow:0 28px 80px rgba(55,20,17,.28);color:#39271f}
+    .kom-auth-card h2,.kom-admin-head h2,.kom-admin-tile strong{color:#78372f}
+    .kom-auth-sub,.kom-auth-note,.kom-admin-tile span{color:#786b62}
+    .kom-auth-tabs button{border-color:#ead7c4;color:#78372f;background:#fffdf9}
+    .kom-auth-tabs button.active{background:linear-gradient(135deg,#a52e32,#78252b);border-color:#92272d;color:#fff}
+    .kom-auth-card input{border-color:#dfcbb8;color:#39271f;background:#fff}
+    .kom-auth-card input:focus{outline:3px solid #a52e322b;border-color:#a52e32}
+    .kom-auth-message{background:#fff3dc;color:#684632;border:1px solid #ead7c4}
     .kom-auth-message.error{background:#fff0ee;color:#9a3028;border-color:#f3c5bf}
-    .kom-account-chip{color:#1746a2;background:#edf4ff;border-color:#cbdcf6}
-    .kom-account-chip:hover{background:#dceaff}
-    .kom-admin-status{background:#e8f7ee;color:#17643a;border:1px solid #c8ead4}
-    .kom-admin-tile{background:#fff;border-color:#dce7f7;box-shadow:0 5px 14px #102b550b}
-`;
-  style.textContent += `
-    /* Premium owner control center: bright gold is a primary brand color */
-    .kom-account-chip{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 17px!important;max-width:220px!important;border:1px solid #f5c84b!important;border-radius:13px!important;background:linear-gradient(135deg,#ffe99a 0%,#f4b51c 48%,#d99308 100%)!important;color:#102b55!important;font-size:13px!important;font-weight:900!important;box-shadow:0 4px 0 #b77b08,0 9px 18px rgba(190,132,10,.25)!important;text-shadow:0 1px rgba(255,255,255,.55);transition:transform .2s,box-shadow .2s}
-    .kom-account-chip:before{content:"♛";font-size:17px;color:#102b55}
-    .kom-account-chip:hover{background:linear-gradient(135deg,#fff0b8,#ffd34d 52%,#e7a20d)!important;transform:translateY(-2px);box-shadow:0 6px 0 #b77b08,0 13px 22px rgba(190,132,10,.3)!important}
+    .kom-account-chip{color:#78372f;background:#fff2e8;border-color:#dfc2a8}
+    .kom-account-chip:hover{background:#f5e2d2}
+    .kom-admin-status{background:#eaf5ed;color:#28623a;border:1px solid #c8ead4}
+    .kom-admin-tile{background:#fffdf9;border-color:#ead7c4;box-shadow:0 5px 14px rgba(85,48,35,.07)}
+    /* Owner controls follow the approved warm brand palette */
+    .kom-account-chip{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 17px!important;max-width:220px!important;border:1px solid #d9a69a!important;border-radius:13px!important;background:linear-gradient(135deg,#fff7ec 0%,#f0d9c6 48%,#d9b39a 100%)!important;color:#78372f!important;font-size:13px!important;font-weight:900!important;box-shadow:0 4px 0 #a97b68,0 9px 18px rgba(120,55,47,.16)!important;transition:transform .2s,box-shadow .2s}
+    .kom-account-chip:before{content:"♛";font-size:17px;color:#78372f}
+    .kom-account-chip:hover{background:linear-gradient(135deg,#fffaf2,#f3e0cf 52%,#dfbda5)!important;transform:translateY(-2px);box-shadow:0 6px 0 #a97b68,0 13px 22px rgba(120,55,47,.2)!important}
     .kom-admin-overlay{padding:14px!important;background:rgba(5,20,48,.82)!important;backdrop-filter:blur(12px)!important}
-    .kom-admin-card{width:min(100%,900px)!important;max-height:94vh!important;padding:0!important;overflow:auto!important;border:1px solid #f4c64d!important;border-radius:25px!important;background:#f4f7fc!important;box-shadow:0 35px 100px rgba(0,0,0,.42)!important}
-    .kom-admin-hero{min-height:220px;position:relative;overflow:hidden;padding:23px 30px 27px;background:radial-gradient(circle at 82% 30%,rgba(244,181,28,.28),transparent 23%),linear-gradient(115deg,#0c2146 0%,#1746a2 58%,#2868ce 100%);color:#fff}
+    .kom-admin-card{width:min(100%,900px)!important;max-height:94vh!important;padding:0!important;overflow:auto!important;border:1px solid #dfbca7!important;border-radius:25px!important;background:#f4f7fc!important;box-shadow:0 35px 100px rgba(0,0,0,.42)!important}
+    .kom-admin-hero{min-height:220px;position:relative;overflow:hidden;padding:23px 30px 27px;background:radial-gradient(circle at 82% 30%,rgba(255,220,190,.28),transparent 23%),linear-gradient(115deg,#78252b 0%,#a52e32 58%,#c34a43 100%);color:#fff}
     .kom-admin-hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(255,215,100,.3);border-radius:50%;left:-90px;bottom:-205px;box-shadow:0 0 0 22px rgba(255,255,255,.045),0 0 0 48px rgba(255,255,255,.035)}
     .kom-admin-brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:900;color:#fff}
-    .kom-admin-brand small{display:block;font-size:11px;font-weight:600;color:#f8d879;letter-spacing:.5px}
-    .kom-admin-crown{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#fff0b4,#f4b51c);color:#102b55;font-size:27px;box-shadow:0 4px 0 #b57b09,0 8px 16px #061a3e66}
+    .kom-admin-brand small{display:block;font-size:11px;font-weight:600;color:#ffe2c8;letter-spacing:.5px}
+    .kom-admin-crown{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#fff4e4,#e8c4a8);color:#78372f;font-size:27px;box-shadow:0 4px 0 #b57b09,0 8px 16px #061a3e66}
     .kom-admin-close{position:absolute;left:24px;top:24px;width:38px;height:38px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff18;color:#fff;font-size:18px;cursor:pointer}
     .kom-admin-close:hover{background:#f4b51c;color:#102b55;border-color:#f4b51c}
     .kom-admin-hero-copy{position:relative;z-index:1;margin-top:22px}
@@ -234,6 +232,10 @@
     .kom-pending-chip{padding:4px 9px;border-radius:99px;background:#f2f5fa;color:#41536b}
     .kom-pending-description{white-space:pre-wrap;overflow-wrap:anywhere;color:#4e5d70;font-size:13px;line-height:1.8}
     .kom-pending-contact{margin:10px 0;padding:10px;border-radius:10px;background:#fff7e5;color:#6b4a14;font-size:12px;line-height:1.8}
+    .kom-pending-specialty{margin:10px 0;padding:12px;border:1px solid #eadfd1;border-radius:11px;background:#fffaf2;color:#684632;font-size:12px;line-height:1.8}
+    .kom-pending-specialty dl{display:grid;grid-template-columns:minmax(90px, .35fr) 1fr;gap:5px 12px;margin:8px 0 0}
+    .kom-pending-specialty dt{font-weight:800;color:#684632}
+    .kom-pending-specialty dd{margin:0;color:#51443b;overflow-wrap:anywhere}
     .kom-pending-reason{width:100%;min-height:65px;margin:8px 0;padding:9px;border:1px solid #d8e1ed;border-radius:9px;font:inherit;resize:vertical}
     .kom-pending-actions{display:flex;flex-wrap:wrap;gap:8px}
     .kom-pending-actions button{border:0;border-radius:9px;padding:10px 15px;font:inherit;font-weight:800;cursor:pointer}
@@ -314,6 +316,26 @@
         detailBox.className = "kom-pending-description";
         detailBox.textContent = details.map(([label,value]) => label + ": " + value).join("\n");
         card.append(detailBox);
+      }
+
+      const specialtyEntries = Object.entries(item.attributes || {}).filter(([, value]) =>
+        typeof value === "string" && value.trim()
+      );
+      if (specialtyEntries.length) {
+        const specialtyBox = document.createElement("div");
+        specialtyBox.className = "kom-pending-specialty";
+        const specialtyTitle = document.createElement("strong");
+        specialtyTitle.textContent = "مواصفات التخصص";
+        const specialtyList = document.createElement("dl");
+        specialtyEntries.forEach(([key, value]) => {
+          const term = document.createElement("dt");
+          term.textContent = key.replace(/_/g, " ");
+          const description = document.createElement("dd");
+          description.textContent = value;
+          specialtyList.append(term, description);
+        });
+        specialtyBox.append(specialtyTitle, specialtyList);
+        card.append(specialtyBox);
       }
 
       const privateContact = contacts.get(item.id);
