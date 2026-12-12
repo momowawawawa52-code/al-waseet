@@ -103,16 +103,16 @@
     panel.className = "kom-practical-assistant";
     panel.setAttribute("aria-label", "مساعد إعداد بيانات الإعلان");
     panel.innerHTML =
-      '<div class="kom-assistant-heading"><span class="kom-assistant-mark" aria-hidden="true">✦</span><div><span class="kom-assistant-kicker">أداة عملية داخل منصة كوم</span><h2>مساعد إعداد بيانات الفرصة</h2><p>رتّب المعلومات الأساسية قبل إرسالها للمراجعة. الأداة لا تنشر ولا تحفظ بياناتك.</p></div></div>' +
-      '<form class="kom-assistant-form" novalidate><label class="kom-assistant-intent"><span>نوع الإعلان</span><select data-kom-listing-type><option value="offer">معروض — لدي سلعة أو خدمة أو فرصة</option><option value="request">مطلوب — أبحث عن سلعة أو خدمة أو فرصة</option></select><small>اختر اتجاه الإعلان، ثم استكمل بيانات التخصص.</small></label><div class="kom-assistant-fields">' +
+      '<div class="kom-assistant-heading"><span class="kom-assistant-mark" aria-hidden="true">✦</span><div><span class="kom-assistant-kicker">أداة عملية داخل منصة كوم</span><h2>إعداد إعلان المعروض أو المطلوب</h2><p>أكمل بيانات تخصصك، ثم أرسل الإعلان لمراجعة المالك. لن يظهر للعامة قبل الموافقة.</p></div></div>' +
+      '<form class="kom-assistant-form" novalidate><label class="kom-assistant-field"><span>عنوان الإعلان <b>*</b></span><input type="text" data-kom-title maxlength="180" minlength="5" required placeholder="اكتب عنوانًا واضحًا للإعلان"></label><label class="kom-assistant-intent"><span>نوع الإعلان</span><select data-kom-listing-type><option value="offer">معروض — لدي سلعة أو خدمة أو فرصة</option><option value="request">مطلوب — أبحث عن سلعة أو خدمة أو فرصة</option></select><small>اختر اتجاه الإعلان، ثم استكمل بيانات التخصص.</small></label><div class="kom-assistant-fields">' +
       fields.map(([key,label,required,placeholder]) =>
         '<label class="kom-assistant-field"><span>' + esc(label) + (required ? ' <b>*</b>' : '') +
         '</span><textarea rows="2" data-kom-field="' + esc(key) + '" data-required="' + (required ? "yes" : "no") +
         '" placeholder="' + esc(placeholder) + '"></textarea></label>'
       ).join("") +
-      '</div><div class="kom-assistant-status" data-kom-status role="status">أدخل البيانات، وسنوضح لك ما ينقص قبل تجهيز الملخص.</div>' +
-      '<div class="kom-assistant-actions"><button type="submit" class="kom-assistant-primary">تجهيز ملخص المراجعة</button><button type="button" data-kom-ai-review class="kom-assistant-ai">مراجعة مساعدة عبر المنصة</button><button type="button" data-kom-clear class="kom-assistant-secondary">مسح الحقول</button></div>' +
-      '<p class="kom-assistant-ai-status" data-kom-ai-status role="status">المراجعة المتصلة تتطلب تسجيل الدخول، وهي غير مفعلة في نسخة المعاينة.</p></form>' +
+      '</div><div class="kom-assistant-extra-fields"><label class="kom-assistant-field"><span>المحافظة (اختياري)</span><input type="text" data-kom-governorate maxlength="80" placeholder="مثال: الجيزة"></label><label class="kom-assistant-field"><span>المدينة أو المنطقة (اختياري)</span><input type="text" data-kom-city maxlength="120" placeholder="مثال: 6 أكتوبر"></label></div><details class="kom-assistant-private"><summary>بيانات تواصل خاصة (اختياري — لا تظهر للعامة)</summary><p>هذه البيانات تحفظ في جدول خاص ولا تظهر في الإعلان العام، وتتاح للمراجعة الإدارية فقط.</p><label class="kom-assistant-field"><span>اسم جهة التواصل</span><input type="text" data-kom-contact-name maxlength="100" autocomplete="name"></label><label class="kom-assistant-field"><span>رقم التواصل</span><input type="tel" data-kom-contact-phone maxlength="32" autocomplete="tel" inputmode="tel"></label><label class="kom-assistant-field"><span>البريد الإلكتروني</span><input type="email" data-kom-contact-email maxlength="254" autocomplete="email"></label></details><div class="kom-assistant-status" data-kom-status role="status">أدخل البيانات، وسنوضح لك ما ينقص قبل تجهيز الملخص.</div>' +
+      '<div class="kom-assistant-actions"><button type="submit" class="kom-assistant-primary">تجهيز ملخص البيانات</button><button type="button" data-kom-submit class="kom-assistant-submit">إرسال الإعلان لمراجعة المالك</button><button type="button" data-kom-ai-review class="kom-assistant-ai">مراجعة مساعدة عبر المنصة</button><button type="button" data-kom-clear class="kom-assistant-secondary">مسح الحقول</button></div>' +
+      '<p class="kom-assistant-ai-status" data-kom-ai-status role="status">المراجعة المساعدة اختيارية، ولا تعني اعتماد الإعلان.</p><p class="kom-assistant-submit-status" data-kom-submit-status role="status">الإرسال الفعلي يتطلب تسجيل الدخول وتفعيل النسخة التشغيلية وترحيل قاعدة البيانات.</p></form>' +
       '<div class="kom-assistant-result" data-kom-result hidden><label for="kom-assistant-output">ملخص منظم للمراجعة</label><textarea id="kom-assistant-output" rows="8" readonly></textarea><button type="button" data-kom-copy class="kom-assistant-secondary">نسخ الملخص</button><p>هذا الملخص مسودة تنظيمية فقط، ولا يُعد إثباتًا لصحة الفرصة أو موافقة على نشرها.</p></div>' +
       '<div class="kom-assistant-ai-result" data-kom-ai-result hidden><h3 data-kom-ai-mode></h3><p data-kom-ai-summary></p><ul data-kom-ai-missing></ul><ul data-kom-ai-warnings></ul><p>تظل مراجعة المصدر والمستندات وقرار النشر من اختصاص المالك.</p></div>';
 
@@ -125,10 +125,28 @@
     const aiButton = panel.querySelector("[data-kom-ai-review]");
     const aiStatus = panel.querySelector("[data-kom-ai-status]");
     const aiResult = panel.querySelector("[data-kom-ai-result]");
+    const titleInput = panel.querySelector("[data-kom-title]");
+    const submitButton = panel.querySelector("[data-kom-submit]");
+    const submitStatus = panel.querySelector("[data-kom-submit-status]");
+    const categoryPath = anchor.dataset.komCategoryPath || category;
+    const categoryId = window.KOM_CATEGORY_ID_BY_PATH?.[categoryPath];
 
     if (window.KOM_PREVIEW_MODE || !window.KOM_ASSISTANT_API) {
       aiButton.disabled = true;
       aiButton.title = "يتاح بعد تفعيل تسجيل الدخول في النسخة التشغيلية";
+    }
+    if (window.KOM_PREVIEW_MODE) {
+      submitButton.disabled = true;
+      submitStatus.textContent = "الإرسال متوقف عمدًا في نسخة المعاينة المنفصلة؛ لا يتم الاتصال بقاعدة البيانات.";
+    } else if (!window.KOM_AUTH?.functions?.invoke) {
+      submitButton.disabled = true;
+      submitStatus.textContent = "سجّل الدخول أولًا. إذا لم يظهر زر الحساب، فميزة الحسابات لم تُفعّل في هذه النسخة بعد.";
+    } else if (!categoryId) {
+      submitButton.disabled = true;
+      submitStatus.textContent = "تعذر تحديد التصنيف من قاعدة البيانات؛ لن نرسل الإعلان إلى تصنيف غير مؤكد.";
+    } else {
+      submitButton.disabled = false;
+      submitStatus.textContent = "جاهز للإرسال. سيظل الإعلان قيد المراجعة ولن يظهر للعامة قبل موافقة المالك.";
     }
 
     function missingFields() {
@@ -153,7 +171,7 @@
       event.preventDefault();
       updateStatus();
       const listingType = panel.querySelector("[data-kom-listing-type]")?.value || "offer";
-      const lines = ["منصة كوم — ملخص بيانات للمراجعة", "القسم: " + category, "نوع الإعلان: " + (listingType === "request" ? "مطلوب" : "معروض"), ""];
+      const lines = ["منصة كوم — ملخص بيانات للمراجعة", "القسم: " + categoryPath, "عنوان الإعلان: " + (titleInput.value.trim() || "غير مستكمل"), "نوع الإعلان: " + (listingType === "request" ? "مطلوب" : "معروض"), ""];
       inputs.forEach(input => {
         const label = input.closest("label")?.querySelector("span")?.textContent.replace("*","").trim() || input.dataset.komField;
         lines.push(label + ": " + (input.value.trim() || "غير مستكمل"));
@@ -162,6 +180,87 @@
       lines.push("تنبيه: يلزم التحقق البشري من المصدر والمستندات وصلاحية جهة الإسناد قبل النشر.");
       output.value = lines.join("\n");
       result.hidden = false;
+    });
+
+
+    submitButton.addEventListener("click", async () => {
+      if (window.KOM_PREVIEW_MODE) {
+        submitStatus.textContent = "نسخة المعاينة لا ترسل بيانات ولا تتصل بقاعدة الإنتاج.";
+        return;
+      }
+      if (!window.KOM_AUTH?.functions?.invoke) {
+        submitStatus.textContent = "سجّل الدخول من زر الحساب أولًا.";
+        document.getElementById("loginBtn")?.click();
+        return;
+      }
+      if (!categoryId) {
+        submitStatus.textContent = "التصنيف غير معروف في قاعدة البيانات؛ لم يتم إرسال أي بيانات.";
+        return;
+      }
+      if (titleInput.value.trim().length < 5 || titleInput.value.trim().length > 180 || missingFields().length) {
+        submitStatus.textContent = "أكمل عنوان الإعلان وجميع البيانات الأساسية المطلوبة قبل الإرسال.";
+        titleInput.focus();
+        updateStatus();
+        return;
+      }
+      const values = currentFields();
+      const description = inputs.map(input => {
+        const label = input.closest("label")?.querySelector("span")?.textContent.replace("*","").trim() || input.dataset.komField;
+        return label + ": " + input.value.trim();
+      }).join("\\n");
+      if (description.length < 20) {
+        submitStatus.textContent = "أضف تفاصيل كافية للإعلان قبل الإرسال.";
+        return;
+      }
+      const privateContact = {
+        name: panel.querySelector("[data-kom-contact-name]").value.trim(),
+        phone: panel.querySelector("[data-kom-contact-phone]").value.trim(),
+        email: panel.querySelector("[data-kom-contact-email]").value.trim()
+      };
+      submitButton.disabled = true;
+      submitStatus.textContent = "جارٍ التحقق من الحساب وإرسال الإعلان إلى قائمة مراجعة المالك...";
+      try {
+        const { data, error } = await window.KOM_AUTH.functions.invoke("kom-submit-opportunity", {
+          body: {
+            category_id: Number(categoryId),
+            listing_type: panel.querySelector("[data-kom-listing-type]").value,
+            title: titleInput.value.trim(),
+            description,
+            attributes: values,
+            governorate: panel.querySelector("[data-kom-governorate]").value.trim() || null,
+            city: panel.querySelector("[data-kom-city]").value.trim() || null,
+            work_scope: values.scope || values.service || values.item || null,
+            quantity: values.quantity || null,
+            payment_terms: values.payment || values.terms || null,
+            private_contact: privateContact
+          }
+        });
+        if (error) {
+          if (/401|unauthorized|invalid_session/i.test(error.message || "")) throw new Error("sign_in_required");
+          throw new Error("submission_failed");
+        }
+        if (!data?.ok || data.status !== "pending") throw new Error(data?.error || "submission_failed");
+        submitStatus.textContent = "تم استلام إعلانك وإرساله لمراجعة المالك. رقم المتابعة: " + data.id + ". لن يظهر للعامة قبل الموافقة.";
+        form.reset();
+        result.hidden = true;
+        aiResult.hidden = true;
+        updateStatus();
+      } catch (error) {
+        const messages = {
+          sign_in_required: "انتهت جلسة الدخول أو لم تسجل الدخول. سجّل الدخول ثم أعد المحاولة.",
+          submission_rate_limit: "وصلت للحد المؤقت للإرسال. حاول مرة أخرى لاحقًا.",
+          remove_private_contact_or_direct_payment_details: "احذف أرقام التواصل أو بيانات التحويل المباشر من الوصف العام، ويمكن وضع وسيلة التواصل في الخانات الخاصة.",
+          submission_service_unavailable: "خدمة الإرسال لم تُفعّل بعد على الخادم.",
+          submission_quota_unavailable: "نظام الحماية من الإرسال المتكرر لم يُفعّل بعد.",
+          category_not_available: "هذا التصنيف غير متاح حاليًا.",
+          submission_save_failed: "تعذر حفظ الإعلان. لم يتم نشره. حاول لاحقًا.",
+          private_contact_save_failed: "تعذر حفظ بيانات التواصل الخاصة؛ لم يتم اعتماد الإعلان.",
+          submission_failed: "تعذر إرسال الإعلان. راجع البيانات وحاول لاحقًا."
+        };
+        submitStatus.textContent = messages[error.message] || messages.submission_failed;
+      } finally {
+        submitButton.disabled = Boolean(window.KOM_PREVIEW_MODE) || !window.KOM_AUTH?.functions?.invoke || !categoryId;
+      }
     });
 
     aiButton.addEventListener("click", async () => {
