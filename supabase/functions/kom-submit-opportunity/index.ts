@@ -173,9 +173,16 @@ Deno.serve(async (req: Request) => {
       opportunity.expected_start_date = date;
     }
 
+    // Insert the public opportunity with the caller's JWT so RLS independently enforces
+    // owner_id = auth.uid() and status = pending. The service credential is never used here.
     const insertResponse = await fetch(supabaseUrl + "/rest/v1/opportunities", {
       method: "POST",
-      headers: { ...adminHeaders, Prefer: "return=representation" },
+      headers: {
+        apikey: publishableKey,
+        Authorization: authHeader,
+        "Content-Type": "application/json",
+        Prefer: "return=representation",
+      },
       signal: AbortSignal.timeout(12000),
       body: JSON.stringify(opportunity),
     });
@@ -201,7 +208,9 @@ Deno.serve(async (req: Request) => {
       });
       if (!contactResponse.ok) {
         await fetch(supabaseUrl + "/rest/v1/opportunities?id=eq." + encodeURIComponent(opportunityId), {
-          method: "DELETE", headers: adminHeaders, signal: AbortSignal.timeout(8000),
+          method: "DELETE",
+          headers: { apikey: publishableKey, Authorization: authHeader },
+          signal: AbortSignal.timeout(8000),
         });
         console.error("KOM private contact save failed", contactResponse.status, await contactResponse.text());
         return reply({ error: "private_contact_save_failed" }, 503, origin);
