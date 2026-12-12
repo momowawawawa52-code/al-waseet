@@ -115,7 +115,7 @@
     panel.className = "kom-practical-assistant";
     panel.setAttribute("aria-label", "مساعد إعداد بيانات الإعلان");
     panel.innerHTML =
-      '<div class="kom-assistant-heading"><span class="kom-assistant-mark" aria-hidden="true">✦</span><div><span class="kom-assistant-kicker">أداة عملية داخل منصة كوم</span><h2>إعداد إعلان المعروض أو المطلوب</h2><p>أكمل بيانات تخصصك، ثم أرسل الإعلان لمراجعة المالك. لن يظهر للعامة قبل الموافقة.</p></div></div>' +
+      '<div class="kom-assistant-heading"><span class="kom-assistant-mark" aria-hidden="true">✦</span><div><span class="kom-assistant-kicker">أداة عملية داخل منصة كوم</span><h2>إعداد إعلان المعروض أو المطلوب</h2><p>أكمل بيانات تخصصك. لا يتم إرسالها أو حفظها إلا بعد ضغطك على زر الإرسال، وتظل قيد المراجعة حتى موافقة المالك.</p></div></div>' +
       '<form class="kom-assistant-form" novalidate><label class="kom-assistant-field"><span>عنوان الإعلان <b>*</b></span><input type="text" data-kom-title maxlength="180" minlength="5" required placeholder="اكتب عنوانًا واضحًا للإعلان"></label><label class="kom-assistant-intent"><span>نوع الإعلان</span><select data-kom-listing-type><option value="offer">معروض — لدي سلعة أو خدمة أو فرصة</option><option value="request">مطلوب — أبحث عن سلعة أو خدمة أو فرصة</option></select><small>اختر اتجاه الإعلان، ثم استكمل بيانات التخصص.</small></label><div class="kom-assistant-fields">' +
       fields.map(([key,label,required,placeholder]) =>
         '<label class="kom-assistant-field"><span>' + esc(label) + (required ? ' <b>*</b>' : '') +
