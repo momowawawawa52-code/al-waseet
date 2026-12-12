@@ -3,6 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
+const navigation = fs.readFileSync("navigation.js", "utf8");
 
 const registryPath = path.join("icons", "kom-icon-registry.json");
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"));
