@@ -35,7 +35,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export async function handleSubmitOpportunity(req: Request): Promise<Response> {
   const origin = req.headers.get("origin");
   if (origin && origin !== ALLOWED_ORIGIN) return reply({ error: "origin_not_allowed" }, 403, origin);
-  if (req.method === "OPTIONS") return new Response("ok", { status: 204, headers: { ...JSON_HEADERS, "Access-Control-Allow-Origin": ALLOWED_ORIGIN, "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" } });
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...JSON_HEADERS, "Access-Control-Allow-Origin": ALLOWED_ORIGIN, "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" } });
   if (req.method !== "POST") return reply({ error: "method_not_allowed" }, 405, origin);
 
   try {
