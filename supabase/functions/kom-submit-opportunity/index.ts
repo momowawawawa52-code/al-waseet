@@ -114,7 +114,7 @@ export async function handleSubmitOpportunity(req: Request): Promise<Response> {
       if (value && containsPrivateOrPaymentData(value)) return reply({ error: "private_data_in_" + field }, 400, origin);
       if (value) optionalFields[field] = value;
     }
-    let expectedStartDate: string | undefined;
+    let expectedStartDate: string | null = null;
     try {
       expectedStartDate = parseExpectedStartDate(body.expected_start_date);
     } catch {
