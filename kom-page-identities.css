@@ -472,3 +472,10 @@ body[data-page-leaf="تنظيم فعاليات"]{--kom-page-accent:#9b5e3f;--kom
 body[data-page-leaf="تنظيم فعاليات"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
 body[data-page-leaf="تنظيم فعاليات"] .subcategory-card{border-bottom:4px solid #9b5e3f!important}
 @media(max-width:760px){body[data-page-leaf] .kom-leaf-guide{margin-inline:0;padding:14px}}
+
+/* Vehicle search: private cars, trucks and transport equipment */
+.kom-vehicle-search{margin:22px 0;padding:clamp(16px,2.5vw,26px);border:1px solid rgba(181,31,42,.18);border-radius:22px;background:linear-gradient(135deg,#fffaf1,#fff 72%);box-shadow:0 12px 34px rgba(93,47,39,.08)}
+.kom-vehicle-search header>span{color:#a51e29;font-weight:800;font-size:.84rem}.kom-vehicle-search h2{margin:7px 0;color:#71302a;font-size:clamp(1.15rem,2vw,1.55rem)}.kom-vehicle-search p{margin:0 0 16px;color:#65534b;line-height:1.8}
+.kom-vehicle-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kom-vehicle-filter-grid label{display:grid;gap:7px;color:#71302a;font-weight:700;font-size:.9rem}.kom-vehicle-filter-grid select,.kom-vehicle-filter-grid input{width:100%;min-width:0;min-height:44px;padding:9px 11px;border:1px solid #e7d7c8;border-radius:11px;background:#fff;color:#39251f;font:inherit}.kom-vehicle-filter-grid select:focus,.kom-vehicle-filter-grid input:focus{outline:3px solid rgba(181,31,42,.18);border-color:#b51f2a}.kom-vehicle-filter-grid select:disabled{background:#f4eee6;color:#9a8c80}
+.kom-vehicle-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.kom-vehicle-actions button{border:0;border-radius:10px;padding:10px 16px;background:#b51f2a;color:#fff;font:inherit;font-weight:800}.kom-vehicle-actions strong{color:#71302a}.kom-vehicle-actions small{flex-basis:100%;color:#77675d;line-height:1.6}
+@media(max-width:760px){.kom-vehicle-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kom-vehicle-search{padding:15px;border-radius:16px}}@media(max-width:390px){.kom-vehicle-filter-grid{grid-template-columns:1fr}}
