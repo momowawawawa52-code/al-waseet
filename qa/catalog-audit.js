@@ -74,8 +74,8 @@ const payloadMatch = seed.match(/\$kom_payload\$([\s\S]*?)\$kom_payload\$/);
 assert.ok(payloadMatch, "Canonical taxonomy JSON payload is missing");
 const actual = JSON.parse(payloadMatch[1]);
 
-assert.equal(Object.keys(tree).length, 13, "Expected 13 main sections");
-assert.equal(expected.length, 601, "Expected 601 taxonomy nodes after adding buses and minibuses");
+assert.equal(Object.keys(tree).length, 14, "Expected 14 main sections");
+assert.equal(expected.length, 660, "Expected 660 taxonomy nodes after adding the home, kitchen and appliance section");
 assert.equal(actual.length, expected.length, "Seed file must contain every catalogue node");
 assert.equal(new Set(expected.map(item => item.path)).size, expected.length, "Catalogue paths must be unique");
 assert.equal(new Set(expected.map(item => item.slug)).size, expected.length, "Stable category slugs must be unique");
