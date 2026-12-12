@@ -20,6 +20,7 @@ declare
   v_listing_type text;
   v_attributes jsonb;
   v_private_contact jsonb;
+  v_expected_start_date date;
 begin
   if p_user_id is null
      or jsonb_typeof(p_opportunity) is distinct from 'object'
@@ -38,6 +39,12 @@ begin
   v_listing_type := p_opportunity ->> 'listing_type';
   v_attributes := coalesce(p_opportunity -> 'attributes', '{}'::jsonb);
   v_private_contact := coalesce(p_private_contact, '{}'::jsonb);
+
+  begin
+    v_expected_start_date := nullif(p_opportunity ->> 'expected_start_date', '')::date;
+  exception when invalid_datetime_format or datetime_field_overflow then
+    raise exception using errcode = '22023', message = 'invalid_expected_start_date';
+  end;
 
   if v_category_id is null
      or v_title is null or length(v_title) < 5 or length(v_title) > 180
@@ -76,7 +83,7 @@ begin
     nullif(btrim(p_opportunity ->> 'work_scope'), ''),
     nullif(btrim(p_opportunity ->> 'quantity'), ''),
     nullif(btrim(p_opportunity ->> 'payment_terms'), ''),
-    nullif(p_opportunity ->> 'expected_start_date', '')::date
+    v_expected_start_date
   )
   returning id into v_opportunity_id;
 
