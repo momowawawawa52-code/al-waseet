@@ -12,6 +12,9 @@ const index = fs.readFileSync("index.html", "utf8");
 
 assert.ok(submit.includes("/auth/v1/user"), "Submission endpoint must verify the user session with Auth");
 assert.ok(submit.includes("owner_id: user.id"), "Owner identity must come from the verified session, not request payload");
+assert.ok(submit.includes("Authorization: authHeader"), "The public opportunity insert must carry the caller JWT so RLS checks ownership");
+assert.ok(submit.includes("status: \"pending\""), "The server must force the initial pending status");
+assert.ok(!submit.includes("headers: { ...adminHeaders, Prefer: \"return=representation\" }"), "The service credential must not insert public opportunities");
 assert.ok(submit.includes('status: "pending"'), "Every new opportunity must start pending");
 assert.ok(submit.includes('listing_type: listingType'), "The endpoint must preserve offer/request direction");
 assert.ok(submit.includes("consume_kom_submission_quota"), "Submission endpoint must enforce a server-side rate limit");
