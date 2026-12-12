@@ -54,6 +54,8 @@ assert.ok(auth.includes("أوقفنا المراجعة"), "The owner must be tol
 assert.ok(auth.includes("Object.entries(item.attributes || {})"), "Owner review must show specialty-specific attributes");
 assert.ok(auth.includes('description.textContent = value'), "Specialty values must be rendered as text, not interpreted as HTML");
 assert.ok(auth.includes("#a52e32") && auth.includes("#fffdf9") && auth.includes("#78372f"), "Owner dashboard must follow the approved red, vanilla and brown palette");
+assert.ok(!auth.includes("background:rgba(5,20,48,.82)!important") && !auth.includes("background:#f4f7fc!important"), "Late owner-dashboard overrides must not reintroduce the rejected navy/blue palette");
+assert.ok(auth.includes("background:rgba(55,20,17,.76)!important") && auth.includes("background:#fffdf9!important"), "Owner dashboard overlay and card must retain the approved warm palette");
 assert.ok(auth.includes("role !== \"admin\""), "Dashboard access must verify the current profile role before opening");
 assert.ok(workflow.includes("deno check supabase/functions/kom-submit-opportunity/index.ts"), "Submission Edge Function must be type checked in CI");
 assert.ok(index.includes("window.KOM_PREVIEW_MODE=true"), "Preview must remain isolated from production data");
