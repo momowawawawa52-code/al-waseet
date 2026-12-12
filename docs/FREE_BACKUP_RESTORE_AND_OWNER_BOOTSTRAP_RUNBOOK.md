@@ -12,14 +12,14 @@ Run from a trusted local computer with Docker and the Supabase CLI installed. Ob
 ```sh
 export DB_URL='postgresql://...'
 supabase db dump --db-url "$DB_URL" -f roles.sql --role-only
-supabase db dump --db-url "$DB_URL" -f schema.sql
+supabase db dump --db-url "$DB_URL" --schema public,private -f schema.sql
 supabase db dump --db-url "$DB_URL" -f data.sql --use-copy --data-only
 ```
 
 - Store the three files in an encrypted local folder and a second private off-site location.
 - Record the export date, project ref, CLI version, and file checksums.
 - Do not upload dumps to this public Git repository or any public artifact.
-- Storage file objects, Edge Function source/configuration, Auth provider settings, secrets, and DNS are not all contained in a database dump; preserve those separately through their respective controlled exports/configuration records.
+- This logical export is not a full platform snapshot: Auth-managed data/configuration, Storage file objects, Edge Function source/configuration, secrets, and DNS are not all contained in it. Preserve these separately through their respective controlled exports/configuration records. Validate whether any required Auth data needs a separate supported export before treating the backup as complete.
 - Supabase's managed daily backups and PITR are not assumed available on the Free plan.
 
 ## 2. Restore drill (must happen before production migrations)
