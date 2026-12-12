@@ -13,8 +13,9 @@ alter table private.kom_platform_owner_identity enable row level security;
 revoke all on table private.kom_platform_owner_identity from public, anon, authenticated, service_role;
 grant select on table private.kom_platform_owner_identity to postgres;
 
-insert into private.kom_platform_owner_identity (singleton, owner_user_id)
-values (true, 'b99e03cd-2046-4918-b60e-c201d6257f8e'::uuid);
+-- Bootstrap the singleton owner row separately through the Supabase SQL editor
+-- after verifying the owner account. Never commit an account UUID to this public repository.
+-- Until that secure bootstrap is completed, private.is_platform_admin() fails closed.
 
 create or replace function private.is_platform_admin()
 returns boolean
