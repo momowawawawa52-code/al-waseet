@@ -1,0 +1,37 @@
+# Phase 11 — security review notes for offer/request workflow
+Date: 2026-12-12
+Status: review in progress; no production changes made.
+
+## Existing connected-database controls observed (read-only inspection)
+- `public.opportunities`: RLS enabled. Existing policies allow authenticated owners to insert only rows where `owner_id = auth.uid()` and `status = 'pending'`; public reads are limited to approved rows, while owners and platform admins can see their permitted records. Owner updates/deletes are limited to pending rows; platform admins can moderate.
+- `public.opportunity_private_contacts`: RLS enabled with an admin-only policy. Contact details are not part of the public opportunity query.
+- `public.moderation_events`: RLS enabled and admin-only.
+- `public.audit_logs`: RLS enabled; admin-only read policy.
+- `public.profiles`: RLS enabled; users can read their own profile and admins can read profiles. A database trigger prevents non-admin users from changing their role.
+- Existing database triggers force non-admin opportunity inserts to `pending`, prevent non-admin publication-status changes, and record admin moderation changes in the moderation and audit tables.
+- A signup guard currently blocks general registration while account security is being prepared. This remains unchanged.
+
+## Advisor observations
+- Informational: `private.kom_ai_usage` has RLS enabled and no policies. Client roles have been explicitly revoked; this is intentionally server-only, so do not add a broad client policy to silence the advisory.
+- Warning: leaked-password protection is disabled in Auth. This was not changed because it is a live security setting and requires a separately reviewed owner-approved change.
+- Informational: five existing indexes are currently unused. The opportunities and moderation tables are empty or nearly empty; do not remove indexes based only on this early observation.
+
+## New staged implementation
+- The submission Edge Function verifies the caller with Supabase Auth.
+- Public opportunity insertion uses the caller's JWT, not the service credential, so the existing RLS owner and pending-only insert policy remains an independent enforcement layer.
+- The server credential is reserved for the private submission quota, private contact insertion, and audit logging.
+- The endpoint sets `owner_id` from the verified user and forces `status = 'pending'`; neither field is accepted from the client.
+- Private contact details are inserted separately into the existing admin-only table.
+- The migration adds `listing_type`, `attributes`, and a private server-side submission quota. It is staged only and has not been applied.
+
+## Required tests before enabling live submissions
+1. Anonymous submission is rejected.
+2. An authenticated user cannot submit for another owner.
+3. An authenticated user cannot set `approved` or any other publication status.
+4. A pending listing is visible to its owner and the platform owner, but not to other members or anonymous visitors.
+5. An approved listing appears in public results with the correct `offer/request` discriminator.
+6. Private contact details are inaccessible to anonymous users and ordinary members, and visible only to the authorized platform owner.
+7. Rejection requires a reason; approval/rejection records reviewer, timestamp, moderation event, and audit event.
+8. Submission rate limits fail closed if the quota service is unavailable.
+
+No migrations were applied, no Auth settings were changed, no Edge Function was deployed, and no branch was merged or published.
