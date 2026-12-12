@@ -17,7 +17,7 @@ assert.ok(activation.includes("owner_anchor_preflight"), "Owner identity activat
 assert.ok(!/count\(\*\) from public\.profiles where role = 'admin'\) = 1/.test(migration), "Migration must not infer owner identity from the current admin count");
 assert.ok(!/values\s*\(\s*true\s*,\s*['"][0-9a-f-]{36}/i.test(migration), "Owner UUID must never be hard-coded in the public migration");
 assert.ok(migration.includes("revoke all on table private.kom_platform_owner_identity from public, anon, authenticated, service_role"), "No API role may mutate or read the owner identity table directly");
-assert.ok(!/create or replace function private\\.is_platform_admin/i.test(migration), "Owner admin checks must not switch before verified bootstrap");
+assert.ok(!migration.includes("create or replace function private.is_platform_admin()"), "Owner admin checks must not switch before verified bootstrap");
 assert.ok(activation.includes("oi.owner_user_id = (select auth.uid())"), "Activated owner checks must compare the authenticated user to the immutable owner identity");
 assert.ok(activation.includes("p.role = 'admin'"), "The designated owner must retain the admin role");
 assert.ok(activation.includes("owner_identity_not_bootstrapped_exactly_once") && activation.includes("verified_owner_profile_missing_or_not_admin"), "Activation must fail closed until exactly one verified admin owner is bootstrapped");
