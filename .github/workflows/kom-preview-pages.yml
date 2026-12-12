@@ -54,6 +54,7 @@ jobs:
           test -f qa/submission-flow-audit.js
           test -f supabase/migrations/202612120004_staff_permission_foundation.sql
           test -f qa/staff-permission-foundation-audit.js
+          test -f qa/staff-permission-boundary-audit.js
           test -f supabase/migrations/202612120005_staff_roster_management.sql
           test -f qa/staff-roster-management-audit.js
           test -f supabase/migrations/202612120006_owner_identity_lock.sql
@@ -80,6 +81,7 @@ jobs:
           node qa/listing-intent-audit.js
           node qa/submission-flow-audit.js
           node qa/staff-permission-foundation-audit.js
+          node qa/staff-permission-boundary-audit.js
           node qa/staff-roster-management-audit.js
           node qa/owner-identity-lock-audit.js
           node qa/staff-access-isolation-audit.js
