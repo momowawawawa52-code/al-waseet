@@ -45,6 +45,8 @@ jobs:
           test -f qa/vehicle-search-audit.js
           test -f supabase/migrations/202612120003_listing_intent.sql
           test -f qa/listing-intent-audit.js
+          test -f qa/submission-flow-audit.js
+          test -f supabase/functions/kom-submit-opportunity/index.ts
       - name: Run structure, mobile responsiveness, and practical-tools audit
         run: |
           node qa/audit.js
@@ -53,6 +55,10 @@ jobs:
           node qa/specialty-page-audit.js
           node qa/vehicle-search-audit.js
           node qa/listing-intent-audit.js
+          node qa/submission-flow-audit.js
+          node --check navigation.js
+          node --check kom-practical-tools.js
+          node --check auth.js
           node qa/icon-library-audit.js
           node qa/backend-audit.js
       - name: Set up Deno for Edge Function checks
@@ -62,6 +68,7 @@ jobs:
       - name: Type-check and test the authenticated assistant function
         run: |
           deno check supabase/functions/kom-opportunity-assistant/index.ts
+          deno check supabase/functions/kom-submit-opportunity/index.ts
           deno test supabase/functions/kom-opportunity-assistant/logic_test.ts
       - name: Upload preview as downloadable artifact
         uses: actions/upload-artifact@v4
@@ -77,6 +84,7 @@ jobs:
             kom-brand-tokens.css
             kom-practical-tools.js
             kom-practical-tools.css
+            auth.js
             kom-ai-client.js
             docs/CATEGORY_SEARCH_STANDARD.md
             supabase/migrations/202612120002_vehicle_search_fields.sql
