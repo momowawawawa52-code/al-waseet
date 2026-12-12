@@ -498,3 +498,7 @@ body[data-page-leaf="حلل وطاسات"],body[data-page-leaf="أطقم أطب�
 body[data-page-leaf="حلل وطاسات"] .leaf-intro,body[data-page-leaf="أطقم أطباق"] .leaf-intro,body[data-page-leaf="أكواب وفناجين"] .leaf-intro,body[data-page-leaf="ملاعق وشوك وسكاكين مائدة"] .leaf-intro{background:linear-gradient(120deg,#fffaf0,#efe1ce 60%,#fffdf8)!important;border-radius:24px 10px!important}
 body[data-page-leaf="حلل وطاسات"] .subcategory-card,body[data-page-leaf="أطقم أطباق"] .subcategory-card,body[data-page-leaf="أكواب وفناجين"] .subcategory-card,body[data-page-leaf="ملاعق وشوك وسكاكين مائدة"] .subcategory-card{border-bottom:4px solid #8a583b!important}
 @media(max-width:760px){body[data-page-category="المنزل والمطبخ والأجهزة"] .subpage-intro{grid-template-columns:1fr!important}body[data-page-category="المنزل والمطبخ والأجهزة"] .intro-visual{min-height:190px}}
+
+body[data-page-leaf="مفروشات وأطقم سرير"],body[data-page-leaf="نجف ووحدات إضاءة"]{--kom-page-accent:#9b5540;--kom-page-accent-2:#d9b27f}
+body[data-page-leaf="مفروشات وأطقم سرير"] .leaf-intro,body[data-page-leaf="نجف ووحدات إضاءة"] .leaf-intro{background:linear-gradient(120deg,#fff8eb,#f0e1cf 60%,#fffdf8)!important;border-radius:18px 10px!important}
+body[data-page-leaf="مفروشات وأطقم سرير"] .subcategory-card,body[data-page-leaf="نجف ووحدات إضاءة"] .subcategory-card{border-bottom:4px solid #9b5540!important}
