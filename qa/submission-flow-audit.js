@@ -69,6 +69,11 @@ const moderationEnd = auth.indexOf('approve.addEventListener("click"', moderatio
 const moderationDecision = auth.slice(moderationStart, moderationEnd);
 assert.ok(moderationStart >= 0 && moderationEnd > moderationStart, "Owner moderation must have a bounded decision handler");
 assert.ok(moderationDecision.includes('.eq("status", "pending")'), "Moderation must use a pending-only compare-and-set to prevent stale or repeated decisions");
+assert.ok(moderationDecision.indexOf("approve.disabled = true;") >= 0 && moderationDecision.indexOf("reject.disabled = true;") >= 0, "Both decision controls must be disabled immediately when a moderation decision starts");
+assert.ok(moderationDecision.indexOf("approve.disabled = true;") < moderationDecision.indexOf(".update({ status: nextStatus"), "Duplicate approval clicks must be blocked before the database request starts");
+assert.ok(moderationDecision.indexOf("reject.disabled = true;") < moderationDecision.indexOf(".update({ status: nextStatus"), "Duplicate rejection clicks must be blocked before the database request starts");
+assert.ok(moderationDecision.includes('.eq("id", item.id).eq("status", "pending").select("id").maybeSingle()'), "Moderation must atomically target the selected still-pending row and require a returned row");
+assert.ok(moderationDecision.includes("approve.disabled = false;") && moderationDecision.includes("reject.disabled = false;"), "A stale compare-and-set result must restore both controls so the owner can refresh safely");
 assert.ok(moderationDecision.includes("if (nextStatus === \"rejected\" && rejectionReason.length < 5)"), "Rejection must require a meaningful reason before any database mutation");
 assert.ok(moderationDecision.indexOf("rejectionReason.length < 5") < moderationDecision.indexOf(".update({ status: nextStatus"), "Invalid rejection reasons must be rejected before the status update");
 assert.ok(moderationDecision.includes("if (error || !data?.id)"), "A failed update or stale pending row must never be reported as a saved decision");
