@@ -53,6 +53,19 @@ assert.ok(form.includes("private_contact: privateContact"), "Private contact det
 assert.ok(auth.includes("loadPendingOpportunities"), "Owner dashboard must load pending submissions");
 assert.ok(auth.includes('.eq("status", "pending")'), "Moderation queue must show pending items only");
 assert.ok(auth.includes('.update({ status: nextStatus'), "Only owner moderation actions may change publication status");
+
+const moderationStart = auth.indexOf("async function decide(nextStatus)");
+const moderationEnd = auth.indexOf('approve.addEventListener("click"', moderationStart);
+const moderationDecision = auth.slice(moderationStart, moderationEnd);
+assert.ok(moderationStart >= 0 && moderationEnd > moderationStart, "Owner moderation must have a bounded decision handler");
+assert.ok(moderationDecision.includes('.eq("status", "pending")'), "Moderation must use a pending-only compare-and-set to prevent stale or repeated decisions");
+assert.ok(moderationDecision.includes("if (nextStatus === \"rejected\" && rejectionReason.length < 5)"), "Rejection must require a meaningful reason before any database mutation");
+assert.ok(moderationDecision.indexOf("rejectionReason.length < 5") < moderationDecision.indexOf(".update({ status: nextStatus"), "Invalid rejection reasons must be rejected before the status update");
+assert.ok(moderationDecision.includes("if (error || !data?.id)"), "A failed update or stale pending row must never be reported as a saved decision");
+assert.ok(moderationDecision.indexOf("if (error || !data?.id)") < moderationDecision.indexOf("await loadPendingOpportunities()"), "The moderation queue must refresh only after a confirmed row update");
+assert.ok((moderationDecision.match(/approve\\.disabled = false;/g) || []).length >= 2 && (moderationDecision.match(/reject\\.disabled = false;/g) || []).length >= 2, "Both moderation controls must recover after database and network failures");
+assert.ok(moderationDecision.includes("لم يُحفظ القرار") && moderationDecision.includes("لم نؤكد تغيير حالة الإعلان"), "Uncertain moderation outcomes must be communicated without claiming success");
+
 assert.ok(auth.includes("opportunity_private_contacts"), "Private contacts are visible only in the owner moderation view");
 assert.ok(auth.includes("if (contactResult.error)"), "Owner moderation must stop if private contact retrieval fails");
 assert.ok(auth.includes('console.error("KOM moderation decision failed:"'), "Moderation network failures must be recorded for diagnosis");
