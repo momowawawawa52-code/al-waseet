@@ -319,7 +319,8 @@
       "المقاولات › الأعمال التمهيدية وتجهيز المواقع › سند جوانب الحفر ونزح المياه › تخفيض منسوب المياه":"kom-xeawnn",
       "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الهدم والإزالة":"kom-1tmceba",
       "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الهدم والإزالة › هدم كلي وجزئي":"kom-7al2o0",
-      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الهدم والإزالة › تكسير وإزالة خرسانة":"kom-1yzqxz6"
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الهدم والإزالة › تكسير وإزالة خرسانة":"kom-1yzqxz6",
+      "السيارات والنقل › السيارات والمركبات › مركبات تجارية › حافلات وميكروباصات":"kom-1qzxhi2"
     };
     if (initialIconAssets[iconPath]) {
       return '<span class="kom-3d-glyph kom-icon-asset" data-icon-asset="' + initialIconAssets[iconPath] + '" aria-hidden="true"><img src="icons/library/' + initialIconAssets[iconPath] + '.svg" alt="" loading="lazy" decoding="async"></span>';
