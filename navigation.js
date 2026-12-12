@@ -1,3 +1,4 @@
+// Icon registry reconciliation checkpoint: batch 6 (491/601).
 (() => {
   "use strict";
   const app = document.getElementById("app");
