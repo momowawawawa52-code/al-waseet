@@ -154,6 +154,36 @@ do $assert$ begin
   begin insert into public.opportunities(attributes) values ('[]'::jsonb); raise exception 'ASSERTION FAILED: non-object attributes accepted'; exception when check_violation then null; end;
 end $assert$;
 
+-- Check-constraint boundaries are inclusive, and constraints also guard updates.
+insert into public.opportunities(
+  id, manufacture_year, vehicle_condition, asking_price, odometer_km,
+  payload_tons, axles, passenger_capacity, listing_type, attributes
+) values
+  ('00000000-0000-4000-8000-000000000101', 1950, 'new', 0, 0, 0, 1, 1, 'request', '{}'::jsonb),
+  ('00000000-0000-4000-8000-000000000102', 2100, 'used', 0, 0, 0, 12, 500, 'offer', '{}'::jsonb);
+do $boundary$
+begin
+  begin
+    update public.opportunities set manufacture_year = 1949
+    where id = '00000000-0000-4000-8000-000000000101';
+    raise exception 'ASSERTION FAILED: invalid vehicle year update accepted';
+  exception when check_violation then null;
+  end;
+  begin
+    update public.opportunities set listing_type = 'wanted'
+    where id = '00000000-0000-4000-8000-000000000102';
+    raise exception 'ASSERTION FAILED: invalid listing type update accepted';
+  exception when check_violation then null;
+  end;
+  begin
+    update public.opportunities set attributes = 'null'::jsonb
+    where id = '00000000-0000-4000-8000-000000000102';
+    raise exception 'ASSERTION FAILED: non-object attributes update accepted';
+  exception when check_violation then null;
+  end;
+end
+$boundary$;
+
 -- The owner is recognized only through the fixed owner identity anchor.
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
 select public.test_assert(private.is_platform_admin(), 'designated owner must be admin');
