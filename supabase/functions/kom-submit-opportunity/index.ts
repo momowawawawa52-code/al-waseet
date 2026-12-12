@@ -75,6 +75,9 @@ export async function handleSubmitOpportunity(req: Request): Promise<Response> {
       return reply({ error: "remove_private_contact_or_direct_payment_details" }, 400, origin);
     }
 
+    if (body.attributes !== undefined && body.attributes !== null && !isRecord(body.attributes)) {
+      return reply({ error: "invalid_attributes" }, 400, origin);
+    }
     const attributesInput = isRecord(body.attributes) ? body.attributes : {};
     const entries = Object.entries(attributesInput);
     if (entries.length > 20) return reply({ error: "too_many_attributes" }, 400, origin);
@@ -91,6 +94,9 @@ export async function handleSubmitOpportunity(req: Request): Promise<Response> {
     }
     if (attributesLength > 10000) return reply({ error: "attributes_too_large" }, 400, origin);
 
+    if (body.private_contact !== undefined && body.private_contact !== null && !isRecord(body.private_contact)) {
+      return reply({ error: "invalid_private_contact" }, 400, origin);
+    }
     const privateInput = isRecord(body.private_contact) ? body.private_contact : {};
     const contactName = boundedText(privateInput.name, 100, "contact_name");
     const contactPhone = boundedText(privateInput.phone, 32, "contact_phone");
@@ -214,8 +220,12 @@ export async function handleSubmitOpportunity(req: Request): Promise<Response> {
 
     return reply({ ok: true, id: opportunityId, status: "pending", listing_type: listingType, message: "تم استلام الإعلان وإرساله لمراجعة المالك. لن يظهر للعامة قبل الموافقة." }, 201, origin);
   } catch (error) {
+    const validationError = error instanceof Error ? error.message : "";
+    if (/^(missing|invalid)_[a-z_]+$/.test(validationError)) {
+      return reply({ error: validationError }, 400, origin);
+    }
     console.error("KOM submission error", error);
-    return reply({ error: "submission_failed" }, 500, req.headers.get("origin"));
+    return reply({ error: "submission_failed" }, 500, origin);
   }
 }
 
