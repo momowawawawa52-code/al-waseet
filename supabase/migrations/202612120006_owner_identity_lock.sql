@@ -51,5 +51,10 @@ begin
 end;
 $function$;
 
+drop trigger if exists profiles_guard_role_change on public.profiles;
+create trigger profiles_guard_role_change
+  before update of role on public.profiles
+  for each row execute function private.guard_profile_role();
+
 comment on table private.kom_platform_owner_identity is
   'Single immutable platform-owner identity anchor. Only the designated owner UUID can pass private.is_platform_admin(); staff permissions never confer owner authority.';
