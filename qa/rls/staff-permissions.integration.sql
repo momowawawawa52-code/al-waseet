@@ -9,6 +9,18 @@ create role service_role nologin bypassrls;
 create schema auth;
 create schema private;
 
+-- Minimal disposable fixtures required by the staged quota/listing migrations.
+create table auth.users (id uuid primary key);
+create table public.opportunities (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid,
+  category_id uuid,
+  status text not null default 'pending',
+  created_at timestamptz not null default now()
+);
+insert into auth.users(id) values
+  ('00000000-0000-4000-8000-000000000002');
+
 create or replace function auth.uid()
 returns uuid
 language sql
@@ -67,6 +79,49 @@ begin
   end if;
 end;
 $$;
+
+-- Server-only quota RPCs: callers cannot execute them directly, while the
+-- service role can consume bounded quotas against disposable user records.
+select public.test_assert(
+  not has_function_privilege('anon', 'public.consume_kom_ai_quota(uuid,integer,integer,integer)', 'EXECUTE'),
+  'anon must not execute AI quota RPC');
+select public.test_assert(
+  not has_function_privilege('authenticated', 'public.consume_kom_ai_quota(uuid,integer,integer,integer)', 'EXECUTE'),
+  'authenticated users must not execute AI quota RPC');
+select public.test_assert(
+  has_function_privilege('service_role', 'public.consume_kom_ai_quota(uuid,integer,integer,integer)', 'EXECUTE'),
+  'service role must execute AI quota RPC');
+select public.test_assert(
+  not has_function_privilege('authenticated', 'public.consume_kom_submission_quota(uuid,integer,integer)', 'EXECUTE'),
+  'authenticated users must not execute submission quota RPC');
+select public.test_assert(
+  has_function_privilege('service_role', 'public.consume_kom_submission_quota(uuid,integer,integer)', 'EXECUTE'),
+  'service role must execute submission quota RPC');
+select public.test_assert(
+  not has_table_privilege('authenticated', 'private.kom_ai_usage', 'SELECT')
+  and not has_table_privilege('anon', 'private.kom_submission_usage', 'SELECT'),
+  'client roles must not read private quota counters');
+
+set role service_role;
+select public.test_assert(public.consume_kom_ai_quota(
+  '00000000-0000-4000-8000-000000000002', 2, 10, 10),
+  'first AI quota request is accepted');
+select public.test_assert(public.consume_kom_ai_quota(
+  '00000000-0000-4000-8000-000000000002', 2, 10, 10),
+  'second AI quota request is accepted');
+select public.test_assert(not public.consume_kom_ai_quota(
+  '00000000-0000-4000-8000-000000000002', 2, 10, 10),
+  'third AI quota request exceeds the minute limit');
+select public.test_assert(public.consume_kom_submission_quota(
+  '00000000-0000-4000-8000-000000000002', 2, 3600),
+  'first submission quota request is accepted');
+select public.test_assert(public.consume_kom_submission_quota(
+  '00000000-0000-4000-8000-000000000002', 2, 3600),
+  'second submission quota request is accepted');
+select public.test_assert(not public.consume_kom_submission_quota(
+  '00000000-0000-4000-8000-000000000002', 2, 3600),
+  'third submission request exceeds the hourly limit');
+reset role;
 
 -- The owner is recognized only through the fixed owner identity anchor.
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
