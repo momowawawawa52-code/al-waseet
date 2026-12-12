@@ -13,7 +13,19 @@ $roles$;
 CREATE SCHEMA auth;
 CREATE SCHEMA private;
 CREATE TABLE auth.users (id uuid PRIMARY KEY);
-CREATE TABLE public.profiles (id uuid PRIMARY KEY);
+CREATE OR REPLACE FUNCTION auth.uid()
+RETURNS uuid LANGUAGE sql STABLE SET search_path = '' AS $function$
+  SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
+$function$;
+GRANT USAGE ON SCHEMA auth TO authenticated;
+GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated;
+CREATE TABLE public.profiles (
+  id uuid PRIMARY KEY,
+  role text NOT NULL DEFAULT 'member',
+  display_name text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
 CREATE TABLE public.categories (
   id bigint PRIMARY KEY,
   name text NOT NULL,
@@ -56,13 +68,25 @@ RETURNS boolean LANGUAGE sql STABLE SET search_path = '' AS $function$
   SELECT false
 $function$;
 
-INSERT INTO auth.users (id) VALUES ('11111111-1111-4111-8111-111111111111');
-INSERT INTO public.profiles (id) VALUES ('11111111-1111-4111-8111-111111111111');
+INSERT INTO auth.users (id) VALUES
+  ('11111111-1111-4111-8111-111111111111'),
+  ('22222222-2222-4222-8222-222222222222'),
+  ('33333333-3333-4333-8333-333333333333');
+INSERT INTO public.profiles (id, role, display_name) VALUES
+  ('11111111-1111-4111-8111-111111111111', 'member', 'Test member'),
+  ('22222222-2222-4222-8222-222222222222', 'admin', 'Test owner'),
+  ('33333333-3333-4333-8333-333333333333', 'moderator', 'Test staff');
 INSERT INTO public.categories (id, name, is_active) VALUES
   (10, 'مقاولات - اختبار', true),
   (11, 'قسم مغلق للاختبار', false);
 
 \ir ../supabase/migrations/202612120003_listing_intent.sql
+\ir ../supabase/migrations/202612120006_owner_identity_lock.sql
+
+-- Seed the designated owner only inside this disposable integration database.
+INSERT INTO private.kom_platform_owner_identity (singleton, owner_user_id)
+VALUES (true, '22222222-2222-4222-8222-222222222222');
+
 \ir ../supabase/migrations/20261212000750_private_opportunity_contacts.sql
 \ir ../supabase/migrations/202612120008_quota_denial_no_consumption.sql
 \ir ../supabase/migrations/202612120009_atomic_opportunity_submission.sql
@@ -192,6 +216,34 @@ BEGIN
   END IF;
 END
 $successful_submission$;
+RESET ROLE;
+
+-- Only the designated owner identity may read private opportunity contacts.
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub', '11111111-1111-4111-8111-111111111111', false);
+DO $member_contact_isolation$
+BEGIN
+  IF (SELECT count(*) FROM public.opportunity_private_contacts) <> 0 THEN
+    RAISE EXCEPTION 'Ordinary member can read private opportunity contacts';
+  END IF;
+END
+$member_contact_isolation$;
+SELECT set_config('request.jwt.claim.sub', '33333333-3333-4333-8333-333333333333', false);
+DO $staff_contact_isolation$
+BEGIN
+  IF (SELECT count(*) FROM public.opportunity_private_contacts) <> 0 THEN
+    RAISE EXCEPTION 'Moderator can read private opportunity contacts';
+  END IF;
+END
+$staff_contact_isolation$;
+SELECT set_config('request.jwt.claim.sub', '22222222-2222-4222-8222-222222222222', false);
+DO $owner_contact_access$
+BEGIN
+  IF (SELECT count(*) FROM public.opportunity_private_contacts) <> 1 THEN
+    RAISE EXCEPTION 'Designated owner cannot read private opportunity contacts';
+  END IF;
+END
+$owner_contact_access$;
 RESET ROLE;
 
 -- Inactive categories must be rejected and must not consume quota.
