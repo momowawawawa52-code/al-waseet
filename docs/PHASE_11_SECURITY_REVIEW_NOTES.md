@@ -54,3 +54,12 @@ No migrations were applied, no Auth settings were changed, no Edge Function was 
 - No live RLS policy, role, profile, Auth setting, migration, or Edge Function was changed during this read-only verification.
 
 - A second read-only catalog query confirmed RLS is enabled on `opportunities`, `opportunity_private_contacts`, `moderation_events`, and `audit_logs`. The `anon` role has no SELECT table privilege on the three private/admin tables; it does have SELECT privilege on `opportunities`, where RLS limits anonymous reads to approved rows. The authenticated role has SELECT table privileges on the protected tables, but the admin-only RLS policies remain the row-level gate. `FORCE ROW LEVEL SECURITY` is not enabled; application roles are still governed by RLS, while privileged table-owner/service roles remain privileged by design.
+
+
+## Owner identity and future staff separation — 2026-12-12
+- The current application gate checks the signed-in user's own profiles row and permits the moderation dashboard only when role = admin. The private-contact query is issued only after this UI gate; database RLS remains the authoritative row-level enforcement.
+- The connected production database currently has one admin profile. That is the current owner account, but the database model is still role-based rather than bound to an immutable owner identity. The frontend signup email check is only a registration guard; it is not an authorization boundary and does not grant the admin role.
+- No employee or moderator should be assigned admin. Until a dedicated permission model exists, do not create staff accounts with elevated database roles.
+- Future staff support must use separate least-privilege permissions (for example, triage metadata only) and must not grant approval/rejection, private-contact reads, audit-log reads, or role management. Owner approval must remain a distinct server-enforced capability.
+- Added static regression checks for: database profile lookup tied to the authenticated user ID; role verification before pending-list/private-contact loading; member-vs-owner UI distinction; and absence of client-side role elevation.
+- These are source-level regression checks, not impersonated-session/RLS integration tests. No staff role was created, no role/policy changed, and no production migration or deployment was performed.
