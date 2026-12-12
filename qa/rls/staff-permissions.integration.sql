@@ -123,13 +123,38 @@ values
 create or replace function public.test_assert(p_ok boolean, p_message text)
 returns void
 language plpgsql
-as $$
+as $
 begin
   if p_ok is distinct from true then
     raise exception 'ASSERTION FAILED: %', p_message;
   end if;
 end;
-$$;
+$;
+
+-- Defense in depth: even if a broad role-column grant is accidentally added,
+-- a normal authenticated user cannot promote their own profile.
+grant select (id), update (role) on public.profiles to authenticated;
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000002', false);
+do $profile_role_guard$
+begin
+  begin
+    update public.profiles
+    set role = 'admin'
+    where id = '00000000-0000-4000-8000-000000000002';
+    raise exception 'ASSERTION FAILED: member unexpectedly changed their profile role';
+  exception when raise_exception then
+    if sqlerrm = 'ASSERTION FAILED: member unexpectedly changed their profile role' then
+      raise;
+    end if;
+  end;
+end
+$profile_role_guard$;
+reset role;
+select public.test_assert(
+  (select role = 'member' from public.profiles
+   where id = '00000000-0000-4000-8000-000000000002'),
+  'profile role trigger must preserve member role after a self-promotion attempt');
 
 -- Server-only quota RPCs: callers cannot execute them directly, while the
 -- service role can consume bounded quotas against disposable user records.
