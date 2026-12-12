@@ -10,15 +10,14 @@ const auth = fs.readFileSync("auth.js", "utf8");
 const workflow = fs.readFileSync(".github/workflows/kom-preview-pages.yml", "utf8");
 const index = fs.readFileSync("index.html", "utf8");
 
+const atomicMigration = fs.readFileSync("supabase/migrations/202612120009_atomic_opportunity_submission.sql", "utf8");
 assert.ok(submit.includes("/auth/v1/user"), "Submission endpoint must verify the user session with Auth");
-assert.ok(submit.includes("owner_id: user.id"), "Owner identity must come from the verified session, not request payload");
-assert.ok(submit.includes("Authorization: authHeader"), "The public opportunity insert must carry the caller JWT so RLS checks ownership");
-assert.ok(submit.includes("status: \"pending\""), "The server must force the initial pending status");
-assert.ok(!submit.includes("headers: { ...adminHeaders, Prefer: \"return=representation\" }"), "The service credential must not insert public opportunities");
-assert.ok(submit.includes('status: "pending"'), "Every new opportunity must start pending");
-assert.ok(submit.includes('listing_type: listingType'), "The endpoint must preserve offer/request direction");
-assert.ok(submit.includes("consume_kom_submission_quota"), "Submission endpoint must enforce a server-side rate limit");
-assert.ok(submit.indexOf("invalid_expected_start_date") < submit.indexOf("consume_kom_submission_quota"), "All date validation must finish before consuming the submission quota");
+assert.ok(submit.includes("p_user_id: user.id"), "Atomic submission must use the identity returned by verified Auth");
+assert.ok(submit.includes("/rest/v1/rpc/submit_kom_opportunity"), "Submission must use the single atomic database RPC");
+assert.ok(!submit.includes("/rest/v1/opportunities") && !submit.includes("/rest/v1/audit_logs"), "Edge Function must not split the transaction into direct REST writes");
+assert.ok(!submit.includes("consume_kom_submission_quota"), "Quota must be consumed inside the atomic database transaction");
+assert.ok(submit.includes("listing_type: listingType"), "The endpoint must preserve offer/request direction");
+assert.ok(submit.indexOf("invalid_expected_start_date") < submit.indexOf("/rest/v1/rpc/submit_kom_opportunity"), "All date validation must finish before the atomic transaction starts");
 const submissionValidation = fs.readFileSync("supabase/functions/kom-submit-opportunity/validation.ts", "utf8");
 assert.ok(submit.includes("boundedText, containsPrivateOrPaymentData, isValidPrivateContactPhone, parseExpectedStartDate"), "Submission must use all shared, unit-tested validation helpers");
 assert.ok(submit.includes("parseExpectedStartDate(body.expected_start_date)"), "Submission must validate optional dates with the shared date parser");
@@ -30,10 +29,10 @@ const submissionTests = fs.readFileSync("supabase/functions/kom-submit-opportuni
 assert.ok(submissionTests.includes("010 1234 5678") && submissionTests.includes("010-1234-5678"), "Deno tests must cover spaced and dashed Egyptian mobile formats");
 assert.ok(submissionTests.includes("9910123456789") && submissionTests.includes("010123456789"), "Deno tests must reject longer digit strings that merely contain a mobile-like substring");
 assert.ok(submissionValidation.includes("/^") && submissionValidation.includes("\\d{4}-\\d{2}-\\d{2}") && submissionValidation.includes("$/"), "Expected start dates must use the strict anchored ISO date format");
-assert.ok(submit.indexOf('for (const field of ["governorate"') < submit.indexOf("consume_kom_submission_quota"), "Optional listing fields must be validated before consuming quota");
-assert.ok(submit.includes("opportunity_private_contacts"), "Private contact details must be stored separately");
+assert.ok(submit.indexOf('for (const field of ["governorate"') < submit.indexOf("/rest/v1/rpc/submit_kom_opportunity"), "Optional listing fields must be validated before the transaction starts");
+assert.ok(atomicMigration.includes("opportunity_private_contacts"), "Private contact details must be stored separately inside the transaction");
 assert.ok(submit.includes("remove_private_contact_or_direct_payment_details"), "Public content must reject contact/payment bypass details");
-assert.ok(submit.includes("category_not_available"), "The category must be verified as active");
+assert.ok(submit.includes("category_not_available") && atomicMigration.includes("c.is_active = true"), "The category must be verified as active");
 assert.ok(!submit.includes("SUPABASE_SERVICE_ROLE_KEY ="), "Service credentials must not be hardcoded");
 assert.ok(migration.includes("attributes jsonb not null default '{}'::jsonb"), "Specialty-specific attributes must be stored as JSON");
 assert.equal((migration.match(/\bdo \$\$/gi) || []).length, (migration.match(/\n\$\$;/g) || []).length, "Every SQL DO block must use a balanced $$ delimiter");
@@ -134,7 +133,7 @@ for (const expected of ["authentication_required","invalid_session","submission_
 
 assert.ok(submissionIntegrationTests.includes("profile_required"), "Isolated submission tests must cover missing profiles");
 assert.ok(submissionIntegrationTests.includes("category_not_available"), "Isolated submission tests must cover inactive categories");
-assert.ok(submissionIntegrationTests.includes("invalid_contact_phone"), "Isolated submission tests must cover malformed private phone data");
+assert.ok(submissionIntegrationTests.includes("invalid_private_contact"), "Isolated submission tests must cover malformed private contact data");
 assert.ok(submissionIntegrationTests.includes("remove_private_contact_or_direct_payment_details"), "Isolated submission tests must cover public contact leakage");
 
 const pendingLoaderStart = auth.indexOf("function loadPendingOpportunities()");
