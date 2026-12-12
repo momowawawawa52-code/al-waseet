@@ -224,19 +224,19 @@
   document.body.appendChild(adminOverlay);
   const moderationStyle = document.createElement("style");
   moderationStyle.textContent = `
-    .kom-admin-moderation{margin-top:24px;padding:18px;border:1px solid #dce6f4;border-radius:18px;background:#fff}
-    .kom-pending-status{padding:10px 12px;border-radius:10px;background:#f4f7fc;color:#53657d;font-size:13px;line-height:1.7}
-    .kom-pending-card{margin:12px 0;padding:15px;border:1px solid #e2e8f0;border-radius:14px;background:#fffdf9}
+    .kom-admin-moderation{margin-top:24px;padding:18px;border:1px solid #ead7c4;border-radius:18px;background:#fffaf2}
+    .kom-pending-status{padding:10px 12px;border:1px solid #ead7c4;border-radius:10px;background:#fff3e5;color:#6d4a36;font-size:13px;line-height:1.7}
+    .kom-pending-card{margin:12px 0;padding:15px;border:1px solid #ead7c4;border-radius:14px;background:#fffdf9}
     .kom-pending-card h3{margin:0 0 7px;color:#78372f;font-size:16px}
-    .kom-pending-meta{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0;color:#63748b;font-size:12px}
-    .kom-pending-chip{padding:4px 9px;border-radius:99px;background:#f2f5fa;color:#41536b}
-    .kom-pending-description{white-space:pre-wrap;overflow-wrap:anywhere;color:#4e5d70;font-size:13px;line-height:1.8}
+    .kom-pending-meta{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0;color:#786b62;font-size:12px}
+    .kom-pending-chip{padding:4px 9px;border-radius:99px;background:#f7eee4;color:#78372f}
+    .kom-pending-description{white-space:pre-wrap;overflow-wrap:anywhere;color:#51443b;font-size:13px;line-height:1.8}
     .kom-pending-contact{margin:10px 0;padding:10px;border-radius:10px;background:#fff7e5;color:#6b4a14;font-size:12px;line-height:1.8}
     .kom-pending-specialty{margin:10px 0;padding:12px;border:1px solid #eadfd1;border-radius:11px;background:#fffaf2;color:#684632;font-size:12px;line-height:1.8}
     .kom-pending-specialty dl{display:grid;grid-template-columns:minmax(90px, .35fr) 1fr;gap:5px 12px;margin:8px 0 0}
     .kom-pending-specialty dt{font-weight:800;color:#684632}
     .kom-pending-specialty dd{margin:0;color:#51443b;overflow-wrap:anywhere}
-    .kom-pending-reason{width:100%;min-height:65px;margin:8px 0;padding:9px;border:1px solid #d8e1ed;border-radius:9px;font:inherit;resize:vertical}
+    .kom-pending-reason{width:100%;min-height:65px;margin:8px 0;padding:9px;border:1px solid #e5cdb8;border-radius:9px;background:#fffdf9;color:#39271f;font:inherit;resize:vertical}
     .kom-pending-actions{display:flex;flex-wrap:wrap;gap:8px}
     .kom-pending-actions button{border:0;border-radius:9px;padding:10px 15px;font:inherit;font-weight:800;cursor:pointer}
     .kom-pending-approve{background:#176b43;color:#fff}
