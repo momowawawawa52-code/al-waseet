@@ -218,6 +218,11 @@
           <p class="kom-pending-status" id="komPendingStatus" role="status">جارٍ تحميل قائمة المراجعة...</p>
           <div class="kom-pending-list" id="komPendingList"></div>
         </section>
+        <section class="kom-admin-staff" aria-labelledby="komStaffTitle">
+          <div class="kom-admin-section-title"><span id="komStaffTitle">فريق العمل والصلاحيات</span><small>المالك يتحكم في كل صلاحية</small></div>
+          <p class="kom-staff-status" id="komStaffStatus" role="status">جارٍ تحميل حسابات فريق العمل...</p>
+          <div class="kom-staff-list" id="komStaffList"></div>
+        </section>
         <div class="kom-admin-security"><span>🛡️</span><p><strong>أنت المتحكم الرئيسي في المنصة</strong><small>لن يتم نشر أي فرصة أو إعلان قبل مراجعتك وموافقتك. جميع قرارات النشر تسجل في سجل المراجعة.</small></p></div>
       </div>
     </section>`;
@@ -242,6 +247,19 @@
     .kom-pending-approve{background:#176b43;color:#fff}
     .kom-pending-reject{background:#a52b2b;color:#fff}
     .kom-pending-actions button:disabled{opacity:.55;cursor:wait}
+    .kom-admin-staff{margin-top:24px;padding:18px;border:1px solid #ead7c4;border-radius:18px;background:#fffaf2}
+    .kom-staff-status{padding:10px 12px;border:1px solid #ead7c4;border-radius:10px;background:#fff3e5;color:#6d4a36;font-size:13px;line-height:1.7}
+    .kom-staff-card{margin:12px 0;padding:14px;border:1px solid #ead7c4;border-radius:14px;background:#fffdf9}
+    .kom-staff-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .kom-staff-name{display:block;color:#78372f;font-weight:900}
+    .kom-staff-meta{display:block;margin-top:4px;color:#786b62;font-size:11px;direction:ltr;text-align:right}
+    .kom-staff-role-toggle{border:0;border-radius:9px;padding:9px 12px;background:#a52e32;color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+    .kom-staff-role-toggle.is-member{background:#176b43}
+    .kom-staff-role-toggle:disabled{opacity:.55;cursor:wait}
+    .kom-staff-permissions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px;padding-top:12px;border-top:1px solid #f0e2d3}
+    .kom-staff-permission{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #ead7c4;border-radius:10px;background:#fff8ef;color:#51443b;font-size:12px}
+    .kom-staff-permission input{width:17px;height:17px;accent-color:#a52e32}
+    .kom-staff-empty{color:#786b62;font-size:12px}
     @media(max-width:600px){.kom-admin-moderation{padding:12px}.kom-pending-card{padding:12px}.kom-pending-actions{display:grid;grid-template-columns:1fr 1fr}}
   `;
   document.head.appendChild(moderationStyle);
@@ -416,6 +434,127 @@
     });
   }
 
+  async function loadStaffRoster() {
+    const status = adminOverlay.querySelector("#komStaffStatus");
+    const list = adminOverlay.querySelector("#komStaffList");
+    status.textContent = "جارٍ تحميل الأعضاء وصلاحيات فريق العمل...";
+    list.replaceChildren();
+
+    const [rosterResult, permissionsResult] = await Promise.all([
+      client.rpc("get_kom_staff_roster"),
+      client.rpc("get_kom_staff_permissions")
+    ]);
+    if (rosterResult.error || permissionsResult.error) {
+      console.error("KOM staff roster load failed:", rosterResult.error || permissionsResult.error);
+      status.textContent = "تعذر تحميل فريق العمل. تأكد من مراجعة وتطبيق ترحيلات صلاحيات الموظفين قبل تفعيل هذه الإدارة.";
+      return;
+    }
+
+    const roster = rosterResult.data || [];
+    const grants = new Map();
+    (permissionsResult.data || []).forEach(item => {
+      if (!grants.has(item.staff_user_id)) grants.set(item.staff_user_id, new Set());
+      grants.get(item.staff_user_id).add(item.permission_key);
+    });
+    status.textContent = "الحسابات المعروضة: " + roster.length + " — لا يحصل أي موظف على صلاحيات إلا باختيارك.";
+    if (!roster.length) {
+      const empty = document.createElement("p");
+      empty.className = "kom-staff-empty";
+      empty.textContent = "لا توجد حسابات أعضاء حاليًا. عند وجود حساب موثوق يمكنك تعيينه موظفًا من هنا.";
+      list.append(empty);
+      return;
+    }
+
+    const permissionLabels = {
+      content_review: "مراجعة المحتوى",
+      member_support: "خدمة الأعضاء",
+      reports_view: "الاطلاع على التقارير"
+    };
+
+    roster.forEach(member => {
+      const card = document.createElement("article");
+      card.className = "kom-staff-card";
+      const head = document.createElement("div");
+      head.className = "kom-staff-head";
+      const identity = document.createElement("div");
+      const name = document.createElement("strong");
+      name.className = "kom-staff-name";
+      name.textContent = member.display_name || "عضو بدون اسم";
+      const meta = document.createElement("small");
+      meta.className = "kom-staff-meta";
+      meta.textContent = "ID: " + String(member.staff_user_id).slice(0, 8) + " • " +
+        (member.role === "moderator" ? "موظف" : "عضو");
+      identity.append(name, meta);
+
+      const roleButton = document.createElement("button");
+      roleButton.type = "button";
+      roleButton.className = "kom-staff-role-toggle" + (member.role === "member" ? " is-member" : "");
+      roleButton.textContent = member.role === "moderator" ? "إلغاء صفة الموظف" : "تعيين موظف";
+      roleButton.addEventListener("click", async () => {
+        const makeStaff = member.role !== "moderator";
+        const prompt = makeStaff
+          ? "هل تريد تعيين هذا الحساب موظفًا؟ لن يحصل على أي صلاحيات إضافية حتى تختارها."
+          : "هل تريد إلغاء صفة الموظف وسحب جميع صلاحياته؟";
+        if (!window.confirm(prompt)) return;
+        roleButton.disabled = true;
+        const { error } = await client.rpc("set_kom_staff_role", {
+          p_staff_user_id: member.staff_user_id,
+          p_make_staff: makeStaff
+        });
+        if (error) {
+          console.error("KOM staff role update failed:", error);
+          status.textContent = "تعذر تحديث صفة الموظف. لم نؤكد حفظ التغيير؛ أعد تحميل القائمة.";
+          roleButton.disabled = false;
+          return;
+        }
+        await loadStaffRoster();
+      });
+      head.append(identity, roleButton);
+      card.append(head);
+
+      if (member.role === "moderator") {
+        const permissions = document.createElement("div");
+        permissions.className = "kom-staff-permissions";
+        const memberGrants = grants.get(member.staff_user_id) || new Set();
+        Object.entries(permissionLabels).forEach(([permissionKey, labelText]) => {
+          const label = document.createElement("label");
+          label.className = "kom-staff-permission";
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = memberGrants.has(permissionKey);
+          checkbox.addEventListener("change", async () => {
+            const enabled = checkbox.checked;
+            checkbox.disabled = true;
+            const { error } = await client.rpc("set_kom_staff_permission", {
+              p_staff_user_id: member.staff_user_id,
+              p_permission_key: permissionKey,
+              p_enabled: enabled
+            });
+            if (error) {
+              console.error("KOM staff permission update failed:", error);
+              checkbox.checked = !enabled;
+              status.textContent = "تعذر حفظ الصلاحية. أعد المحاولة بعد التحقق من الاتصال.";
+            } else {
+              status.textContent = "تم تحديث صلاحية " + labelText + " لهذا الموظف.";
+            }
+            checkbox.disabled = false;
+          });
+          const caption = document.createElement("span");
+          caption.textContent = labelText;
+          label.append(checkbox, caption);
+          permissions.append(label);
+        });
+        card.append(permissions);
+      } else {
+        const note = document.createElement("p");
+        note.className = "kom-staff-empty";
+        note.textContent = "عضو عادي — لا توجد له صلاحيات إدارية.";
+        card.append(note);
+      }
+      list.append(card);
+    });
+  }
+
   async function openOwnerDashboard() {
     const { data: sessionData } = await client.auth.getSession();
     const user = sessionData.session?.user;
@@ -431,6 +570,7 @@
       "مرحبًا " + (profile.display_name || "بمالك المنصة") + " — أنت داخل لوحة إدارة منصة كوم.";
     adminOverlay.hidden = false;
     await loadPendingOpportunities();
+    await loadStaffRoster();
   }
 
   async function refreshAccount(user) {
