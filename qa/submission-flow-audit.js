@@ -20,9 +20,12 @@ assert.ok(submit.includes('listing_type: listingType'), "The endpoint must prese
 assert.ok(submit.includes("consume_kom_submission_quota"), "Submission endpoint must enforce a server-side rate limit");
 assert.ok(submit.indexOf("invalid_expected_start_date") < submit.indexOf("consume_kom_submission_quota"), "All date validation must finish before consuming the submission quota");
 const submissionValidation = fs.readFileSync("supabase/functions/kom-submit-opportunity/validation.ts", "utf8");
-assert.ok(submit.includes('import { boundedText, normalizeArabicDigits, parseExpectedStartDate }'), "Submission must use the shared, unit-tested validation helpers");
+assert.ok(submit.includes('import { boundedText, containsPrivateOrPaymentData, normalizeArabicDigits, parseExpectedStartDate }'), "Submission must use all shared, unit-tested validation helpers");
 assert.ok(submit.includes("parseExpectedStartDate(body.expected_start_date)"), "Submission must validate optional dates with the shared date parser");
 assert.ok(submissionValidation.includes("parsedDate.toISOString().slice(0, 10) !== date"), "Expected start dates must be valid calendar dates, not merely parseable strings");
+assert.ok(submissionValidation.includes("export function containsPrivateOrPaymentData"), "Public listing privacy validation must be a shared tested helper");
+assert.ok(submissionValidation.includes("vodafone\\\\s*cash") && submissionValidation.includes("instapay"), "Shared privacy validation must detect direct payment channels");
+assert.ok(submissionValidation.includes("01[0125]"), "Shared privacy validation must detect Egyptian mobile numbers");
 assert.ok(submissionValidation.includes("/^\\d{4}-\\d{2}-\\d{2}$/"), "Expected start dates must use the strict ISO date format");
 assert.ok(submit.indexOf('for (const field of ["governorate"') < submit.indexOf("consume_kom_submission_quota"), "Optional listing fields must be validated before consuming quota");
 assert.ok(submit.includes("opportunity_private_contacts"), "Private contact details must be stored separately");
