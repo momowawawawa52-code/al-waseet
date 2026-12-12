@@ -9,6 +9,7 @@ const standard=fs.readFileSync("docs/CATEGORY_SEARCH_STANDARD.md","utf8");
 for(const make of ["مرسيدس بنز","BMW","هوندا","هيونداي","تويوتا","نيسان","كيا","شيفروليه","رينو","سكودا","فولكس فاجن","ميتسوبيشي","سوزوكي","بيجو","فيات","أوبل","جيلي","شيري","MG","بايك","جاك","بروتون","إيسوزو","فاو","دونج فينج","سكانيا","فولفو","مان","DAF"]) assert.ok(catalog.includes('"'+make+'"'),"Missing make "+make);
 for(const field of ["vehicle_type","vehicle_make","vehicle_model","vehicle_class","manufacture_year","vehicle_condition","asking_price","odometer_km","payload_tons","axles","passenger_capacity"]) assert.ok(migration.includes(field),"Missing vehicle field "+field);
 assert.ok(navigation.includes("renderVehicleSearch")&&navigation.includes("bindVehicleSearch"),"Vehicle filters not wired");
+assert.ok(navigation.includes("data-v-passengers")&&catalog.includes("busClasses"),"Bus and minibus capacity filters missing");
 assert.ok(navigation.includes("payloadTons")&&navigation.includes("passengerCapacity"),"Commercial vehicle fields not mapped");
 assert.ok(css.includes("Vehicle search: private cars"),"Responsive vehicle search styles missing");
 assert.ok(standard.includes("معيار التصنيف والبحث المتخصص"),"Cross-category search standard missing");
