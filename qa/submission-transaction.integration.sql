@@ -104,6 +104,8 @@ INSERT INTO public.categories (id, name, is_active) VALUES
 INSERT INTO private.kom_platform_owner_identity (singleton, owner_user_id)
 VALUES (true, '22222222-2222-4222-8222-222222222222');
 
+\ir ../supabase/migrations/202612130001_activate_owner_identity.sql
+
 -- The migration must replace the real live trigger, not add a second overlapping trigger.
 DO $trigger_reconciliation$
 DECLARE
