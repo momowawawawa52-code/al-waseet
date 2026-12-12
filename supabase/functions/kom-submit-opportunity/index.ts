@@ -1,4 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { boundedText, normalizeArabicDigits, parseExpectedStartDate } from "./validation.ts";
 
 const ALLOWED_ORIGIN = "https://momowawawawa52-code.github.io";
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Vary": "Origin" };
@@ -30,27 +31,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
-function normalizeArabicDigits(value: string) {
-  return value.replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
-}
-
-function containsPrivateOrPaymentData(value: string) {
-  const normalized = normalizeArabicDigits(value);
-  return /(?:\+?20[\s-]?)?01[0125][\s-]?\d{8}/.test(normalized) ||
-    /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(normalized) ||
-    /(?:فودافون\s*كاش|انستا\s*باي|instapay|vodafone\s*cash|واتساب|whatsapp|رقم\s*(?:الموبايل|الهاتف|الحساب|المحفظة)|بيانات\s*(?:الحساب|المحفظة)|IBAN|حساب\s*بنكي)/i.test(normalized);
-}
-
-function boundedText(value: unknown, max: number, field: string, required = false) {
-  if (value === undefined || value === null || value === "") {
-    if (required) throw new Error("missing_" + field);
-    return null;
-  }
-  if (typeof value !== "string") throw new Error("invalid_" + field);
-  const text = value.trim();
-  if (text.length > max || (required && !text)) throw new Error("invalid_" + field);
-  return text || null;
-}
 
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
@@ -156,16 +136,11 @@ Deno.serve(async (req: Request) => {
       if (value && containsPrivateOrPaymentData(value)) return reply({ error: "private_data_in_" + field }, 400, origin);
       if (value) opportunity[field] = value;
     }
-    if (body.expected_start_date) {
-      const date = boundedText(body.expected_start_date, 10, "expected_start_date");
-      if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) {
-        return reply({ error: "invalid_expected_start_date" }, 400, origin);
-      }
-      const parsedDate = new Date(date + "T00:00:00.000Z");
-      if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
-        return reply({ error: "invalid_expected_start_date" }, 400, origin);
-      }
-      opportunity.expected_start_date = date;
+    try {
+      const expectedStartDate = parseExpectedStartDate(body.expected_start_date);
+      if (expectedStartDate) opportunity.expected_start_date = expectedStartDate;
+    } catch {
+      return reply({ error: "invalid_expected_start_date" }, 400, origin);
     }
 
     // Consume quota only after every field has passed validation, so malformed requests
