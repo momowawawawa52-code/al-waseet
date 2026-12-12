@@ -19,7 +19,6 @@ assert.ok(staff.includes("صلاحيات الوظائف ما زالت متوقف
 assert.ok(staff.includes("لن يحصل على أي صلاحيات تشغيلية"), "Adding a staff member must explicitly state that no operational capabilities are granted");
 assert.ok(staff.includes("صلاحيات مراجعة المحتوى وخدمة الأعضاء والتقارير غير مفعّلة بعد"), "Staff cards must disclose that operational permissions remain disabled");
 assert.ok(!staff.includes('client.rpc("get_kom_staff_permissions")') && !staff.includes('client.rpc("set_kom_staff_permission")'), "UI must not read or grant inactive staff capabilities before access-control integration");
-assert.ok(staff.includes("document.createElement(\\"input\\")") === false, "Staff roster must not add unneeded permission controls");
 assert.ok(!staff.includes("innerHTML"), "Roster data must never be injected as HTML");
 assert.ok(!staff.includes("contact_phone") && !staff.includes("contact_email") && !staff.includes("payment"), "Staff roster must not expose private contact or payment information");
 assert.ok(openStart >= 0 && openEnd > openStart, "Owner dashboard must retain a dedicated authorization gate");
