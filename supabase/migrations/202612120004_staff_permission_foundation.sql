@@ -93,6 +93,7 @@ begin
 
   if p_staff_user_id is null
      or p_enabled is null
+     or p_permission_key is null
      or p_permission_key not in ('content_review', 'member_support', 'reports_view') then
     raise exception 'Invalid staff permission request';
   end if;
@@ -103,7 +104,8 @@ begin
 
   select role into v_target_role
   from public.profiles
-  where id = p_staff_user_id;
+  where id = p_staff_user_id
+  for update;
 
   if v_target_role is distinct from 'moderator' then
     raise exception 'Staff permissions can only be assigned to an existing moderator account';
