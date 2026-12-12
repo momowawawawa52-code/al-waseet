@@ -68,6 +68,24 @@ RETURNS boolean LANGUAGE sql STABLE SET search_path = '' AS $function$
   SELECT false
 $function$;
 
+-- Reproduce the live production profile trigger before applying the owner-lock migration.
+CREATE OR REPLACE FUNCTION private.guard_profile_role()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $function$
+BEGIN
+  IF (SELECT auth.uid()) IS NOT NULL
+     AND NEW.role IS DISTINCT FROM OLD.role
+     AND NOT private.is_platform_admin() THEN
+    RAISE EXCEPTION 'Profile role can only be changed by a platform administrator';
+  END IF;
+  NEW.updated_at := now();
+  RETURN NEW;
+END
+$function$;
+CREATE TRIGGER profiles_guard_role
+BEFORE UPDATE ON public.profiles
+FOR EACH ROW EXECUTE FUNCTION private.guard_profile_role();
+GRANT UPDATE ON public.profiles TO authenticated;
+
 INSERT INTO auth.users (id) VALUES
   ('11111111-1111-4111-8111-111111111111'),
   ('22222222-2222-4222-8222-222222222222'),
@@ -86,6 +104,45 @@ INSERT INTO public.categories (id, name, is_active) VALUES
 -- Seed the designated owner only inside this disposable integration database.
 INSERT INTO private.kom_platform_owner_identity (singleton, owner_user_id)
 VALUES (true, '22222222-2222-4222-8222-222222222222');
+
+-- The migration must replace the real live trigger, not add a second overlapping trigger.
+DO $trigger_reconciliation$
+DECLARE
+  v_trigger_count integer;
+  v_definition text;
+BEGIN
+  SELECT count(*) INTO v_trigger_count
+  FROM pg_trigger
+  WHERE tgrelid = 'public.profiles'::regclass AND NOT tgisinternal;
+  IF v_trigger_count <> 1 THEN
+    RAISE EXCEPTION 'Expected exactly one profile trigger after owner-lock migration; got %', v_trigger_count;
+  END IF;
+  SELECT pg_get_triggerdef(oid) INTO v_definition
+  FROM pg_trigger
+  WHERE tgrelid = 'public.profiles'::regclass AND tgname = 'profiles_guard_role';
+  IF v_definition IS NULL OR v_definition NOT ILIKE '%BEFORE UPDATE ON public.profiles%' THEN
+    RAISE EXCEPTION 'Owner-lock migration did not preserve the existing all-column profile trigger';
+  END IF;
+END
+$trigger_reconciliation$;
+
+-- A regular member cannot promote their profile role, but normal profile edits remain valid.
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub', '11111111-1111-4111-8111-111111111111', false);
+DO $member_role_lock$
+BEGIN
+  BEGIN
+    UPDATE public.profiles SET role = 'admin'
+    WHERE id = '11111111-1111-4111-8111-111111111111';
+    RAISE EXCEPTION 'member_role_escalation_was_not_blocked';
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
+  UPDATE public.profiles SET display_name = 'Updated member'
+  WHERE id = '11111111-1111-4111-8111-111111111111';
+END
+$member_role_lock$;
+RESET ROLE;
 
 \ir ../supabase/migrations/20261212000750_private_opportunity_contacts.sql
 \ir ../supabase/migrations/202612120008_quota_denial_no_consumption.sql
