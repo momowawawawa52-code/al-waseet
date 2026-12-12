@@ -1,0 +1,44 @@
+/* منصة كوم — semantic brand tokens, preview branch only */
+:root{
+  color-scheme:light;
+  --kom-brand-primary:#B51F2A;
+  --kom-brand-primary-deep:#A91524;
+  --kom-brand-primary-warm:#D94343;
+  --kom-brand-surface:#FFF8ED;
+  --kom-brand-surface-raised:#FFFEFA;
+  --kom-brand-brown:#71302A;
+  --kom-brand-text:#493321;
+  --kom-brand-muted:#76634F;
+  --kom-brand-border:#EAD8C4;
+  --kom-brand-detail:#C99B68;
+  --kom-brand-shadow:0 12px 32px rgba(91,45,30,.09);
+
+  /* Backward-compatible aliases: legacy variable names must not misrepresent their colors. */
+  --kom-blue:var(--kom-brand-primary);
+  --kom-navy:var(--kom-brand-brown);
+  --kom-gold:var(--kom-brand-detail);
+  --kom-paper:var(--kom-brand-surface);
+  --kom-ink:var(--kom-brand-text);
+  --kom-muted:var(--kom-brand-muted);
+  --kom-line:var(--kom-brand-border);
+  --kom-shadow:var(--kom-brand-shadow);
+}
+html{background:var(--kom-brand-surface)}
+body{color:var(--kom-brand-text)}
+a{color:var(--kom-brand-primary-deep)}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid #8B4A18;
+  outline-offset:3px;
+}
+::selection{background:#F3D8D2;color:#493321}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* Contrast corrections for common secondary labels and accent text. */
+:where(.section-head small,.home-category-copy small,.footer,.side-title){
+  color:var(--kom-brand-muted)!important;
+}
+body:not(.kom-subpage) .home-specialty-link>b{
+  color:#8A5A20!important;
+}

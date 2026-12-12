@@ -1,0 +1,504 @@
+/* KOM distinct section identities — shared royal-red / vanilla brand, unique specialist page systems */
+:root{
+ --kom-brand-red:#bd1728;--kom-brand-red-deep:#8f1020;--kom-vanilla:#fff4df;
+ --kom-vanilla-light:#fffaf1;--kom-warm-ink:#38251f;--kom-warm-brown:#69432f;
+ --kom-silver:#c5cbd1;--kom-page-accent:#bd1728;--kom-page-accent-2:#e9a13b;
+ --kom-page-wash:#fff4df;--kom-page-ink:#38251f;
+}
+body{background:linear-gradient(180deg,#fffaf1 0%,#f8eedf 100%);color:#38251f}
+.topbar,.brandmark,.btn-primary,.hero .btn-primary{--brand:#bd1728}
+.topbar{background:linear-gradient(105deg,#8f1020 0%,#bd1728 58%,#d74337 100%)!important}
+.btn-primary,.top-actions .btn-primary{background:linear-gradient(135deg,#d52a37,#991323)!important;border-color:#8f1020!important;color:#fff!important}
+.page-head,.subpage-intro,.subcategory-card,.opp,.home-category-group,.pathway-card{
+ border-color:color-mix(in srgb,var(--kom-page-accent) 18%,#eadfce)!important
+}
+body.kom-subpage{background:linear-gradient(180deg,var(--kom-page-wash),#fffaf4 54%,#f6eee4)!important;color:var(--kom-page-ink)}
+body.kom-subpage .page-head{
+ position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--kom-page-accent) 28%,#fff)!important;
+ border-radius:22px!important;background:linear-gradient(115deg,color-mix(in srgb,var(--kom-page-accent) 10%,#fffaf1),#fffaf1 62%,color-mix(in srgb,var(--kom-page-accent-2) 13%,#fffaf1))!important;
+ box-shadow:0 12px 30px rgba(68,42,27,.08)!important
+}
+body.kom-subpage .page-head:after{content:"";position:absolute;inset:0 0 0 auto;width:8px;background:linear-gradient(180deg,var(--kom-page-accent),var(--kom-page-accent-2))}
+.kom-page-eyebrow{display:inline-flex;margin:0 0 8px;padding:5px 11px;border-radius:999px;background:var(--kom-page-accent);color:white;font-size:11px;font-weight:900;letter-spacing:.2px}
+body.kom-subpage .page-head h1{color:var(--kom-page-accent)!important}
+body.kom-subpage .subpage-intro{
+ position:relative;overflow:hidden;border-radius:24px!important;
+ background:linear-gradient(125deg,#fffaf1 0%,color-mix(in srgb,var(--kom-page-accent) 8%,#fffaf1) 100%)!important;
+ box-shadow:0 16px 34px rgba(58,39,27,.10)!important
+}
+body.kom-subpage .subpage-intro .intro-kicker{color:var(--kom-page-accent)!important;font-weight:950}
+body.kom-subpage .subpage-intro h2{color:var(--kom-page-ink)!important}
+body.kom-subpage .section-head h2{color:var(--kom-page-accent)!important}
+body.kom-subpage .subcategory-card{background:linear-gradient(155deg,#fffdf8,#fff3e1)!important;border-radius:20px!important;box-shadow:0 9px 22px rgba(59,39,27,.08)!important}
+body.kom-subpage .subcategory-card:hover{border-color:var(--kom-page-accent)!important;transform:translateY(-3px)}
+body.kom-subpage .subcategory-card strong{color:var(--kom-page-ink)!important}
+body.kom-subpage .subcategory-card .card-arrow{color:var(--kom-page-accent)!important}
+body.kom-subpage .opp{background:linear-gradient(160deg,#fffdf9,#fff5e8)!important;border-radius:18px!important}
+body.kom-subpage .back{border-color:color-mix(in srgb,var(--kom-page-accent) 25%,#fff)!important;color:var(--kom-page-accent)!important}
+body.kom-subpage .construction-tree{border-color:#d6c7b4!important;background:linear-gradient(180deg,#fffaf2,#f5e9d9)!important}
+body.kom-subpage .construction-tree-head{background:linear-gradient(110deg,#8f1020,#bd1728)!important;color:#fff!important}
+
+/* Every top-level section receives its own visual language, not a recolour-only template. */
+body[data-page-category="المقاولات"]{
+ --kom-page-accent:#b7192b;--kom-page-accent-2:#a8b2bb;--kom-page-wash:#f6eee5;--kom-page-ink:#382820;
+}
+body[data-page-category="المقاولات"] .subpage-intro{grid-template-columns:1.12fr .88fr!important;background:linear-gradient(115deg,#fff8ec 0%,#f1e8df 58%,#e3e7e9 100%)!important}
+body[data-page-category="المقاولات"] .intro-visual{min-height:250px;border-radius:18px;background-position:center;background-size:cover;box-shadow:inset 0 0 0 5px rgba(255,255,255,.38)}
+body[data-page-category="المقاولات"] .subcategory-card{border-bottom:4px solid #b7192b!important}
+body[data-page-category="المقاولات"] .section-head{border-inline-start:5px solid #b7192b;padding-inline-start:12px}
+
+body[data-page-category="العقارات"]{
+ --kom-page-accent:#8b6336;--kom-page-accent-2:#82936a;--kom-page-wash:#f5f0e4;--kom-page-ink:#40352a;
+}
+body[data-page-category="العقارات"] .subpage-intro{grid-template-columns:.88fr 1.12fr!important;background:linear-gradient(115deg,#f2ead8,#fffaf0 55%,#e5eadc)!important}
+body[data-page-category="العقارات"] .intro-visual{order:-1;min-height:285px;border-radius:28px 8px 28px 8px;background-size:cover;background-position:center;box-shadow:0 14px 28px rgba(75,59,38,.16)}
+body[data-page-category="العقارات"] .subcategory-card{border-radius:12px 22px 12px 22px!important;border-top:3px solid #82936a!important}
+body[data-page-category="العقارات"] .section-head{background:#e8eadc;padding:12px 16px;border-radius:12px}
+
+body[data-page-category="التنمية الزراعية"]{
+ --kom-page-accent:#39783d;--kom-page-accent-2:#b77a35;--kom-page-wash:#edf3df;--kom-page-ink:#29452d;
+}
+body[data-page-category="التنمية الزراعية"] .subpage-intro{grid-template-columns:1fr 1fr!important;background:linear-gradient(120deg,#edf5df,#fff8e7 56%,#e1edcf)!important;border-radius:34px 12px 34px 12px!important}
+body[data-page-category="التنمية الزراعية"] .intro-visual{min-height:270px;border-radius:48% 18px 18px 18px;background-size:cover;background-position:center}
+body[data-page-category="التنمية الزراعية"] .subcategory-card{background:linear-gradient(150deg,#fbfff3,#eaf2df)!important;border-bottom:4px solid #6c9b4b!important;border-radius:18px 18px 28px 8px!important}
+body[data-page-category="التنمية الزراعية"] .section-head{background:#dce9cf;border-radius:24px;padding:12px 18px}
+
+body[data-page-category="التجارة"]{
+ --kom-page-accent:#2367a8;--kom-page-accent-2:#d18b43;--kom-page-wash:#eaf2f8;--kom-page-ink:#263e53;
+}
+body[data-page-category="التجارة"] .subpage-intro{grid-template-columns:1fr 1fr!important;background:linear-gradient(120deg,#e9f2fa,#fff8eb)!important}
+body[data-page-category="التجارة"] .subcategory-card{background:linear-gradient(145deg,#fff,#edf5fb)!important;border-top:4px solid #2367a8!important}
+body[data-page-category="التجارة"] .section-head{border-bottom:2px solid #b7cfe2;padding-bottom:12px}
+
+body[data-page-category="الخدمات"]{
+ --kom-page-accent:#087f83;--kom-page-accent-2:#d7a66b;--kom-page-wash:#e8f4f0;--kom-page-ink:#244747;
+}
+body[data-page-category="الخدمات"] .subpage-intro{grid-template-columns:.78fr 1.22fr!important;background:linear-gradient(120deg,#e5f3ef,#fffaf0)!important}
+body[data-page-category="الخدمات"] .intro-visual{border-radius:50% 50% 18px 18px;min-height:245px}
+body[data-page-category="الخدمات"] .subcategory-card{background:linear-gradient(145deg,#fff,#eaf6f2)!important;border-radius:28px!important;border-inline-start:4px solid #087f83!important}
+
+body[data-page-category="الوظائف"]{
+ --kom-page-accent:#315a91;--kom-page-accent-2:#d5a24a;--kom-page-wash:#edf1f7;--kom-page-ink:#293c55;
+}
+body[data-page-category="الوظائف"] .subpage-intro{grid-template-columns:1fr 1fr!important;background:linear-gradient(120deg,#e9eff8,#fffaf0)!important}
+body[data-page-category="الوظائف"] .subcategory-card{background:#fff!important;border:1px solid #cbd8e7!important;border-radius:14px!important;box-shadow:0 7px 18px rgba(42,69,103,.09)!important}
+body[data-page-category="الوظائف"] .section-head{background:#dfe8f3;padding:12px 16px;border-radius:10px}
+
+body[data-page-category="الإعلانات"]{
+ --kom-page-accent:#c65b24;--kom-page-accent-2:#e4b34c;--kom-page-wash:#fff0df;--kom-page-ink:#553522;
+}
+body[data-page-category="الإعلانات"] .subpage-intro{grid-template-columns:1.15fr .85fr!important;background:linear-gradient(115deg,#fff0df,#fffaf1 60%,#f7dfc8)!important}
+body[data-page-category="الإعلانات"] .subcategory-card{background:linear-gradient(145deg,#fffaf2,#ffead5)!important;border-bottom:4px solid #d66b32!important;border-radius:9px 22px 9px 22px!important}
+body[data-page-category="الإعلانات"] .section-head{border-bottom:3px solid #e4b34c;padding-bottom:10px}
+
+body[data-page-category="المزيد"]{
+ --kom-page-accent:#76518a;--kom-page-accent-2:#bd8b60;--kom-page-wash:#f2edf5;--kom-page-ink:#44354c;
+}
+body[data-page-category="المزيد"] .subpage-intro{grid-template-columns:1fr 1fr!important;background:linear-gradient(120deg,#f1eaf5,#fff8ed)!important}
+body[data-page-category="المزيد"] .subcategory-card{background:linear-gradient(145deg,#fff,#f4edf6)!important;border-inline-start:4px solid #76518a!important}
+
+/* Search and opportunity details keep the brand, but remain legible and calm. */
+body[data-page-category="البحث"]{--kom-page-accent:#bd1728;--kom-page-wash:#fff4df}
+body[data-page-depth="2"] .subpage-intro{min-height:220px}
+body[data-page-depth="3"] .subpage-intro{min-height:190px}
+@media(max-width:760px){
+ body.kom-subpage .page-head{padding:15px!important;border-radius:16px!important}
+ body.kom-subpage .subpage-intro{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:17px!important}
+ body.kom-subpage .intro-visual{order:0;min-height:150px!important;border-radius:16px!important}
+ body[data-page-category="العقارات"] .intro-visual{order:0}
+ body.kom-subpage .subcategory-card{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){body.kom-subpage .subcategory-card{transition:none!important}}
+
+/* Page-level distinction: every route gets its own subtle identity while retaining the Kom master brand. */
+body.kom-subpage .page-head{border-inline-start:5px solid var(--kom-page-accent)!important}
+body.kom-subpage[data-page-depth="2"] .page-head{border-radius:8px 22px 22px 8px!important;background:linear-gradient(100deg,#fffaf2,color-mix(in srgb,var(--kom-page-accent) 8%,#fffaf2))!important}
+body.kom-subpage[data-page-depth="3"] .page-head{background:linear-gradient(135deg,#fffaf2 0%,color-mix(in srgb,var(--kom-page-accent) 6%,#fffaf2) 100%)!important;border-bottom:3px solid color-mix(in srgb,var(--kom-page-accent) 38%,#fff)!important}
+body.kom-subpage[data-page-depth="4"] .page-head{border-radius:14px!important;box-shadow:inset 0 -4px 0 color-mix(in srgb,var(--kom-page-accent) 20%,transparent),0 10px 24px rgba(58,39,27,.08)!important}
+.kom-catalog-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 20px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--kom-page-accent) 18%,#e8dfd1);border-radius:16px;background:linear-gradient(105deg,#fffdf8,color-mix(in srgb,var(--kom-page-accent) 5%,#fffaf2))}
+.kom-catalog-search{display:flex;align-items:center;gap:10px;flex:1;max-width:620px;min-width:0;color:var(--kom-page-accent)}
+.kom-catalog-search>span{font-size:26px;line-height:1}
+.kom-catalog-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#38251f;font:inherit;padding:8px 4px}
+.kom-catalog-search input::placeholder{color:#8b7b6b}
+.kom-catalog-search kbd{white-space:nowrap;padding:5px 9px;border-radius:9px;background:color-mix(in srgb,var(--kom-page-accent) 10%,#fff);color:var(--kom-page-accent);font-size:11px;font-weight:700;font-family:inherit}
+.kom-tools-note{font-size:12px;color:#77695c;white-space:nowrap}
+.subcategory-card[hidden],.opps [data-opportunity][hidden]{display:none!important}
+body[data-page-category="المقاولات"] .kom-catalog-tools{border-radius:8px 18px 8px 18px;background:linear-gradient(90deg,#fff8ec,#eef0ef)}
+body[data-page-category="العقارات"] .kom-catalog-tools{border-radius:12px 24px;background:linear-gradient(100deg,#f3eddf,#fffaf0)}
+body[data-page-category="التنمية الزراعية"] .kom-catalog-tools{border-radius:24px 8px 24px 8px;background:linear-gradient(100deg,#edf4df,#fff8e8)}
+body[data-page-category="التجارة"] .kom-catalog-tools{border-radius:7px;background:linear-gradient(100deg,#eaf2fa,#fffaf1)}
+body[data-page-category="الخدمات"] .kom-catalog-tools{border-radius:28px;background:linear-gradient(100deg,#e8f5f0,#fffaf1)}
+body[data-page-category="الوظائف"] .kom-catalog-tools{border-radius:10px;background:linear-gradient(100deg,#edf2f8,#fff)}
+body[data-page-category="الإعلانات"] .kom-catalog-tools{border-radius:8px 22px;background:linear-gradient(100deg,#fff0df,#fffaf1)}
+@media(max-width:680px){.kom-catalog-tools{align-items:stretch;flex-direction:column;gap:5px;padding:10px 12px}.kom-catalog-search{max-width:none;width:100%}.kom-tools-note{white-space:normal;padding-inline-start:34px}}
+
+
+/* Live catalog feedback: visible result counts and clear no-match states. */
+.kom-catalog-tools{position:relative;flex-wrap:wrap}
+.kom-catalog-search kbd[data-catalog-count]{min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
+.kom-catalog-empty{flex:0 0 100%;margin:4px 0 0;padding:9px 12px;border-radius:10px;background:#fff0e8;color:#8f2a25;font-size:13px;font-weight:800}
+.kom-catalog-empty[hidden]{display:none!important}
+@media(max-width:680px){.kom-catalog-empty{font-size:12px;padding:8px 10px}}
+
+
+/* Category workspaces: content structure changes with the user's task, not only the accent color. */
+.kom-section-overview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(210px,.65fr);gap:18px;margin:18px 0 22px;padding:20px;border:1px solid color-mix(in srgb,var(--kom-page-accent) 22%,#e8dfd1);border-radius:22px;background:linear-gradient(120deg,#fffdf8,color-mix(in srgb,var(--kom-page-accent) 7%,#fffaf2));box-shadow:0 10px 24px rgba(65,45,29,.06)}
+.kom-overview-label{display:inline-flex;padding:5px 10px;border-radius:999px;background:var(--kom-page-accent);color:#fff;font-size:11px;font-weight:900}
+.kom-overview-copy h2{margin:10px 0 7px;color:var(--kom-page-ink);font-size:clamp(18px,2.2vw,25px);line-height:1.45}
+.kom-overview-copy p{max-width:760px;margin:0;color:#716354;font-size:13px;line-height:1.9}
+.kom-overview-pillars{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.kom-overview-pillars span{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid color-mix(in srgb,var(--kom-page-accent) 17%,#eee3d5);border-radius:11px;background:rgba(255,255,255,.78);color:var(--kom-page-ink);font-size:11px;font-weight:800}
+.kom-overview-pillars b{display:grid;place-items:center;width:20px;height:20px;border-radius:7px;background:var(--kom-page-accent);color:#fff;font-size:10px}
+.kom-overview-metrics{display:grid;grid-template-columns:1fr;align-content:stretch;gap:8px}
+.kom-overview-metrics>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.82);border:1px solid color-mix(in srgb,var(--kom-page-accent) 13%,#eee3d5)}
+.kom-overview-metrics strong{color:var(--kom-page-accent);font-size:20px;font-weight:950}
+.kom-overview-metrics span{color:#756657;font-size:11px;font-weight:800}
+.kom-overview-engineering{border-radius:8px 24px 8px 24px;background:linear-gradient(115deg,#fff7eb,#eef0f0 70%,#fffaf1)}
+.kom-overview-engineering .kom-overview-metrics>div{border-inline-start:4px solid #b7192b;border-radius:5px 12px 12px 5px}
+.kom-overview-property{grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);border-radius:14px 30px;background:linear-gradient(110deg,#f0eadb,#fffaf0 58%,#e7ebdf)}
+.kom-overview-property .kom-overview-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kom-overview-property .kom-overview-pillars span{justify-content:center;flex-direction:column;text-align:center;min-height:72px}
+.kom-overview-agriculture{grid-template-columns:1fr .55fr;border-radius:30px 10px 30px 10px;background:linear-gradient(125deg,#eaf3dc,#fff8e8)}
+.kom-overview-agriculture .kom-overview-metrics{grid-template-columns:1fr 1fr 1fr;align-content:center}
+.kom-overview-agriculture .kom-overview-metrics>div{flex-direction:column;text-align:center;justify-content:center;min-height:90px}
+.kom-overview-supply{border-radius:5px;background:linear-gradient(105deg,#eaf2fa,#fffaf1)}
+.kom-overview-supply .kom-overview-pillars span{border-radius:5px 14px}
+.kom-overview-services{grid-template-columns:.85fr 1.15fr;border-radius:32px;background:linear-gradient(115deg,#e7f4ef,#fffaf1)}
+.kom-overview-services .kom-overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kom-overview-services .kom-overview-metrics>div{flex-direction:column;justify-content:center;text-align:center}
+.kom-overview-careers{border-radius:12px;background:linear-gradient(110deg,#eaf0f8,#fffaf1)}
+.kom-overview-careers .kom-overview-pillars span{border-radius:6px}
+.kom-overview-ads{grid-template-columns:1.2fr .8fr;border-radius:6px 24px 6px 24px;background:linear-gradient(120deg,#fff0df,#fffaf1)}
+.kom-overview-ads .kom-overview-metrics>div{border-bottom:3px solid #d66b32}
+.kom-overview-more{border-radius:26px;background:linear-gradient(115deg,#f1eaf5,#fff8ed)}
+@media(max-width:760px){
+ .kom-section-overview{grid-template-columns:minmax(0,1fr);padding:15px;gap:13px;margin:14px 0 18px}
+ .kom-overview-copy h2{font-size:18px}
+ .kom-overview-copy p{font-size:12px}
+ .kom-overview-pillars{display:grid;grid-template-columns:1fr}
+ .kom-overview-property .kom-overview-pillars{grid-template-columns:1fr}
+ .kom-overview-property .kom-overview-pillars span{flex-direction:row;min-height:0}
+ .kom-overview-metrics,.kom-overview-agriculture .kom-overview-metrics,.kom-overview-services .kom-overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kom-overview-metrics>div{flex-direction:column;justify-content:center;text-align:center;gap:3px;padding:9px 5px;min-width:0}
+ .kom-overview-metrics strong{font-size:17px}
+ .kom-overview-metrics span{font-size:10px;line-height:1.5}
+}
+
+
+/* Specialty-level task guides are specific to the work being browsed. */
+.kom-leaf-guide{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;margin:16px 0 20px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--kom-page-accent) 20%,#e8dfd1);border-radius:18px;background:linear-gradient(110deg,#fffdf8,color-mix(in srgb,var(--kom-page-accent) 6%,#fffaf2))}
+.kom-leaf-guide-heading>span{display:inline-flex;padding:4px 9px;border-radius:999px;background:var(--kom-page-accent);color:#fff;font-size:10px;font-weight:900}
+.kom-leaf-guide-heading h2{margin:8px 0 4px;color:var(--kom-page-ink);font-size:16px}
+.kom-leaf-guide-heading p{margin:0;color:#76685a;font-size:11px;line-height:1.7}
+.kom-leaf-guide-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:center}
+.kom-leaf-guide-items>div{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.82);color:var(--kom-page-ink);font-size:11px;font-weight:800}
+.kom-leaf-guide-items b{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--kom-page-accent) 12%,#fff);color:var(--kom-page-accent)}
+.kom-leaf-execution{border-radius:8px 20px;background:linear-gradient(110deg,#fff6e9,#e9edef)}
+.kom-leaf-property{border-radius:14px 24px;background:linear-gradient(110deg,#f0eadb,#e7ecdf)}
+.kom-leaf-land{border-radius:28px 8px;background:linear-gradient(110deg,#eaf3dc,#fff8e8)}
+.kom-leaf-supply{border-radius:5px;background:linear-gradient(110deg,#eaf2fa,#fffaf1)}
+.kom-leaf-service{border-radius:28px;background:linear-gradient(110deg,#e7f4ef,#fffaf1)}
+.kom-leaf-career{border-radius:10px;background:linear-gradient(110deg,#eaf0f8,#fffaf1)}
+@media(max-width:760px){.kom-leaf-guide{grid-template-columns:minmax(0,1fr);padding:14px;gap:11px}.kom-leaf-guide-items{grid-template-columns:1fr 1fr}.kom-leaf-guide-items>div{font-size:10px;padding:8px 7px}}
+
+
+/* Additional top-level category identities — layout cues for remaining domains. */
+body[data-page-category="السيارات والنقل"]{
+ --kom-page-accent:#a9322c;--kom-page-accent-2:#71828c;--kom-page-wash:#f2eee8;--kom-page-ink:#382b27;
+}
+body[data-page-category="السيارات والنقل"] .subpage-intro{
+ grid-template-columns:1.18fr .82fr!important;
+ background:linear-gradient(118deg,#fff8ec 0%,#e9e4dc 54%,#dce3e6 100%)!important;
+ border-radius:14px 30px 14px 30px!important;
+}
+body[data-page-category="السيارات والنقل"] .intro-visual{
+ min-height:260px;border-radius:26px 10px 26px 10px;
+ background-size:cover;background-position:center;
+ box-shadow:inset 0 -10px 25px rgba(44,48,52,.18);
+}
+body[data-page-category="السيارات والنقل"] .subcategory-card{
+ border-radius:12px!important;border-bottom:4px solid #71828c!important;
+}
+body[data-page-category="السيارات والنقل"] .section-head{
+ border-inline-start:5px solid #a9322c;padding-inline-start:14px;
+}
+
+body[data-page-category="الصناعة والتوريدات"]{
+ --kom-page-accent:#8b392d;--kom-page-accent-2:#a5afb2;--kom-page-wash:#f0eee9;--kom-page-ink:#352e29;
+}
+body[data-page-category="الصناعة والتوريدات"] .subpage-intro{
+ grid-template-columns:.9fr 1.1fr!important;
+ background:linear-gradient(130deg,#e6e8e7 0%,#fff8ec 52%,#e9ddd0 100%)!important;
+ border-radius:8px 26px 8px 26px!important;
+}
+body[data-page-category="الصناعة والتوريدات"] .intro-visual{
+ order:-1;min-height:285px;border-radius:10px 28px 10px 28px;
+ background-size:cover;background-position:center;
+}
+body[data-page-category="الصناعة والتوريدات"] .subcategory-card{
+ background:linear-gradient(145deg,#fffefa,#f0ede7)!important;
+ border-top:4px solid #a5afb2!important;border-radius:10px!important;
+}
+body[data-page-category="الصناعة والتوريدات"] .section-head{
+ background:#e4e7e5;padding:12px 16px;border-radius:8px;
+}
+
+body[data-page-category="التعليم والتدريب"]{
+ --kom-page-accent:#7a5138;--kom-page-accent-2:#c79b58;--kom-page-wash:#f7f0e3;--kom-page-ink:#493321;
+}
+body[data-page-category="التعليم والتدريب"] .subpage-intro{
+ grid-template-columns:1fr 1fr!important;
+ background:linear-gradient(120deg,#fff8e9 0%,#f2e6d2 58%,#e8dfd1 100%)!important;
+ border-radius:26px!important;
+}
+body[data-page-category="التعليم والتدريب"] .intro-visual{
+ min-height:255px;border-radius:50% 18px 18px 18px;
+ background-size:cover;background-position:center;
+}
+body[data-page-category="التعليم والتدريب"] .subcategory-card{
+ background:linear-gradient(150deg,#fffefa,#f7eddc)!important;
+ border-bottom:3px solid #c79b58!important;border-radius:20px!important;
+}
+body[data-page-category="التعليم والتدريب"] .section-head{
+ border-bottom:2px solid #d9c4a4;padding-bottom:12px;
+}
+
+body[data-page-category="الأثاث والتجهيزات"]{
+ --kom-page-accent:#8c4b36;--kom-page-accent-2:#b88c60;--kom-page-wash:#f5eee5;--kom-page-ink:#49352b;
+}
+body[data-page-category="الأثاث والتجهيزات"] .subpage-intro{
+ grid-template-columns:1.05fr .95fr!important;
+ background:linear-gradient(120deg,#f0e4d5 0%,#fffaf1 58%,#ead8c5 100%)!important;
+ border-radius:32px 12px 32px 12px!important;
+}
+body[data-page-category="الأثاث والتجهيزات"] .intro-visual{
+ min-height:270px;border-radius:24px 24px 8px 8px;
+ background-size:cover;background-position:center;
+}
+body[data-page-category="الأثاث والتجهيزات"] .subcategory-card{
+ background:linear-gradient(150deg,#fffefa,#f4e8da)!important;
+ border-radius:18px 18px 8px 8px!important;border-bottom:4px solid #b88c60!important;
+}
+body[data-page-category="الأثاث والتجهيزات"] .section-head{
+ background:#eee1d2;padding:12px 16px;border-radius:16px;
+}
+
+body[data-page-category="السياحة والضيافة"]{
+ --kom-page-accent:#8c4b36;--kom-page-accent-2:#6d9b91;--kom-page-wash:#eef3ec;--kom-page-ink:#34453d;
+}
+body[data-page-category="السياحة والضيافة"] .subpage-intro{
+ grid-template-columns:.82fr 1.18fr!important;
+ background:linear-gradient(125deg,#e5eee5 0%,#fff8eb 56%,#e7d9c8 100%)!important;
+ border-radius:42px 12px 42px 12px!important;
+}
+body[data-page-category="السياحة والضيافة"] .intro-visual{
+ order:-1;min-height:275px;border-radius:48% 18px 18px 18px;
+ background-size:cover;background-position:center;
+}
+body[data-page-category="السياحة والضيافة"] .subcategory-card{
+ background:linear-gradient(145deg,#fffefa,#edf3eb)!important;
+ border-inline-start:4px solid #6d9b91!important;border-radius:22px!important;
+}
+body[data-page-category="السياحة والضيافة"] .section-head{
+ background:#e0ebe2;padding:12px 16px;border-radius:22px;
+}
+
+
+/* Phase 08 — construction specialty-specific page guides */
+.kom-leaf-guide[data-specialty-guide]{
+  position:relative;
+  border-inline-start:5px solid var(--kom-page-accent,#a9322c);
+  box-shadow:0 8px 22px rgba(73,49,31,.06);
+}
+.kom-leaf-guide[data-specialty-guide] .kom-leaf-guide-heading>span{
+  background:linear-gradient(135deg,#b51f2a,#8d2d2a);
+}
+.kom-leaf-gypsum{background:linear-gradient(115deg,#fffaf0 0%,#f1e8da 58%,#fffdf8 100%);border-radius:8px 22px 8px 22px}
+.kom-leaf-marble{background:linear-gradient(115deg,#fffdf8 0%,#eee8df 52%,#f8f1e6 100%);border-radius:22px 8px 22px 8px}
+.kom-leaf-tiles{background:linear-gradient(115deg,#fff8ed,#f1e8dc 55%,#fffdf8);border-radius:10px 20px}
+.kom-leaf-demolition{background:linear-gradient(115deg,#fff6e9,#eadfd1 60%,#fffaf2);border-radius:6px 18px 6px 18px}
+.kom-leaf-concrete{background:linear-gradient(115deg,#fffaf2,#e9e5df 58%,#fffdf8);border-radius:18px 8px}
+.kom-leaf-rebar{background:linear-gradient(115deg,#fff8ed,#e6e5e1 58%,#fffdf8);border-radius:8px 18px}
+.kom-leaf-electrical{background:linear-gradient(115deg,#fffaf0,#f0e5d7 58%,#fffdf8);border-radius:18px 8px}
+.kom-leaf-plumbing{background:linear-gradient(115deg,#f8f4ed,#e7eeeb 58%,#fffdf8);border-radius:8px 18px}
+.kom-leaf-hvac{background:linear-gradient(115deg,#fffaf0,#e7eceb 58%,#fffdf8);border-radius:20px 8px}
+.kom-leaf-roads{background:linear-gradient(115deg,#fff8ed,#e8e2d8 58%,#fffdf8);border-radius:8px 20px}
+.kom-leaf-survey,.kom-leaf-earthwork,.kom-leaf-excavation{background:linear-gradient(115deg,#fffaf0,#eee4d5 58%,#fffdf8);border-radius:18px 8px}
+.kom-leaf-plaster,.kom-leaf-paint{background:linear-gradient(115deg,#fffaf2,#f0e6d9 58%,#fffdf8);border-radius:8px 18px}
+@media(max-width:760px){
+  .kom-leaf-guide[data-specialty-guide]{border-inline-start-width:4px;border-radius:14px!important}
+  .kom-leaf-guide[data-specialty-guide] .kom-leaf-guide-items{gap:7px}
+}
+
+
+/* Phase 08 — page-level identity for the first 19 construction specialties */
+body[data-page-leaf="أسقف جبس بورد"],body[data-page-leaf="قواطيع وحوائط جبس بورد"]{--kom-page-accent:#a65a3d;--kom-page-accent-2:#d6b99c}
+body[data-page-leaf="رخام أرضيات وحوائط"],body[data-page-leaf="جرانيت"]{--kom-page-accent:#8b7566;--kom-page-accent-2:#c9b9a7}
+body[data-page-leaf="سيراميك أرضيات وحوائط"]{--kom-page-accent:#a83b32;--kom-page-accent-2:#d9b8a0}
+body[data-page-leaf="هدم كلي وجزئي"],body[data-page-leaf="تكسير وإزالة خرسانة"]{--kom-page-accent:#98543b;--kom-page-accent-2:#b7a28c}
+body[data-page-leaf="خرسانة مسلحة"],body[data-page-leaf="صب ومعالجة الخرسانة"]{--kom-page-accent:#7d6d60;--kom-page-accent-2:#c8b8a5}
+body[data-page-leaf="تقطيع وتشكيل حديد التسليح"]{--kom-page-accent:#7a6252;--kom-page-accent-2:#b5a79b}
+body[data-page-leaf="محارة داخلية"],body[data-page-leaf="دهانات داخلية وخارجية"]{--kom-page-accent:#a64b3b;--kom-page-accent-2:#e0c3a6}
+body[data-page-leaf="تمديدات وكابلات"]{--kom-page-accent:#b51f2a;--kom-page-accent-2:#e2b15e}
+body[data-page-leaf="شبكات تغذية المياه"]{--kom-page-accent:#4d827e;--kom-page-accent-2:#b7d0c7}
+body[data-page-leaf="تكييف منفصل ومركزي"]{--kom-page-accent:#66858b;--kom-page-accent-2:#c6d5d4}
+body[data-page-leaf="رصف أسفلت وخرسانة"]{--kom-page-accent:#8a6950;--kom-page-accent-2:#c7b59f}
+body[data-page-leaf="رفع مساحي وتوقيع محاور"]{--kom-page-accent:#8a633e;--kom-page-accent-2:#e0c89d}
+body[data-page-leaf="حفر عام وحفر أساسات"],body[data-page-leaf="ردم وإحلال تربة"]{--kom-page-accent:#94613d;--kom-page-accent-2:#d5bd9b}
+body[data-page-leaf="أسقف جبس بورد"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 26px!important}
+body[data-page-leaf="رخام أرضيات وحوائط"] .leaf-intro,body[data-page-leaf="جرانيت"] .leaf-intro{background:linear-gradient(120deg,#fffdf8,#e8e1d8 58%,#f8f2e9)!important;border-radius:26px 8px!important}
+body[data-page-leaf="هدم كلي وجزئي"] .leaf-intro,body[data-page-leaf="تكسير وإزالة خرسانة"] .leaf-intro{background:linear-gradient(120deg,#fff7ed,#e8ddd0 58%,#fffaf2)!important;border-radius:8px 22px 8px 22px!important}
+body[data-page-leaf="خرسانة مسلحة"] .leaf-intro,body[data-page-leaf="صب ومعالجة الخرسانة"] .leaf-intro{background:linear-gradient(120deg,#fffaf2,#e9e4dc 58%,#fffdf8)!important;border-radius:20px 8px!important}
+body[data-page-leaf="تمديدات وكابلات"] .leaf-intro{background:linear-gradient(120deg,#fff8ec,#f1e5d7 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="شبكات تغذية المياه"] .leaf-intro{background:linear-gradient(120deg,#f8f4ed,#e5eeea 58%,#fffdf8)!important;border-radius:22px 8px!important}
+body[data-page-leaf="تكييف منفصل ومركزي"] .leaf-intro{background:linear-gradient(120deg,#fffaf2,#e6eeed 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="رصف أسفلت وخرسانة"] .leaf-intro{background:linear-gradient(120deg,#fff8ed,#e8e1d7 58%,#fffdf8)!important;border-radius:22px 8px!important}
+body[data-page-leaf="أسقف جبس بورد"] .subcategory-card,body[data-page-leaf="قواطيع وحوائط جبس بورد"] .subcategory-card{border-bottom:4px solid #a65a3d!important}
+body[data-page-leaf="رخام أرضيات وحوائط"] .subcategory-card,body[data-page-leaf="جرانيت"] .subcategory-card{border-bottom:4px solid #8b7566!important}
+body[data-page-leaf="هدم كلي وجزئي"] .subcategory-card,body[data-page-leaf="تكسير وإزالة خرسانة"] .subcategory-card{border-bottom:4px solid #98543b!important}
+body[data-page-leaf="خرسانة مسلحة"] .subcategory-card,body[data-page-leaf="صب ومعالجة الخرسانة"] .subcategory-card{border-bottom:4px solid #7d6d60!important}
+body[data-page-leaf="تمديدات وكابلات"] .subcategory-card{border-bottom:4px solid #b51f2a!important}
+body[data-page-leaf="شبكات تغذية المياه"] .subcategory-card{border-bottom:4px solid #4d827e!important}
+body[data-page-leaf="تكييف منفصل ومركزي"] .subcategory-card{border-bottom:4px solid #66858b!important}
+@media(max-width:760px){
+  body[data-page-leaf] .leaf-intro{grid-template-columns:minmax(0,1fr)!important;border-radius:16px!important}
+  body[data-page-leaf] .leaf-intro .intro-visual{min-height:160px!important}
+}
+
+
+/* Phase 08 — property and agricultural leaf page identities */
+body[data-page-leaf="شقق جاهزة"],
+body[data-page-leaf="شقق تحت الإنشاء"],
+body[data-page-leaf="فيلات مستقلة"],
+body[data-page-leaf="تاون هاوس"],
+body[data-page-leaf="أراضٍ سكنية"],
+body[data-page-leaf="أراضٍ تجارية"],
+body[data-page-leaf="شقق للإيجار"],
+body[data-page-leaf="فيلات للإيجار"],
+body[data-page-leaf="بيع محلات"],
+body[data-page-leaf="إيجار محلات"],
+body[data-page-leaf="مكاتب"],
+body[data-page-leaf="مخازن"]{--kom-page-accent:#a43a31;--kom-page-accent-2:#dfc4a5}
+body[data-page-leaf="أراضٍ مستصلحة"],
+body[data-page-leaf="أراضٍ قابلة للاستصلاح"],
+body[data-page-leaf="إيجار موسمي"],
+body[data-page-leaf="إيجار طويل الأجل"],
+body[data-page-leaf="قمح وذرة ومحاصيل حبوب"],
+body[data-page-leaf="محاصيل زيتية وعلفية"],
+body[data-page-leaf="إنتاج الخضر"],
+body[data-page-leaf="إنتاج الفاكهة"],
+body[data-page-leaf="صوب زراعية"],
+body[data-page-leaf="مشاتل وشتلات"],
+body[data-page-leaf="تربية وتسمين"],
+body[data-page-leaf="مزارع ألبان"],
+body[data-page-leaf="مزارع دواجن"],
+body[data-page-leaf="إنتاج بيض"],
+body[data-page-leaf="أحواض وتربية أسماك"],
+body[data-page-leaf="مستلزمات وأعلاف سمكية"],
+body[data-page-leaf="شبكات ري حديث"],
+body[data-page-leaf="طلمبات وآبار"],
+body[data-page-leaf="جرارات وحصادات"],
+body[data-page-leaf="معدات خدمة الأرض"],
+body[data-page-leaf="بذور وتقاوي"],
+body[data-page-leaf="أسمدة ومحسنات تربة"],
+body[data-page-leaf="مستلزمات وقاية نبات"]{--kom-page-accent:#6f8050;--kom-page-accent-2:#d4d9b7}
+body[data-page-leaf="شقق جاهزة"] .leaf-intro,body[data-page-leaf="شقق تحت الإنشاء"] .leaf-intro,body[data-page-leaf="فيلات مستقلة"] .leaf-intro,body[data-page-leaf="تاون هاوس"] .leaf-intro{background:linear-gradient(120deg,#fff8ed,#eee4d8 58%,#fffdf8)!important;border-radius:24px 8px!important}
+body[data-page-leaf="أراضٍ سكنية"] .leaf-intro,body[data-page-leaf="أراضٍ تجارية"] .leaf-intro{background:linear-gradient(120deg,#fffaf0,#eee7d8 58%,#f4f0e5)!important;border-radius:8px 24px!important}
+body[data-page-leaf="شقق للإيجار"] .leaf-intro,body[data-page-leaf="فيلات للإيجار"] .leaf-intro{background:linear-gradient(120deg,#fff8ed,#e9e6dc 58%,#fffdf8)!important;border-radius:16px 8px!important}
+body[data-page-leaf="بيع محلات"] .leaf-intro,body[data-page-leaf="إيجار محلات"] .leaf-intro,body[data-page-leaf="مكاتب"] .leaf-intro,body[data-page-leaf="مخازن"] .leaf-intro{background:linear-gradient(120deg,#fffaf2,#e8e3dc 58%,#fffdf8)!important;border-radius:8px 20px!important}
+body[data-page-leaf="أراضٍ مستصلحة"] .leaf-intro,body[data-page-leaf="أراضٍ قابلة للاستصلاح"] .leaf-intro,body[data-page-leaf="إيجار موسمي"] .leaf-intro,body[data-page-leaf="إيجار طويل الأجل"] .leaf-intro{background:linear-gradient(120deg,#f7f4e7,#e2e8d6 58%,#fffdf3)!important;border-radius:8px 24px!important}
+body[data-page-leaf="قمح وذرة ومحاصيل حبوب"] .leaf-intro,body[data-page-leaf="محاصيل زيتية وعلفية"] .leaf-intro,body[data-page-leaf="إنتاج الخضر"] .leaf-intro,body[data-page-leaf="إنتاج الفاكهة"] .leaf-intro{background:linear-gradient(120deg,#fbf7e9,#e7ebd8 58%,#fffdf3)!important;border-radius:24px 8px!important}
+body[data-page-leaf="صوب زراعية"] .leaf-intro,body[data-page-leaf="مشاتل وشتلات"] .leaf-intro{background:linear-gradient(120deg,#f6f5e8,#e0e9d9 58%,#fffdf3)!important;border-radius:8px 22px!important}
+body[data-page-leaf="تربية وتسمين"] .leaf-intro,body[data-page-leaf="مزارع ألبان"] .leaf-intro,body[data-page-leaf="مزارع دواجن"] .leaf-intro,body[data-page-leaf="إنتاج بيض"] .leaf-intro,body[data-page-leaf="أحواض وتربية أسماك"] .leaf-intro,body[data-page-leaf="مستلزمات وأعلاف سمكية"] .leaf-intro{background:linear-gradient(120deg,#fbf6e9,#e8e9d9 58%,#fffdf3)!important;border-radius:20px 8px!important}
+body[data-page-leaf="شبكات ري حديث"] .leaf-intro,body[data-page-leaf="طلمبات وآبار"] .leaf-intro{background:linear-gradient(120deg,#f5f7ed,#dfeae2 58%,#fffdf3)!important;border-radius:8px 22px!important}
+body[data-page-leaf="جرارات وحصادات"] .leaf-intro,body[data-page-leaf="معدات خدمة الأرض"] .leaf-intro{background:linear-gradient(120deg,#fbf5e8,#e9e1d2 58%,#fffdf3)!important;border-radius:22px 8px!important}
+body[data-page-leaf="بذور وتقاوي"] .leaf-intro,body[data-page-leaf="أسمدة ومحسنات تربة"] .leaf-intro,body[data-page-leaf="مستلزمات وقاية نبات"] .leaf-intro{background:linear-gradient(120deg,#f8f5e8,#e4e9d8 58%,#fffdf3)!important;border-radius:8px 20px!important}
+
+
+/* Phase 08 — dedicated page identities and field guides for five additional sectors */
+body[data-page-leaf="سيارات جديدة"],
+body[data-page-leaf="سيارات مستعملة"],
+body[data-page-leaf="شاحنات"],
+body[data-page-leaf="معدات نقل"]{--kom-page-accent:#a83b32;--kom-page-accent-2:#e0b99d}
+body[data-page-leaf="سيارات جديدة"] .leaf-intro,body[data-page-leaf="سيارات مستعملة"] .leaf-intro,body[data-page-leaf="شاحنات"] .leaf-intro,body[data-page-leaf="معدات نقل"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="سيارات جديدة"] .subcategory-card,body[data-page-leaf="سيارات مستعملة"] .subcategory-card,body[data-page-leaf="شاحنات"] .subcategory-card,body[data-page-leaf="معدات نقل"] .subcategory-card{border-bottom:4px solid #a83b32!important}
+body[data-page-leaf="نقل داخلي"],
+body[data-page-leaf="تخزين وتوزيع"]{--kom-page-accent:#9b6544;--kom-page-accent-2:#dfc9a9}
+body[data-page-leaf="نقل داخلي"] .leaf-intro,body[data-page-leaf="تخزين وتوزيع"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="نقل داخلي"] .subcategory-card,body[data-page-leaf="تخزين وتوزيع"] .subcategory-card{border-bottom:4px solid #9b6544!important}
+body[data-page-leaf="قطع غيار سيارات"],
+body[data-page-leaf="صيانة دورية"]{--kom-page-accent:#9a493d;--kom-page-accent-2:#dfbba3}
+body[data-page-leaf="قطع غيار سيارات"] .leaf-intro,body[data-page-leaf="صيانة دورية"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="قطع غيار سيارات"] .subcategory-card,body[data-page-leaf="صيانة دورية"] .subcategory-card{border-bottom:4px solid #9a493d!important}
+body[data-page-leaf="معدات المصانع"],
+body[data-page-leaf="توريد وتركيب خطوط"]{--kom-page-accent:#865a42;--kom-page-accent-2:#d8b99b}
+body[data-page-leaf="معدات المصانع"] .leaf-intro,body[data-page-leaf="توريد وتركيب خطوط"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="معدات المصانع"] .subcategory-card,body[data-page-leaf="توريد وتركيب خطوط"] .subcategory-card{border-bottom:4px solid #865a42!important}
+body[data-page-leaf="خامات ومكونات"],
+body[data-page-leaf="مواد التعبئة"]{--kom-page-accent:#a15b3f;--kom-page-accent-2:#e4c6a6}
+body[data-page-leaf="خامات ومكونات"] .leaf-intro,body[data-page-leaf="مواد التعبئة"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="خامات ومكونات"] .subcategory-card,body[data-page-leaf="مواد التعبئة"] .subcategory-card{border-bottom:4px solid #a15b3f!important}
+body[data-page-leaf="أعمال تصنيع"]{--kom-page-accent:#7b6253;--kom-page-accent-2:#cdb9a5}
+body[data-page-leaf="أعمال تصنيع"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="أعمال تصنيع"] .subcategory-card{border-bottom:4px solid #7b6253!important}
+body[data-page-leaf="تدريب مهني متخصص"],
+body[data-page-leaf="مهارات العمل"],
+body[data-page-leaf="مراكز تدريب"]{--kom-page-accent:#8d563c;--kom-page-accent-2:#e3c9a7}
+body[data-page-leaf="تدريب مهني متخصص"] .leaf-intro,body[data-page-leaf="مهارات العمل"] .leaf-intro,body[data-page-leaf="مراكز تدريب"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="تدريب مهني متخصص"] .subcategory-card,body[data-page-leaf="مهارات العمل"] .subcategory-card,body[data-page-leaf="مراكز تدريب"] .subcategory-card{border-bottom:4px solid #8d563c!important}
+body[data-page-leaf="دورات هندسية"]{--kom-page-accent:#a33c34;--kom-page-accent-2:#e0b99d}
+body[data-page-leaf="دورات هندسية"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="دورات هندسية"] .subcategory-card{border-bottom:4px solid #a33c34!important}
+body[data-page-leaf="دورات إدارية"]{--kom-page-accent:#8b6a48;--kom-page-accent-2:#ddc69f}
+body[data-page-leaf="دورات إدارية"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="دورات إدارية"] .subcategory-card{border-bottom:4px solid #8b6a48!important}
+body[data-page-leaf="غرف نوم"],
+body[data-page-leaf="أثاث غرف المعيشة"]{--kom-page-accent:#a15b43;--kom-page-accent-2:#e7c8a8}
+body[data-page-leaf="غرف نوم"] .leaf-intro,body[data-page-leaf="أثاث غرف المعيشة"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="غرف نوم"] .subcategory-card,body[data-page-leaf="أثاث غرف المعيشة"] .subcategory-card{border-bottom:4px solid #a15b43!important}
+body[data-page-leaf="مكاتب وكراسي"],
+body[data-page-leaf="تجهيز مقرات"]{--kom-page-accent:#8e5943;--kom-page-accent-2:#d7b99e}
+body[data-page-leaf="مكاتب وكراسي"] .leaf-intro,body[data-page-leaf="تجهيز مقرات"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="مكاتب وكراسي"] .subcategory-card,body[data-page-leaf="تجهيز مقرات"] .subcategory-card{border-bottom:4px solid #8e5943!important}
+body[data-page-leaf="تصميم وتنفيذ"]{--kom-page-accent:#ad4938;--kom-page-accent-2:#e8c6a6}
+body[data-page-leaf="تصميم وتنفيذ"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="تصميم وتنفيذ"] .subcategory-card{border-bottom:4px solid #ad4938!important}
+body[data-page-leaf="حجوزات وإقامة"],
+body[data-page-leaf="وحدات سياحية"],
+body[data-page-leaf="تجهيز وتشغيل"]{--kom-page-accent:#a44736;--kom-page-accent-2:#e4c5a4}
+body[data-page-leaf="حجوزات وإقامة"] .leaf-intro,body[data-page-leaf="وحدات سياحية"] .leaf-intro,body[data-page-leaf="تجهيز وتشغيل"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="حجوزات وإقامة"] .subcategory-card,body[data-page-leaf="وحدات سياحية"] .subcategory-card,body[data-page-leaf="تجهيز وتشغيل"] .subcategory-card{border-bottom:4px solid #a44736!important}
+body[data-page-leaf="تنظيم فعاليات"]{--kom-page-accent:#9b5e3f;--kom-page-accent-2:#e5c49e}
+body[data-page-leaf="تنظيم فعاليات"] .leaf-intro{background:linear-gradient(120deg,#fff9ef,#efe3d4 58%,#fffdf8)!important;border-radius:8px 22px!important}
+body[data-page-leaf="تنظيم فعاليات"] .subcategory-card{border-bottom:4px solid #9b5e3f!important}
+@media(max-width:760px){body[data-page-leaf] .kom-leaf-guide{margin-inline:0;padding:14px}}
+
+/* Vehicle search: private cars, trucks and transport equipment */
+.kom-vehicle-search{margin:22px 0;padding:clamp(16px,2.5vw,26px);border:1px solid rgba(181,31,42,.18);border-radius:22px;background:linear-gradient(135deg,#fffaf1,#fff 72%);box-shadow:0 12px 34px rgba(93,47,39,.08)}
+.kom-vehicle-search header>span{color:#a51e29;font-weight:800;font-size:.84rem}.kom-vehicle-search h2{margin:7px 0;color:#71302a;font-size:clamp(1.15rem,2vw,1.55rem)}.kom-vehicle-search p{margin:0 0 16px;color:#65534b;line-height:1.8}
+.kom-vehicle-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kom-vehicle-filter-grid label{display:grid;gap:7px;color:#71302a;font-weight:700;font-size:.9rem}.kom-vehicle-filter-grid select,.kom-vehicle-filter-grid input{width:100%;min-width:0;min-height:44px;padding:9px 11px;border:1px solid #e7d7c8;border-radius:11px;background:#fff;color:#39251f;font:inherit}.kom-vehicle-filter-grid select:focus,.kom-vehicle-filter-grid input:focus{outline:3px solid rgba(181,31,42,.18);border-color:#b51f2a}.kom-vehicle-filter-grid select:disabled{background:#f4eee6;color:#9a8c80}
+.kom-vehicle-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.kom-vehicle-actions button{border:0;border-radius:10px;padding:10px 16px;background:#b51f2a;color:#fff;font:inherit;font-weight:800}.kom-vehicle-actions strong{color:#71302a}.kom-vehicle-actions small{flex-basis:100%;color:#77675d;line-height:1.6}
+@media(max-width:760px){.kom-vehicle-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kom-vehicle-search{padding:15px;border-radius:16px}}@media(max-width:390px){.kom-vehicle-filter-grid{grid-template-columns:1fr}}
+
+/* Home, kitchen and household appliances — phase 08 taxonomy expansion */
+
+body[data-page-category="المنزل والمطبخ والأجهزة"]{
+ --kom-page-accent:#b51f2a;--kom-page-accent-2:#b88c60;--kom-page-wash:#fff6e9;--kom-page-ink:#49352b;
+}
+body[data-page-category="المنزل والمطبخ والأجهزة"] .subpage-intro{
+ grid-template-columns:1fr 1fr!important;background:linear-gradient(120deg,#fff8eb 0%,#f4e5d1 55%,#fffdf8 100%)!important;border-radius:24px 10px 24px 10px!important;
+}
+body[data-page-category="المنزل والمطبخ والأجهزة"] .intro-visual{min-height:270px;border-radius:18px 38px 18px 18px;background-size:cover;background-position:center}
+body[data-page-category="المنزل والمطبخ والأجهزة"] .subcategory-card{background:linear-gradient(145deg,#fffefa,#f7eadb)!important;border-bottom:4px solid #b51f2a!important;border-radius:18px!important}
+body[data-page-category="المنزل والمطبخ والأجهزة"] .section-head{background:#f2e4d4;padding:12px 16px;border-radius:14px}
+body[data-page-leaf="ثلاجات"],body[data-page-leaf="غسالات"],body[data-page-leaf="بوتاجازات وأفران"],body[data-page-leaf="تكييفات"],body[data-page-leaf="تلفزيونات وشاشات"],body[data-page-leaf="خلاطات ومحضرات طعام"]{--kom-page-accent:#a52b31;--kom-page-accent-2:#d7aa75}
+body[data-page-leaf="ثلاجات"] .leaf-intro,body[data-page-leaf="غسالات"] .leaf-intro,body[data-page-leaf="بوتاجازات وأفران"] .leaf-intro,body[data-page-leaf="تكييفات"] .leaf-intro,body[data-page-leaf="تلفزيونات وشاشات"] .leaf-intro,body[data-page-leaf="خلاطات ومحضرات طعام"] .leaf-intro{background:linear-gradient(120deg,#fff8eb,#f1e2d1 60%,#fffdf8)!important;border-radius:10px 24px!important}
+body[data-page-leaf="ثلاجات"] .subcategory-card,body[data-page-leaf="غسالات"] .subcategory-card,body[data-page-leaf="بوتاجازات وأفران"] .subcategory-card,body[data-page-leaf="تكييفات"] .subcategory-card,body[data-page-leaf="تلفزيونات وشاشات"] .subcategory-card,body[data-page-leaf="خلاطات ومحضرات طعام"] .subcategory-card{border-bottom:4px solid #a52b31!important}
+body[data-page-leaf="حلل وطاسات"],body[data-page-leaf="أطقم أطباق"],body[data-page-leaf="أكواب وفناجين"],body[data-page-leaf="ملاعق وشوك وسكاكين مائدة"]{--kom-page-accent:#8a583b;--kom-page-accent-2:#c9a06e}
+body[data-page-leaf="حلل وطاسات"] .leaf-intro,body[data-page-leaf="أطقم أطباق"] .leaf-intro,body[data-page-leaf="أكواب وفناجين"] .leaf-intro,body[data-page-leaf="ملاعق وشوك وسكاكين مائدة"] .leaf-intro{background:linear-gradient(120deg,#fffaf0,#efe1ce 60%,#fffdf8)!important;border-radius:24px 10px!important}
+body[data-page-leaf="حلل وطاسات"] .subcategory-card,body[data-page-leaf="أطقم أطباق"] .subcategory-card,body[data-page-leaf="أكواب وفناجين"] .subcategory-card,body[data-page-leaf="ملاعق وشوك وسكاكين مائدة"] .subcategory-card{border-bottom:4px solid #8a583b!important}
+@media(max-width:760px){body[data-page-category="المنزل والمطبخ والأجهزة"] .subpage-intro{grid-template-columns:1fr!important}body[data-page-category="المنزل والمطبخ والأجهزة"] .intro-visual{min-height:190px}}
+
+body[data-page-leaf="مفروشات وأطقم سرير"],body[data-page-leaf="نجف ووحدات إضاءة"]{--kom-page-accent:#9b5540;--kom-page-accent-2:#d9b27f}
+body[data-page-leaf="مفروشات وأطقم سرير"] .leaf-intro,body[data-page-leaf="نجف ووحدات إضاءة"] .leaf-intro{background:linear-gradient(120deg,#fff8eb,#f0e1cf 60%,#fffdf8)!important;border-radius:18px 10px!important}
+body[data-page-leaf="مفروشات وأطقم سرير"] .subcategory-card,body[data-page-leaf="نجف ووحدات إضاءة"] .subcategory-card{border-bottom:4px solid #9b5540!important}

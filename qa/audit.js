@@ -1,11 +1,14 @@
 "use strict";
 
-// Run from the repository root with: node qa/audit.js
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
 
 const navigation = fs.readFileSync("navigation.js", "utf8");
 const stylesheet = fs.readFileSync("kom-theme.css", "utf8");
+const pageIdentityStyles = fs.readFileSync("kom-page-identities.css", "utf8");
+const practicalStyles = fs.readFileSync("kom-practical-tools.css", "utf8");
+const practicalTools = fs.readFileSync("kom-practical-tools.js", "utf8");
+const aiClient = fs.readFileSync("kom-ai-client.js", "utf8");
 const html = fs.readFileSync("index.html", "utf8");
 
 function readObject(declaration) {
@@ -19,6 +22,8 @@ function readObject(declaration) {
 }
 
 new Function(navigation);
+new Function(practicalTools);
+new Function(aiClient);
 const tree = readObject("let tree");
 const extended = readObject("const extendedSections");
 for (const [name, nodes] of Object.entries(extended)) {
@@ -27,7 +32,6 @@ for (const [name, nodes] of Object.entries(extended)) {
 
 let nodeCount = 0;
 let leafCount = 0;
-const errors = [];
 function inspect(nodes, path) {
   assert.ok(Array.isArray(nodes), "Children must be an array at " + path.join(" / "));
   const names = new Set();
@@ -48,22 +52,59 @@ for (const [name, nodes] of Object.entries(tree)) {
 }
 
 let braceBalance = 0;
-for (const char of stylesheet) {
+for (const char of stylesheet + pageIdentityStyles + practicalStyles) {
   if (char === "{") braceBalance += 1;
   if (char === "}") braceBalance -= 1;
   assert.ok(braceBalance >= 0, "CSS has an unexpected closing brace");
 }
 assert.equal(braceBalance, 0, "CSS braces are unbalanced");
-assert.match(html, /name="viewport" content="width=device-width,initial-scale=1"/, "Responsive viewport meta tag is required");
-assert.match(stylesheet, /@media\s*\(max-width:\s*760px\)/, "Tablet/mobile breakpoint is required");
-assert.match(stylesheet, /@media\s*\(max-width:\s*420px\)/, "Small-phone breakpoint is required");
-assert.match(stylesheet, /@media\s*\(max-width:\s*340px\)/, "Narrow-phone breakpoint is required");
-assert.match(stylesheet, /min-height:\s*44px/, "Touch-friendly controls are required");
-assert.match(navigation, /function komUniqueArtwork\(/, "Unique artwork fallback is required");
-assert.match(navigation, /const fallbackDrawing = /, "Unmapped specialties need distinct dimensional icon artwork");
-assert.match(navigation, /kind === "category" \? fallbackDrawing/, "Unmapped icon names must use generated artwork, not one repeated generic glyph");
-assert.match(navigation, /: komUniqueArtwork\(name, imagePath\)/, "Photo exhaustion must never leave a blank image");
-assert.match(navigation, /const assignmentKey = imagePath\.join\(" › "\) \|\| context;/, "Image assignment keys must use normalized full paths");
+assert.ok(html.includes("kom-page-identities.css?v="), "Distinct page identity stylesheet must be loaded");
+assert.ok(html.includes("kom-practical-tools.css?v="), "Practical tools stylesheet must be loaded");
+assert.ok(html.includes("kom-practical-tools.js?v="), "Practical tools script must be loaded");
+assert.ok(html.includes("kom-ai-client.js?v="), "Authenticated assistant client must be loaded");
+assert.ok(practicalTools.includes("data-kom-ai-review"), "Guided review action must be available");
+assert.ok(practicalTools.includes("window.KOM_ASSISTANT_API.review"), "Guided review must call the authenticated assistant adapter");
+assert.ok(!navigation.includes('Authorization: "Bearer " + KOM_SUPABASE_KEY'), "A publishable key must never be used as a bearer token");
+assert.ok(navigation.includes("const headers = { apikey: KOM_SUPABASE_KEY };"), "Data API requests must send the publishable key in the apikey header only");
+assert.ok(navigation.includes("data-catalog-search"), "Category and opportunity search controls must be wired");
+assert.ok(navigation.includes("data-catalog-count"), "Live search result counts must be available");
+assert.ok(navigation.includes("function renderSectionOverview(category,count)"), "Category-specific workspaces must be rendered");
+assert.ok(navigation.includes("function renderLeafGuide(category,heading)"), "Specialty pages must include task-specific guidance");
+assert.ok(navigation.includes("renderLeafGuide(category,heading)"), "Specialty guidance must be mounted in leaf pages");
+assert.ok(pageIdentityStyles.includes(".kom-leaf-guide"), "Specialty guidance panels must be styled");
+for (const profile of ['layout:"engineering"','layout:"property"','layout:"agriculture"','layout:"supply"']) {
+  assert.ok(navigation.includes(profile), "Missing workspace profile: " + profile);
+}
+assert.ok(pageIdentityStyles.includes(".kom-section-overview"), "Distinct section workspace layout must be styled");
+assert.ok(pageIdentityStyles.includes(".kom-overview-agriculture"), "Agriculture workspace must have a distinct layout");
+assert.ok(pageIdentityStyles.includes(".kom-overview-property"), "Property workspace must have a distinct layout");
+assert.ok(navigation.includes("data-catalog-empty"), "No-match feedback must be available");
+assert.ok(navigation.includes("renderOpportunityTools(results.length)"), "Opportunity search must receive its initial result count");
+assert.ok(pageIdentityStyles.includes(".kom-catalog-empty"), "No-match feedback must be visibly styled");
+assert.ok(navigation.includes("dataset.pageDepth"), "Page depth metadata is required for distinct nested layouts");
+for (const category of ["المقاولات","العقارات","التنمية الزراعية","التجارة","الخدمات","الوظائف","الإعلانات","المزيد"]) {
+  assert.ok(pageIdentityStyles.includes('data-page-category="' + category + '"'), "Missing distinct visual identity: " + category);
+}
+assert.ok(html.includes('name="viewport" content="width=device-width,initial-scale=1"'), "Responsive viewport meta tag is required");
+for (const width of ["760px","420px","340px"]) {
+  assert.ok(stylesheet.includes("max-width:" + width) || stylesheet.includes("max-width: " + width), "Missing mobile breakpoint: " + width);
+}
+assert.ok(stylesheet.includes("min-height:44px") || stylesheet.includes("min-height: 44px"), "Touch-friendly controls are required");
+assert.ok(navigation.includes("function komUniqueArtwork("), "Unique artwork fallback is required");
+assert.ok(navigation.includes("const fallbackDrawing = "), "Unmapped specialties need distinct dimensional icon artwork");
+assert.ok(navigation.includes('kind === "category" ? fallbackDrawing'), "Unmapped category icons must use generated artwork");
+assert.ok(navigation.includes("komUniqueArtwork(name, imagePath)"), "Photo exhaustion must never leave a blank image");
+assert.ok(navigation.includes('imagePath.join(" › ") || context'), "Image assignment keys must use normalized full paths");
+
+assert.ok(practicalTools.includes("fieldsByCategory"), "Category-specific preparation fields must exist");
+assert.ok(practicalTools.includes("new MutationObserver(mountAssistant)"), "The assistant must mount on dynamically navigated specialty pages");
+assert.ok(practicalTools.includes("navigator.clipboard.writeText"), "The prepared review summary must support copying");
+assert.ok(aiClient.includes('"apikey": SUPABASE_PUBLISHABLE_KEY'), "Assistant client must use the publishable key in apikey header");
+assert.ok(aiClient.includes('"Authorization": "Bearer " + token'), "Assistant client must use the signed-in user JWT as bearer token");
+assert.ok(!aiClient.includes("SUPABASE_SERVICE_ROLE_KEY"), "Service role keys must never be shipped to the browser");
+assert.ok(practicalTools.includes("لا تنشر ولا تحفظ بياناتك"), "The assistant must disclose that it does not publish or store entered data");
+assert.ok(practicalStyles.includes(".kom-practical-assistant"), "The practical assistant must be styled");
+assert.ok(practicalStyles.includes("max-width:600px"), "The practical assistant must adapt to mobile screens");
 
 console.log("KOM audit passed");
 console.log(JSON.stringify({
@@ -71,7 +112,11 @@ console.log(JSON.stringify({
   categoryNodes: nodeCount,
   leaves: leafCount,
   responsiveViewport: true,
-  mobileBreakpoints: [760, 420, 340],
+  distinctSectionIdentity: true,
+  liveCatalogSearch: true,
+  practicalOpportunityAssistant: true,
+  assistantDataStorage: false,
+  mobileBreakpoints: [760, 420, 340, 600],
   touchTargetMinimum: "44px",
   blankArtworkFallback: true
 }, null, 2));

@@ -4,14 +4,11 @@ on:
   push:
     branches:
       - preview/kom-review-2026-12-11
+      - work/kom-distinct-section-designs
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: kom-preview-artifact
-  cancel-in-progress: true
 
 jobs:
   package-preview:
@@ -24,15 +21,44 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Verify preview entry point
+      - name: Verify preview entry point and practical tools
         run: |
           test -f index.html
           test -f navigation.js
           test -f kom-theme.css
           test -f kom-home-palette.css
+          test -f kom-page-identities.css
+          test -f kom-brand-tokens.css
+          test -f icons/kom-icon-registry.json
+          test -f qa/icon-library-audit.js
+          test -f kom-practical-tools.js
+          test -f kom-practical-tools.css
+          test -f kom-ai-client.js
+          test -f supabase/functions/kom-opportunity-assistant/index.ts
+          test -f supabase/functions/kom-opportunity-assistant/logic.ts
+          test -f supabase/migrations/202612120001_kom_ai_usage_quota.sql
+          test -f qa/backend-audit.js
           test -f qa/audit.js
-      - name: Run structure and mobile responsiveness audit
-        run: node qa/audit.js
+          test -f kom-vehicle-catalog.js
+          test -f supabase/migrations/202612120002_vehicle_search_fields.sql
+          test -f qa/vehicle-search-audit.js
+      - name: Run structure, mobile responsiveness, and practical-tools audit
+        run: |
+          node qa/audit.js
+          node qa/catalog-audit.js
+          node qa/section-coverage-audit.js
+          node qa/specialty-page-audit.js
+          node qa/vehicle-search-audit.js
+          node qa/icon-library-audit.js
+          node qa/backend-audit.js
+      - name: Set up Deno for Edge Function checks
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check and test the authenticated assistant function
+        run: |
+          deno check supabase/functions/kom-opportunity-assistant/index.ts
+          deno test supabase/functions/kom-opportunity-assistant/logic_test.ts
       - name: Upload preview as downloadable artifact
         uses: actions/upload-artifact@v4
         with:
@@ -40,8 +66,16 @@ jobs:
           path: |
             index.html
             navigation.js
+            kom-vehicle-catalog.js
             kom-theme.css
             kom-home-palette.css
+            kom-page-identities.css
+            kom-brand-tokens.css
+            kom-practical-tools.js
+            kom-practical-tools.css
+            kom-ai-client.js
+            docs/CATEGORY_SEARCH_STANDARD.md
+            supabase/migrations/202612120002_vehicle_search_fields.sql
             manifest.webmanifest
             icons/
           if-no-files-found: error

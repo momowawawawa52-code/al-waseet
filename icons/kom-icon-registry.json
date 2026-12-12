@@ -1,0 +1,5418 @@
+{
+  "schemaVersion": 1,
+  "brand": "منصة كوم",
+  "approvedStyle": "glossy-3d-royal-red-vanilla-royal-brown",
+  "totalRequired": 601,
+  "created": 21,
+  "items": [
+    {
+      "iconId": "kom-9e4qtf",
+      "categoryPath": "المقاولات",
+      "categoryName": "المقاولات",
+      "depth": 0,
+      "assetPath": "icons/library/kom-9e4qtf.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-1hp18f6",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع",
+      "categoryName": "الأعمال التمهيدية وتجهيز المواقع",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1hp18f6.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-q26on8",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › المساحة وتجهيز الموقع",
+      "categoryName": "المساحة وتجهيز الموقع",
+      "depth": 2,
+      "assetPath": "icons/library/kom-q26on8.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-1cumxmu",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › المساحة وتجهيز الموقع › رفع مساحي وتوقيع محاور",
+      "categoryName": "رفع مساحي وتوقيع محاور",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1cumxmu.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-qheves",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › المساحة وتجهيز الموقع › تسوية وتجهيز الموقع",
+      "categoryName": "تسوية وتجهيز الموقع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-qheves.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-liks3b",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › المساحة وتجهيز الموقع › أسوار مؤقتة ومرافق الموقع",
+      "categoryName": "أسوار مؤقتة ومرافق الموقع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-liks3b.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-bqos5d",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › المساحة وتجهيز الموقع › طرق مؤقتة وتجهيزات الموقع",
+      "categoryName": "طرق مؤقتة وتجهيزات الموقع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-bqos5d.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-910zg2",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الحفر والردم والإحلال",
+      "categoryName": "الحفر والردم والإحلال",
+      "depth": 2,
+      "assetPath": "icons/library/kom-910zg2.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-1cl5na8",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الحفر والردم والإحلال › حفر عام وحفر أساسات",
+      "categoryName": "حفر عام وحفر أساسات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1cl5na8.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-bsm7r2",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الحفر والردم والإحلال › ردم وإحلال تربة",
+      "categoryName": "ردم وإحلال تربة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-bsm7r2.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-ocko62",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الحفر والردم والإحلال › دمك واختبارات كثافة",
+      "categoryName": "دمك واختبارات كثافة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ocko62.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-1gizn6h",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الحفر والردم والإحلال › نقل ناتج الحفر",
+      "categoryName": "نقل ناتج الحفر",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1gizn6h.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-1pn1i46",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › سند جوانب الحفر ونزح المياه",
+      "categoryName": "سند جوانب الحفر ونزح المياه",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1pn1i46.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-ct0p91",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › سند جوانب الحفر ونزح المياه › سند جوانب الحفر",
+      "categoryName": "سند جوانب الحفر",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ct0p91.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-1eyp45s",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › سند جوانب الحفر ونزح المياه › خوازيق وسند مؤقت",
+      "categoryName": "خوازيق وسند مؤقت",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1eyp45s.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-8emb7c",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › سند جوانب الحفر ونزح المياه › نزح المياه الجوفية",
+      "categoryName": "نزح المياه الجوفية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-8emb7c.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-xeawnn",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › سند جوانب الحفر ونزح المياه › تخفيض منسوب المياه",
+      "categoryName": "تخفيض منسوب المياه",
+      "depth": 3,
+      "assetPath": "icons/library/kom-xeawnn.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-1tmceba",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الهدم والإزالة",
+      "categoryName": "الهدم والإزالة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1tmceba.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-7al2o0",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الهدم والإزالة › هدم كلي وجزئي",
+      "categoryName": "هدم كلي وجزئي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-7al2o0.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-1yzqxz6",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الهدم والإزالة › تكسير وإزالة خرسانة",
+      "categoryName": "تكسير وإزالة خرسانة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1yzqxz6.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-qsy9oc",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الهدم والإزالة › فك وإزالة منشآت معدنية",
+      "categoryName": "فك وإزالة منشآت معدنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-qsy9oc.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-gq1h71",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الهدم والإزالة › رفع وفرز ونقل المخلفات",
+      "categoryName": "رفع وفرز ونقل المخلفات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-gq1h71.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3nvlbm",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الخوازيق والأساسات العميقة",
+      "categoryName": "الخوازيق والأساسات العميقة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-3nvlbm.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-gyackp",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الخوازيق والأساسات العميقة › خوازيق خرسانية",
+      "categoryName": "خوازيق خرسانية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-gyackp.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-n6nqek",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الخوازيق والأساسات العميقة › خوازيق حفر وصب بالموقع",
+      "categoryName": "خوازيق حفر وصب بالموقع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-n6nqek.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-114xljj",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الخوازيق والأساسات العميقة › خوازيق معدنية",
+      "categoryName": "خوازيق معدنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-114xljj.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1xnu2j2",
+      "categoryPath": "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الخوازيق والأساسات العميقة › اختبارات الخوازيق",
+      "categoryName": "اختبارات الخوازيق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1xnu2j2.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1u17nd0",
+      "categoryPath": "المقاولات › الأعمال الإنشائية",
+      "categoryName": "الأعمال الإنشائية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1u17nd0.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1gyd7sr",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال الخرسانة",
+      "categoryName": "أعمال الخرسانة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1gyd7sr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-eqsxwl",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال الخرسانة › خرسانة عادية",
+      "categoryName": "خرسانة عادية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-eqsxwl.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-cl3k7z",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال الخرسانة › خرسانة مسلحة",
+      "categoryName": "خرسانة مسلحة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-cl3k7z.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-12n9qum",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال الخرسانة › خرسانة جاهزة ومضخوخة",
+      "categoryName": "خرسانة جاهزة ومضخوخة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-12n9qum.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-x92ig1",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال الخرسانة › صب ومعالجة الخرسانة",
+      "categoryName": "صب ومعالجة الخرسانة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-x92ig1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1uzq84k",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال الخرسانة › خرسانة سابقة الصب",
+      "categoryName": "خرسانة سابقة الصب",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1uzq84k.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-esu1iv",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال الخرسانة › منشآت خرسانية خاصة",
+      "categoryName": "منشآت خرسانية خاصة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-esu1iv.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-10d0jww",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › حديد التسليح",
+      "categoryName": "حديد التسليح",
+      "depth": 2,
+      "assetPath": "icons/library/kom-10d0jww.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-19y62kz",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › حديد التسليح › تقطيع وتشكيل حديد التسليح",
+      "categoryName": "تقطيع وتشكيل حديد التسليح",
+      "depth": 3,
+      "assetPath": "icons/library/kom-19y62kz.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1dfv2tm",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › حديد التسليح › تركيب وربط حديد التسليح",
+      "categoryName": "تركيب وربط حديد التسليح",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1dfv2tm.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-qsjhmn",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › حديد التسليح › شبك تسليح",
+      "categoryName": "شبك تسليح",
+      "depth": 3,
+      "assetPath": "icons/library/kom-qsjhmn.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-kb2vl0",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › حديد التسليح › وصلات ميكانيكية وحديد خاص",
+      "categoryName": "وصلات ميكانيكية وحديد خاص",
+      "depth": 3,
+      "assetPath": "icons/library/kom-kb2vl0.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ezvrbk",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › الشدات والنجارة المسلحة",
+      "categoryName": "الشدات والنجارة المسلحة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1ezvrbk.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-e0s88d",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › الشدات والنجارة المسلحة › شدات خشبية",
+      "categoryName": "شدات خشبية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-e0s88d.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-bsgm24",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › الشدات والنجارة المسلحة › شدات معدنية",
+      "categoryName": "شدات معدنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-bsgm24.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1lgzocw",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › الشدات والنجارة المسلحة › شدات وأنظمة تسلق",
+      "categoryName": "شدات وأنظمة تسلق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1lgzocw.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1tbpjtx",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › الشدات والنجارة المسلحة › فك وتركيب الشدات",
+      "categoryName": "فك وتركيب الشدات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1tbpjtx.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-agr9ff",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال المباني والقواطيع",
+      "categoryName": "أعمال المباني والقواطيع",
+      "depth": 2,
+      "assetPath": "icons/library/kom-agr9ff.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1sa8ll0",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال المباني والقواطيع › مباني طوب أحمر",
+      "categoryName": "مباني طوب أحمر",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1sa8ll0.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1nlhhzp",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال المباني والقواطيع › مباني بلوك أسمنتي",
+      "categoryName": "مباني بلوك أسمنتي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1nlhhzp.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1n12ubg",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال المباني والقواطيع › مباني طوب أبيض وAAC",
+      "categoryName": "مباني طوب أبيض وAAC",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1n12ubg.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-19t3m9b",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال المباني والقواطيع › قواطيع داخلية",
+      "categoryName": "قواطيع داخلية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-19t3m9b.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1wmio6j",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › أعمال المباني والقواطيع › مباني مقاومة للحريق",
+      "categoryName": "مباني مقاومة للحريق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1wmio6j.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-14or0ae",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › الأعمال المدنية للمنشآت الخاصة",
+      "categoryName": "الأعمال المدنية للمنشآت الخاصة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-14or0ae.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-cw0b94",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › الأعمال المدنية للمنشآت الخاصة › قواعد وميدات",
+      "categoryName": "قواعد وميدات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-cw0b94.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-yvqc6r",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › الأعمال المدنية للمنشآت الخاصة › خزانات وأحواض خرسانية",
+      "categoryName": "خزانات وأحواض خرسانية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-yvqc6r.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1pondjd",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › الأعمال المدنية للمنشآت الخاصة › قنوات وغرف خرسانية",
+      "categoryName": "قنوات وغرف خرسانية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1pondjd.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-g9qfzk",
+      "categoryPath": "المقاولات › الأعمال الإنشائية › الأعمال المدنية للمنشآت الخاصة › أعمال خرسانية صناعية",
+      "categoryName": "أعمال خرسانية صناعية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-g9qfzk.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-110uk7s",
+      "categoryPath": "المقاولات › التشطيبات",
+      "categoryName": "التشطيبات",
+      "depth": 1,
+      "assetPath": "icons/library/kom-110uk7s.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-i8ku60",
+      "categoryPath": "المقاولات › التشطيبات › المحارة واللياسة",
+      "categoryName": "المحارة واللياسة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-i8ku60.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-qk8grc",
+      "categoryPath": "المقاولات › التشطيبات › المحارة واللياسة › محارة داخلية",
+      "categoryName": "محارة داخلية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-qk8grc.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-11h8uia",
+      "categoryPath": "المقاولات › التشطيبات › المحارة واللياسة › محارة خارجية",
+      "categoryName": "محارة خارجية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-11h8uia.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-102rvqv",
+      "categoryPath": "المقاولات › التشطيبات › المحارة واللياسة › طرطشة وبؤج وأوتار",
+      "categoryName": "طرطشة وبؤج وأوتار",
+      "depth": 3,
+      "assetPath": "icons/library/kom-102rvqv.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-p61j8d",
+      "categoryPath": "المقاولات › التشطيبات › المحارة واللياسة › معالجة وترميم المحارة",
+      "categoryName": "معالجة وترميم المحارة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-p61j8d.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-176fh4c",
+      "categoryPath": "المقاولات › التشطيبات › الجبس بورد والأسقف والقواطيع",
+      "categoryName": "الجبس بورد والأسقف والقواطيع",
+      "depth": 2,
+      "assetPath": "icons/library/kom-176fh4c.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-16ins94",
+      "categoryPath": "المقاولات › التشطيبات › الجبس بورد والأسقف والقواطيع › أسقف جبس بورد",
+      "categoryName": "أسقف جبس بورد",
+      "depth": 3,
+      "assetPath": "icons/library/kom-16ins94.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ezql2f",
+      "categoryPath": "المقاولات › التشطيبات › الجبس بورد والأسقف والقواطيع › قواطيع وحوائط جبس بورد",
+      "categoryName": "قواطيع وحوائط جبس بورد",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ezql2f.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1r52ww9",
+      "categoryPath": "المقاولات › التشطيبات › الجبس بورد والأسقف والقواطيع › أسقف معدنية ومربعات",
+      "categoryName": "أسقف معدنية ومربعات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1r52ww9.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1czb6bj",
+      "categoryPath": "المقاولات › التشطيبات › الجبس بورد والأسقف والقواطيع › كرانيش وديكورات جبسية",
+      "categoryName": "كرانيش وديكورات جبسية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1czb6bj.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1i3dpni",
+      "categoryPath": "المقاولات › التشطيبات › الجبس بورد والأسقف والقواطيع › أسقف صوتية وماصة للصوت",
+      "categoryName": "أسقف صوتية وماصة للصوت",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1i3dpni.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ge3mrb",
+      "categoryPath": "المقاولات › التشطيبات › الأرضيات والسيراميك والبورسلين",
+      "categoryName": "الأرضيات والسيراميك والبورسلين",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1ge3mrb.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-13gi4ck",
+      "categoryPath": "المقاولات › التشطيبات › الأرضيات والسيراميك والبورسلين › سيراميك أرضيات وحوائط",
+      "categoryName": "سيراميك أرضيات وحوائط",
+      "depth": 3,
+      "assetPath": "icons/library/kom-13gi4ck.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ovr2p5",
+      "categoryPath": "المقاولات › التشطيبات › الأرضيات والسيراميك والبورسلين › بورسلين",
+      "categoryName": "بورسلين",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ovr2p5.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-c9a621",
+      "categoryPath": "المقاولات › التشطيبات › الأرضيات والسيراميك والبورسلين › موزايكو وإنترلوك",
+      "categoryName": "موزايكو وإنترلوك",
+      "depth": 3,
+      "assetPath": "icons/library/kom-c9a621.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-12zgzzv",
+      "categoryPath": "المقاولات › التشطيبات › الأرضيات والسيراميك والبورسلين › باركيه وأرضيات خشبية",
+      "categoryName": "باركيه وأرضيات خشبية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-12zgzzv.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-10xz726",
+      "categoryPath": "المقاولات › التشطيبات › الأرضيات والسيراميك والبورسلين › SPC وLVT وفينيل",
+      "categoryName": "SPC وLVT وفينيل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-10xz726.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-16qma89",
+      "categoryPath": "المقاولات › التشطيبات › الأرضيات والسيراميك والبورسلين › أرضيات إيبوكسي وصناعية",
+      "categoryName": "أرضيات إيبوكسي وصناعية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-16qma89.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-72835c",
+      "categoryPath": "المقاولات › التشطيبات › الرخام والجرانيت والأحجار",
+      "categoryName": "الرخام والجرانيت والأحجار",
+      "depth": 2,
+      "assetPath": "icons/library/kom-72835c.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1q4obob",
+      "categoryPath": "المقاولات › التشطيبات › الرخام والجرانيت والأحجار › رخام أرضيات وحوائط",
+      "categoryName": "رخام أرضيات وحوائط",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1q4obob.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-245ojk",
+      "categoryPath": "المقاولات › التشطيبات › الرخام والجرانيت والأحجار › جرانيت",
+      "categoryName": "جرانيت",
+      "depth": 3,
+      "assetPath": "icons/library/kom-245ojk.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-fo89dj",
+      "categoryPath": "المقاولات › التشطيبات › الرخام والجرانيت والأحجار › سلالم ودرج",
+      "categoryName": "سلالم ودرج",
+      "depth": 3,
+      "assetPath": "icons/library/kom-fo89dj.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1wmsc22",
+      "categoryPath": "المقاولات › التشطيبات › الرخام والجرانيت والأحجار › واجهات حجر طبيعي وصناعي",
+      "categoryName": "واجهات حجر طبيعي وصناعي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1wmsc22.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-vztc48",
+      "categoryPath": "المقاولات › التشطيبات › الرخام والجرانيت والأحجار › جلي وتلميع",
+      "categoryName": "جلي وتلميع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-vztc48.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-toxt8k",
+      "categoryPath": "المقاولات › التشطيبات › الدهانات والكسوات والديكورات",
+      "categoryName": "الدهانات والكسوات والديكورات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-toxt8k.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-e0mp4y",
+      "categoryPath": "المقاولات › التشطيبات › الدهانات والكسوات والديكورات › دهانات داخلية وخارجية",
+      "categoryName": "دهانات داخلية وخارجية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-e0mp4y.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1kdvsxr",
+      "categoryPath": "المقاولات › التشطيبات › الدهانات والكسوات والديكورات › دهانات إيبوكسي وصناعية",
+      "categoryName": "دهانات إيبوكسي وصناعية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1kdvsxr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-y4phcd",
+      "categoryPath": "المقاولات › التشطيبات › الدهانات والكسوات والديكورات › ورق حائط وبدائل ديكور",
+      "categoryName": "ورق حائط وبدائل ديكور",
+      "depth": 3,
+      "assetPath": "icons/library/kom-y4phcd.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ur7h9",
+      "categoryPath": "المقاولات › التشطيبات › الدهانات والكسوات والديكورات › كسوات حوائط وألواح ديكورية",
+      "categoryName": "كسوات حوائط وألواح ديكورية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ur7h9.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ekptkz",
+      "categoryPath": "المقاولات › التشطيبات › الدهانات والكسوات والديكورات › ديكورات وأعمال خاصة",
+      "categoryName": "ديكورات وأعمال خاصة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ekptkz.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1sj4nfi",
+      "categoryPath": "المقاولات › التشطيبات › الأبواب والنجارة والأعمال الخشبية",
+      "categoryName": "الأبواب والنجارة والأعمال الخشبية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1sj4nfi.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1fh4ecq",
+      "categoryPath": "المقاولات › التشطيبات › الأبواب والنجارة والأعمال الخشبية › أبواب وحلوق خشبية",
+      "categoryName": "أبواب وحلوق خشبية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1fh4ecq.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1s9nmhb",
+      "categoryPath": "المقاولات › التشطيبات › الأبواب والنجارة والأعمال الخشبية › مطابخ ووحدات خشبية",
+      "categoryName": "مطابخ ووحدات خشبية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1s9nmhb.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1dhl30e",
+      "categoryPath": "المقاولات › التشطيبات › الأبواب والنجارة والأعمال الخشبية › كسوات وديكورات خشبية",
+      "categoryName": "كسوات وديكورات خشبية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1dhl30e.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1yfxekb",
+      "categoryPath": "المقاولات › التشطيبات › الأبواب والنجارة والأعمال الخشبية › HPL والقشرة",
+      "categoryName": "HPL والقشرة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1yfxekb.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ljfbq0",
+      "categoryPath": "المقاولات › التشطيبات › الأبواب والنجارة والأعمال الخشبية › أعمال نجارة الموقع",
+      "categoryName": "أعمال نجارة الموقع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ljfbq0.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-173f5vi",
+      "categoryPath": "المقاولات › التشطيبات › الألوميتال والزجاج والواجهات",
+      "categoryName": "الألوميتال والزجاج والواجهات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-173f5vi.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1eyc2vt",
+      "categoryPath": "المقاولات › التشطيبات › الألوميتال والزجاج والواجهات › شبابيك وأبواب ألوميتال",
+      "categoryName": "شبابيك وأبواب ألوميتال",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1eyc2vt.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-aglif1",
+      "categoryPath": "المقاولات › التشطيبات › الألوميتال والزجاج والواجهات › واجهات زجاجية وستركشر",
+      "categoryName": "واجهات زجاجية وستركشر",
+      "depth": 3,
+      "assetPath": "icons/library/kom-aglif1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1x9hn1o",
+      "categoryPath": "المقاولات › التشطيبات › الألوميتال والزجاج والواجهات › زجاج سيكوريت ومرايا",
+      "categoryName": "زجاج سيكوريت ومرايا",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1x9hn1o.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1g87c9d",
+      "categoryPath": "المقاولات › التشطيبات › الألوميتال والزجاج والواجهات › كلادينج وACP",
+      "categoryName": "كلادينج وACP",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1g87c9d.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-xga16u",
+      "categoryPath": "المقاولات › التشطيبات › الألوميتال والزجاج والواجهات › UPVC",
+      "categoryName": "UPVC",
+      "depth": 3,
+      "assetPath": "icons/library/kom-xga16u.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-14so5mx",
+      "categoryPath": "المقاولات › التشطيبات › الأعمال المعدنية المعمارية",
+      "categoryName": "الأعمال المعدنية المعمارية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-14so5mx.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-6h7n34",
+      "categoryPath": "المقاولات › التشطيبات › الأعمال المعدنية المعمارية › أبواب وشبابيك حديد",
+      "categoryName": "أبواب وشبابيك حديد",
+      "depth": 3,
+      "assetPath": "icons/library/kom-6h7n34.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1tdnxlr",
+      "categoryPath": "المقاولات › التشطيبات › الأعمال المعدنية المعمارية › درابزين وسلالم معدنية",
+      "categoryName": "درابزين وسلالم معدنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1tdnxlr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1gywtsn",
+      "categoryPath": "المقاولات › التشطيبات › الأعمال المعدنية المعمارية › ستانلس ستيل",
+      "categoryName": "ستانلس ستيل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1gywtsn.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-16il7qy",
+      "categoryPath": "المقاولات › التشطيبات › الأعمال المعدنية المعمارية › مظلات وسواتر وبرجولات",
+      "categoryName": "مظلات وسواتر وبرجولات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-16il7qy.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-10qzhm7",
+      "categoryPath": "المقاولات › التشطيبات › العزل وحماية المباني",
+      "categoryName": "العزل وحماية المباني",
+      "depth": 2,
+      "assetPath": "icons/library/kom-10qzhm7.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-117dyyu",
+      "categoryPath": "المقاولات › التشطيبات › العزل وحماية المباني › عزل مائي للأسطح والحمامات",
+      "categoryName": "عزل مائي للأسطح والحمامات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-117dyyu.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-111kalo",
+      "categoryPath": "المقاولات › التشطيبات › العزل وحماية المباني › عزل حراري",
+      "categoryName": "عزل حراري",
+      "depth": 3,
+      "assetPath": "icons/library/kom-111kalo.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-gh544x",
+      "categoryPath": "المقاولات › التشطيبات › العزل وحماية المباني › عزل صوتي",
+      "categoryName": "عزل صوتي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-gh544x.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-dl623h",
+      "categoryPath": "المقاولات › التشطيبات › العزل وحماية المباني › عزل أساسات وبدرومات",
+      "categoryName": "عزل أساسات وبدرومات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-dl623h.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-pbmzu",
+      "categoryPath": "المقاولات › التشطيبات › العزل وحماية المباني › حقن ومعالجة الشروخ",
+      "categoryName": "حقن ومعالجة الشروخ",
+      "depth": 3,
+      "assetPath": "icons/library/kom-pbmzu.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-xx1fc",
+      "categoryPath": "المقاولات › التشطيبات › الأعمال الصحية المعمارية",
+      "categoryName": "الأعمال الصحية المعمارية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-xx1fc.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-cahhjw",
+      "categoryPath": "المقاولات › التشطيبات › الأعمال الصحية المعمارية › تركيب أطقم صحية",
+      "categoryName": "تركيب أطقم صحية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-cahhjw.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ep2x3a",
+      "categoryPath": "المقاولات › التشطيبات › الأعمال الصحية المعمارية › خلاطات وإكسسوارات",
+      "categoryName": "خلاطات وإكسسوارات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ep2x3a.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1602o",
+      "categoryPath": "المقاولات › التشطيبات › الأعمال الصحية المعمارية › كبائن شاور وزجاج حمامات",
+      "categoryName": "كبائن شاور وزجاج حمامات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1602o.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-f02pxk",
+      "categoryPath": "المقاولات › التشطيبات › الأعمال الصحية المعمارية › وحدات ومستلزمات حمامات",
+      "categoryName": "وحدات ومستلزمات حمامات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-f02pxk.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-153wiab",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية",
+      "categoryName": "الأعمال الكهروميكانيكية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-153wiab.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-a8p1lo",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › الكهرباء والقوى والإنارة",
+      "categoryName": "الكهرباء والقوى والإنارة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-a8p1lo.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1gq6bs1",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › الكهرباء والقوى والإنارة › تمديدات وكابلات",
+      "categoryName": "تمديدات وكابلات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1gq6bs1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1zx0kg",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › الكهرباء والقوى والإنارة › لوحات توزيع وتحكم",
+      "categoryName": "لوحات توزيع وتحكم",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1zx0kg.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3na5fe",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › الكهرباء والقوى والإنارة › إنارة داخلية وخارجية",
+      "categoryName": "إنارة داخلية وخارجية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-3na5fe.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-154527l",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › الكهرباء والقوى والإنارة › تأريض وحماية من الصواعق",
+      "categoryName": "تأريض وحماية من الصواعق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-154527l.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-aoxzsg",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › الكهرباء والقوى والإنارة › محولات ومهمات كهربائية",
+      "categoryName": "محولات ومهمات كهربائية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-aoxzsg.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-18njiz1",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التيار الخفيف والاتصالات والأمن",
+      "categoryName": "التيار الخفيف والاتصالات والأمن",
+      "depth": 2,
+      "assetPath": "icons/library/kom-18njiz1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1948mp1",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التيار الخفيف والاتصالات والأمن › شبكات بيانات وإنترنت",
+      "categoryName": "شبكات بيانات وإنترنت",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1948mp1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-16a37ee",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التيار الخفيف والاتصالات والأمن › كاميرات مراقبة",
+      "categoryName": "كاميرات مراقبة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-16a37ee.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-5wzj4x",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التيار الخفيف والاتصالات والأمن › إنذار وكشف الحريق",
+      "categoryName": "إنذار وكشف الحريق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-5wzj4x.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ity5dg",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التيار الخفيف والاتصالات والأمن › أنظمة صوت واجتماعات",
+      "categoryName": "أنظمة صوت واجتماعات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ity5dg.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-a4hv8r",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التيار الخفيف والاتصالات والأمن › تحكم دخول وسنترالات",
+      "categoryName": "تحكم دخول وسنترالات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-a4hv8r.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-10dlt4m",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التيار الخفيف والاتصالات والأمن › أنظمة أمن ومراقبة مركزية",
+      "categoryName": "أنظمة أمن ومراقبة مركزية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-10dlt4m.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1mqsz7y",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › السباكة وشبكات المياه والصرف",
+      "categoryName": "السباكة وشبكات المياه والصرف",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1mqsz7y.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-vkb8ft",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › السباكة وشبكات المياه والصرف › شبكات تغذية المياه",
+      "categoryName": "شبكات تغذية المياه",
+      "depth": 3,
+      "assetPath": "icons/library/kom-vkb8ft.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3dc841",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › السباكة وشبكات المياه والصرف › شبكات الصرف الصحي",
+      "categoryName": "شبكات الصرف الصحي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-3dc841.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1xw2ar9",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › السباكة وشبكات المياه والصرف › شبكات صرف الأمطار",
+      "categoryName": "شبكات صرف الأمطار",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1xw2ar9.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-pn52uu",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › السباكة وشبكات المياه والصرف › مضخات وخزانات",
+      "categoryName": "مضخات وخزانات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-pn52uu.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-20gkq9",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › السباكة وشبكات المياه والصرف › معالجة وتنقية المياه",
+      "categoryName": "معالجة وتنقية المياه",
+      "depth": 3,
+      "assetPath": "icons/library/kom-20gkq9.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ofa8f6",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التكييف والتبريد والتهوية",
+      "categoryName": "التكييف والتبريد والتهوية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1ofa8f6.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-32ze2w",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التكييف والتبريد والتهوية › تكييف منفصل ومركزي",
+      "categoryName": "تكييف منفصل ومركزي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-32ze2w.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1n821kl",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التكييف والتبريد والتهوية › Chiller وVRF",
+      "categoryName": "Chiller وVRF",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1n821kl.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1elrgss",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التكييف والتبريد والتهوية › مجاري هواء ودكت",
+      "categoryName": "مجاري هواء ودكت",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1elrgss.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-vnu89w",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التكييف والتبريد والتهوية › تهوية وسحب دخان",
+      "categoryName": "تهوية وسحب دخان",
+      "depth": 3,
+      "assetPath": "icons/library/kom-vnu89w.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3schww",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التكييف والتبريد والتهوية › عزل مجاري الهواء",
+      "categoryName": "عزل مجاري الهواء",
+      "depth": 3,
+      "assetPath": "icons/library/kom-3schww.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ds1b36",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › مكافحة الحريق",
+      "categoryName": "مكافحة الحريق",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1ds1b36.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1lvgpo9",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › مكافحة الحريق › شبكات رش آلي",
+      "categoryName": "شبكات رش آلي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1lvgpo9.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-17gpt7j",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › مكافحة الحريق › خراطيم وحنفيات حريق",
+      "categoryName": "خراطيم وحنفيات حريق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-17gpt7j.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1e001lo",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › مكافحة الحريق › مضخات حريق",
+      "categoryName": "مضخات حريق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1e001lo.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-2scmz",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › مكافحة الحريق › أنظمة إطفاء خاصة",
+      "categoryName": "أنظمة إطفاء خاصة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-2scmz.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-sbni49",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › المصاعد وأنظمة النقل الرأسي",
+      "categoryName": "المصاعد وأنظمة النقل الرأسي",
+      "depth": 2,
+      "assetPath": "icons/library/kom-sbni49.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1t71q47",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › المصاعد وأنظمة النقل الرأسي › مصاعد ركاب",
+      "categoryName": "مصاعد ركاب",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1t71q47.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ca67ym",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › المصاعد وأنظمة النقل الرأسي › مصاعد بضائع",
+      "categoryName": "مصاعد بضائع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ca67ym.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-pr5gkp",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › المصاعد وأنظمة النقل الرأسي › سلالم متحركة",
+      "categoryName": "سلالم متحركة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-pr5gkp.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-rya8f5",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › المصاعد وأنظمة النقل الرأسي › مصاعد خدمة ومنصات رفع",
+      "categoryName": "مصاعد خدمة ومنصات رفع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-rya8f5.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-6h6cov",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التحكم الذكي وإدارة المباني",
+      "categoryName": "التحكم الذكي وإدارة المباني",
+      "depth": 2,
+      "assetPath": "icons/library/kom-6h6cov.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-19s6t92",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التحكم الذكي وإدارة المباني › أنظمة إدارة المباني BMS",
+      "categoryName": "أنظمة إدارة المباني BMS",
+      "depth": 3,
+      "assetPath": "icons/library/kom-19s6t92.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-bv690k",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التحكم الذكي وإدارة المباني › تحكم وإضاءة ذكية",
+      "categoryName": "تحكم وإضاءة ذكية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-bv690k.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1sjbpbp",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › التحكم الذكي وإدارة المباني › عدادات وأنظمة قياس",
+      "categoryName": "عدادات وأنظمة قياس",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1sjbpbp.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-j40yjc",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › الطاقة الاحتياطية والمتجددة",
+      "categoryName": "الطاقة الاحتياطية والمتجددة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-j40yjc.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-eu3nry",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › الطاقة الاحتياطية والمتجددة › مولدات كهرباء",
+      "categoryName": "مولدات كهرباء",
+      "depth": 3,
+      "assetPath": "icons/library/kom-eu3nry.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1mqk4ow",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › الطاقة الاحتياطية والمتجددة › UPS وبطاريات",
+      "categoryName": "UPS وبطاريات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1mqk4ow.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1o6lcav",
+      "categoryPath": "المقاولات › الأعمال الكهروميكانيكية › الطاقة الاحتياطية والمتجددة › أنظمة طاقة شمسية",
+      "categoryName": "أنظمة طاقة شمسية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1o6lcav.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1glt1jr",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية",
+      "categoryName": "الطرق والبنية التحتية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1glt1jr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-11fvncm",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الطرق والرصف والأعمال المرورية",
+      "categoryName": "الطرق والرصف والأعمال المرورية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-11fvncm.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1opwm3c",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الطرق والرصف والأعمال المرورية › طبقات التربة والأساس",
+      "categoryName": "طبقات التربة والأساس",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1opwm3c.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-n4fg3g",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الطرق والرصف والأعمال المرورية › رصف أسفلت وخرسانة",
+      "categoryName": "رصف أسفلت وخرسانة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-n4fg3g.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1tr706v",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الطرق والرصف والأعمال المرورية › إنترلوك وبردورات",
+      "categoryName": "إنترلوك وبردورات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1tr706v.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-zsacby",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الطرق والرصف والأعمال المرورية › تخطيط وعلامات مرورية",
+      "categoryName": "تخطيط وعلامات مرورية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-zsacby.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1v3zdl1",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الطرق والرصف والأعمال المرورية › حواجز وأعمال سلامة الطرق",
+      "categoryName": "حواجز وأعمال سلامة الطرق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1v3zdl1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1iwyyg7",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الكباري والأنفاق والمنشآت",
+      "categoryName": "الكباري والأنفاق والمنشآت",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1iwyyg7.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-9q463m",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الكباري والأنفاق والمنشآت › كباري خرسانية ومعدنية",
+      "categoryName": "كباري خرسانية ومعدنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-9q463m.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-11wye94",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الكباري والأنفاق والمنشآت › أنفاق وممرات",
+      "categoryName": "أنفاق وممرات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-11wye94.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1qd3k2x",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الكباري والأنفاق والمنشآت › عبارات ومنشآت تصريف",
+      "categoryName": "عبارات ومنشآت تصريف",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1qd3k2x.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-19518lq",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الكباري والأنفاق والمنشآت › فواصل ومساند الكباري",
+      "categoryName": "فواصل ومساند الكباري",
+      "depth": 3,
+      "assetPath": "icons/library/kom-19518lq.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-helbwq",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › السكك الحديدية والمطارات",
+      "categoryName": "السكك الحديدية والمطارات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-helbwq.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-m4oljh",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › السكك الحديدية والمطارات › خطوط وسكك حديدية",
+      "categoryName": "خطوط وسكك حديدية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-m4oljh.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1pt2erf",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › السكك الحديدية والمطارات › إشارات وتحكم السكك",
+      "categoryName": "إشارات وتحكم السكك",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1pt2erf.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1kwmk2h",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › السكك الحديدية والمطارات › مدارج وممرات مطارات",
+      "categoryName": "مدارج وممرات مطارات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1kwmk2h.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-5x71lq",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › السكك الحديدية والمطارات › ساحات ومواقف ومناطق تشغيل",
+      "categoryName": "ساحات ومواقف ومناطق تشغيل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-5x71lq.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-au0dnb",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات المياه والصرف ومحطات الرفع",
+      "categoryName": "شبكات المياه والصرف ومحطات الرفع",
+      "depth": 2,
+      "assetPath": "icons/library/kom-au0dnb.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-mau0bo",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات المياه والصرف ومحطات الرفع › خطوط وشبكات مياه",
+      "categoryName": "خطوط وشبكات مياه",
+      "depth": 3,
+      "assetPath": "icons/library/kom-mau0bo.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1gqph00",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات المياه والصرف ومحطات الرفع › شبكات صرف صحي",
+      "categoryName": "شبكات صرف صحي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1gqph00.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ndklfp",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات المياه والصرف ومحطات الرفع › صرف أمطار",
+      "categoryName": "صرف أمطار",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ndklfp.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-wcif3r",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات المياه والصرف ومحطات الرفع › خطوط طرد ومحطات رفع",
+      "categoryName": "خطوط طرد ومحطات رفع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-wcif3r.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-wpf4j2",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات المياه والصرف ومحطات الرفع › محطات معالجة وتنقية",
+      "categoryName": "محطات معالجة وتنقية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-wpf4j2.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-15z1loa",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات الكهرباء والاتصالات الخارجية",
+      "categoryName": "شبكات الكهرباء والاتصالات الخارجية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-15z1loa.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-x9avg4",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات الكهرباء والاتصالات الخارجية › كابلات وشبكات كهرباء",
+      "categoryName": "كابلات وشبكات كهرباء",
+      "depth": 3,
+      "assetPath": "icons/library/kom-x9avg4.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-gv0hp8",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات الكهرباء والاتصالات الخارجية › محطات ومحولات توزيع",
+      "categoryName": "محطات ومحولات توزيع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-gv0hp8.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-4bv6zs",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات الكهرباء والاتصالات الخارجية › إنارة طرق",
+      "categoryName": "إنارة طرق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-4bv6zs.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-z1nemg",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات الكهرباء والاتصالات الخارجية › اتصالات وألياف ضوئية",
+      "categoryName": "اتصالات وألياف ضوئية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-z1nemg.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1odzuic",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات الغاز والوقود وخطوط الأنابيب",
+      "categoryName": "شبكات الغاز والوقود وخطوط الأنابيب",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1odzuic.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ndtby7",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات الغاز والوقود وخطوط الأنابيب › خطوط وشبكات غاز",
+      "categoryName": "خطوط وشبكات غاز",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ndtby7.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1artjeb",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات الغاز والوقود وخطوط الأنابيب › خطوط وقود ومنتجات بترولية",
+      "categoryName": "خطوط وقود ومنتجات بترولية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1artjeb.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-77b02r",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات الغاز والوقود وخطوط الأنابيب › محطات تنظيم وقياس",
+      "categoryName": "محطات تنظيم وقياس",
+      "depth": 3,
+      "assetPath": "icons/library/kom-77b02r.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1xiouak",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › شبكات الغاز والوقود وخطوط الأنابيب › اختبارات وربط خطوط",
+      "categoryName": "اختبارات وربط خطوط",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1xiouak.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-de7uyr",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الأعمال البحرية والساحلية",
+      "categoryName": "الأعمال البحرية والساحلية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-de7uyr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ye2bxu",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الأعمال البحرية والساحلية › أرصفة وموانئ",
+      "categoryName": "أرصفة وموانئ",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ye2bxu.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-xqjkwi",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الأعمال البحرية والساحلية › حماية الشواطئ",
+      "categoryName": "حماية الشواطئ",
+      "depth": 3,
+      "assetPath": "icons/library/kom-xqjkwi.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-oaso2f",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الأعمال البحرية والساحلية › تكريك وأعمال بحرية",
+      "categoryName": "تكريك وأعمال بحرية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-oaso2f.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-pupb3h",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › الأعمال البحرية والساحلية › منشآت ومراسي بحرية",
+      "categoryName": "منشآت ومراسي بحرية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-pupb3h.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1dqrspf",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › تنسيق المواقع والري الخارجي",
+      "categoryName": "تنسيق المواقع والري الخارجي",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1dqrspf.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1c0m4yf",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › تنسيق المواقع والري الخارجي › لاندسكيب وزراعة",
+      "categoryName": "لاندسكيب وزراعة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1c0m4yf.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1e0w4ud",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › تنسيق المواقع والري الخارجي › شبكات ري وحدائق",
+      "categoryName": "شبكات ري وحدائق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1e0w4ud.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-17w1u4h",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › تنسيق المواقع والري الخارجي › أرضيات وممرات خارجية",
+      "categoryName": "أرضيات وممرات خارجية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-17w1u4h.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1v2kqe8",
+      "categoryPath": "المقاولات › الطرق والبنية التحتية › تنسيق المواقع والري الخارجي › أسوار وبوابات الموقع",
+      "categoryName": "أسوار وبوابات الموقع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1v2kqe8.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-12xa9kv",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة",
+      "categoryName": "المنشآت المعدنية والأعمال الخاصة",
+      "depth": 1,
+      "assetPath": "icons/library/kom-12xa9kv.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1jcqob0",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › الهياكل والمنشآت المعدنية",
+      "categoryName": "الهياكل والمنشآت المعدنية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1jcqob0.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1202j5n",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › الهياكل والمنشآت المعدنية › هياكل حديدية",
+      "categoryName": "هياكل حديدية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1202j5n.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1a3npiu",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › الهياكل والمنشآت المعدنية › جمالونات ومستودعات",
+      "categoryName": "جمالونات ومستودعات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1a3npiu.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-hbrwbk",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › الهياكل والمنشآت المعدنية › تصنيع وتركيب قطاعات",
+      "categoryName": "تصنيع وتركيب قطاعات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-hbrwbk.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-egimd1",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › الهياكل والمنشآت المعدنية › منشآت معدنية متعددة الطوابق",
+      "categoryName": "منشآت معدنية متعددة الطوابق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-egimd1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ftc1d2",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › التصنيع واللحام والأعمال المعدنية",
+      "categoryName": "التصنيع واللحام والأعمال المعدنية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-ftc1d2.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1xjj3i3",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › التصنيع واللحام والأعمال المعدنية › تقطيع وتشكيل معادن",
+      "categoryName": "تقطيع وتشكيل معادن",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1xjj3i3.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-n91kac",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › التصنيع واللحام والأعمال المعدنية › تجميع ولحام صناعي",
+      "categoryName": "تجميع ولحام صناعي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-n91kac.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-x7bb2u",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › التصنيع واللحام والأعمال المعدنية › أعمال ستانلس ومعادن خاصة",
+      "categoryName": "أعمال ستانلس ومعادن خاصة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-x7bb2u.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1eofhsa",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › الخزانات والأوعية وخطوط العمليات",
+      "categoryName": "الخزانات والأوعية وخطوط العمليات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1eofhsa.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-iaac6a",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › الخزانات والأوعية وخطوط العمليات › خزانات معدنية",
+      "categoryName": "خزانات معدنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-iaac6a.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-19wu0c2",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › الخزانات والأوعية وخطوط العمليات › أوعية ومعدات ضغط",
+      "categoryName": "أوعية ومعدات ضغط",
+      "depth": 3,
+      "assetPath": "icons/library/kom-19wu0c2.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-setery",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › الخزانات والأوعية وخطوط العمليات › خطوط مواسير صناعية",
+      "categoryName": "خطوط مواسير صناعية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-setery.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-sqldbt",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › الخزانات والأوعية وخطوط العمليات › عزل وحماية خطوط ومعدات",
+      "categoryName": "عزل وحماية خطوط ومعدات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-sqldbt.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-19yhxe1",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › المصانع وخطوط الإنتاج",
+      "categoryName": "المصانع وخطوط الإنتاج",
+      "depth": 2,
+      "assetPath": "icons/library/kom-19yhxe1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-xdedim",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › المصانع وخطوط الإنتاج › أعمال مدنية للمصانع",
+      "categoryName": "أعمال مدنية للمصانع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-xdedim.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1wxk4m7",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › المصانع وخطوط الإنتاج › تركيب معدات وخطوط إنتاج",
+      "categoryName": "تركيب معدات وخطوط إنتاج",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1wxk4m7.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-12lh7zk",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › المصانع وخطوط الإنتاج › فك ونقل وإعادة تركيب معدات",
+      "categoryName": "فك ونقل وإعادة تركيب معدات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-12lh7zk.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-8wxfvo",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › المصانع وخطوط الإنتاج › تشغيل وتجارب ما قبل التسليم",
+      "categoryName": "تشغيل وتجارب ما قبل التسليم",
+      "depth": 3,
+      "assetPath": "icons/library/kom-8wxfvo.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1dhsbj3",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › محطات الطاقة والمرافق الصناعية",
+      "categoryName": "محطات الطاقة والمرافق الصناعية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1dhsbj3.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-jsil1y",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › محطات الطاقة والمرافق الصناعية › محطات توليد الطاقة",
+      "categoryName": "محطات توليد الطاقة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-jsil1y.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-82snay",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › محطات الطاقة والمرافق الصناعية › محطات محولات",
+      "categoryName": "محطات محولات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-82snay.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ay2vum",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › محطات الطاقة والمرافق الصناعية › غلايات ومبادلات حرارية",
+      "categoryName": "غلايات ومبادلات حرارية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ay2vum.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-42sxbz",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › محطات الطاقة والمرافق الصناعية › أنظمة هواء مضغوط ومرافق",
+      "categoryName": "أنظمة هواء مضغوط ومرافق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-42sxbz.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1e4dc8m",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › المنشآت الرياضية والترفيهية",
+      "categoryName": "المنشآت الرياضية والترفيهية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1e4dc8m.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-q34u69",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › المنشآت الرياضية والترفيهية › حمامات سباحة",
+      "categoryName": "حمامات سباحة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-q34u69.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-r6g495",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › المنشآت الرياضية والترفيهية › ملاعب وأرضيات رياضية",
+      "categoryName": "ملاعب وأرضيات رياضية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-r6g495.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1psvc7",
+      "categoryPath": "المقاولات › المنشآت المعدنية والأعمال الخاصة › المنشآت الرياضية والترفيهية › مدرجات ومنشآت ترفيهية",
+      "categoryName": "مدرجات ومنشآت ترفيهية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1psvc7.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-kwznv6",
+      "categoryPath": "المقاولات › التوريدات والمعدات",
+      "categoryName": "التوريدات والمعدات",
+      "depth": 1,
+      "assetPath": "icons/library/kom-kwznv6.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-hgj68c",
+      "categoryPath": "المقاولات › التوريدات والمعدات › مواد البناء والإنشاء",
+      "categoryName": "مواد البناء والإنشاء",
+      "depth": 2,
+      "assetPath": "icons/library/kom-hgj68c.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-fwpho4",
+      "categoryPath": "المقاولات › التوريدات والمعدات › مواد البناء والإنشاء › حديد وأسمنت وخرسانة",
+      "categoryName": "حديد وأسمنت وخرسانة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-fwpho4.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ktwr7n",
+      "categoryPath": "المقاولات › التوريدات والمعدات › مواد البناء والإنشاء › طوب وبلوك ومواد مباني",
+      "categoryName": "طوب وبلوك ومواد مباني",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ktwr7n.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-yeyeuj",
+      "categoryPath": "المقاولات › التوريدات والمعدات › مواد البناء والإنشاء › خشب وحديد تسليح ومستلزمات شدات",
+      "categoryName": "خشب وحديد تسليح ومستلزمات شدات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-yeyeuj.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-nwoojs",
+      "categoryPath": "المقاولات › التوريدات والمعدات › مواد البناء والإنشاء › مواد عزل وكيماويات بناء",
+      "categoryName": "مواد عزل وكيماويات بناء",
+      "depth": 3,
+      "assetPath": "icons/library/kom-nwoojs.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-i8md7k",
+      "categoryPath": "المقاولات › التوريدات والمعدات › مواد التشطيبات والواجهات",
+      "categoryName": "مواد التشطيبات والواجهات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-i8md7k.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1h1oi82",
+      "categoryPath": "المقاولات › التوريدات والمعدات › مواد التشطيبات والواجهات › جبس بورد وأسقف",
+      "categoryName": "جبس بورد وأسقف",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1h1oi82.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-q0eon5",
+      "categoryPath": "المقاولات › التوريدات والمعدات › مواد التشطيبات والواجهات › رخام وجرانيت وأحجار",
+      "categoryName": "رخام وجرانيت وأحجار",
+      "depth": 3,
+      "assetPath": "icons/library/kom-q0eon5.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-4cpkff",
+      "categoryPath": "المقاولات › التوريدات والمعدات › مواد التشطيبات والواجهات › سيراميك وبورسلين",
+      "categoryName": "سيراميك وبورسلين",
+      "depth": 3,
+      "assetPath": "icons/library/kom-4cpkff.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-aqg11",
+      "categoryPath": "المقاولات › التوريدات والمعدات › مواد التشطيبات والواجهات › ألوميتال وزجاج وواجهات",
+      "categoryName": "ألوميتال وزجاج وواجهات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-aqg11.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-11gc782",
+      "categoryPath": "المقاولات › التوريدات والمعدات › مواد التشطيبات والواجهات › دهانات ومواد لاصقة",
+      "categoryName": "دهانات ومواد لاصقة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-11gc782.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1gdqdwh",
+      "categoryPath": "المقاولات › التوريدات والمعدات › توريدات الكهرباء والميكانيكا",
+      "categoryName": "توريدات الكهرباء والميكانيكا",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1gdqdwh.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-s2og8p",
+      "categoryPath": "المقاولات › التوريدات والمعدات › توريدات الكهرباء والميكانيكا › كابلات ولوحات ومهمات كهرباء",
+      "categoryName": "كابلات ولوحات ومهمات كهرباء",
+      "depth": 3,
+      "assetPath": "icons/library/kom-s2og8p.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1i6s0q7",
+      "categoryPath": "المقاولات › التوريدات والمعدات › توريدات الكهرباء والميكانيكا › مضخات ومحركات ومولدات",
+      "categoryName": "مضخات ومحركات ومولدات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1i6s0q7.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1susugx",
+      "categoryPath": "المقاولات › التوريدات والمعدات › توريدات الكهرباء والميكانيكا › معدات تكييف وتهوية",
+      "categoryName": "معدات تكييف وتهوية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1susugx.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-vz1qje",
+      "categoryPath": "المقاولات › التوريدات والمعدات › توريدات الكهرباء والميكانيكا › مواسير وصمامات وأدوات صحية",
+      "categoryName": "مواسير وصمامات وأدوات صحية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-vz1qje.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-eh5uds",
+      "categoryPath": "المقاولات › التوريدات والمعدات › توريدات الكهرباء والميكانيكا › معدات وأنظمة حريق",
+      "categoryName": "معدات وأنظمة حريق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-eh5uds.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-dyh624",
+      "categoryPath": "المقاولات › التوريدات والمعدات › المعدات الثقيلة ومعدات المواقع",
+      "categoryName": "المعدات الثقيلة ومعدات المواقع",
+      "depth": 2,
+      "assetPath": "icons/library/kom-dyh624.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ka4abb",
+      "categoryPath": "المقاولات › التوريدات والمعدات › المعدات الثقيلة ومعدات المواقع › حفارات ولوادر ومعدات ترابية",
+      "categoryName": "حفارات ولوادر ومعدات ترابية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ka4abb.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1z1izh",
+      "categoryPath": "المقاولات › التوريدات والمعدات › المعدات الثقيلة ومعدات المواقع › أوناش ومعدات رفع",
+      "categoryName": "أوناش ومعدات رفع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1z1izh.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1iq1rp",
+      "categoryPath": "المقاولات › التوريدات والمعدات › المعدات الثقيلة ومعدات المواقع › معدات رصف وطرق",
+      "categoryName": "معدات رصف وطرق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1iq1rp.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1jubjia",
+      "categoryPath": "المقاولات › التوريدات والمعدات › المعدات الثقيلة ومعدات المواقع › معدات خرسانة وضخ",
+      "categoryName": "معدات خرسانة وضخ",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1jubjia.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1gysyab",
+      "categoryPath": "المقاولات › التوريدات والمعدات › المعدات الثقيلة ومعدات المواقع › معدات لحام وقطع",
+      "categoryName": "معدات لحام وقطع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1gysyab.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-wq1jfk",
+      "categoryPath": "المقاولات › التوريدات والمعدات › السقالات والشدات وأنظمة الوصول",
+      "categoryName": "السقالات والشدات وأنظمة الوصول",
+      "depth": 2,
+      "assetPath": "icons/library/kom-wq1jfk.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-stvklh",
+      "categoryPath": "المقاولات › التوريدات والمعدات › السقالات والشدات وأنظمة الوصول › سقالات معدنية",
+      "categoryName": "سقالات معدنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-stvklh.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1dljyfq",
+      "categoryPath": "المقاولات › التوريدات والمعدات › السقالات والشدات وأنظمة الوصول › شدات ودعائم",
+      "categoryName": "شدات ودعائم",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1dljyfq.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1e04wm2",
+      "categoryPath": "المقاولات › التوريدات والمعدات › السقالات والشدات وأنظمة الوصول › مصاعد ووسائل رفع مؤقتة",
+      "categoryName": "مصاعد ووسائل رفع مؤقتة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1e04wm2.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-pohvc3",
+      "categoryPath": "المقاولات › التوريدات والمعدات › تأجير المعدات والخدمات المصاحبة",
+      "categoryName": "تأجير المعدات والخدمات المصاحبة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-pohvc3.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1cnydo9",
+      "categoryPath": "المقاولات › التوريدات والمعدات › تأجير المعدات والخدمات المصاحبة › تأجير معدات بدون مشغل",
+      "categoryName": "تأجير معدات بدون مشغل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1cnydo9.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-gzi0k0",
+      "categoryPath": "المقاولات › التوريدات والمعدات › تأجير المعدات والخدمات المصاحبة › تأجير معدات بمشغل",
+      "categoryName": "تأجير معدات بمشغل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-gzi0k0.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-u3tedm",
+      "categoryPath": "المقاولات › التوريدات والمعدات › تأجير المعدات والخدمات المصاحبة › نقل المعدات والآلات",
+      "categoryName": "نقل المعدات والآلات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-u3tedm.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-hyod1r",
+      "categoryPath": "المقاولات › التوريدات والمعدات › تأجير المعدات والخدمات المصاحبة › صيانة ودعم المعدات بالموقع",
+      "categoryName": "صيانة ودعم المعدات بالموقع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-hyod1r.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-29lgit",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات",
+      "categoryName": "التصميم والاستشارات وإدارة المشروعات",
+      "depth": 1,
+      "assetPath": "icons/library/kom-29lgit.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-asjxhb",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › التصميمات الهندسية",
+      "categoryName": "التصميمات الهندسية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-asjxhb.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-6k6261",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › التصميمات الهندسية › تصميم معماري",
+      "categoryName": "تصميم معماري",
+      "depth": 3,
+      "assetPath": "icons/library/kom-6k6261.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1glgwb6",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › التصميمات الهندسية › تصميم إنشائي",
+      "categoryName": "تصميم إنشائي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1glgwb6.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-xelsp8",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › التصميمات الهندسية › تصميم كهرباء وميكانيكا",
+      "categoryName": "تصميم كهرباء وميكانيكا",
+      "depth": 3,
+      "assetPath": "icons/library/kom-xelsp8.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1oqqred",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › التصميمات الهندسية › تصميم طرق وبنية تحتية",
+      "categoryName": "تصميم طرق وبنية تحتية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1oqqred.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ec9n4d",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › التصميمات الهندسية › تصميم صناعي وأنظمة خاصة",
+      "categoryName": "تصميم صناعي وأنظمة خاصة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ec9n4d.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-p5yuxm",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › المساحة والجسات والدراسات",
+      "categoryName": "المساحة والجسات والدراسات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-p5yuxm.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-fqeuq0",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › المساحة والجسات والدراسات › رفع مساحي وتوقيع",
+      "categoryName": "رفع مساحي وتوقيع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-fqeuq0.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1h10iia",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › المساحة والجسات والدراسات › GPS وTotal Station",
+      "categoryName": "GPS وTotal Station",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1h10iia.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1armn1c",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › المساحة والجسات والدراسات › جسات واختبارات تربة",
+      "categoryName": "جسات واختبارات تربة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1armn1c.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-k747ck",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › المساحة والجسات والدراسات › دراسات هيدرولوجية وجيوتقنية",
+      "categoryName": "دراسات هيدرولوجية وجيوتقنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-k747ck.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-m5rv1h",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › المكتب الفني وحصر الكميات",
+      "categoryName": "المكتب الفني وحصر الكميات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-m5rv1h.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ksegeh",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › المكتب الفني وحصر الكميات › حصر كميات ومقايسات",
+      "categoryName": "حصر كميات ومقايسات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ksegeh.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-kpsf4t",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › المكتب الفني وحصر الكميات › مستخلصات ومطالبات",
+      "categoryName": "مستخلصات ومطالبات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-kpsf4t.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ez6tji",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › المكتب الفني وحصر الكميات › رسومات تنفيذية وShop Drawings",
+      "categoryName": "رسومات تنفيذية وShop Drawings",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ez6tji.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ugcpkw",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › المكتب الفني وحصر الكميات › مراجعة مواصفات واعتمادات مواد",
+      "categoryName": "مراجعة مواصفات واعتمادات مواد",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ugcpkw.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-vaglvm",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › إدارة المشروعات والتخطيط",
+      "categoryName": "إدارة المشروعات والتخطيط",
+      "depth": 2,
+      "assetPath": "icons/library/kom-vaglvm.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-12vwilm",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › إدارة المشروعات والتخطيط › إدارة مواقع ومشروعات",
+      "categoryName": "إدارة مواقع ومشروعات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-12vwilm.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-4pxd98",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › إدارة المشروعات والتخطيط › تخطيط ومتابعة زمنية",
+      "categoryName": "تخطيط ومتابعة زمنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-4pxd98.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ksj1yu",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › إدارة المشروعات والتخطيط › إدارة عقود ومشتريات",
+      "categoryName": "إدارة عقود ومشتريات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ksj1yu.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-wo5ji2",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › إدارة المشروعات والتخطيط › إدارة مخاطر وتكاليف",
+      "categoryName": "إدارة مخاطر وتكاليف",
+      "depth": 3,
+      "assetPath": "icons/library/kom-wo5ji2.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-78skhb",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › الإشراف وضبط الجودة والسلامة",
+      "categoryName": "الإشراف وضبط الجودة والسلامة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-78skhb.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-9umkvm",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › الإشراف وضبط الجودة والسلامة › إشراف هندسي",
+      "categoryName": "إشراف هندسي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-9umkvm.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1pdvncm",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › الإشراف وضبط الجودة والسلامة › اختبارات خرسانة وحديد",
+      "categoryName": "اختبارات خرسانة وحديد",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1pdvncm.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-167wfwe",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › الإشراف وضبط الجودة والسلامة › اختبارات مواد وطرق",
+      "categoryName": "اختبارات مواد وطرق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-167wfwe.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-19xix0l",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › الإشراف وضبط الجودة والسلامة › اختبارات تشغيل وتسليم",
+      "categoryName": "اختبارات تشغيل وتسليم",
+      "depth": 3,
+      "assetPath": "icons/library/kom-19xix0l.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1lbwwdz",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › الإشراف وضبط الجودة والسلامة › سلامة وصحة مهنية",
+      "categoryName": "سلامة وصحة مهنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1lbwwdz.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-kmhw3t",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › نمذجة معلومات البناء والتحول الرقمي",
+      "categoryName": "نمذجة معلومات البناء والتحول الرقمي",
+      "depth": 2,
+      "assetPath": "icons/library/kom-kmhw3t.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-73xpeb",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › نمذجة معلومات البناء والتحول الرقمي › نمذجة BIM",
+      "categoryName": "نمذجة BIM",
+      "depth": 3,
+      "assetPath": "icons/library/kom-73xpeb.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-9coyhx",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › نمذجة معلومات البناء والتحول الرقمي › تنسيق وكشف التعارضات",
+      "categoryName": "تنسيق وكشف التعارضات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-9coyhx.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1rqdhwy",
+      "categoryPath": "المقاولات › التصميم والاستشارات وإدارة المشروعات › نمذجة معلومات البناء والتحول الرقمي › نماذج وحصر رقمي",
+      "categoryName": "نماذج وحصر رقمي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1rqdhwy.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3ngnvq",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل",
+      "categoryName": "الصيانة والترميم والتشغيل",
+      "depth": 1,
+      "assetPath": "icons/library/kom-3ngnvq.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1maywf2",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › ترميم وإعادة تأهيل المنشآت",
+      "categoryName": "ترميم وإعادة تأهيل المنشآت",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1maywf2.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1x7c94h",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › ترميم وإعادة تأهيل المنشآت › معالجة شروخ وهبوط",
+      "categoryName": "معالجة شروخ وهبوط",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1x7c94h.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1fqysfp",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › ترميم وإعادة تأهيل المنشآت › تدعيم وتقوية إنشائية",
+      "categoryName": "تدعيم وتقوية إنشائية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1fqysfp.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-xj4dwo",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › ترميم وإعادة تأهيل المنشآت › ترميم واجهات وعناصر معمارية",
+      "categoryName": "ترميم واجهات وعناصر معمارية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-xj4dwo.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-iw7wh",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › ترميم وإعادة تأهيل المنشآت › إصلاح خرسانة وحماية حديد",
+      "categoryName": "إصلاح خرسانة وحماية حديد",
+      "depth": 3,
+      "assetPath": "icons/library/kom-iw7wh.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1v4a1vs",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة التشطيبات والعزل",
+      "categoryName": "صيانة التشطيبات والعزل",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1v4a1vs.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1jx27yq",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة التشطيبات والعزل › صيانة دهانات وواجهات",
+      "categoryName": "صيانة دهانات وواجهات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1jx27yq.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1l8gw98",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة التشطيبات والعزل › إصلاح أرضيات وكسوات",
+      "categoryName": "إصلاح أرضيات وكسوات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1l8gw98.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-dewq0o",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة التشطيبات والعزل › معالجة تسربات وعزل",
+      "categoryName": "معالجة تسربات وعزل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-dewq0o.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-12bagv6",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة الأنظمة الكهروميكانيكية",
+      "categoryName": "صيانة الأنظمة الكهروميكانيكية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-12bagv6.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-vog6ae",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة الأنظمة الكهروميكانيكية › صيانة كهرباء ولوحات",
+      "categoryName": "صيانة كهرباء ولوحات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-vog6ae.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-nwbtpl",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة الأنظمة الكهروميكانيكية › صيانة تكييف وتهوية",
+      "categoryName": "صيانة تكييف وتهوية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-nwbtpl.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1kgxu61",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة الأنظمة الكهروميكانيكية › صيانة سباكة ومضخات",
+      "categoryName": "صيانة سباكة ومضخات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1kgxu61.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1dliq47",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة الأنظمة الكهروميكانيكية › صيانة مصاعد وأنظمة حريق",
+      "categoryName": "صيانة مصاعد وأنظمة حريق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1dliq47.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-tt9i0l",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة الأنظمة الكهروميكانيكية › صيانة أنظمة تحكم واتصالات",
+      "categoryName": "صيانة أنظمة تحكم واتصالات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-tt9i0l.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1r6k32f",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة الطرق والشبكات",
+      "categoryName": "صيانة الطرق والشبكات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1r6k32f.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-l6jjiu",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة الطرق والشبكات › صيانة ورصف الطرق",
+      "categoryName": "صيانة ورصف الطرق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-l6jjiu.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-et0mge",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة الطرق والشبكات › صيانة شبكات المياه والصرف",
+      "categoryName": "صيانة شبكات المياه والصرف",
+      "depth": 3,
+      "assetPath": "icons/library/kom-et0mge.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-u9s91d",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة الطرق والشبكات › صيانة إنارة وشبكات كهرباء",
+      "categoryName": "صيانة إنارة وشبكات كهرباء",
+      "depth": 3,
+      "assetPath": "icons/library/kom-u9s91d.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1exhjc0",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › صيانة الطرق والشبكات › صيانة خطوط ومرافق صناعية",
+      "categoryName": "صيانة خطوط ومرافق صناعية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1exhjc0.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1gtel3f",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › التشغيل وإدارة المرافق",
+      "categoryName": "التشغيل وإدارة المرافق",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1gtel3f.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-shuk4g",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › التشغيل وإدارة المرافق › تشغيل مبانٍ ومرافق",
+      "categoryName": "تشغيل مبانٍ ومرافق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-shuk4g.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-qqzs3f",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › التشغيل وإدارة المرافق › إدارة المرافق والصيانة الدورية",
+      "categoryName": "إدارة المرافق والصيانة الدورية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-qqzs3f.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1egcs94",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › التشغيل وإدارة المرافق › تشغيل محطات ومرافق خدمية",
+      "categoryName": "تشغيل محطات ومرافق خدمية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1egcs94.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-hjbj90",
+      "categoryPath": "المقاولات › الصيانة والترميم والتشغيل › التشغيل وإدارة المرافق › نظافة ما بعد الإنشاء",
+      "categoryName": "نظافة ما بعد الإنشاء",
+      "depth": 3,
+      "assetPath": "icons/library/kom-hjbj90.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1rn1vek",
+      "categoryPath": "العقارات",
+      "categoryName": "العقارات",
+      "depth": 0,
+      "assetPath": "icons/library/kom-1rn1vek.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ceipk0",
+      "categoryPath": "العقارات › بيع العقارات",
+      "categoryName": "بيع العقارات",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1ceipk0.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1cfj2nv",
+      "categoryPath": "العقارات › بيع العقارات › شقق سكنية",
+      "categoryName": "شقق سكنية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1cfj2nv.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1wvthb6",
+      "categoryPath": "العقارات › بيع العقارات › شقق سكنية › شقق جاهزة",
+      "categoryName": "شقق جاهزة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1wvthb6.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-dem1h4",
+      "categoryPath": "العقارات › بيع العقارات › شقق سكنية › شقق تحت الإنشاء",
+      "categoryName": "شقق تحت الإنشاء",
+      "depth": 3,
+      "assetPath": "icons/library/kom-dem1h4.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-yhyv0m",
+      "categoryPath": "العقارات › بيع العقارات › فيلات",
+      "categoryName": "فيلات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-yhyv0m.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ujythv",
+      "categoryPath": "العقارات › بيع العقارات › فيلات › فيلات مستقلة",
+      "categoryName": "فيلات مستقلة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ujythv.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-5012fo",
+      "categoryPath": "العقارات › بيع العقارات › فيلات › تاون هاوس",
+      "categoryName": "تاون هاوس",
+      "depth": 3,
+      "assetPath": "icons/library/kom-5012fo.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-13m2sm6",
+      "categoryPath": "العقارات › بيع العقارات › أراضٍ",
+      "categoryName": "أراضٍ",
+      "depth": 2,
+      "assetPath": "icons/library/kom-13m2sm6.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-s1age1",
+      "categoryPath": "العقارات › بيع العقارات › أراضٍ › أراضٍ سكنية",
+      "categoryName": "أراضٍ سكنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-s1age1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-cfmbpf",
+      "categoryPath": "العقارات › بيع العقارات › أراضٍ › أراضٍ تجارية",
+      "categoryName": "أراضٍ تجارية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-cfmbpf.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-114soog",
+      "categoryPath": "العقارات › إيجار العقارات",
+      "categoryName": "إيجار العقارات",
+      "depth": 1,
+      "assetPath": "icons/library/kom-114soog.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-19xttkg",
+      "categoryPath": "العقارات › إيجار العقارات › سكني",
+      "categoryName": "سكني",
+      "depth": 2,
+      "assetPath": "icons/library/kom-19xttkg.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-79z9dr",
+      "categoryPath": "العقارات › إيجار العقارات › سكني › شقق للإيجار",
+      "categoryName": "شقق للإيجار",
+      "depth": 3,
+      "assetPath": "icons/library/kom-79z9dr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-tbr1on",
+      "categoryPath": "العقارات › إيجار العقارات › سكني › فيلات للإيجار",
+      "categoryName": "فيلات للإيجار",
+      "depth": 3,
+      "assetPath": "icons/library/kom-tbr1on.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-xdhouw",
+      "categoryPath": "العقارات › إيجار العقارات › تجاري وإداري",
+      "categoryName": "تجاري وإداري",
+      "depth": 2,
+      "assetPath": "icons/library/kom-xdhouw.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1qsn395",
+      "categoryPath": "العقارات › إيجار العقارات › تجاري وإداري › محلات",
+      "categoryName": "محلات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1qsn395.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-16hy1h6",
+      "categoryPath": "العقارات › إيجار العقارات › تجاري وإداري › مكاتب إدارية",
+      "categoryName": "مكاتب إدارية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-16hy1h6.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1qxqoe9",
+      "categoryPath": "العقارات › العقارات التجارية",
+      "categoryName": "العقارات التجارية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1qxqoe9.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3n8ax0",
+      "categoryPath": "العقارات › العقارات التجارية › محلات",
+      "categoryName": "محلات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-3n8ax0.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1k1k49g",
+      "categoryPath": "العقارات › العقارات التجارية › محلات › بيع محلات",
+      "categoryName": "بيع محلات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1k1k49g.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1xo8s2c",
+      "categoryPath": "العقارات › العقارات التجارية › محلات › إيجار محلات",
+      "categoryName": "إيجار محلات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1xo8s2c.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-15h2y2o",
+      "categoryPath": "العقارات › العقارات التجارية › مكاتب ومخازن",
+      "categoryName": "مكاتب ومخازن",
+      "depth": 2,
+      "assetPath": "icons/library/kom-15h2y2o.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ubfrt9",
+      "categoryPath": "العقارات › العقارات التجارية › مكاتب ومخازن › مكاتب",
+      "categoryName": "مكاتب",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ubfrt9.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1u1y2mi",
+      "categoryPath": "العقارات › العقارات التجارية › مكاتب ومخازن › مخازن",
+      "categoryName": "مخازن",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1u1y2mi.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-e65jnr",
+      "categoryPath": "التجارة",
+      "categoryName": "التجارة",
+      "depth": 0,
+      "assetPath": "icons/library/kom-e65jnr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-15h76aj",
+      "categoryPath": "التجارة › المنتجات والبضائع",
+      "categoryName": "المنتجات والبضائع",
+      "depth": 1,
+      "assetPath": "icons/library/kom-15h76aj.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-j9145n",
+      "categoryPath": "التجارة › المنتجات والبضائع › مواد البناء والتشطيب",
+      "categoryName": "مواد البناء والتشطيب",
+      "depth": 2,
+      "assetPath": "icons/library/kom-j9145n.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-7imcqf",
+      "categoryPath": "التجارة › المنتجات والبضائع › مواد البناء والتشطيب › حديد وأسمنت وخرسانة",
+      "categoryName": "حديد وأسمنت وخرسانة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-7imcqf.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-8n7wup",
+      "categoryPath": "التجارة › المنتجات والبضائع › مواد البناء والتشطيب › طوب ومواد مباني",
+      "categoryName": "طوب ومواد مباني",
+      "depth": 3,
+      "assetPath": "icons/library/kom-8n7wup.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1i30vnb",
+      "categoryPath": "التجارة › المنتجات والبضائع › مواد البناء والتشطيب › دهانات وعزل وتشطيب",
+      "categoryName": "دهانات وعزل وتشطيب",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1i30vnb.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ib6us4",
+      "categoryPath": "التجارة › المنتجات والبضائع › الأجهزة والمعدات",
+      "categoryName": "الأجهزة والمعدات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1ib6us4.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1r2bjbq",
+      "categoryPath": "التجارة › المنتجات والبضائع › الأجهزة والمعدات › معدات صناعية",
+      "categoryName": "معدات صناعية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1r2bjbq.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-um5jke",
+      "categoryPath": "التجارة › المنتجات والبضائع › الأجهزة والمعدات › أجهزة كهربائية",
+      "categoryName": "أجهزة كهربائية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-um5jke.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3qs8vd",
+      "categoryPath": "التجارة › المنتجات والبضائع › الأجهزة والمعدات › معدات ومستلزمات مواقع",
+      "categoryName": "معدات ومستلزمات مواقع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-3qs8vd.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-102fp02",
+      "categoryPath": "التجارة › المنتجات والبضائع › السلع والمنتجات العامة",
+      "categoryName": "السلع والمنتجات العامة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-102fp02.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ocqps4",
+      "categoryPath": "التجارة › المنتجات والبضائع › السلع والمنتجات العامة › منتجات استهلاكية",
+      "categoryName": "منتجات استهلاكية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ocqps4.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-tywx30",
+      "categoryPath": "التجارة › المنتجات والبضائع › السلع والمنتجات العامة › منتجات منزلية",
+      "categoryName": "منتجات منزلية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-tywx30.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-10h4v73",
+      "categoryPath": "التجارة › المنتجات والبضائع › السلع والمنتجات العامة › منتجات مكتبية",
+      "categoryName": "منتجات مكتبية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-10h4v73.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-15sruio",
+      "categoryPath": "التجارة › الموردون وتجار الجملة",
+      "categoryName": "الموردون وتجار الجملة",
+      "depth": 1,
+      "assetPath": "icons/library/kom-15sruio.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-13y3n7p",
+      "categoryPath": "التجارة › الموردون وتجار الجملة › موردو مواد البناء",
+      "categoryName": "موردو مواد البناء",
+      "depth": 2,
+      "assetPath": "icons/library/kom-13y3n7p.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-14gd4n8",
+      "categoryPath": "التجارة › الموردون وتجار الجملة › موردو مواد البناء › موردون وموزعون",
+      "categoryName": "موردون وموزعون",
+      "depth": 3,
+      "assetPath": "icons/library/kom-14gd4n8.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1joerqi",
+      "categoryPath": "التجارة › الموردون وتجار الجملة › موردو مواد البناء › مصانع ومنتجون",
+      "categoryName": "مصانع ومنتجون",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1joerqi.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-bfwkya",
+      "categoryPath": "التجارة › الموردون وتجار الجملة › موردو المعدات",
+      "categoryName": "موردو المعدات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-bfwkya.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1y7towh",
+      "categoryPath": "التجارة › الموردون وتجار الجملة › موردو المعدات › معدات وآلات",
+      "categoryName": "معدات وآلات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1y7towh.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-8grqga",
+      "categoryPath": "التجارة › الموردون وتجار الجملة › موردو المعدات › قطع غيار",
+      "categoryName": "قطع غيار",
+      "depth": 3,
+      "assetPath": "icons/library/kom-8grqga.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1bg54b5",
+      "categoryPath": "التجارة › الموردون وتجار الجملة › تجار الجملة والتوزيع",
+      "categoryName": "تجار الجملة والتوزيع",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1bg54b5.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-dl9k42",
+      "categoryPath": "التجارة › الموردون وتجار الجملة › تجار الجملة والتوزيع › توزيع محلي",
+      "categoryName": "توزيع محلي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-dl9k42.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-wswjno",
+      "categoryPath": "التجارة › الموردون وتجار الجملة › تجار الجملة والتوزيع › توريد للشركات",
+      "categoryName": "توريد للشركات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-wswjno.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1mdioa8",
+      "categoryPath": "التجارة › التجارة الإلكترونية والتجزئة",
+      "categoryName": "التجارة الإلكترونية والتجزئة",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1mdioa8.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-hr5osl",
+      "categoryPath": "التجارة › التجارة الإلكترونية والتجزئة › متاجر إلكترونية",
+      "categoryName": "متاجر إلكترونية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-hr5osl.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1f2bvtc",
+      "categoryPath": "التجارة › التجارة الإلكترونية والتجزئة › متاجر إلكترونية › متاجر متخصصة",
+      "categoryName": "متاجر متخصصة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1f2bvtc.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-138fsnz",
+      "categoryPath": "التجارة › التجارة الإلكترونية والتجزئة › متاجر إلكترونية › بيع عبر الإنترنت",
+      "categoryName": "بيع عبر الإنترنت",
+      "depth": 3,
+      "assetPath": "icons/library/kom-138fsnz.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1bsoiqv",
+      "categoryPath": "التجارة › التجارة الإلكترونية والتجزئة › محلات ومعارض",
+      "categoryName": "محلات ومعارض",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1bsoiqv.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1vvk7vn",
+      "categoryPath": "التجارة › التجارة الإلكترونية والتجزئة › محلات ومعارض › معارض ومنافذ بيع",
+      "categoryName": "معارض ومنافذ بيع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1vvk7vn.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-n5mp80",
+      "categoryPath": "التجارة › التجارة الإلكترونية والتجزئة › محلات ومعارض › تجارة التجزئة",
+      "categoryName": "تجارة التجزئة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-n5mp80.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-rw8qeu",
+      "categoryPath": "التجارة › الفرص والشراكات التجارية",
+      "categoryName": "الفرص والشراكات التجارية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-rw8qeu.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1bd7qzh",
+      "categoryPath": "التجارة › الفرص والشراكات التجارية › الشراكات والاستثمار التجاري",
+      "categoryName": "الشراكات والاستثمار التجاري",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1bd7qzh.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1p66hg7",
+      "categoryPath": "التجارة › الفرص والشراكات التجارية › الشراكات والاستثمار التجاري › شراكات تشغيل",
+      "categoryName": "شراكات تشغيل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1p66hg7.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-gs2t04",
+      "categoryPath": "التجارة › الفرص والشراكات التجارية › الشراكات والاستثمار التجاري › شراكات توزيع",
+      "categoryName": "شراكات توزيع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-gs2t04.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-140i8xf",
+      "categoryPath": "التجارة › الفرص والشراكات التجارية › الوكالات والامتياز التجاري",
+      "categoryName": "الوكالات والامتياز التجاري",
+      "depth": 2,
+      "assetPath": "icons/library/kom-140i8xf.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-15m7lln",
+      "categoryPath": "التجارة › الفرص والشراكات التجارية › الوكالات والامتياز التجاري › وكالات تجارية",
+      "categoryName": "وكالات تجارية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-15m7lln.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-vm91eq",
+      "categoryPath": "التجارة › الفرص والشراكات التجارية › الوكالات والامتياز التجاري › امتياز تجاري",
+      "categoryName": "امتياز تجاري",
+      "depth": 3,
+      "assetPath": "icons/library/kom-vm91eq.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-v6nfv1",
+      "categoryPath": "الخدمات",
+      "categoryName": "الخدمات",
+      "depth": 0,
+      "assetPath": "icons/library/kom-v6nfv1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-10mie4o",
+      "categoryPath": "الخدمات › الخدمات الفنية والمهنية",
+      "categoryName": "الخدمات الفنية والمهنية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-10mie4o.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-16tg92t",
+      "categoryPath": "الخدمات › الخدمات الفنية والمهنية › الصيانة والإصلاح",
+      "categoryName": "الصيانة والإصلاح",
+      "depth": 2,
+      "assetPath": "icons/library/kom-16tg92t.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-14h1f75",
+      "categoryPath": "الخدمات › الخدمات الفنية والمهنية › الصيانة والإصلاح › صيانة كهرباء",
+      "categoryName": "صيانة كهرباء",
+      "depth": 3,
+      "assetPath": "icons/library/kom-14h1f75.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-fjh9wc",
+      "categoryPath": "الخدمات › الخدمات الفنية والمهنية › الصيانة والإصلاح › صيانة تكييف",
+      "categoryName": "صيانة تكييف",
+      "depth": 3,
+      "assetPath": "icons/library/kom-fjh9wc.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-wxus93",
+      "categoryPath": "الخدمات › الخدمات الفنية والمهنية › الصيانة والإصلاح › صيانة أجهزة ومعدات",
+      "categoryName": "صيانة أجهزة ومعدات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-wxus93.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-s9xxf8",
+      "categoryPath": "الخدمات › الخدمات الفنية والمهنية › التصميم والاستشارات",
+      "categoryName": "التصميم والاستشارات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-s9xxf8.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-121dmyo",
+      "categoryPath": "الخدمات › الخدمات الفنية والمهنية › التصميم والاستشارات › تصميم هندسي",
+      "categoryName": "تصميم هندسي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-121dmyo.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-hzpv2b",
+      "categoryPath": "الخدمات › الخدمات الفنية والمهنية › التصميم والاستشارات › تصميم جرافيك وهوية",
+      "categoryName": "تصميم جرافيك وهوية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-hzpv2b.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ejrett",
+      "categoryPath": "الخدمات › الخدمات الفنية والمهنية › التصميم والاستشارات › إشراف فني",
+      "categoryName": "إشراف فني",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ejrett.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1t9fcmy",
+      "categoryPath": "الخدمات › الخدمات الفنية والمهنية › خدمات القياس والفحص",
+      "categoryName": "خدمات القياس والفحص",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1t9fcmy.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ai8qsg",
+      "categoryPath": "الخدمات › الخدمات الفنية والمهنية › خدمات القياس والفحص › معاينة وفحص فني",
+      "categoryName": "معاينة وفحص فني",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ai8qsg.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ul5b43",
+      "categoryPath": "الخدمات › الخدمات الفنية والمهنية › خدمات القياس والفحص › اختبارات ومعايرة",
+      "categoryName": "اختبارات ومعايرة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ul5b43.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-w5wmdk",
+      "categoryPath": "الخدمات › الخدمات المنزلية",
+      "categoryName": "الخدمات المنزلية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-w5wmdk.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1fwnl4c",
+      "categoryPath": "الخدمات › الخدمات المنزلية › النظافة والعناية بالمكان",
+      "categoryName": "النظافة والعناية بالمكان",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1fwnl4c.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1quqpvx",
+      "categoryPath": "الخدمات › الخدمات المنزلية › النظافة والعناية بالمكان › تنظيف منازل",
+      "categoryName": "تنظيف منازل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1quqpvx.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-mxkwxd",
+      "categoryPath": "الخدمات › الخدمات المنزلية › النظافة والعناية بالمكان › تنظيف مقرات وشركات",
+      "categoryName": "تنظيف مقرات وشركات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-mxkwxd.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1h8a1t3",
+      "categoryPath": "الخدمات › الخدمات المنزلية › النقل والتجهيز المنزلي",
+      "categoryName": "النقل والتجهيز المنزلي",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1h8a1t3.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-pt5ltr",
+      "categoryPath": "الخدمات › الخدمات المنزلية › النقل والتجهيز المنزلي › نقل أثاث",
+      "categoryName": "نقل أثاث",
+      "depth": 3,
+      "assetPath": "icons/library/kom-pt5ltr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-140o86f",
+      "categoryPath": "الخدمات › الخدمات المنزلية › النقل والتجهيز المنزلي › فك وتركيب أثاث",
+      "categoryName": "فك وتركيب أثاث",
+      "depth": 3,
+      "assetPath": "icons/library/kom-140o86f.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ppycyt",
+      "categoryPath": "الخدمات › الخدمات المنزلية › الصيانة المنزلية",
+      "categoryName": "الصيانة المنزلية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-ppycyt.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-iuqx7p",
+      "categoryPath": "الخدمات › الخدمات المنزلية › الصيانة المنزلية › سباكة منزلية",
+      "categoryName": "سباكة منزلية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-iuqx7p.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1khmldm",
+      "categoryPath": "الخدمات › الخدمات المنزلية › الصيانة المنزلية › كهرباء منزلية",
+      "categoryName": "كهرباء منزلية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1khmldm.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1vu791d",
+      "categoryPath": "الخدمات › الخدمات المنزلية › الصيانة المنزلية › نجارة وأقفال",
+      "categoryName": "نجارة وأقفال",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1vu791d.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-pyzull",
+      "categoryPath": "الخدمات › خدمات الشركات والأعمال",
+      "categoryName": "خدمات الشركات والأعمال",
+      "depth": 1,
+      "assetPath": "icons/library/kom-pyzull.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-mbs4vb",
+      "categoryPath": "الخدمات › خدمات الشركات والأعمال › الخدمات الإدارية والمحاسبية",
+      "categoryName": "الخدمات الإدارية والمحاسبية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-mbs4vb.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1e7tllw",
+      "categoryPath": "الخدمات › خدمات الشركات والأعمال › الخدمات الإدارية والمحاسبية › إدارة وتشغيل",
+      "categoryName": "إدارة وتشغيل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1e7tllw.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3asbvd",
+      "categoryPath": "الخدمات › خدمات الشركات والأعمال › الخدمات الإدارية والمحاسبية › محاسبة ومسك دفاتر",
+      "categoryName": "محاسبة ومسك دفاتر",
+      "depth": 3,
+      "assetPath": "icons/library/kom-3asbvd.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-f8hm2l",
+      "categoryPath": "الخدمات › خدمات الشركات والأعمال › الخدمات الإدارية والمحاسبية › موارد بشرية",
+      "categoryName": "موارد بشرية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-f8hm2l.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-8wvg4e",
+      "categoryPath": "الخدمات › خدمات الشركات والأعمال › التسويق والإعلام",
+      "categoryName": "التسويق والإعلام",
+      "depth": 2,
+      "assetPath": "icons/library/kom-8wvg4e.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-18w5ihi",
+      "categoryPath": "الخدمات › خدمات الشركات والأعمال › التسويق والإعلام › تسويق إلكتروني",
+      "categoryName": "تسويق إلكتروني",
+      "depth": 3,
+      "assetPath": "icons/library/kom-18w5ihi.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-77q049",
+      "categoryPath": "الخدمات › خدمات الشركات والأعمال › التسويق والإعلام › تصوير وإنتاج محتوى",
+      "categoryName": "تصوير وإنتاج محتوى",
+      "depth": 3,
+      "assetPath": "icons/library/kom-77q049.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-byeboj",
+      "categoryPath": "الخدمات › خدمات الشركات والأعمال › التسويق والإعلام › إدارة صفحات وإعلانات",
+      "categoryName": "إدارة صفحات وإعلانات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-byeboj.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1em1vfc",
+      "categoryPath": "الخدمات › خدمات الشركات والأعمال › الخدمات القانونية والترجمة",
+      "categoryName": "الخدمات القانونية والترجمة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1em1vfc.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-tmanj4",
+      "categoryPath": "الخدمات › خدمات الشركات والأعمال › الخدمات القانونية والترجمة › ترجمة وتحرير",
+      "categoryName": "ترجمة وتحرير",
+      "depth": 3,
+      "assetPath": "icons/library/kom-tmanj4.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-qu8rm7",
+      "categoryPath": "الخدمات › خدمات الشركات والأعمال › الخدمات القانونية والترجمة › خدمات مستندات وأعمال",
+      "categoryName": "خدمات مستندات وأعمال",
+      "depth": 3,
+      "assetPath": "icons/library/kom-qu8rm7.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ifycq7",
+      "categoryPath": "التنمية الزراعية",
+      "categoryName": "التنمية الزراعية",
+      "depth": 0,
+      "assetPath": "icons/library/kom-ifycq7.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-10spd2r",
+      "categoryPath": "التنمية الزراعية › الأراضي والاستصلاح الزراعي",
+      "categoryName": "الأراضي والاستصلاح الزراعي",
+      "depth": 1,
+      "assetPath": "icons/library/kom-10spd2r.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-d1tp9k",
+      "categoryPath": "التنمية الزراعية › الأراضي والاستصلاح الزراعي › أراضٍ للبيع",
+      "categoryName": "أراضٍ للبيع",
+      "depth": 2,
+      "assetPath": "icons/library/kom-d1tp9k.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1kfkpgv",
+      "categoryPath": "التنمية الزراعية › الأراضي والاستصلاح الزراعي › أراضٍ للبيع › أراضٍ مستصلحة",
+      "categoryName": "أراضٍ مستصلحة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1kfkpgv.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-16eisfx",
+      "categoryPath": "التنمية الزراعية › الأراضي والاستصلاح الزراعي › أراضٍ للبيع › أراضٍ قابلة للاستصلاح",
+      "categoryName": "أراضٍ قابلة للاستصلاح",
+      "depth": 3,
+      "assetPath": "icons/library/kom-16eisfx.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-2t44lc",
+      "categoryPath": "التنمية الزراعية › الأراضي والاستصلاح الزراعي › أراضٍ للإيجار",
+      "categoryName": "أراضٍ للإيجار",
+      "depth": 2,
+      "assetPath": "icons/library/kom-2t44lc.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1xnmzfe",
+      "categoryPath": "التنمية الزراعية › الأراضي والاستصلاح الزراعي › أراضٍ للإيجار › إيجار موسمي",
+      "categoryName": "إيجار موسمي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1xnmzfe.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1bmhyr8",
+      "categoryPath": "التنمية الزراعية › الأراضي والاستصلاح الزراعي › أراضٍ للإيجار › إيجار طويل الأجل",
+      "categoryName": "إيجار طويل الأجل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1bmhyr8.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1l9vann",
+      "categoryPath": "التنمية الزراعية › المحاصيل والإنتاج النباتي",
+      "categoryName": "المحاصيل والإنتاج النباتي",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1l9vann.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-125p5xr",
+      "categoryPath": "التنمية الزراعية › المحاصيل والإنتاج النباتي › محاصيل حقلية",
+      "categoryName": "محاصيل حقلية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-125p5xr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-job15a",
+      "categoryPath": "التنمية الزراعية › المحاصيل والإنتاج النباتي › محاصيل حقلية › قمح وذرة ومحاصيل حبوب",
+      "categoryName": "قمح وذرة ومحاصيل حبوب",
+      "depth": 3,
+      "assetPath": "icons/library/kom-job15a.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-8jiwux",
+      "categoryPath": "التنمية الزراعية › المحاصيل والإنتاج النباتي › محاصيل حقلية › محاصيل زيتية وعلفية",
+      "categoryName": "محاصيل زيتية وعلفية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-8jiwux.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1s03n4h",
+      "categoryPath": "التنمية الزراعية › المحاصيل والإنتاج النباتي › الخضر والفاكهة",
+      "categoryName": "الخضر والفاكهة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1s03n4h.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-kzmcxd",
+      "categoryPath": "التنمية الزراعية › المحاصيل والإنتاج النباتي › الخضر والفاكهة › إنتاج الخضر",
+      "categoryName": "إنتاج الخضر",
+      "depth": 3,
+      "assetPath": "icons/library/kom-kzmcxd.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1wfehoj",
+      "categoryPath": "التنمية الزراعية › المحاصيل والإنتاج النباتي › الخضر والفاكهة › إنتاج الفاكهة",
+      "categoryName": "إنتاج الفاكهة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1wfehoj.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1diol3c",
+      "categoryPath": "التنمية الزراعية › المحاصيل والإنتاج النباتي › الصوب والمشاتل",
+      "categoryName": "الصوب والمشاتل",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1diol3c.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-170vx7v",
+      "categoryPath": "التنمية الزراعية › المحاصيل والإنتاج النباتي › الصوب والمشاتل › صوب زراعية",
+      "categoryName": "صوب زراعية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-170vx7v.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1y8h7cx",
+      "categoryPath": "التنمية الزراعية › المحاصيل والإنتاج النباتي › الصوب والمشاتل › مشاتل وشتلات",
+      "categoryName": "مشاتل وشتلات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1y8h7cx.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-17stuug",
+      "categoryPath": "التنمية الزراعية › الإنتاج الحيواني والداجني",
+      "categoryName": "الإنتاج الحيواني والداجني",
+      "depth": 1,
+      "assetPath": "icons/library/kom-17stuug.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-j7ndy",
+      "categoryPath": "التنمية الزراعية › الإنتاج الحيواني والداجني › الثروة الحيوانية",
+      "categoryName": "الثروة الحيوانية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-j7ndy.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-kvget8",
+      "categoryPath": "التنمية الزراعية › الإنتاج الحيواني والداجني › الثروة الحيوانية › تربية وتسمين",
+      "categoryName": "تربية وتسمين",
+      "depth": 3,
+      "assetPath": "icons/library/kom-kvget8.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-io1a02",
+      "categoryPath": "التنمية الزراعية › الإنتاج الحيواني والداجني › الثروة الحيوانية › مزارع ألبان",
+      "categoryName": "مزارع ألبان",
+      "depth": 3,
+      "assetPath": "icons/library/kom-io1a02.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-19vdwkw",
+      "categoryPath": "التنمية الزراعية › الإنتاج الحيواني والداجني › الإنتاج الداجني",
+      "categoryName": "الإنتاج الداجني",
+      "depth": 2,
+      "assetPath": "icons/library/kom-19vdwkw.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-beta5m",
+      "categoryPath": "التنمية الزراعية › الإنتاج الحيواني والداجني › الإنتاج الداجني › مزارع دواجن",
+      "categoryName": "مزارع دواجن",
+      "depth": 3,
+      "assetPath": "icons/library/kom-beta5m.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-18udk1m",
+      "categoryPath": "التنمية الزراعية › الإنتاج الحيواني والداجني › الإنتاج الداجني › إنتاج بيض",
+      "categoryName": "إنتاج بيض",
+      "depth": 3,
+      "assetPath": "icons/library/kom-18udk1m.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-103a8dm",
+      "categoryPath": "التنمية الزراعية › الإنتاج الحيواني والداجني › الأعلاف ومستلزمات التربية",
+      "categoryName": "الأعلاف ومستلزمات التربية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-103a8dm.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1s9018e",
+      "categoryPath": "التنمية الزراعية › الإنتاج الحيواني والداجني › الأعلاف ومستلزمات التربية › أعلاف ومركزات",
+      "categoryName": "أعلاف ومركزات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1s9018e.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ttdp34",
+      "categoryPath": "التنمية الزراعية › الإنتاج الحيواني والداجني › الأعلاف ومستلزمات التربية › مستلزمات مزارع",
+      "categoryName": "مستلزمات مزارع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ttdp34.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1xhwo2t",
+      "categoryPath": "التنمية الزراعية › الاستزراع السمكي",
+      "categoryName": "الاستزراع السمكي",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1xhwo2t.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1k9cav9",
+      "categoryPath": "التنمية الزراعية › الاستزراع السمكي › مزارع سمكية",
+      "categoryName": "مزارع سمكية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1k9cav9.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-r6pgob",
+      "categoryPath": "التنمية الزراعية › الاستزراع السمكي › مزارع سمكية › أحواض وتربية أسماك",
+      "categoryName": "أحواض وتربية أسماك",
+      "depth": 3,
+      "assetPath": "icons/library/kom-r6pgob.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-j31o6d",
+      "categoryPath": "التنمية الزراعية › الاستزراع السمكي › مزارع سمكية › مستلزمات وأعلاف سمكية",
+      "categoryName": "مستلزمات وأعلاف سمكية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-j31o6d.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1l5z88s",
+      "categoryPath": "التنمية الزراعية › الري والميكنة والمستلزمات",
+      "categoryName": "الري والميكنة والمستلزمات",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1l5z88s.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3ydh9l",
+      "categoryPath": "التنمية الزراعية › الري والميكنة والمستلزمات › الري وإدارة المياه",
+      "categoryName": "الري وإدارة المياه",
+      "depth": 2,
+      "assetPath": "icons/library/kom-3ydh9l.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1rgy5dt",
+      "categoryPath": "التنمية الزراعية › الري والميكنة والمستلزمات › الري وإدارة المياه › شبكات ري حديث",
+      "categoryName": "شبكات ري حديث",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1rgy5dt.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1t7d3ig",
+      "categoryPath": "التنمية الزراعية › الري والميكنة والمستلزمات › الري وإدارة المياه › طلمبات وآبار",
+      "categoryName": "طلمبات وآبار",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1t7d3ig.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-7rcknh",
+      "categoryPath": "التنمية الزراعية › الري والميكنة والمستلزمات › الآلات والميكنة الزراعية",
+      "categoryName": "الآلات والميكنة الزراعية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-7rcknh.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ebg58y",
+      "categoryPath": "التنمية الزراعية › الري والميكنة والمستلزمات › الآلات والميكنة الزراعية › جرارات وحصادات",
+      "categoryName": "جرارات وحصادات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ebg58y.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-2ry9md",
+      "categoryPath": "التنمية الزراعية › الري والميكنة والمستلزمات › الآلات والميكنة الزراعية › معدات خدمة الأرض",
+      "categoryName": "معدات خدمة الأرض",
+      "depth": 3,
+      "assetPath": "icons/library/kom-2ry9md.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-cw4lvu",
+      "categoryPath": "التنمية الزراعية › الري والميكنة والمستلزمات › البذور والأسمدة والمبيدات",
+      "categoryName": "البذور والأسمدة والمبيدات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-cw4lvu.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1dsxspa",
+      "categoryPath": "التنمية الزراعية › الري والميكنة والمستلزمات › البذور والأسمدة والمبيدات › بذور وتقاوي",
+      "categoryName": "بذور وتقاوي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1dsxspa.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ruqo6j",
+      "categoryPath": "التنمية الزراعية › الري والميكنة والمستلزمات › البذور والأسمدة والمبيدات › أسمدة ومحسنات تربة",
+      "categoryName": "أسمدة ومحسنات تربة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ruqo6j.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1uzzev3",
+      "categoryPath": "التنمية الزراعية › الري والميكنة والمستلزمات › البذور والأسمدة والمبيدات › مستلزمات وقاية نبات",
+      "categoryName": "مستلزمات وقاية نبات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1uzzev3.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1g9jk3e",
+      "categoryPath": "الوظائف",
+      "categoryName": "الوظائف",
+      "depth": 0,
+      "assetPath": "icons/library/kom-1g9jk3e.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-yo71hr",
+      "categoryPath": "الوظائف › الوظائف الهندسية والفنية",
+      "categoryName": "الوظائف الهندسية والفنية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-yo71hr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-15gki56",
+      "categoryPath": "الوظائف › الوظائف الهندسية والفنية › المهندسون",
+      "categoryName": "المهندسون",
+      "depth": 2,
+      "assetPath": "icons/library/kom-15gki56.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-163zj6p",
+      "categoryPath": "الوظائف › الوظائف الهندسية والفنية › المهندسون › هندسة مدنية",
+      "categoryName": "هندسة مدنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-163zj6p.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-k4uar5",
+      "categoryPath": "الوظائف › الوظائف الهندسية والفنية › المهندسون › هندسة كهرباء",
+      "categoryName": "هندسة كهرباء",
+      "depth": 3,
+      "assetPath": "icons/library/kom-k4uar5.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1cfw4qp",
+      "categoryPath": "الوظائف › الوظائف الهندسية والفنية › المهندسون › هندسة ميكانيكا",
+      "categoryName": "هندسة ميكانيكا",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1cfw4qp.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-dxke8u",
+      "categoryPath": "الوظائف › الوظائف الهندسية والفنية › المهندسون › هندسة معمارية",
+      "categoryName": "هندسة معمارية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-dxke8u.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-186qal1",
+      "categoryPath": "الوظائف › الوظائف الهندسية والفنية › الفنيون",
+      "categoryName": "الفنيون",
+      "depth": 2,
+      "assetPath": "icons/library/kom-186qal1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1oh656g",
+      "categoryPath": "الوظائف › الوظائف الهندسية والفنية › الفنيون › فني موقع",
+      "categoryName": "فني موقع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1oh656g.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1r68fqd",
+      "categoryPath": "الوظائف › الوظائف الهندسية والفنية › الفنيون › فني صيانة",
+      "categoryName": "فني صيانة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1r68fqd.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1lxw1ja",
+      "categoryPath": "الوظائف › الوظائف الهندسية والفنية › الفنيون › فني تشغيل",
+      "categoryName": "فني تشغيل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1lxw1ja.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-17g84lr",
+      "categoryPath": "الوظائف › الوظائف الإدارية والمالية",
+      "categoryName": "الوظائف الإدارية والمالية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-17g84lr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-13d9qix",
+      "categoryPath": "الوظائف › الوظائف الإدارية والمالية › الإدارة والموارد البشرية",
+      "categoryName": "الإدارة والموارد البشرية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-13d9qix.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-yx4rhn",
+      "categoryPath": "الوظائف › الوظائف الإدارية والمالية › الإدارة والموارد البشرية › مدير ومشرف",
+      "categoryName": "مدير ومشرف",
+      "depth": 3,
+      "assetPath": "icons/library/kom-yx4rhn.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-z6udjr",
+      "categoryPath": "الوظائف › الوظائف الإدارية والمالية › الإدارة والموارد البشرية › موارد بشرية",
+      "categoryName": "موارد بشرية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-z6udjr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-19joz4d",
+      "categoryPath": "الوظائف › الوظائف الإدارية والمالية › المحاسبة والمالية",
+      "categoryName": "المحاسبة والمالية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-19joz4d.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-h763zn",
+      "categoryPath": "الوظائف › الوظائف الإدارية والمالية › المحاسبة والمالية › محاسب",
+      "categoryName": "محاسب",
+      "depth": 3,
+      "assetPath": "icons/library/kom-h763zn.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-f3w1ag",
+      "categoryPath": "الوظائف › الوظائف الإدارية والمالية › المحاسبة والمالية › مراجع وأمين خزينة",
+      "categoryName": "مراجع وأمين خزينة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-f3w1ag.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-vgh8mg",
+      "categoryPath": "الوظائف › الوظائف المهنية والحرفية",
+      "categoryName": "الوظائف المهنية والحرفية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-vgh8mg.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-6syklt",
+      "categoryPath": "الوظائف › الوظائف المهنية والحرفية › عمالة ماهرة",
+      "categoryName": "عمالة ماهرة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-6syklt.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1oesscv",
+      "categoryPath": "الوظائف › الوظائف المهنية والحرفية › عمالة ماهرة › نجار",
+      "categoryName": "نجار",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1oesscv.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1gzu6fr",
+      "categoryPath": "الوظائف › الوظائف المهنية والحرفية › عمالة ماهرة › حداد",
+      "categoryName": "حداد",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1gzu6fr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-8kns02",
+      "categoryPath": "الوظائف › الوظائف المهنية والحرفية › عمالة ماهرة › كهربائي وسباك",
+      "categoryName": "كهربائي وسباك",
+      "depth": 3,
+      "assetPath": "icons/library/kom-8kns02.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1f1udbk",
+      "categoryPath": "الوظائف › الوظائف المهنية والحرفية › عمالة تشغيل وإنتاج",
+      "categoryName": "عمالة تشغيل وإنتاج",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1f1udbk.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1owyn9j",
+      "categoryPath": "الوظائف › الوظائف المهنية والحرفية › عمالة تشغيل وإنتاج › عامل إنتاج",
+      "categoryName": "عامل إنتاج",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1owyn9j.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1uffbvn",
+      "categoryPath": "الوظائف › الوظائف المهنية والحرفية › عمالة تشغيل وإنتاج › مشغل معدات",
+      "categoryName": "مشغل معدات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1uffbvn.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-11yjjg8",
+      "categoryPath": "الوظائف › وظائف المبيعات وخدمة العملاء",
+      "categoryName": "وظائف المبيعات وخدمة العملاء",
+      "depth": 1,
+      "assetPath": "icons/library/kom-11yjjg8.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-q9v690",
+      "categoryPath": "الوظائف › وظائف المبيعات وخدمة العملاء › المبيعات والتسويق",
+      "categoryName": "المبيعات والتسويق",
+      "depth": 2,
+      "assetPath": "icons/library/kom-q9v690.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-7etirr",
+      "categoryPath": "الوظائف › وظائف المبيعات وخدمة العملاء › المبيعات والتسويق › مندوب مبيعات",
+      "categoryName": "مندوب مبيعات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-7etirr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1fhipl5",
+      "categoryPath": "الوظائف › وظائف المبيعات وخدمة العملاء › المبيعات والتسويق › مسوق إلكتروني",
+      "categoryName": "مسوق إلكتروني",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1fhipl5.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1xwc5lc",
+      "categoryPath": "الوظائف › وظائف المبيعات وخدمة العملاء › خدمة العملاء",
+      "categoryName": "خدمة العملاء",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1xwc5lc.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-nviuut",
+      "categoryPath": "الوظائف › وظائف المبيعات وخدمة العملاء › خدمة العملاء › خدمة عملاء",
+      "categoryName": "خدمة عملاء",
+      "depth": 3,
+      "assetPath": "icons/library/kom-nviuut.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-15twfyy",
+      "categoryPath": "الوظائف › وظائف المبيعات وخدمة العملاء › خدمة العملاء › دعم فني",
+      "categoryName": "دعم فني",
+      "depth": 3,
+      "assetPath": "icons/library/kom-15twfyy.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1scd6cu",
+      "categoryPath": "الوظائف › وظائف النقل والضيافة والزراعة",
+      "categoryName": "وظائف النقل والضيافة والزراعة",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1scd6cu.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-sjkzyv",
+      "categoryPath": "الوظائف › وظائف النقل والضيافة والزراعة › النقل والقيادة",
+      "categoryName": "النقل والقيادة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-sjkzyv.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-eby605",
+      "categoryPath": "الوظائف › وظائف النقل والضيافة والزراعة › النقل والقيادة › سائق",
+      "categoryName": "سائق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-eby605.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1940cda",
+      "categoryPath": "الوظائف › وظائف النقل والضيافة والزراعة › النقل والقيادة › مندوب توصيل",
+      "categoryName": "مندوب توصيل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1940cda.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3mwc38",
+      "categoryPath": "الوظائف › وظائف النقل والضيافة والزراعة › الضيافة والخدمات",
+      "categoryName": "الضيافة والخدمات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-3mwc38.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-di4piq",
+      "categoryPath": "الوظائف › وظائف النقل والضيافة والزراعة › الضيافة والخدمات › استقبال وضيافة",
+      "categoryName": "استقبال وضيافة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-di4piq.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1vv91hl",
+      "categoryPath": "الوظائف › وظائف النقل والضيافة والزراعة › الضيافة والخدمات › عمال مطاعم وفنادق",
+      "categoryName": "عمال مطاعم وفنادق",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1vv91hl.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1nkniw7",
+      "categoryPath": "الوظائف › وظائف النقل والضيافة والزراعة › الزراعة والإنتاج الحيواني",
+      "categoryName": "الزراعة والإنتاج الحيواني",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1nkniw7.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3h018z",
+      "categoryPath": "الوظائف › وظائف النقل والضيافة والزراعة › الزراعة والإنتاج الحيواني › عمالة زراعية",
+      "categoryName": "عمالة زراعية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-3h018z.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-4yiheo",
+      "categoryPath": "الوظائف › وظائف النقل والضيافة والزراعة › الزراعة والإنتاج الحيواني › فني مزارع",
+      "categoryName": "فني مزارع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-4yiheo.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-qzknro",
+      "categoryPath": "الإعلانات",
+      "categoryName": "الإعلانات",
+      "depth": 0,
+      "assetPath": "icons/library/kom-qzknro.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-10q5l86",
+      "categoryPath": "الإعلانات › إعلانات الشركات والخدمات",
+      "categoryName": "إعلانات الشركات والخدمات",
+      "depth": 1,
+      "assetPath": "icons/library/kom-10q5l86.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3zxoh8",
+      "categoryPath": "الإعلانات › إعلانات الشركات والخدمات › إعلانات الخدمات",
+      "categoryName": "إعلانات الخدمات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-3zxoh8.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-6e4v4",
+      "categoryPath": "الإعلانات › إعلانات الشركات والخدمات › إعلانات الخدمات › خدمات شركات",
+      "categoryName": "خدمات شركات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-6e4v4.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-f7qa56",
+      "categoryPath": "الإعلانات › إعلانات الشركات والخدمات › إعلانات الخدمات › خدمات مهنية",
+      "categoryName": "خدمات مهنية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-f7qa56.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1gg5ks1",
+      "categoryPath": "الإعلانات › إعلانات الشركات والخدمات › إعلانات المنتجات",
+      "categoryName": "إعلانات المنتجات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1gg5ks1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-vgpcff",
+      "categoryPath": "الإعلانات › إعلانات الشركات والخدمات › إعلانات المنتجات › منتجات ومستلزمات",
+      "categoryName": "منتجات ومستلزمات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-vgpcff.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1dfrica",
+      "categoryPath": "الإعلانات › إعلانات الشركات والخدمات › إعلانات المنتجات › معدات وأجهزة",
+      "categoryName": "معدات وأجهزة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1dfrica.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-150p4ai",
+      "categoryPath": "الإعلانات › العروض والطلبات التجارية",
+      "categoryName": "العروض والطلبات التجارية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-150p4ai.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-y9rbev",
+      "categoryPath": "الإعلانات › العروض والطلبات التجارية › العروض",
+      "categoryName": "العروض",
+      "depth": 2,
+      "assetPath": "icons/library/kom-y9rbev.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-7art64",
+      "categoryPath": "الإعلانات › العروض والطلبات التجارية › العروض › عروض بيع وتخفيضات",
+      "categoryName": "عروض بيع وتخفيضات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-7art64.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-6dv2i5",
+      "categoryPath": "الإعلانات › العروض والطلبات التجارية › العروض › عروض توريد",
+      "categoryName": "عروض توريد",
+      "depth": 3,
+      "assetPath": "icons/library/kom-6dv2i5.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-15n3y5d",
+      "categoryPath": "الإعلانات › العروض والطلبات التجارية › الطلبات",
+      "categoryName": "الطلبات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-15n3y5d.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1358hai",
+      "categoryPath": "الإعلانات › العروض والطلبات التجارية › الطلبات › طلبات شراء",
+      "categoryName": "طلبات شراء",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1358hai.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-7uat5d",
+      "categoryPath": "الإعلانات › العروض والطلبات التجارية › الطلبات › طلبات توريد",
+      "categoryName": "طلبات توريد",
+      "depth": 3,
+      "assetPath": "icons/library/kom-7uat5d.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1meu2ra",
+      "categoryPath": "الإعلانات › إعلانات العقارات والمركبات",
+      "categoryName": "إعلانات العقارات والمركبات",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1meu2ra.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-12uo3k4",
+      "categoryPath": "الإعلانات › إعلانات العقارات والمركبات › إعلانات عقارية",
+      "categoryName": "إعلانات عقارية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-12uo3k4.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1jqfkzc",
+      "categoryPath": "الإعلانات › إعلانات العقارات والمركبات › إعلانات عقارية › بيع وإيجار",
+      "categoryName": "بيع وإيجار",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1jqfkzc.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1lmjqju",
+      "categoryPath": "الإعلانات › إعلانات العقارات والمركبات › إعلانات مركبات",
+      "categoryName": "إعلانات مركبات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1lmjqju.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-t8jn7a",
+      "categoryPath": "الإعلانات › إعلانات العقارات والمركبات › إعلانات مركبات › سيارات ومعدات نقل",
+      "categoryName": "سيارات ومعدات نقل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-t8jn7a.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-zuyatm",
+      "categoryPath": "المزيد",
+      "categoryName": "المزيد",
+      "depth": 0,
+      "assetPath": "icons/library/kom-zuyatm.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-18mej0g",
+      "categoryPath": "المزيد › أقسام إضافية",
+      "categoryName": "أقسام إضافية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-18mej0g.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-z6wbtd",
+      "categoryPath": "المزيد › أقسام إضافية › أقسام جديدة",
+      "categoryName": "أقسام جديدة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-z6wbtd.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1da15jl",
+      "categoryPath": "المزيد › أقسام إضافية › أقسام جديدة › فرص متنوعة",
+      "categoryName": "فرص متنوعة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1da15jl.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-daxcf7",
+      "categoryPath": "السيارات والنقل",
+      "categoryName": "السيارات والنقل",
+      "depth": 0,
+      "assetPath": "icons/library/kom-daxcf7.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1trx5y7",
+      "categoryPath": "السيارات والنقل › السيارات والمركبات",
+      "categoryName": "السيارات والمركبات",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1trx5y7.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-pper9e",
+      "categoryPath": "السيارات والنقل › السيارات والمركبات › سيارات للبيع",
+      "categoryName": "سيارات للبيع",
+      "depth": 2,
+      "assetPath": "icons/library/kom-pper9e.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ukf3wl",
+      "categoryPath": "السيارات والنقل › السيارات والمركبات › سيارات للبيع › سيارات جديدة",
+      "categoryName": "سيارات جديدة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1ukf3wl.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-15nuup3",
+      "categoryPath": "السيارات والنقل › السيارات والمركبات › سيارات للبيع › سيارات مستعملة",
+      "categoryName": "سيارات مستعملة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-15nuup3.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3topyu",
+      "categoryPath": "السيارات والنقل › السيارات والمركبات › مركبات تجارية",
+      "categoryName": "مركبات تجارية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-3topyu.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ctpnsj",
+      "categoryPath": "السيارات والنقل › السيارات والمركبات › مركبات تجارية › شاحنات",
+      "categoryName": "شاحنات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ctpnsj.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1qzxhi2",
+      "categoryPath": "السيارات والنقل › السيارات والمركبات › مركبات تجارية › حافلات وميكروباصات",
+      "categoryName": "حافلات وميكروباصات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1qzxhi2.svg",
+      "format": "svg",
+      "status": "created"
+    },
+    {
+      "iconId": "kom-1a0mvca",
+      "categoryPath": "السيارات والنقل › السيارات والمركبات › مركبات تجارية › معدات نقل",
+      "categoryName": "معدات نقل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1a0mvca.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1mu23lv",
+      "categoryPath": "السيارات والنقل › خدمات النقل",
+      "categoryName": "خدمات النقل",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1mu23lv.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1f3al2j",
+      "categoryPath": "السيارات والنقل › خدمات النقل › نقل بضائع",
+      "categoryName": "نقل بضائع",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1f3al2j.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1cg5gyr",
+      "categoryPath": "السيارات والنقل › خدمات النقل › نقل بضائع › نقل داخلي",
+      "categoryName": "نقل داخلي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1cg5gyr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1wq9ici",
+      "categoryPath": "السيارات والنقل › خدمات النقل › خدمات لوجستية",
+      "categoryName": "خدمات لوجستية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1wq9ici.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-equ9p3",
+      "categoryPath": "السيارات والنقل › خدمات النقل › خدمات لوجستية › تخزين وتوزيع",
+      "categoryName": "تخزين وتوزيع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-equ9p3.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1mzkw1a",
+      "categoryPath": "السيارات والنقل › قطع الغيار والصيانة",
+      "categoryName": "قطع الغيار والصيانة",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1mzkw1a.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1500h5q",
+      "categoryPath": "السيارات والنقل › قطع الغيار والصيانة › قطع غيار",
+      "categoryName": "قطع غيار",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1500h5q.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-tqju8u",
+      "categoryPath": "السيارات والنقل › قطع الغيار والصيانة › قطع غيار › قطع غيار سيارات",
+      "categoryName": "قطع غيار سيارات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-tqju8u.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-16l1r7m",
+      "categoryPath": "السيارات والنقل › قطع الغيار والصيانة › مراكز الصيانة",
+      "categoryName": "مراكز الصيانة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-16l1r7m.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-7f0se",
+      "categoryPath": "السيارات والنقل › قطع الغيار والصيانة › مراكز الصيانة › صيانة دورية",
+      "categoryName": "صيانة دورية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-7f0se.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-id33im",
+      "categoryPath": "الصناعة والتوريدات",
+      "categoryName": "الصناعة والتوريدات",
+      "depth": 0,
+      "assetPath": "icons/library/kom-id33im.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-eck2f0",
+      "categoryPath": "الصناعة والتوريدات › المعدات الصناعية",
+      "categoryName": "المعدات الصناعية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-eck2f0.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1eqi550",
+      "categoryPath": "الصناعة والتوريدات › المعدات الصناعية › معدات إنتاج",
+      "categoryName": "معدات إنتاج",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1eqi550.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ipi21z",
+      "categoryPath": "الصناعة والتوريدات › المعدات الصناعية › معدات إنتاج › معدات المصانع",
+      "categoryName": "معدات المصانع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-ipi21z.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1c460vt",
+      "categoryPath": "الصناعة والتوريدات › المعدات الصناعية › خطوط الإنتاج",
+      "categoryName": "خطوط الإنتاج",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1c460vt.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-15lzm6v",
+      "categoryPath": "الصناعة والتوريدات › المعدات الصناعية › خطوط الإنتاج › توريد وتركيب خطوط",
+      "categoryName": "توريد وتركيب خطوط",
+      "depth": 3,
+      "assetPath": "icons/library/kom-15lzm6v.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-35da32",
+      "categoryPath": "الصناعة والتوريدات › الخامات والمواد",
+      "categoryName": "الخامات والمواد",
+      "depth": 1,
+      "assetPath": "icons/library/kom-35da32.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-7z4quf",
+      "categoryPath": "الصناعة والتوريدات › الخامات والمواد › خامات صناعية",
+      "categoryName": "خامات صناعية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-7z4quf.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-10xe1a5",
+      "categoryPath": "الصناعة والتوريدات › الخامات والمواد › خامات صناعية › خامات ومكونات",
+      "categoryName": "خامات ومكونات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-10xe1a5.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1jege2r",
+      "categoryPath": "الصناعة والتوريدات › الخامات والمواد › تعبئة وتغليف",
+      "categoryName": "تعبئة وتغليف",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1jege2r.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-k4pbcz",
+      "categoryPath": "الصناعة والتوريدات › الخامات والمواد › تعبئة وتغليف › مواد التعبئة",
+      "categoryName": "مواد التعبئة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-k4pbcz.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1orrfs4",
+      "categoryPath": "الصناعة والتوريدات › التصنيع والتشغيل",
+      "categoryName": "التصنيع والتشغيل",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1orrfs4.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-oc42f",
+      "categoryPath": "الصناعة والتوريدات › التصنيع والتشغيل › تشغيل للغير",
+      "categoryName": "تشغيل للغير",
+      "depth": 2,
+      "assetPath": "icons/library/kom-oc42f.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1t3dx91",
+      "categoryPath": "الصناعة والتوريدات › التصنيع والتشغيل › تشغيل للغير › أعمال تصنيع",
+      "categoryName": "أعمال تصنيع",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1t3dx91.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-j56555",
+      "categoryPath": "التعليم والتدريب",
+      "categoryName": "التعليم والتدريب",
+      "depth": 0,
+      "assetPath": "icons/library/kom-j56555.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-o8iky5",
+      "categoryPath": "التعليم والتدريب › التدريب المهني",
+      "categoryName": "التدريب المهني",
+      "depth": 1,
+      "assetPath": "icons/library/kom-o8iky5.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-gpycw4",
+      "categoryPath": "التعليم والتدريب › التدريب المهني › تدريب فني",
+      "categoryName": "تدريب فني",
+      "depth": 2,
+      "assetPath": "icons/library/kom-gpycw4.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1d0u6v",
+      "categoryPath": "التعليم والتدريب › التدريب المهني › تدريب فني › تدريب مهني متخصص",
+      "categoryName": "تدريب مهني متخصص",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1d0u6v.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-ktgg6z",
+      "categoryPath": "التعليم والتدريب › التدريب المهني › تطوير المهارات",
+      "categoryName": "تطوير المهارات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-ktgg6z.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-w5bjz1",
+      "categoryPath": "التعليم والتدريب › التدريب المهني › تطوير المهارات › مهارات العمل",
+      "categoryName": "مهارات العمل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-w5bjz1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1csxjlf",
+      "categoryPath": "التعليم والتدريب › الدورات التعليمية",
+      "categoryName": "الدورات التعليمية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1csxjlf.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-6w0nme",
+      "categoryPath": "التعليم والتدريب › الدورات التعليمية › دورات متخصصة",
+      "categoryName": "دورات متخصصة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-6w0nme.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1bbuatv",
+      "categoryPath": "التعليم والتدريب › الدورات التعليمية › دورات متخصصة › دورات هندسية",
+      "categoryName": "دورات هندسية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1bbuatv.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1hv6dws",
+      "categoryPath": "التعليم والتدريب › الدورات التعليمية › دورات متخصصة › دورات إدارية",
+      "categoryName": "دورات إدارية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1hv6dws.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1w8km5y",
+      "categoryPath": "التعليم والتدريب › المدارس والمراكز",
+      "categoryName": "المدارس والمراكز",
+      "depth": 1,
+      "assetPath": "icons/library/kom-1w8km5y.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-98bouh",
+      "categoryPath": "التعليم والتدريب › المدارس والمراكز › مراكز تعليمية",
+      "categoryName": "مراكز تعليمية",
+      "depth": 2,
+      "assetPath": "icons/library/kom-98bouh.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-awm5jp",
+      "categoryPath": "التعليم والتدريب › المدارس والمراكز › مراكز تعليمية › مراكز تدريب",
+      "categoryName": "مراكز تدريب",
+      "depth": 3,
+      "assetPath": "icons/library/kom-awm5jp.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-9h50bh",
+      "categoryPath": "الأثاث والتجهيزات",
+      "categoryName": "الأثاث والتجهيزات",
+      "depth": 0,
+      "assetPath": "icons/library/kom-9h50bh.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-o6ob2u",
+      "categoryPath": "الأثاث والتجهيزات › الأثاث المنزلي",
+      "categoryName": "الأثاث المنزلي",
+      "depth": 1,
+      "assetPath": "icons/library/kom-o6ob2u.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ctk2kz",
+      "categoryPath": "الأثاث والتجهيزات › الأثاث المنزلي › غرف ومعيشة",
+      "categoryName": "غرف ومعيشة",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1ctk2kz.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1g8f74k",
+      "categoryPath": "الأثاث والتجهيزات › الأثاث المنزلي › غرف ومعيشة › غرف نوم",
+      "categoryName": "غرف نوم",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1g8f74k.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-f05h8p",
+      "categoryPath": "الأثاث والتجهيزات › الأثاث المنزلي › غرف ومعيشة › أثاث غرف المعيشة",
+      "categoryName": "أثاث غرف المعيشة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-f05h8p.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-2znhys",
+      "categoryPath": "الأثاث والتجهيزات › التجهيزات المكتبية",
+      "categoryName": "التجهيزات المكتبية",
+      "depth": 1,
+      "assetPath": "icons/library/kom-2znhys.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-10569ie",
+      "categoryPath": "الأثاث والتجهيزات › التجهيزات المكتبية › أثاث مكتبي",
+      "categoryName": "أثاث مكتبي",
+      "depth": 2,
+      "assetPath": "icons/library/kom-10569ie.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1l3pyml",
+      "categoryPath": "الأثاث والتجهيزات › التجهيزات المكتبية › أثاث مكتبي › مكاتب وكراسي",
+      "categoryName": "مكاتب وكراسي",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1l3pyml.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-tdiv4d",
+      "categoryPath": "الأثاث والتجهيزات › التجهيزات المكتبية › تجهيز الشركات",
+      "categoryName": "تجهيز الشركات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-tdiv4d.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-14nu327",
+      "categoryPath": "الأثاث والتجهيزات › التجهيزات المكتبية › تجهيز الشركات › تجهيز مقرات",
+      "categoryName": "تجهيز مقرات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-14nu327.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-iy7nl1",
+      "categoryPath": "الأثاث والتجهيزات › الديكور والتصميم",
+      "categoryName": "الديكور والتصميم",
+      "depth": 1,
+      "assetPath": "icons/library/kom-iy7nl1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-10fzsho",
+      "categoryPath": "الأثاث والتجهيزات › الديكور والتصميم › ديكور داخلي",
+      "categoryName": "ديكور داخلي",
+      "depth": 2,
+      "assetPath": "icons/library/kom-10fzsho.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-sn6blw",
+      "categoryPath": "الأثاث والتجهيزات › الديكور والتصميم › ديكور داخلي › تصميم وتنفيذ",
+      "categoryName": "تصميم وتنفيذ",
+      "depth": 3,
+      "assetPath": "icons/library/kom-sn6blw.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1ydtj5w",
+      "categoryPath": "السياحة والضيافة",
+      "categoryName": "السياحة والضيافة",
+      "depth": 0,
+      "assetPath": "icons/library/kom-1ydtj5w.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-13jgj7j",
+      "categoryPath": "السياحة والضيافة › الإقامة والمنشآت",
+      "categoryName": "الإقامة والمنشآت",
+      "depth": 1,
+      "assetPath": "icons/library/kom-13jgj7j.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1u0f6sp",
+      "categoryPath": "السياحة والضيافة › الإقامة والمنشآت › فنادق ومنتجعات",
+      "categoryName": "فنادق ومنتجعات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1u0f6sp.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1nesk5n",
+      "categoryPath": "السياحة والضيافة › الإقامة والمنشآت › فنادق ومنتجعات › حجوزات وإقامة",
+      "categoryName": "حجوزات وإقامة",
+      "depth": 3,
+      "assetPath": "icons/library/kom-1nesk5n.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-3imyk1",
+      "categoryPath": "السياحة والضيافة › الإقامة والمنشآت › شاليهات ووحدات",
+      "categoryName": "شاليهات ووحدات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-3imyk1.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-stotom",
+      "categoryPath": "السياحة والضيافة › الإقامة والمنشآت › شاليهات ووحدات › وحدات سياحية",
+      "categoryName": "وحدات سياحية",
+      "depth": 3,
+      "assetPath": "icons/library/kom-stotom.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-13knucr",
+      "categoryPath": "السياحة والضيافة › خدمات الضيافة",
+      "categoryName": "خدمات الضيافة",
+      "depth": 1,
+      "assetPath": "icons/library/kom-13knucr.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1c8wj3w",
+      "categoryPath": "السياحة والضيافة › خدمات الضيافة › تجهيز مناسبات",
+      "categoryName": "تجهيز مناسبات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1c8wj3w.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-xry5z",
+      "categoryPath": "السياحة والضيافة › خدمات الضيافة › تجهيز مناسبات › تنظيم فعاليات",
+      "categoryName": "تنظيم فعاليات",
+      "depth": 3,
+      "assetPath": "icons/library/kom-xry5z.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-1n0pcfp",
+      "categoryPath": "السياحة والضيافة › خدمات الضيافة › مطاعم وكافيهات",
+      "categoryName": "مطاعم وكافيهات",
+      "depth": 2,
+      "assetPath": "icons/library/kom-1n0pcfp.svg",
+      "format": "svg",
+      "status": "planned"
+    },
+    {
+      "iconId": "kom-de6giq",
+      "categoryPath": "السياحة والضيافة › خدمات الضيافة › مطاعم وكافيهات › تجهيز وتشغيل",
+      "categoryName": "تجهيز وتشغيل",
+      "depth": 3,
+      "assetPath": "icons/library/kom-de6giq.svg",
+      "format": "svg",
+      "status": "planned"
+    }
+  ]
+}

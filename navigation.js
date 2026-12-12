@@ -151,10 +151,11 @@
     ]
   };
   const extendedSections = {
-    "السيارات والنقل":[{name:"السيارات والمركبات",icon:"🚘",children:[{name:"سيارات للبيع",icon:"🚗",children:[{name:"سيارات جديدة",icon:"🚙"},{name:"سيارات مستعملة",icon:"🚘"}]},{name:"مركبات تجارية",icon:"🚚",children:[{name:"شاحنات",icon:"🚛"},{name:"معدات نقل",icon:"🚜"}]}]},{name:"خدمات النقل",icon:"🚚",children:[{name:"نقل بضائع",icon:"📦",children:[{name:"نقل داخلي",icon:"🚛"}]},{name:"خدمات لوجستية",icon:"🧭",children:[{name:"تخزين وتوزيع",icon:"🏬"}]}]},{name:"قطع الغيار والصيانة",icon:"⚙️",children:[{name:"قطع غيار",icon:"🔩",children:[{name:"قطع غيار سيارات",icon:"🛞"}]},{name:"مراكز الصيانة",icon:"🧰",children:[{name:"صيانة دورية",icon:"🔧"}]}]}],
+    "السيارات والنقل":[{name:"السيارات والمركبات",icon:"🚘",children:[{name:"سيارات للبيع",icon:"🚗",children:[{name:"سيارات جديدة",icon:"🚙"},{name:"سيارات مستعملة",icon:"🚘"}]},{name:"مركبات تجارية",icon:"🚚",children:[{name:"شاحنات",icon:"🚛"},{name:"حافلات وميكروباصات",icon:"🚌"},{name:"معدات نقل",icon:"🚜"}]}]},{name:"خدمات النقل",icon:"🚚",children:[{name:"نقل بضائع",icon:"📦",children:[{name:"نقل داخلي",icon:"🚛"}]},{name:"خدمات لوجستية",icon:"🧭",children:[{name:"تخزين وتوزيع",icon:"🏬"}]}]},{name:"قطع الغيار والصيانة",icon:"⚙️",children:[{name:"قطع غيار",icon:"🔩",children:[{name:"قطع غيار سيارات",icon:"🛞"}]},{name:"مراكز الصيانة",icon:"🧰",children:[{name:"صيانة دورية",icon:"🔧"}]}]}],
     "الصناعة والتوريدات":[{name:"المعدات الصناعية",icon:"🏭",children:[{name:"معدات إنتاج",icon:"⚙️",children:[{name:"معدات المصانع",icon:"🏗️"}]},{name:"خطوط الإنتاج",icon:"🛠️",children:[{name:"توريد وتركيب خطوط",icon:"🔩"}]}]},{name:"الخامات والمواد",icon:"🧱",children:[{name:"خامات صناعية",icon:"📦",children:[{name:"خامات ومكونات",icon:"🧪"}]},{name:"تعبئة وتغليف",icon:"📦",children:[{name:"مواد التعبئة",icon:"🏷️"}]}]},{name:"التصنيع والتشغيل",icon:"🔧",children:[{name:"تشغيل للغير",icon:"🏭",children:[{name:"أعمال تصنيع",icon:"⚙️"}]}]}],
     "التعليم والتدريب":[{name:"التدريب المهني",icon:"🧰",children:[{name:"تدريب فني",icon:"🔧",children:[{name:"تدريب مهني متخصص",icon:"🛠️"}]},{name:"تطوير المهارات",icon:"📈",children:[{name:"مهارات العمل",icon:"🎯"}]}]},{name:"الدورات التعليمية",icon:"📚",children:[{name:"دورات متخصصة",icon:"🎓",children:[{name:"دورات هندسية",icon:"📐"},{name:"دورات إدارية",icon:"💼"}]}]},{name:"المدارس والمراكز",icon:"🏫",children:[{name:"مراكز تعليمية",icon:"📖",children:[{name:"مراكز تدريب",icon:"📝"}]}]}],
     "الأثاث والتجهيزات":[{name:"الأثاث المنزلي",icon:"🛋️",children:[{name:"غرف ومعيشة",icon:"🛏️",children:[{name:"غرف نوم",icon:"🛌"},{name:"أثاث غرف المعيشة",icon:"🛋️"}]}]},{name:"التجهيزات المكتبية",icon:"🪑",children:[{name:"أثاث مكتبي",icon:"🗄️",children:[{name:"مكاتب وكراسي",icon:"💺"}]},{name:"تجهيز الشركات",icon:"🏢",children:[{name:"تجهيز مقرات",icon:"🧩"}]}]},{name:"الديكور والتصميم",icon:"🖼️",children:[{name:"ديكور داخلي",icon:"🎨",children:[{name:"تصميم وتنفيذ",icon:"📐"}]}]}],
+    "المنزل والمطبخ والأجهزة":[{name:"الأجهزة الكهربائية والمنزلية",icon:"🔌",children:[{name:"أجهزة التبريد",icon:"❄️",children:[{name:"ثلاجات",icon:"🧊"},{name:"فريزرات",icon:"🧊"}]},{name:"الغسيل والعناية بالملابس",icon:"🧺",children:[{name:"غسالات",icon:"🧺"},{name:"مجففات ملابس",icon:"♨️"}]},{name:"الطهي والتسخين",icon:"🍳",children:[{name:"بوتاجازات وأفران",icon:"🔥"},{name:"ميكروويف",icon:"📡"},{name:"قلايات وأجهزة طهي",icon:"🍟"}]},{name:"التكييف والتهوية",icon:"🌬️",children:[{name:"تكييفات",icon:"❄️"},{name:"مراوح ودفايات",icon:"🌀"}]},{name:"الشاشات والصوتيات",icon:"📺",children:[{name:"تلفزيونات وشاشات",icon:"📺"},{name:"أجهزة صوت",icon:"🔊"}]},{name:"أجهزة التنظيف",icon:"🧹",children:[{name:"مكانس كهربائية",icon:"🧹"},{name:"أجهزة تنظيف بالبخار",icon:"💨"}]},{name:"أجهزة منزلية صغيرة",icon:"☕",children:[{name:"خلاطات ومحضرات طعام",icon:"🥣"},{name:"غلايات وماكينات قهوة",icon:"☕"},{name:"مكاوي وأجهزة عناية",icon:"♨️"}]}]},{name:"أدوات ومستلزمات المطبخ",icon:"🍽️",children:[{name:"أواني الطهي",icon:"🍲",children:[{name:"حلل وطاسات",icon:"🍳"},{name:"صواني وأواني فرن",icon:"🥘"}]},{name:"أدوات التحضير والتقطيع",icon:"🔪",children:[{name:"سكاكين وألواح تقطيع",icon:"🔪"},{name:"مبشرات وأدوات تحضير",icon:"🥕"}]},{name:"أدوات الخَبز والحلويات",icon:"🧁",children:[{name:"قوالب وصواني مخبوزات",icon:"🧁"},{name:"أدوات تزيين وحلويات",icon:"🍰"}]},{name:"التخزين والتنظيم",icon:"🫙",children:[{name:"علب وحافظات طعام",icon:"🫙"},{name:"رفوف ومنظمات مطبخ",icon:"🗄️"}]},{name:"أدوات المائدة والسفرة",icon:"🍽️",children:[{name:"أطقم أطباق",icon:"🍽️"},{name:"أكواب وفناجين",icon:"🥛"},{name:"ملاعق وشوك وسكاكين مائدة",icon:"🥄"},{name:"أدوات تقديم وضيافة",icon:"🍵"}]}]},{name:"مستلزمات وتجهيزات المنزل",icon:"🏠",children:[{name:"الإضاءة والنجف",icon:"💡",children:[{name:"نجف ووحدات إضاءة",icon:"💡"},{name:"أباجورات وإضاءة جانبية",icon:"🛋️"}]},{name:"المفروشات والستائر",icon:"🛏️",children:[{name:"مفروشات وأطقم سرير",icon:"🛏️"},{name:"ستائر وسجاد",icon:"🪟"}]},{name:"مستلزمات الحمام",icon:"🛁",children:[{name:"إكسسوارات حمام",icon:"🚿"},{name:"أطقم ومستلزمات صحية منزلية",icon:"🚰"}]},{name:"النظافة والعناية المنزلية",icon:"🧽",children:[{name:"أدوات تنظيف",icon:"🧹"},{name:"مستلزمات تنظيم المنزل",icon:"🧺"}]},{name:"الديكور والإكسسوارات",icon:"🖼️",children:[{name:"لوحات وديكورات",icon:"🖼️"},{name:"إكسسوارات منزلية",icon:"🏺"}]}]}],
     "السياحة والضيافة":[{name:"الإقامة والمنشآت",icon:"🏨",children:[{name:"فنادق ومنتجعات",icon:"🏝️",children:[{name:"حجوزات وإقامة",icon:"🛎️"}]},{name:"شاليهات ووحدات",icon:"🏡",children:[{name:"وحدات سياحية",icon:"🔑"}]}]},{name:"خدمات الضيافة",icon:"🍽️",children:[{name:"تجهيز مناسبات",icon:"🎉",children:[{name:"تنظيم فعاليات",icon:"🎤"}]},{name:"مطاعم وكافيهات",icon:"☕",children:[{name:"تجهيز وتشغيل",icon:"🍴"}]}]}]
   };
 
@@ -167,11 +168,11 @@
   const KOM_SUPABASE_URL = "https://zdjkjixxgsgzcxoyepss.supabase.co";
   const KOM_SUPABASE_KEY = "sb_publishable_ld_ZfDSV9zSmOwuETSRQ3A_yQo5-Nxv";
   async function loadPlatformData() {
-    const headers = { apikey: KOM_SUPABASE_KEY, Authorization: "Bearer " + KOM_SUPABASE_KEY };
+    const headers = { apikey: KOM_SUPABASE_KEY }; // Publishable keys belong in apikey, never in Authorization: Bearer.
     try {
       const [categoryResponse, opportunityResponse] = await Promise.all([
         fetch(KOM_SUPABASE_URL + "/rest/v1/categories?select=id,parent_id,name,icon_key,sort_order,is_active&is_active=eq.true&order=sort_order.asc", {headers}),
-        fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at&status=eq.approved&order=created_at.desc", {headers})
+        fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at,vehicle_type,vehicle_make,vehicle_model,vehicle_class,manufacture_year,vehicle_condition,asking_price,odometer_km,payload_tons,axles,passenger_capacity,transmission,fuel_type,usage_type&status=eq.approved&order=created_at.desc", {headers}).then(response => response.ok ? response : fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at&status=eq.approved&order=created_at.desc", {headers}))
       ]);
       if (!categoryResponse.ok) throw new Error("تعذر تحميل الأقسام: " + categoryResponse.status);
       if (!opportunityResponse.ok) throw new Error("تعذر تحميل الفرص المعتمدة: " + opportunityResponse.status);
@@ -229,6 +230,10 @@
           id:item.id, title:item.title, description:item.description,
           location:[item.site_address,item.city,item.governorate].filter(Boolean).join("، "),
           scope:item.work_scope, paymentTerms:item.payment_terms,
+          vehicleType:item.vehicle_type || "", vehicleMake:item.vehicle_make || "", vehicleModel:item.vehicle_model || "", vehicleClass:item.vehicle_class || "",
+          manufactureYear:item.manufacture_year || "", vehicleCondition:item.vehicle_condition || "", askingPrice:item.asking_price ?? null,
+          odometerKm:item.odometer_km ?? null, payloadTons:item.payload_tons ?? null, axles:item.axles ?? null,
+          passengerCapacity:item.passenger_capacity ?? null, transmission:item.transmission || "", fuelType:item.fuel_type || "", usageType:item.usage_type || "",
           publishedAt:item.created_at, status:item.status,
           categoryPath:categoryPath(item.category_id)
         }));
@@ -294,6 +299,33 @@
   const iconFor = (name, categoryPath = []) => {
     const key = String(name || "");
     const fullKey = [...(categoryPath || []), key].join(" › ");
+    const iconPath = (categoryPath || []).join(" › ") || key;
+    const initialIconAssets = {
+      "المقاولات":"kom-9e4qtf",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع":"kom-1hp18f6",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › المساحة وتجهيز الموقع":"kom-q26on8",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › المساحة وتجهيز الموقع › رفع مساحي وتوقيع محاور":"kom-1cumxmu",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › المساحة وتجهيز الموقع › تسوية وتجهيز الموقع":"kom-qheves",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › المساحة وتجهيز الموقع › أسوار مؤقتة ومرافق الموقع":"kom-liks3b",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › المساحة وتجهيز الموقع › طرق مؤقتة وتجهيزات الموقع":"kom-bqos5d",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الحفر والردم والإحلال":"kom-910zg2",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الحفر والردم والإحلال › حفر عام وحفر أساسات":"kom-1cl5na8",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الحفر والردم والإحلال › ردم وإحلال تربة":"kom-bsm7r2",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الحفر والردم والإحلال › دمك واختبارات كثافة":"kom-ocko62",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الحفر والردم والإحلال › نقل ناتج الحفر":"kom-1gizn6h",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › سند جوانب الحفر ونزح المياه":"kom-1pn1i46",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › سند جوانب الحفر ونزح المياه › سند جوانب الحفر":"kom-ct0p91",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › سند جوانب الحفر ونزح المياه › خوازيق وسند مؤقت":"kom-1eyp45s",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › سند جوانب الحفر ونزح المياه › نزح المياه الجوفية":"kom-8emb7c",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › سند جوانب الحفر ونزح المياه › تخفيض منسوب المياه":"kom-xeawnn",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الهدم والإزالة":"kom-1tmceba",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الهدم والإزالة › هدم كلي وجزئي":"kom-7al2o0",
+      "المقاولات › الأعمال التمهيدية وتجهيز المواقع › الهدم والإزالة › تكسير وإزالة خرسانة":"kom-1yzqxz6",
+      "السيارات والنقل › السيارات والمركبات › مركبات تجارية › حافلات وميكروباصات":"kom-1qzxhi2"
+    };
+    if (initialIconAssets[iconPath]) {
+      return '<span class="kom-3d-glyph kom-icon-asset" data-icon-asset="' + initialIconAssets[iconPath] + '" aria-hidden="true"><img src="icons/library/' + initialIconAssets[iconPath] + '.svg" alt="" loading="lazy" decoding="async"></span>';
+    }
     const icons = [
       [/^الرئيسية$/, "building"],
       [/^المقاولات$/, "excavator"],
@@ -584,6 +616,7 @@
       "التعليم والتدريب":"photo-1523240795612-9a054b0db644",
       "الأثاث والتجهيزات":"photo-1616486338812-3dadae4b4ace",
       "السياحة والضيافة":"photo-1566073771259-6a8506099945",
+      "المنزل والمطبخ والأجهزة":"photo-1556911220-e15b29be8c8f",
       "المزيد":"photo-1516321318423-f06f85e504b3"
     };
     if ((path || []).length === 1 && mainSectionPhotos[path[0]]) {
@@ -679,6 +712,9 @@
     const isHome = !path.length || path[0] === "الرئيسية";
     document.body.classList.toggle("kom-subpage", !isHome);
     document.body.dataset.pageCategory = isHome ? "" : (path[0] === "نتائج البحث" ? "البحث" : path[0]);
+    document.body.dataset.pageDepth = isHome ? "0" : String(path.length);
+    document.body.dataset.pageLeaf = path.length > 1 ? path[path.length - 1] : "";
+    document.body.dataset.pageIdentity = path.join(" › ").split("").reduce((hash,ch)=>((hash*33)+ch.charCodeAt(0))>>>0,5381).toString(36);
     if (isHome) {
       app.innerHTML = homeMarkup;
       enhanceHome();
@@ -721,12 +757,12 @@
         ? "تصفح البيع والإيجار والعقارات التجارية، وانتقل مباشرة إلى نوع الوحدة أو النشاط الذي تبحث عنه."
         : "اختَر المجال المناسب واستكشف التفاصيل والخدمات، وشاهد نماذج مصورة توضح شكل المحتوى داخل كل تخصص.";
       const sectionTitle = path.length === 1 && category === "العقارات" ? "اختر مسارك العقاري" : (path.length===1 ? "تصفح المجالات" : "التخصصات المتاحة");
-      body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>' + introCopy + '</p><div class="intro-meta"><span>✦ ' + found.nodes.length + ' مسارات رئيسية</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + sectionTitle + '</h2><small>' + found.nodes.length + ' أقسام</small></div><section class="categories subpage-categories">' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>' + (path.length === 1 && category === "العقارات" ? renderPropertyShortcuts() : "");
+      body = '<section class="subpage-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">استكشف منصة كوم</span><h2>' + (path.length===1 ? "كل ما يخص " : "تخصصات ") + esc(heading) + '</h2><p>' + introCopy + '</p><div class="intro-meta"><span>✦ ' + found.nodes.length + ' مسارات رئيسية</span><span>◈ محتوى مُراجع</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>' + sectionTitle + '</h2><small>' + found.nodes.length + ' أقسام</small></div>' + (path.length === 1 ? renderSectionOverview(category,found.nodes.length) : "") + renderCategoryTools(found.nodes.length) + '<section class="categories subpage-categories" data-category-grid>' + found.nodes.map((node,index) => card(node,path,index)).join("") + '</section>' + (path.length === 1 && category === "العقارات" ? renderPropertyShortcuts() : "");
     } else {
       const results = visibleOpportunities().filter(item => pathMatches(item,path));
-      body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>نماذج مصورة توضح شكل الفرص والتفاصيل المرتبطة بهذا التخصص. الفرص الحقيقية لا تظهر إلا بعد اعتمادها.</p><div class="intro-meta"><span>✦ نماذج توضيحية</span><span>◈ الحقيقي بعد الاعتماد</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderOpportunityCards(results,path);
+      body = '<section class="subpage-intro leaf-intro" data-category="' + esc(path[0]) + '"><div class="intro-copy"><span class="intro-kicker">داخل ' + esc(path[0]) + '</span><h2>فرص ' + esc(heading) + '</h2><p>نماذج مصورة توضح شكل الفرص والتفاصيل المرتبطة بهذا التخصص. الفرص الحقيقية لا تظهر إلا بعد اعتمادها.</p><div class="intro-meta"><span>✦ نماذج توضيحية</span><span>◈ الحقيقي بعد الاعتماد</span></div></div><div class="intro-visual photo-intro" role="img" aria-label="مرجع بصري لقسم ' + esc(heading) + '" data-reference-photo="' + (photoFor(heading,path) ? "yes" : "no") + '" data-category-icon="' + esc(iconFor(heading)) + '" style="--intro-photo:url(&quot;' + photoFor(heading,path) + '&quot;)"><span class="photo-caption">' + esc(heading) + '</span></div></section><div class="section-head"><h2>الفرص المعتمدة في ' + esc(heading) + '</h2><small>' + results.length + ' فرصة</small></div>' + renderLeafGuide(category,heading) + (isVehicleLeaf(category,heading) ? renderVehicleSearch(results,heading) : "") + renderOpportunityTools(results.length) + renderOpportunityCards(results,path);
     }
-    const pageHead = '<section class="page-head"><nav aria-label="مسار التنقل" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">' + crumbs.join("") + '</nav><h1>' + esc(heading) + '</h1><p>تابع الاختيار مستوى بعد مستوى حتى تصل إلى الفرصة وتفاصيلها.</p></section>';
+    const pageHead = '<section class="page-head"><span class="kom-page-eyebrow">مساحة متخصصة · ' + esc(category) + '</span><nav aria-label="مسار التنقل" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">' + crumbs.join("") + '</nav><h1>' + esc(heading) + '</h1><p>تابع الاختيار مستوى بعد مستوى حتى تصل إلى الفرصة وتفاصيلها.</p></section>';
     app.innerHTML = category === "المقاولات"
       ? '<div class="construction-workspace">' + renderConstructionSidebar(path) + '<div class="construction-main">' + pageHead + body + '</div></div>'
       : pageHead + body;
@@ -756,6 +792,540 @@
     ];
     return '<section class="property-shortcuts"><div class="property-shortcuts-heading"><span>وصول سريع</span><h2>تصفح حسب نوع العقار</h2><p>اختَر نوع العقار للوصول إلى التفاصيل المتخصصة مباشرة.</p></div><div class="property-shortcut-list">' + shortcuts.map(([label,parent,child]) => '<button type="button" class="property-shortcut" data-route="' + esc(urlFor(["العقارات",parent,child])) + '"><span>' + iconFor(label) + '</span><b>' + esc(label) + '</b><i>←</i></button>').join("") + '</div></section>';
   }
+  function isVehicleLeaf(category,heading) {
+    return category==="السيارات والنقل" && ["سيارات جديدة","سيارات مستعملة","شاحنات","حافلات وميكروباصات","معدات نقل"].includes(heading);
+  }
+  function renderVehicleSearch(results,heading) {
+    const c=window.KOM_VEHICLE_CATALOG;
+    if(!c) return "";
+    const truck=heading==="شاحنات", bus=heading==="حافلات وميكروباصات", equipment=heading==="معدات نقل";
+    const makes=Object.keys(c.makes).map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+    const years=c.years.map(x=>'<option value="'+x+'">'+x+'</option>').join("");
+    const classes=(truck?c.truckClasses:bus?c.busClasses:equipment?c.equipmentTypes:[]).map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+    const title=truck?"ابحث عن الشاحنة المناسبة":equipment?"ابحث عن معدة النقل المناسبة":"ابحث عن السيارة الملاكي المناسبة";
+    return '<section class="kom-vehicle-search" aria-label="بحث متخصص في المركبات"><header><span>بحث حسب المواصفات</span><h2>'+title+'</h2><p>اختر الماركة أولًا، ثم الموديل وسنة الصنع، وأضف المواصفات المناسبة لنوع المركبة.</p></header><div class="kom-vehicle-filter-grid"><label>الماركة<select data-v-make><option value="">كل الماركات</option>'+makes+'</select></label><label>الموديل<select data-v-model disabled><option value="">اختر الماركة أولًا</option></select></label>'+(truck||bus||equipment?'<label>'+(truck?"فئة الشاحنة":bus?"فئة الحافلة":"نوع المعدة")+'<select data-v-class><option value="">كل الفئات</option>'+classes+'</select></label>':'')+'<label>من سنة<select data-v-year-from><option value="">أي سنة</option>'+years+'</select></label><label>إلى سنة<select data-v-year-to><option value="">أي سنة</option>'+years+'</select></label><label>الحالة<select data-v-condition><option value="">كل الحالات</option><option value="new">جديدة</option><option value="used">مستعملة</option></select></label><label>السعر من (جنيه)<input data-v-price-min type="number" min="0" inputmode="numeric" placeholder="أقل سعر"></label><label>السعر إلى (جنيه)<input data-v-price-max type="number" min="0" inputmode="numeric" placeholder="أعلى سعر"></label>'+(truck?'<label>الحمولة من (طن)<input data-v-payload-min type="number" min="0" step="0.1" inputmode="decimal" placeholder="أقل حمولة"></label><label>عدد المحاور<select data-v-axles><option value="">أي عدد</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>':bus?'<label>عدد الركاب من<input data-v-passengers type="number" min="1" max="500" inputmode="numeric" placeholder="أقل سعة"></label>':equipment?'<label>نوع الاستخدام<select data-v-usage><option value="">كل الاستخدامات</option><option value="commercial">تجاري</option><option value="industrial">صناعي</option><option value="agricultural">زراعي</option><option value="construction">إنشائي</option></select></label>':'<label>الكيلومترات حتى<input data-v-km-max type="number" min="0" inputmode="numeric" placeholder="أقصى كيلومترات"></label><label>ناقل الحركة<select data-v-transmission><option value="">الكل</option><option value="automatic">أوتوماتيك</option><option value="manual">مانيوال</option></select></label><label>نوع الوقود<select data-v-fuel><option value="">الكل</option><option value="petrol">بنزين</option><option value="diesel">ديزل</option><option value="hybrid">هجين</option><option value="electric">كهرباء</option><option value="gas">غاز</option></select></label>')+'</div><div class="kom-vehicle-actions"><button type="button" data-v-reset>مسح الفلاتر</button><strong data-v-count>'+results.length+' نتيجة</strong><small>لا تظهر المطابقة الدقيقة إلا إذا كانت بيانات الإعلان مسجلة.</small></div></section>';
+  }
+  function bindVehicleSearch() {
+    const panel=app.querySelector(".kom-vehicle-search"); if(!panel) return;
+    const make=panel.querySelector("[data-v-make]"), model=panel.querySelector("[data-v-model]");
+    const controls=[...panel.querySelectorAll("select:not([data-v-make]):not([data-v-model]),input")];
+    const cards=[...app.querySelectorAll(".opps [data-opportunity]")], count=panel.querySelector("[data-v-count]");
+    const norm=x=>String(x??"").trim().toLocaleLowerCase("ar");
+    const read=(item,key)=>item[key]??"";
+    const apply=()=>{
+      const f={make:make.value,model:model.value};
+      [["class","class"],["year-from","year-from"],["year-to","year-to"],["condition","condition"],["price-min","price-min"],["price-max","price-max"],["km-max","km-max"],["payload-min","payload-min"],["axles","axles"],["usage","usage"],["transmission","transmission"],["fuel","fuel"],["passengers","passengers"]].forEach(([key,attr])=>{const el=panel.querySelector("[data-v-"+attr+"]");f[key]=el?el.value:"";});
+      let n=0;
+      cards.forEach(card=>{
+        const item=(window.KOM_APPROVED_OPPORTUNITIES||[]).find(x=>String(x.id)===card.dataset.opportunity); if(!item)return;
+        const numeric=(key)=>Number(item[key]||0);
+        const active=Object.values(f).some(v=>v!=="");
+        const match=(!f.make||norm(read(item,"vehicleMake"))===norm(f.make))&&(!f.model||norm(read(item,"vehicleModel"))===norm(f.model))
+          &&(!f.class||norm(read(item,"vehicleClass"))===norm(f.class))
+          &&(!f["year-from"]||numeric("manufactureYear")>=Number(f["year-from"]))&&(!f["year-to"]||numeric("manufactureYear")<=Number(f["year-to"]))
+          &&(!f.condition||read(item,"vehicleCondition")===f.condition)
+          &&(!f["price-min"]||numeric("askingPrice")>=Number(f["price-min"]))&&(!f["price-max"]||numeric("askingPrice")<=Number(f["price-max"]))
+          &&(!f["km-max"]||numeric("odometerKm")<=Number(f["km-max"]))
+          &&(!f["payload-min"]||numeric("payloadTons")>=Number(f["payload-min"]))&&(!f.axles||String(read(item,"axles"))===f.axles)
+          &&(!f.usage||read(item,"usageType")===f.usage)&&(!f.transmission||read(item,"transmission")===f.transmission)&&(!f.fuel||read(item,"fuelType")===f.fuel)&&(!f.passengers||numeric("passengerCapacity")>=Number(f.passengers));
+        const hasData=Boolean(item.vehicleMake||item.vehicleModel||item.manufactureYear||item.vehicleClass||item.vehicleCondition||item.askingPrice!==null||item.odometerKm!==null||item.payloadTons!==null||item.axles!==null);
+        card.hidden=active?(!hasData||!match):false; if(!card.hidden)n++;
+      });
+      count.textContent=n+" نتيجة";
+    };
+    make.addEventListener("change",()=>{const list=make.value?(window.KOM_VEHICLE_CATALOG.makes[make.value]||[]):[];model.innerHTML='<option value="">كل الموديلات</option>'+list.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");model.disabled=!make.value;apply();});
+    model.addEventListener("change",apply);controls.forEach(x=>{x.addEventListener("input",apply);x.addEventListener("change",apply);});
+    panel.querySelector("[data-v-reset]")?.addEventListener("click",()=>{make.value="";model.innerHTML='<option value="">اختر الماركة أولًا</option>';model.disabled=true;controls.forEach(x=>x.value="");cards.forEach(x=>x.hidden=false);count.textContent=cards.length+" نتيجة";});
+    apply();
+  }
+  function renderLeafGuide(category,heading) {
+    const guides = {
+      "المقاولات": {title:"قبل مراجعة فرصة التنفيذ",note:"تفاصيل أساسية تساعد على تقييم نطاق العمل",fields:["بند العمل والكميات","موقع المشروع وإمكانية المعاينة","الجهة صاحبة الإسناد","المستخلصات وشروط الدفع"],kind:"execution"},
+      "العقارات": {title:"بيانات العقار التي تهمك",note:"اعرف طبيعة الوحدة والتعامل قبل التواصل",fields:["بيع أم إيجار","المساحة ونوع الوحدة","الموقع والمنطقة","حالة المستندات والمعاينة"],kind:"property"},
+      "التنمية الزراعية": {title:"بيانات الأرض والتنمية",note:"تفاصيل مهمة لفهم طبيعة الأرض والاستخدام",fields:["المساحة بالفدان","مصدر المياه والري","طبيعة التربة والاستخدام","الموقع والمستندات"],kind:"land"},
+      "التجارة": {title:"تفاصيل طلب التوريد",note:"مواصفات واضحة تساعد على مقارنة عروض التوريد",fields:["الصنف والمواصفات الفنية","الكمية ووحدة القياس","مكان وموعد التوريد","شروط التسليم والدفع"],kind:"supply"},
+      "الخدمات": {title:"نطاق الخدمة",note:"تعرّف على الخدمة وحدودها قبل طلبها",fields:["وصف الخدمة","نطاق التغطية الجغرافية","مدة التنفيذ أو الاستجابة","الضمان أو الدعم إن وجد"],kind:"service"},
+      "الوظائف": {title:"تفاصيل الوظيفة",note:"راجع المتطلبات الأساسية قبل التقديم",fields:["المسمى والمهام","المؤهلات والخبرة","مكان العمل ونظامه","طريقة التقديم المعلنة"],kind:"career"},
+      "الإعلانات": {title:"بيانات الإعلان قبل النشر",note:"معلومات تجعل الإعلان واضحًا ومناسبًا للجمهور المستهدف",fields:["نوع الإعلان والنشاط أو المنتج","وصف العرض أو الطلب والمواصفات","الموقع ونطاق التغطية والجمهور المستهدف","مدة الإعلان وشروطه ووسيلة التواصل المعتمدة"],kind:"advertising"},
+      "المنزل والمطبخ والأجهزة": {title:"بيانات المنتج المنزلي",note:"تختلف المواصفات المطلوبة حسب نوع المنتج، وتظهر حقول الحالة والضمان عند الحاجة",fields:["نوع المنتج والفئة الفرعية","الماركة والموديل والمواصفات أو الأبعاد","الحالة: جديد أو مستعمل أو مجدد","السعر والملحقات والضمان ومكان المعاينة"],kind:"homegoods"},
+      "السيارات والنقل": {title:"بيانات المركبة أو خدمة النقل",note:"معلومات تساعد على فهم حالة المركبة أو نطاق الخدمة",fields:["نوع المركبة وسنة الصنع أو نوع الخدمة","الحالة الفنية والمواصفات","الموقع وإمكانية المعاينة أو التغطية","السعر أو آلية التسعير وشروط التسليم"],kind:"mobility"},
+      "الصناعة والتوريدات": {title:"المواصفات الفنية وطلب التوريد",note:"بيانات أساسية لتقييم المعدة أو الخامة أو الخدمة الصناعية",fields:["اسم المعدة أو الخامة والموديل","المواصفات الفنية والقدرة أو الخامة","الكمية ووحدة القياس ومكان التسليم","الضمان والتركيب والصيانة وشروط الدفع"],kind:"industry"},
+      "التعليم والتدريب": {title:"بيانات البرنامج التعليمي",note:"تفاصيل تساعد على اختيار البرنامج المناسب",fields:["المستوى والفئة المستهدفة","المحتوى والمهارات أو المخرجات","المدة ونظام الحضور أو التعلم","الجهة المقدمة والاعتماد إن وجد"],kind:"learning"},
+      "الأثاث والتجهيزات": {title:"مواصفات الأثاث والتجهيز",note:"حدد الاستخدام والمقاسات والخامات قبل المقارنة",fields:["نوع الاستخدام والمنشأة أو الغرفة","المقاسات والخامات والتشطيب","التفصيل أو التوريد وموعد التسليم","التركيب والضمان وخدمة ما بعد البيع"],kind:"furnishing"},
+      "السياحة والضيافة": {title:"تفاصيل الإقامة أو الخدمة السياحية",note:"بيانات واضحة لتقييم العرض قبل الحجز",fields:["نوع الإقامة أو البرنامج والخدمة","الموقع والتواريخ وعدد الأفراد","الخدمات المشمولة وشروط الحجز","سياسة الإلغاء والتواصل الرسمي"],kind:"hospitality"}
+    };
+    const constructionSpecialtyGuides = {
+      "رفع مساحي وتوقيع محاور": {title:"بيانات الرفع المساحي وتوقيع المحاور",note:"حدد مرجعية الإحداثيات ودقة الرفع ومخرجات التسليم قبل إسناد العمل",fields:["نقاط الربط والإحداثيات المرجعية","المساحة وحدود الموقع ونطاق الرفع","الأجهزة والدقة المطلوبة وطريقة التوقيع","ملفات CAD والتقارير ومحضر الاستلام"],kind:"survey"},
+      "تسوية وتجهيز الموقع": {title:"نطاق تسوية وتجهيز الموقع",note:"اربط منسوب التصميم بحالة الموقع وكميات الأعمال الترابية",fields:["المناسيب الحالية ومنسوب التصميم","حدود الموقع ومساحة التسوية","كميات القطع والردم ونوع التربة","اختبارات الدمك ومعايير القبول"],kind:"earthwork"},
+      "حفر عام وحفر أساسات": {title:"بيانات أعمال الحفر",note:"راجع حدود الحفر والتربة والتصريف ومتطلبات السلامة بالموقع",fields:["أبعاد الحفر والمناسيب التصميمية","تقرير التربة والعوائق والخدمات القائمة","تدعيم الجوانب ونزح المياه عند الحاجة","نقل ناتج الحفر ومكان التخلص المعتمد"],kind:"excavation"},
+      "ردم وإحلال تربة": {title:"مواصفات الردم والإحلال",note:"حدد مصدر التربة وطبقات التنفيذ واشتراطات الاختبارات",fields:["نوع مادة الإحلال ومصدرها واعتمادها","السماكات وعدد الطبقات","نسبة الدمك والكثافة المستهدفة","اختبارات الموقع ومحاضر الاستلام"],kind:"earthwork"},
+      "هدم كلي وجزئي": {title:"نطاق الهدم والإزالة",note:"يلزم توثيق حدود الأعمال والتصاريح وخطة إدارة الموقع والمخلفات",fields:["حدود الجزء المطلوب هدمه ومعاينته","التصاريح واعتمادات الجهة المالكة","حماية العناصر المجاورة والخدمات القائمة","فرز المخلفات ونقلها وتسليم الموقع"],kind:"demolition"},
+      "تكسير وإزالة خرسانة": {title:"بيانات تكسير وإزالة الخرسانة",note:"حدد العناصر والكميات وحدود الإزالة وآلية اعتماد الموقع بعد التنفيذ",fields:["نوع العنصر الخرساني وحدود الإزالة","الكميات والسماكات وموقع العمل","حماية التسليح والخدمات والعناصر المجاورة","رفع المخلفات ومحضر قياس الأعمال"],kind:"demolition"},
+      "خرسانة مسلحة": {title:"مراجعة بند الخرسانة المسلحة",note:"اربط الكميات بالرسومات والمواصفات واعتمادات الصب",fields:["العناصر والكميات ومقاومة الخرسانة","الرسومات التنفيذية واعتماد التسليح والشدات","اختبارات الخرسانة وسجلات الصب","المعالجة والاستلام والمستخلصات"],kind:"concrete"},
+      "صب ومعالجة الخرسانة": {title:"خطة صب ومعالجة الخرسانة",note:"وثق متطلبات الصب والاختبارات والمعالجة لكل صبة",fields:["موقع الصبة وحجمها وتسلسل التنفيذ","مصدر الخرسانة ونتائج اختبارات التشغيل","مواعيد العينات ومكعبات الاختبار","طريقة المعالجة ومحضر الاستلام"],kind:"concrete"},
+      "تقطيع وتشكيل حديد التسليح": {title:"تفاصيل تقطيع وتشكيل حديد التسليح",note:"تأكد من مطابقة الأقطار والأطوال وجداول الحصر والقص",fields:["الأقطار والدرجات وشهادات المطابقة","جداول القص والثني BBS","الكميات والهالك وآلية الحصر","الفحص والاستلام قبل التوريد أو التركيب"],kind:"rebar"},
+      "محارة داخلية": {title:"مواصفات المحارة الداخلية",note:"حدد تجهيز الأسطح والسماكات ومستوى الاستواء ونموذج التشطيب",fields:["مساحات الحوائط والأسقف وحالة السطح","السماكات ونوع الخلطة والإضافات","البؤج والأوتار والزوايا وفتحات الخدمات","اختبارات الاستواء والاستلام"],kind:"plaster"},
+      "أسقف جبس بورد": {title:"بيانات تنفيذ أسقف الجبس بورد",note:"افصل نوع النظام والتعليق والفتحات والتشطيب حتى تكون المقارنة دقيقة",fields:["نوع اللوح ومقاومة الرطوبة أو الحريق","المساحات والمناسيب والتقسيمات","قطاعات التعليق والمسافات والتدعيم","فتحات الإضاءة والتكييف ومحضر الاستلام"],kind:"gypsum"},
+      "قواطيع وحوائط جبس بورد": {title:"مواصفات قواطيع الجبس بورد",note:"حدد طبقات الألواح والعزل الداخلي والتدعيمات والفتحات",fields:["ارتفاع وطول القواطيع والسماكة النهائية","عدد طبقات الألواح ونوعها","قطاعات الهيكل والعزل الصوتي أو الحراري","تدعيم الأبواب والتجهيزات والفتحات"],kind:"gypsum"},
+      "سيراميك أرضيات وحوائط": {title:"بيانات تركيب السيراميك",note:"وثق المقاسات ونمط التركيب وتجهيز السطح ومواد التركيب",fields:["نوع السيراميك والمقاسات والفرز","مساحات الأرضيات والحوائط والوزرات","استواء السطح والميول والفواصل","مواد اللصق والروبة والعينات المعتمدة"],kind:"tiles"},
+      "رخام أرضيات وحوائط": {title:"مواصفات توريد وتركيب الرخام",note:"حدد نوع الحجر والسمك والتشطيب والعروق ونموذج العينة قبل التوريد",fields:["نوع الرخام والمنشأ والدرجة والعينة","السماكات والمقاسات والرسومات التفصيلية","التشطيب والاتجاه والعروق وطريقة التثبيت","الحصر والفاقد والحماية والاستلام"],kind:"marble"},
+      "جرانيت": {title:"تفاصيل توريد وتركيب الجرانيت",note:"افصل اللون والمنشأ والسمك والتشطيب ومتطلبات التثبيت",fields:["نوع الجرانيت والمنشأ والدرجة","المقاسات والسماكات والتشطيب","الاستخدام ومواقع التركيب والتثبيت","العينات والحصر والحماية والاستلام"],kind:"marble"},
+      "دهانات داخلية وخارجية": {title:"مواصفات أعمال الدهانات",note:"اربط نظام الدهان بحالة السطح والبيئة والعينة المعتمدة",fields:["نوع الدهان واللون واللمعة والعينة","تجهيز السطح والمعجون والبطانة","عدد الأوجه ومعدلات التغطية","اختبار اللون وجودة التنفيذ والاستلام"],kind:"paint"},
+      "تمديدات وكابلات": {title:"بيانات تمديدات وكابلات الكهرباء",note:"راجع الأحمال والمسارات والمقاطع والاختبارات المطلوبة",fields:["نوع الكابل والمقطع والجهد","الأطوال والمسارات وطريقة التمديد","الحوامل والمواسير ونقاط الربط","اختبارات العزل والاستمرارية ومحاضر الفحص"],kind:"electrical"},
+      "شبكات تغذية المياه": {title:"مواصفات شبكات تغذية المياه",note:"حدد الخامات والأقطار والضغوط والاختبارات قبل التنفيذ",fields:["نوع المواسير والأقطار والضغوط","المسارات والأطوال ونقاط التغذية","الصمامات والوصلات وغرف المحابس","اختبار الضغط والغسيل والاستلام"],kind:"plumbing"},
+      "تكييف منفصل ومركزي": {title:"بيانات أعمال التكييف",note:"اربط نطاق التوريد والتركيب بالأحمال والمخططات ومتطلبات التشغيل",fields:["الأحمال وسعات الوحدات والموديلات","مخططات المواقع والتغذية والصرف","المواسير والعزل والتحكم والتشغيل","اختبارات الأداء والتسليم والضمان"],kind:"hvac"},
+      "رصف أسفلت وخرسانة": {title:"مواصفات أعمال رصف الطرق",note:"حدد طبقات الرصف والسماكات والمواد والاختبارات ومعايير القبول",fields:["طول وعرض الطريق ومساحات الرصف","طبقات الأساس والخلطة والسماكات","مصادر المواد ودرجات الحرارة والدمك","اختبارات الكثافة والاستواء والاستلام"],kind:"roads"}
+    };
+    const propertySpecialtyGuides = {
+      "شقق جاهزة": {title:"بيانات الشقة الجاهزة للبيع",note:"راجع الوحدة والمستندات وحالة التسليم قبل المعاينة",fields:["المساحة الصافية والإجمالية والدور","التشطيب والمرافق وحالة الإشغال","الملكية والتراخيص وتسلسل المستندات","السعر وطريقة السداد وموعد التسليم"],kind:"residential"},
+      "شقق تحت الإنشاء": {title:"مراجعة شقة تحت الإنشاء",note:"افهم موقف المشروع والتعاقد وجدول التسليم قبل اتخاذ القرار",fields:["اسم المطور وموقف المشروع والإنشاءات","رقم الوحدة والمساحة والدور والمخطط","العقد وجدول الأقساط وغرامات التأخير","موعد التسليم والتشطيب والصيانة"],kind:"offplan"},
+      "فيلات مستقلة": {title:"تفاصيل الفيلا المستقلة",note:"راجع الأرض والمباني والخصوصية والمرافق والملكية",fields:["مساحة الأرض والمباني والحديقة","عدد الأدوار والغرف والتشطيب","المرافق والخصوصية وموقف الجراج","المستندات والمعاينة والسعر"],kind:"villa"},
+      "تاون هاوس": {title:"مواصفات التاون هاوس",note:"وضح موقع الوحدة داخل المجموعة والحديقة والحقوق المشتركة",fields:["نوع الوحدة وموقعها داخل الكمبوند","المساحة والحديقة والواجهة","المرافق والانتفاع بالأجزاء المشتركة","العقد والصيانة ومواعيد التسليم"],kind:"townhouse"},
+      "أراضٍ سكنية": {title:"بيانات الأرض السكنية",note:"تحقق من النشاط والاشتراطات والواجهة والمرافق",fields:["المساحة والأبعاد والواجهة","النشاط السكني ونسبة البناء والارتفاع","المرافق والطرق وحدود القطعة","الملكية والتخصيص والتراخيص"],kind:"land"},
+      "أراضٍ تجارية": {title:"مراجعة الأرض التجارية",note:"حدد النشاط المسموح والموقع والاشتراطات الاستثمارية",fields:["المساحة والواجهة وموقع القطعة","الأنشطة المسموح بها والاشتراطات","المرافق وسهولة الوصول والحركة","الملكية والتخصيص والتراخيص"],kind:"commercial"},
+      "شقق للإيجار": {title:"تفاصيل الشقة المعروضة للإيجار",note:"وضح مدة الإيجار والتأمين وحالة الوحدة والخدمات",fields:["المساحة والتقسيم والتشطيب","مفروش أم غير مفروش وحالة المرافق","القيمة الإيجارية والتأمين والمدة","شروط العقد والمعاينة والتسليم"],kind:"rental"},
+      "فيلات للإيجار": {title:"بيانات فيلا للإيجار",note:"حدد المساحات والخدمات والانتفاع بالحديقة والمرافق",fields:["مساحة المباني والأرض والحديقة","عدد الغرف والتجهيزات والمفروشات","الخدمات والصيانة والمرافق","مدة الإيجار والتأمين وشروط الاستخدام"],kind:"villa"},
+      "بيع محلات": {title:"تفاصيل المحل التجاري للبيع",note:"راجع النشاط والموقع والواجهة والملكية",fields:["المساحة والواجهة وموقع المحل","النشاط التجاري والاشتراطات","المرافق والتجهيزات وحالة التشطيب","الملكية والتراخيص والسعر"],kind:"retail"},
+      "إيجار محلات": {title:"بيانات المحل التجاري للإيجار",note:"حدد حركة الموقع والنشاط وشروط الإيجار",fields:["المساحة والواجهة ومعدل الحركة بالموقع","النشاط المسموح والتراخيص","الإيجار والتأمين والزيادة السنوية","مدة العقد والتجهيزات والتسليم"],kind:"retail"},
+      "مكاتب": {title:"مواصفات المكتب الإداري",note:"وضح التجهيزات والخدمات والموقع وملاءمة النشاط",fields:["المساحة والتقسيم وعدد الغرف","التشطيب والتكييف والاتصالات","المبنى والمواقف والخدمات المشتركة","البيع أو الإيجار وشروط التعاقد"],kind:"office"},
+      "مخازن": {title:"بيانات المخزن أو المستودع",note:"حدد طبيعة التخزين والارتفاع والتحميل ومتطلبات السلامة",fields:["المساحة والارتفاع الصافي وسعة التخزين","الأرضيات والأبواب ومناطق التحميل","الكهرباء والتهوية والحماية من الحريق","الموقع وسهولة دخول المركبات وشروط العقد"],kind:"warehouse"}
+    };
+    const agricultureSpecialtyGuides = {
+      "أراضٍ مستصلحة": {title:"مراجعة أرض مستصلحة",note:"تحقق من وضع الأرض والمياه والبنية الأساسية والمستندات",fields:["المساحة والحدود والإحداثيات","مصدر المياه وحقوق الاستخدام","التربة والتسوية والبنية الأساسية","سند الملكية أو التخصيص والموافقات"],kind:"reclaimed"},
+      "أراضٍ قابلة للاستصلاح": {title:"تقييم أرض قابلة للاستصلاح",note:"افصل بين حالة الأرض الحالية ومتطلبات تجهيزها",fields:["المساحة وطبيعة التربة والمناسيب","مصدر المياه وبعده عن الأرض","احتياجات التسوية والطرق والطاقة","الموقف القانوني واشتراطات النشاط"],kind:"reclaimed"},
+      "إيجار موسمي": {title:"بيانات الإيجار الزراعي الموسمي",note:"حدد الموسم والمحصول وتجهيز الأرض وشروط الانتفاع",fields:["المساحة والموقع وحالة الأرض","الموسم والمحصول ومدة الإيجار","المياه والري ومستلزمات التشغيل","القيمة وشروط التسليم والمسؤوليات"],kind:"seasonal"},
+      "إيجار طويل الأجل": {title:"مراجعة عقد إيجار أرض زراعية",note:"وضح مدة الانتفاع والاستثمار طويل الأجل والتزامات الطرفين",fields:["المساحة والحدود وسند الحيازة","مدة العقد والتجديد وشروط الإنهاء","المياه والبنية الأساسية والتحسينات","القيمة والالتزامات والموافقات"],kind:"seasonal"},
+      "قمح وذرة ومحاصيل حبوب": {title:"تفاصيل إنتاج محاصيل الحبوب",note:"حدد المحصول والموسم والمساحة ومواصفات التوريد",fields:["نوع المحصول والصنف والموسم","المساحة والإنتاج المتوقع","الحصاد والتعبئة والتخزين","الكمية والجودة ومكان التسليم"],kind:"crops"},
+      "محاصيل زيتية وعلفية": {title:"مواصفات المحاصيل الزيتية والعلفية",note:"وثق الصنف والجودة والرطوبة واشتراطات التخزين",fields:["نوع المحصول والصنف وموعد الحصاد","المساحة والكمية المتوقعة","نسبة الرطوبة والنقاوة والجودة","التعبئة والتخزين ومكان التسليم"],kind:"crops"},
+      "إنتاج الخضر": {title:"بيانات إنتاج الخضر",note:"حدد الأصناف والموسم وفرز المنتج ومتطلبات التوريد",fields:["نوع الخضر والصنف ومواعيد الإنتاج","المساحة والكمية المتاحة","الفرز والأحجام ودرجة الجودة","التعبئة والتبريد ومواعيد التسليم"],kind:"produce"},
+      "إنتاج الفاكهة": {title:"تفاصيل إنتاج الفاكهة",note:"وضح الصنف والعمر الإنتاجي ومواصفات الجمع والتعبئة",fields:["نوع الفاكهة والصنف وموسم الجمع","المساحة وعدد الأشجار والإنتاج","الأحجام والدرجة والجودة","التعبئة والتبريد والنقل"],kind:"produce"},
+      "صوب زراعية": {title:"مواصفات الصوب الزراعية",note:"حدد مساحة الصوبة وتجهيزاتها ونظام الري والتهوية",fields:["عدد الصوب والمساحة والأبعاد","الهيكل والغطاء ووسائل التظليل","الري والتسميد والتهوية والتحكم","المحصول والطاقة الإنتاجية والصيانة"],kind:"greenhouse"},
+      "مشاتل وشتلات": {title:"بيانات المشتل والشتلات",note:"تحقق من نوع الشتلات ومصدرها وحالتها ومواعيد التوريد",fields:["نوع النبات والصنف والعمر","العدد والمقاسات وحالة الجذور","مصدر الشتلات وشهادات الصحة النباتية","التعبئة والنقل وموعد التسليم"],kind:"nursery"},
+      "تربية وتسمين": {title:"بيانات نشاط التربية والتسمين",note:"وضح الطاقة الاستيعابية والتجهيزات ومصدر الأعلاف والرعاية",fields:["نوع وسلالة الحيوانات والأعداد","مساحة الحظائر والطاقة الاستيعابية","الأعلاف والرعاية والتحصينات","دورة التربية والتسويق والمستندات"],kind:"livestock"},
+      "مزارع ألبان": {title:"مواصفات مزرعة إنتاج الألبان",note:"حدد القطيع والطاقة اليومية والتجهيزات وسلامة تداول المنتج",fields:["نوع القطيع والأعداد والطاقة الإنتاجية","الحلب والتبريد والتخزين","الأعلاف والرعاية والسجلات البيطرية","الجودة والنقل والتوريد"],kind:"livestock"},
+      "مزارع دواجن": {title:"بيانات مزرعة الدواجن",note:"راجع نظام التربية والطاقة الحيوية والتهوية والأمن الحيوي",fields:["نوع التربية والسلالة والطاقة الاستيعابية","العنابر والتهوية والتدفئة والتبريد","الأعلاف والتحصينات والأمن الحيوي","دورة التربية والتسويق"],kind:"poultry"},
+      "إنتاج بيض": {title:"تفاصيل إنتاج وتوريد البيض",note:"حدد نظام التربية والطاقة ومواصفات الفرز والتعبئة",fields:["نوع القطيع والطاقة اليومية","نظام التربية والتغذية والرعاية","الفرز والأوزان ودرجات الجودة","التعبئة والتخزين والتوزيع"],kind:"poultry"},
+      "أحواض وتربية أسماك": {title:"بيانات أحواض الاستزراع السمكي",note:"حدد نوع التربية وجودة المياه والتغذية والطاقة الإنتاجية",fields:["نوع الأسماك والكثافة والإنتاج المتوقع","مساحة الأحواض ومصدر المياه","التهوية وجودة المياه والتغذية","الحصاد والفرز والنقل"],kind:"aquaculture"},
+      "مستلزمات وأعلاف سمكية": {title:"مواصفات مستلزمات وأعلاف الأسماك",note:"وثق نوع العلف ومكوناته والتخزين ومواعيد التوريد",fields:["نوع العلف والمرحلة المستهدفة","التركيب الغذائي والحجم ومعدل التحويل","التعبئة وتاريخ الإنتاج والصلاحية","الكمية والتخزين والتوريد"],kind:"aquaculture"},
+      "شبكات ري حديث": {title:"تصميم وتنفيذ شبكات الري",note:"اربط التصرفات والضغوط ونوع الري بمساحة الأرض والمحصول",fields:["مساحة الأرض وتقسيم القطاعات","مصدر المياه والتصرف والضغط","نوع الشبكة والفلاتر ونقاط التحكم","الاختبارات والتشغيل والصيانة"],kind:"irrigation"},
+      "طلمبات وآبار": {title:"بيانات الطلمبات والآبار",note:"حدد مصدر المياه والتصرف والرفع ومتطلبات التشغيل",fields:["نوع البئر وعمقه ومصدر المياه","التصرف والرفع والقدرة المطلوبة","نوع الطلمبة والطاقة والتحكم","التحاليل والتشغيل والصيانة"],kind:"irrigation"},
+      "جرارات وحصادات": {title:"مواصفات الجرارات والحصادات",note:"وضح القدرة والحالة وساعات التشغيل والملحقات",fields:["النوع والماركة والموديل وسنة الصنع","القدرة وساعات التشغيل والحالة الفنية","الملحقات والصيانة وسجل الأعطال","المعاينة والسعر وشروط التسليم"],kind:"machinery"},
+      "معدات خدمة الأرض": {title:"تفاصيل معدات خدمة الأرض",note:"حدد نوع العملية الزراعية والتوافق مع المعدة والجرار",fields:["نوع المعدة والعملية الزراعية","العرض والقدرة والإنتاجية","التوافق مع الجرار ومصدر القدرة","الحالة والصيانة وقطع الغيار"],kind:"machinery"},
+      "بذور وتقاوي": {title:"مواصفات البذور والتقاوي",note:"تحقق من الصنف ومصدره ونسبة الإنبات وشهادات الاعتماد",fields:["المحصول والصنف وبلد أو مصدر الإنتاج","نسبة الإنبات والنقاوة والمعاملة","رقم التشغيلة وشهادات الفحص","العبوات والكمية وموعد التوريد"],kind:"seeds"},
+      "أسمدة ومحسنات تربة": {title:"بيانات الأسمدة ومحسنات التربة",note:"راجع التركيب والتسجيل وطريقة الاستخدام الموصى بها",fields:["نوع السماد والتركيب ونسب العناصر","الشركة المنتجة والتسجيل والعبوة","الاستخدام والمحصول المستهدف","شهادات الجودة والتخزين والتوريد"],kind:"seeds"},
+      "مستلزمات وقاية نبات": {title:"مستلزمات وقاية النبات",note:"تحقق من التسجيل والملصق الرسمي والتداول الآمن",fields:["اسم المنتج والمادة الفعالة المسجلة","المحصول والآفة المستهدفة حسب الملصق","رقم التسجيل والتشغيلة والصلاحية","التخزين والتداول وفق التعليمات الرسمية"],kind:"seeds"}
+    };
+    const additionalSpecialtyGuides = {
+      "سيارات جديدة": {
+        "title": "مواصفات السيارة الجديدة",
+        "note": "راجع الفئة والتجهيزات والضمان ومصدر التوريد قبل المقارنة",
+        "fields": [
+          "الشركة والطراز والفئة وسنة الموديل",
+          "المحرك وناقل الحركة والتجهيزات",
+          "الضمان والصيانة ومركز الخدمة",
+          "السعر والتسليم والمستندات"
+        ],
+        "kind": "vehicle"
+      },
+      "سيارات مستعملة": {
+        "title": "فحص بيانات السيارة المستعملة",
+        "note": "اجمع معلومات الحالة وسجل الصيانة والمستندات بصورة واضحة",
+        "fields": [
+          "الماركة والطراز وسنة الصنع",
+          "عداد المسافة وسجل الصيانة والحالة",
+          "الفحص الفني والحوادث والإصلاحات المعلنة",
+          "الملكية والترخيص والمعاينة والسعر"
+        ],
+        "kind": "vehicle"
+      },
+      "شاحنات": {
+        "title": "بيانات الشاحنة",
+        "note": "حدد الحمولة والاستخدام والحالة التشغيلية بدقة",
+        "fields": [
+          "نوع الشاحنة والحمولة المرخصة",
+          "الموديل وسنة الصنع والمسافة",
+          "الحالة الفنية وسجل الصيانة",
+          "الترخيص والتأمين ومكان المعاينة"
+        ],
+        "kind": "vehicle"
+      },
+      "حافلات وميكروباصات": {
+        "title": "بيانات الحافلة أو الميكروباص",
+        "note": "قارن السعة وحالة التشغيل والمواصفات الأساسية",
+        "fields": ["الماركة والموديل وسنة الصنع","عدد الركاب والفئة","الحالة الفنية والترخيص","السعر والمعاينة وسجل الصيانة"],
+        "kind": "vehicle"
+      },
+      "معدات نقل": {
+        "title": "مواصفات معدات النقل",
+        "note": "وضح طبيعة المعدة وقدرتها وملاءمتها للاستخدام المطلوب",
+        "fields": [
+          "نوع المعدة والماركة والموديل",
+          "القدرة والسعة والأبعاد التشغيلية",
+          "الحالة الفنية وساعات التشغيل",
+          "المعاينة والنقل والضمان"
+        ],
+        "kind": "vehicle"
+      },
+      "نقل داخلي": {
+        "title": "تفاصيل خدمة النقل الداخلي",
+        "note": "حدد مسار الخدمة وطبيعة الحمولة ومستوى الخدمة",
+        "fields": [
+          "نقطة الاستلام والتسليم ونطاق التغطية",
+          "نوع الحمولة والوزن والأبعاد",
+          "موعد النقل ومتطلبات التحميل",
+          "التسعير والتأمين وإثبات التسليم"
+        ],
+        "kind": "logistics"
+      },
+      "تخزين وتوزيع": {
+        "title": "بيانات التخزين والتوزيع",
+        "note": "حدد خصائص التخزين وآلية إدارة المخزون والتوزيع",
+        "fields": [
+          "نوع المخزون وظروف التخزين المطلوبة",
+          "المساحة والسعة ومواقع التخزين",
+          "أنظمة الجرد والتتبع والمناولة",
+          "مناطق التوزيع ومواعيد التسليم والتكلفة"
+        ],
+        "kind": "logistics"
+      },
+      "قطع غيار سيارات": {
+        "title": "بيانات قطعة غيار السيارة",
+        "note": "تأكد من التوافق والمصدر والحالة وسياسة الاستبدال",
+        "fields": [
+          "اسم القطعة ورقمها المرجعي",
+          "الماركة والطراز وسنوات التوافق",
+          "أصلية أم بديلة وحالتها ومصدرها",
+          "الضمان والتوفر والتسليم والاسترجاع"
+        ],
+        "kind": "parts"
+      },
+      "صيانة دورية": {
+        "title": "نطاق الصيانة الدورية",
+        "note": "وضح جدول الخدمة ونوع المركبة والمواد المستخدمة",
+        "fields": [
+          "نوع المركبة والموديل والمسافة",
+          "الأعمال والفحوص المطلوبة",
+          "الزيوت والقطع ومواصفاتها",
+          "مدة الخدمة والتكلفة والضمان"
+        ],
+        "kind": "service"
+      },
+      "معدات المصانع": {
+        "title": "مواصفات معدات المصانع",
+        "note": "اربط المعدة بطاقة الإنتاج ومتطلبات التشغيل والموقع",
+        "fields": [
+          "نوع المعدة والمصنع والطراز",
+          "القدرة الإنتاجية والطاقة والاستهلاك",
+          "الحالة وساعات التشغيل وسجل الصيانة",
+          "التركيب والتشغيل والضمان وقطع الغيار"
+        ],
+        "kind": "factory"
+      },
+      "توريد وتركيب خطوط": {
+        "title": "بيانات توريد وتركيب خطوط الإنتاج",
+        "note": "حدد نطاق التوريد والتكامل والاختبارات والتسليم",
+        "fields": [
+          "نوع الخط والمنتج والطاقة المستهدفة",
+          "المكونات والمخططات ونطاق التوريد",
+          "متطلبات الموقع والطاقة والمرافق",
+          "التركيب والتشغيل التجريبي والتدريب والضمان"
+        ],
+        "kind": "factory"
+      },
+      "خامات ومكونات": {
+        "title": "مواصفات الخامات والمكونات الصناعية",
+        "note": "اجعل مواصفات المادة والاختبارات والدفعات واضحة",
+        "fields": [
+          "اسم الخامة والتركيب والدرجة",
+          "المقاسات والأبعاد والسماحات",
+          "شهادات التحليل والمطابقة والاختبارات",
+          "الكمية والتعبئة ومواعيد التوريد"
+        ],
+        "kind": "materials"
+      },
+      "مواد التعبئة": {
+        "title": "بيانات مواد التعبئة والتغليف",
+        "note": "حدد نوع العبوة وملاءمتها للمنتج ومتطلبات الطباعة",
+        "fields": [
+          "نوع العبوة والخامة والسعة",
+          "الأبعاد والسماكة ووسائل الإغلاق",
+          "الطباعة والهوية والاشتراطات",
+          "الكميات والحد الأدنى والتوريد"
+        ],
+        "kind": "materials"
+      },
+      "أعمال تصنيع": {
+        "title": "نطاق أعمال التصنيع للغير",
+        "note": "وثق الرسومات والخامات والتفاوتات وخطة الفحص",
+        "fields": [
+          "رسومات التصنيع والمواصفات الفنية",
+          "الخامات والدرجات والكميات",
+          "عمليات التشغيل والتفاوتات المطلوبة",
+          "الفحص والتجميع والتسليم والتكلفة"
+        ],
+        "kind": "fabrication"
+      },
+      "تدريب مهني متخصص": {
+        "title": "تفاصيل التدريب المهني المتخصص",
+        "note": "اربط محتوى التدريب بمهارات قابلة للتقييم",
+        "fields": [
+          "المهنة والمستوى المستهدف",
+          "المهارات العملية ومخرجات التعلم",
+          "المدة والساعات والتطبيق العملي",
+          "المدرب والاعتماد والتقييم والشهادة"
+        ],
+        "kind": "training"
+      },
+      "مهارات العمل": {
+        "title": "برنامج تطوير مهارات العمل",
+        "note": "حدد المهارات المطلوبة وكيفية قياس التحسن",
+        "fields": [
+          "المهارة والفئة الوظيفية المستهدفة",
+          "المحتوى والتمارين والتطبيقات",
+          "مدة البرنامج وطريقة التقديم",
+          "معايير التقييم ومخرجات التدريب"
+        ],
+        "kind": "training"
+      },
+      "دورات هندسية": {
+        "title": "بيانات الدورة الهندسية",
+        "note": "وضح المجال الهندسي والمستوى والبرمجيات أو المعايير",
+        "fields": [
+          "التخصص والمستوى والمتطلبات السابقة",
+          "الموضوعات والمعايير والأدوات",
+          "عدد الساعات والمشروعات التطبيقية",
+          "المحاضر والجهة والشهادة والتقييم"
+        ],
+        "kind": "engineering"
+      },
+      "دورات إدارية": {
+        "title": "بيانات الدورة الإدارية",
+        "note": "حدد المهارات الإدارية والفئة المستفيدة وطريقة التطبيق",
+        "fields": [
+          "المجال الإداري والفئة المستهدفة",
+          "المحاور ودراسات الحالة",
+          "المدة ونظام الحضور أو التعلم",
+          "المدرب والمخرجات وآلية التقييم"
+        ],
+        "kind": "management"
+      },
+      "مراكز تدريب": {
+        "title": "بيانات مركز التدريب",
+        "note": "راجع التخصصات والتجهيزات والاعتمادات المتاحة",
+        "fields": [
+          "التخصصات والبرامج المقدمة",
+          "الموقع والقاعات والتجهيزات",
+          "المدربون والاعتمادات المعلنة",
+          "مواعيد الدراسة والتواصل والتسجيل"
+        ],
+        "kind": "training"
+      },
+      "ثلاجات": {title:"مواصفات الثلاجة",note:"حدد السعة ونظام التبريد والأبعاد واستهلاك الطاقة",fields:["الماركة والموديل والسعة باللتر","عدد الأبواب ونظام التبريد","الأبعاد واستهلاك الطاقة","الحالة والضمان والتوصيل"],kind:"appliance"},
+      "غسالات": {title:"بيانات الغسالة",note:"قارن السعة ونوع التحميل والبرامج وحالة الجهاز",fields:["الماركة والموديل وسعة التحميل","تحميل أمامي أو علوي","البرامج والسرعات واستهلاك المياه","الحالة والضمان والتوصيل"],kind:"appliance"},
+      "بوتاجازات وأفران": {title:"مواصفات أجهزة الطهي",note:"وضح نوع التشغيل والمقاسات والتجهيزات",fields:["الماركة والموديل وعدد الشعلات","غاز أم كهرباء ونوع الفرن","الأبعاد والتجهيزات","الحالة والضمان"],kind:"appliance"},
+      "تكييفات": {title:"بيانات التكييف",note:"اربط القدرة بالمساحة ونوع التشغيل",fields:["الماركة والموديل والقدرة بالحصان","بارد فقط أم بارد/ساخن","نوع الوحدة واستهلاك الطاقة","الحالة والضمان والتركيب"],kind:"appliance"},
+      "تلفزيونات وشاشات": {title:"مواصفات الشاشة",note:"حدد التقنية والحجم والدقة والاتصالات",fields:["الماركة والموديل ومقاس الشاشة","نوع الشاشة والدقة ومعدل التحديث","المنافذ والاتصال الذكي","الحالة والضمان والملحقات"],kind:"electronics"},
+      "خلاطات ومحضرات طعام": {title:"بيانات أجهزة تحضير الطعام",note:"حدد الوظائف والقدرة والسعة والملحقات",fields:["الماركة والموديل والقدرة","السعة والوظائف والسرعات","الملحقات والخامات","الحالة والضمان"],kind:"small-appliance"},
+      "حلل وطاسات": {title:"مواصفات أواني الطهي",note:"وضح الخامة والمقاس وعدد القطع",fields:["نوع الطقم وعدد القطع","الخامة والطبقات والطلاء","الأقطار والمقاسات","الحالة والعلامة التجارية"],kind:"kitchenware"},
+      "أطقم أطباق": {title:"بيانات أطقم المائدة",note:"حدد عدد القطع والخامة والاستخدام",fields:["عدد القطع ومكونات الطقم","الخامة والخامة الزخرفية","مناسب للاستخدام اليومي أو المناسبات","الحالة والماركة"],kind:"tableware"},
+      "أكواب وفناجين": {title:"مواصفات الأكواب والفناجين",note:"حدد الخامة والسعة والعدد",fields:["نوع القطع والسعة","الخامة والزخرفة","عدد القطع والتغليف","الحالة والماركة"],kind:"tableware"},
+      "ملاعق وشوك وسكاكين مائدة": {title:"مواصفات أدوات المائدة",note:"وضح الخامة والتشطيب وعدد القطع",fields:["عدد القطع ومكونات الطقم","نوع المعدن والتشطيب","التصميم والاستخدام","الحالة والماركة"],kind:"tableware"},
+      "مفروشات وأطقم سرير": {title:"بيانات المفروشات",note:"حدد المقاس والخامة ومكونات الطقم",fields:["نوع المفروشات ومقاس السرير","الخامة وعدد القطع","الألوان والتصميم","الحالة والمقاسات المتاحة"],kind:"home-textile"},
+      "نجف ووحدات إضاءة": {title:"مواصفات الإضاءة",note:"وضح نوع الإضاءة والأبعاد ومصدر الطاقة",fields:["نوع الوحدة والأبعاد","عدد مصادر الإضاءة والقدرة","الخامة واللون وطريقة التركيب","الحالة والملحقات"],kind:"lighting"},
+      "غرف نوم": {
+        "title": "مواصفات غرف النوم",
+        "note": "حدد المقاسات والخامات ومكونات المجموعة قبل الطلب",
+        "fields": [
+          "مكونات الغرفة وعدد القطع",
+          "الأبعاد ومقاسات السرير والتخزين",
+          "نوع الخشب والخامات والتشطيب",
+          "التفصيل أو الجاهز وموعد التركيب والضمان"
+        ],
+        "kind": "furniture"
+      },
+      "أثاث غرف المعيشة": {
+        "title": "تفاصيل أثاث غرف المعيشة",
+        "note": "وازن بين أبعاد المساحة والاستخدام والخامة",
+        "fields": [
+          "نوع القطع والتوزيع داخل الغرفة",
+          "الأبعاد والسعة وعدد المقاعد",
+          "الخامات والقماش والإسفنج والهيكل",
+          "التوصيل والتركيب والضمان"
+        ],
+        "kind": "furniture"
+      },
+      "مكاتب وكراسي": {
+        "title": "مواصفات المكاتب والكراسي",
+        "note": "وضح طبيعة الاستخدام والمقاسات واحتياجات بيئة العمل",
+        "fields": [
+          "نوع المكتب والكرسي والاستخدام",
+          "الأبعاد والارتفاعات وخصائص الضبط",
+          "الخامات والتحمل والتشطيب",
+          "العدد والتجميع والتوصيل والضمان"
+        ],
+        "kind": "office"
+      },
+      "تجهيز مقرات": {
+        "title": "نطاق تجهيز مقرات الشركات",
+        "note": "قسم التجهيز إلى عناصر قابلة للحصر والتوريد والتركيب",
+        "fields": [
+          "نوع المقر والمساحات ومخطط الفراغات",
+          "الأثاث والتجهيزات والأنظمة المطلوبة",
+          "الكميات والمواصفات والعينات المعتمدة",
+          "جدول التوريد والتركيب والاستلام"
+        ],
+        "kind": "office"
+      },
+      "تصميم وتنفيذ": {
+        "title": "بيانات التصميم والتنفيذ الداخلي",
+        "note": "اربط التصميم بالمخططات والخامات والجدول التنفيذي",
+        "fields": [
+          "المساحة والوظيفة والاحتياجات",
+          "المخططات والتصورات ونطاق التصميم",
+          "الخامات والعينات والتشطيبات",
+          "الجدول والتكلفة والإشراف والاستلام"
+        ],
+        "kind": "interior"
+      },
+      "حجوزات وإقامة": {
+        "title": "تفاصيل الحجز والإقامة",
+        "note": "اعرض تفاصيل الإقامة والتواريخ والشروط بوضوح",
+        "fields": [
+          "المنشأة ونوع الغرفة والطاقة الاستيعابية",
+          "تواريخ الوصول والمغادرة وعدد الضيوف",
+          "الخدمات المشمولة والوجبات والمرافق",
+          "السعر وسياسة الإلغاء والتأكيد"
+        ],
+        "kind": "stay"
+      },
+      "وحدات سياحية": {
+        "title": "بيانات الوحدة السياحية",
+        "note": "حدد مواصفات الوحدة وموقعها وفترة الانتفاع",
+        "fields": [
+          "نوع الوحدة والمساحة والطاقة الاستيعابية",
+          "الموقع والخدمات والمسافة من المرافق",
+          "الفترة المتاحة والتجهيزات",
+          "السعر والتأمين وشروط الاستخدام"
+        ],
+        "kind": "stay"
+      },
+      "تنظيم فعاليات": {
+        "title": "نطاق تنظيم الفعاليات",
+        "note": "حوّل متطلبات الفعالية إلى خدمات ومواعيد واضحة",
+        "fields": [
+          "نوع الفعالية والتاريخ وعدد الحضور",
+          "المكان والتجهيزات والصوت والإضاءة",
+          "الضيافة والتسجيل وإدارة الحضور",
+          "البرنامج والميزانية وخطة التنفيذ"
+        ],
+        "kind": "events"
+      },
+      "تجهيز وتشغيل": {
+        "title": "بيانات تجهيز وتشغيل المطاعم والكافيهات",
+        "note": "حدد نطاق التجهيز ومتطلبات التشغيل والتسليم",
+        "fields": [
+          "نوع النشاط والطاقة الاستيعابية",
+          "المعدات والأثاث والمرافق المطلوبة",
+          "التصميم والتراخيص والاشتراطات",
+          "التوريد والتركيب والتدريب وخطة التشغيل"
+        ],
+        "kind": "hospitality"
+      }
+    };
+    const specialtyRegistry = category === "المقاولات" ? constructionSpecialtyGuides
+      : category === "العقارات" ? propertySpecialtyGuides
+      : category === "التنمية الزراعية" ? agricultureSpecialtyGuides : {};
+    const g = specialtyRegistry[heading] || additionalSpecialtyGuides[heading] || guides[category];
+    if (!g) return "";
+    return '<section class="kom-leaf-guide kom-leaf-' + g.kind + '" data-specialty-guide="' + esc(heading) + '" aria-label="' + esc(g.title) + '"><div class="kom-leaf-guide-heading"><span>دليل التخصص</span><h2>' + esc(g.title) + '</h2><p>' + esc(g.note) + '</p></div><div class="kom-leaf-guide-items">' + g.fields.map((field,index) => '<div><b>' + (index+1) + '</b><span>' + esc(field) + '</span></div>').join("") + '</div></section>';
+  }
+  function renderSectionOverview(category,count) {
+    const profiles = {
+      "المقاولات": {
+        label:"مركز تنفيذ المشروعات",title:"ابدأ من بند العمل وليس من اسم الشركة",
+        copy:"قسّم نطاق المشروع إلى تخصصات واضحة، ثم انتقل إلى الفرع الدقيق لمراجعة الفرص ونطاق التنفيذ وشروط التعاقد.",
+        pillars:["أعمال تمهيدية وإنشائية","تشطيبات وكهروميكانيك","طرق وبنية تحتية وتوريدات"],
+        metrics:["تخصصات تنفيذية","نطاقات عمل","فرص بعد المراجعة"],layout:"engineering"
+      },
+      "العقارات": {
+        label:"دليل السوق العقاري",title:"اختر نوع التعامل ثم نوع الوحدة",
+        copy:"مسارات منفصلة للبيع والإيجار والعقارات التجارية، لتسهيل الوصول إلى الوحدة أو الأرض المناسبة.",
+        pillars:["بيع وشراء","إيجار سكني وتجاري","أراضٍ ووحدات إدارية"],metrics:["مسارات عقارية","أنواع وحدات","عروض بعد الاعتماد"],layout:"property"
+      },
+      "التنمية الزراعية": {
+        label:"بوابة الأراضي والتنمية",title:"من الأرض إلى فرصة الاستصلاح والإنتاج",
+        copy:"استكشف الأراضي الزراعية ومساحات الاستصلاح ومشروعات التنمية في المحافظات، مع توضيح طبيعة كل فرصة.",
+        pillars:["أراضٍ زراعية للبيع","استصلاح وتنمية","مزارع وإنتاج"],metrics:["مسارات زراعية","أنشطة تنمية","فرص موثقة"],layout:"agriculture"
+      },
+      "التجارة": {
+        label:"مركز التوريد والتجارة",title:"اعثر على المورد أو احتياج المشروع",
+        copy:"مسارات واضحة لمواد البناء والتشطيبات والمهمات والمعدات، لتسهيل مقارنة نطاق التوريد.",
+        pillars:["مواد البناء والتشطيب","كهرباء وميكانيكا","معدات وتأجير"],metrics:["فئات توريد","مجموعات منتجات","طلبات معتمدة"],layout:"supply"
+      },
+      "الخدمات": {
+        label:"دليل الخدمات المتخصصة",title:"خدمات منظمة حسب مجالها",
+        copy:"تصفح مقدمي الخدمات حسب النشاط، مع فصل الخدمات المهنية والتشغيلية والدعم الفني.",
+        pillars:["خدمات مهنية","تشغيل وصيانة","دعم وخدمات مساندة"],metrics:["مجالات خدمة","تخصصات","خدمات معتمدة"],layout:"services"
+      },
+      "الوظائف": {
+        label:"بوابة فرص العمل",title:"وظائف حسب المهنة والقطاع",
+        copy:"انتقل من القطاع إلى المهنة المطلوبة، وراجع تفاصيل الوظيفة قبل التقديم عند إتاحة التقديم.",
+        pillars:["هندسة وإدارة مشروعات","فنيون وحرفيون","إدارة ومبيعات وخدمات"],metrics:["قطاعات وظيفية","مسارات مهنية","إعلانات وظائف"],layout:"careers"
+      },
+      "الإعلانات": {
+        label:"مساحة الإعلانات",title:"إعلانات مرتبة حسب النشاط",
+        copy:"تصفح إعلانات الشركات والخدمات والعروض ضمن تصنيفات واضحة، مع إبراز حالة كل إعلان.",
+        pillars:["الشركات والأنشطة","الخدمات والعروض","الإعلانات المتخصصة"],metrics:["أقسام إعلانية","أنواع عروض","إعلانات منشورة"],layout:"ads"
+      },
+      "السيارات والنقل": {
+        label:"مركز المركبات والتنقل",title:"من المركبة إلى خدمات التشغيل والصيانة",
+        copy:"مسارات منفصلة للبيع والشراء وقطع الغيار والصيانة والنقل والتأجير، مع إبراز مواصفات المركبة ونوع الخدمة.",
+        pillars:["بيع وشراء المركبات","الصيانة وقطع الغيار","النقل والخدمات اللوجستية"],metrics:["مسارات المركبات","خدمات متخصصة","عروض بعد المراجعة"],layout:"mobility"
+      },
+      "الصناعة والتوريدات": {
+        label:"بوابة الصناعة والإمداد",title:"اربط احتياج الإنتاج بالمعدة والخامة المناسبة",
+        copy:"استكشف المعدات الصناعية والخامات والتصنيع حسب الطلب والصيانة، مع تنظيم المواصفات الفنية والكميات.",
+        pillars:["معدات وآلات الإنتاج","الخامات والمواد الأولية","التصنيع والتشغيل"],metrics:["مجالات صناعية","مجموعات توريد","طلبات معتمدة"],layout:"industry"
+      },
+      "التعليم والتدريب": {
+        label:"دليل التعلم والمهارات",title:"اختر مسارك التعليمي أو المهني",
+        copy:"مسارات للمدارس والتعليم المهني والدورات وتنمية المهارات، مع توضيح المستوى والمحتوى وطريقة الدراسة.",
+        pillars:["تعليم مدرسي ومؤسسي","تدريب مهني وتقني","دورات وتنمية مهارات"],metrics:["مسارات تعليمية","برامج ومهارات","جهات بعد المراجعة"],layout:"learning"
+      },
+      "الأثاث والتجهيزات": {
+        label:"مركز الأثاث والتجهيز",title:"جهّز المنزل أو مقر العمل حسب الاستخدام",
+        copy:"تصفح الأثاث المنزلي والمكتبي وتجهيز المنشآت والتفصيل والصيانة، مع فصل واضح بين الاستخدامات.",
+        pillars:["أثاث منزلي ومكتبي","تجهيز المحلات والمنشآت","تفصيل وصيانة"],metrics:["فئات تجهيز","أنواع استخدام","عروض معتمدة"],layout:"furnishing"
+      },
+      "السياحة والضيافة": {
+        label:"دليل الإقامة والضيافة",title:"خطط للإقامة والرحلات وخدمات الضيافة",
+        copy:"مسارات للإقامة والمنشآت الفندقية والرحلات وخدمات السفر والمطاعم والضيافة.",
+        pillars:["إقامة وفنادق","رحلات وبرامج سياحية","مطاعم وخدمات ضيافة"],metrics:["مسارات سياحية","خدمات ضيافة","عروض بعد المراجعة"],layout:"hospitality"
+      },
+      "المنزل والمطبخ والأجهزة": {
+        label:"دليل المنزل والمطبخ والأجهزة",title:"من الأجهزة الكبيرة إلى أدق أدوات المائدة",
+        copy:"تصفح الأجهزة الكهربائية وأدوات المطبخ وتجهيزات المنزل في مسارات منفصلة، مع مواصفات بحث تناسب كل منتج.",
+        pillars:["الأجهزة الكهربائية والمنزلية","أدوات ومستلزمات المطبخ","مستلزمات وتجهيزات المنزل"],metrics:["فئات منزلية","أنواع منتجات","عروض بعد المراجعة"],layout:"homegoods"
+      },
+    "المزيد": {
+        label:"مجالات إضافية",title:"مسارات أخرى داخل منصة كوم",
+        copy:"اكتشف المجالات الإضافية المنظمة في صفحات مستقلة، مع الحفاظ على سهولة الانتقال والرجوع.",
+        pillars:["السيارات والنقل","التعليم والتدريب","الأثاث والسياحة وغيرها"],metrics:["مجالات إضافية","مسارات فرعية","صفحات متخصصة"],layout:"more"
+      }
+    };
+    const p = profiles[category] || {
+      label:"دليل المجال",title:"استكشف المجال حسب التخصص",
+      copy:"اختر المسار المناسب للوصول إلى التفاصيل والفرص المرتبطة به.",
+      pillars:["تصفح التصنيفات","حدد التخصص","راجع التفاصيل"],metrics:["مسارات رئيسية","تخصصات","فرص معتمدة"],layout:"general"
+    };
+    return '<section class="kom-section-overview kom-overview-' + p.layout + '" aria-label="' + esc(p.label) + '"><div class="kom-overview-copy"><span class="kom-overview-label">' + esc(p.label) + '</span><h2>' + esc(p.title) + '</h2><p>' + esc(p.copy) + '</p><div class="kom-overview-pillars">' + p.pillars.map((item,index) => '<span><b>' + (index+1) + '</b>' + esc(item) + '</span>').join("") + '</div></div><div class="kom-overview-metrics"><div><strong>' + count + '</strong><span>' + esc(p.metrics[0]) + '</span></div><div><strong>' + p.pillars.length + '</strong><span>' + esc(p.metrics[1]) + '</span></div><div><strong>✓</strong><span>' + esc(p.metrics[2]) + '</span></div></div></section>';
+  }
+  function renderCategoryTools(count) {
+    return '<section class="kom-catalog-tools" aria-label="أدوات تصفح التخصصات"><label class="kom-catalog-search"><span aria-hidden="true">⌕</span><input type="search" data-catalog-search placeholder="ابحث داخل هذه التخصصات..." autocomplete="off" aria-label="ابحث داخل التخصصات"><kbd data-catalog-count>' + count + ' تخصص</kbd></label><span class="kom-tools-note">تصفية فورية داخل القسم الحالي</span><p class="kom-catalog-empty" data-catalog-empty hidden>لا توجد تخصصات مطابقة لعبارة البحث.</p></section>';
+  }
+  function renderOpportunityTools(count) {
+    return '<section class="kom-catalog-tools kom-opportunity-tools" aria-label="البحث في الفرص"><label class="kom-catalog-search"><span aria-hidden="true">⌕</span><input type="search" data-catalog-search placeholder="ابحث في الفرص المعروضة..." autocomplete="off" aria-label="ابحث في الفرص"><kbd data-catalog-count>' + count + ' فرصة</kbd></label><span class="kom-tools-note">تظهر الفرص المنشورة والمعتمدة فقط</span><p class="kom-catalog-empty" data-catalog-empty hidden>لا توجد فرص مطابقة لعبارة البحث.</p></section>';
+  }
   function renderOpportunityCards(items, path) {
     if (!items.length) return '<div class="empty empty-photo-state"><div class="empty-photo" style="background-image:url(&quot;' + photoFor((path || ["منصة كوم"]).slice(-1)[0],path || []) + '&quot;)"></div><div class="empty-copy"><strong>نجهز محتوى هذا التخصص</strong><p>تابعنا قريبًا للاطلاع على محتوى هذا المجال.</p></div></div>';
     return '<section class="opps">' + items.map(item => '<button class="opp opp-photo-card" type="button" data-opportunity="' + esc(item.id) + '" style="text-align:right;width:100%;cursor:pointer"><span class="opp-photo" style="background-image:url(&quot;' + (item.image || photoFor(item.title || "فرصة",item.categoryPath || path || [])) + '&quot;)"></span><div class="opp-icon">' + iconFor(item.title || "فرصة") + '</div><div class="opp-copy"><strong>' + esc(item.title) + '</strong><p>' + esc(item.location || "الموقع غير محدد") + '</p><span class="tag ' + (item.isSample ? "sample-tag" : "") + '">' + (item.isSample ? "نموذج توضيحي – غير حقيقي" : "فرصة معتمدة") + '</span></div></button>').join("") + '</section>';
@@ -769,6 +1339,22 @@
       try { navigate(decodeURIComponent(encoded).split("|")); } catch (_) { navigate(["الرئيسية"]); }
     }));
     app.querySelectorAll("[data-opportunity]").forEach(button => button.addEventListener("click",() => navigate([...path,"__opportunity__",button.dataset.opportunity])));
+    bindVehicleSearch();
+    const catalogSearch = app.querySelector("[data-catalog-search]");
+    if (catalogSearch) catalogSearch.addEventListener("input", () => {
+      const query = catalogSearch.value.trim().toLocaleLowerCase("ar");
+      const cards = [...app.querySelectorAll("[data-category-grid] .subcategory-card, .opps [data-opportunity]")];
+      let visible = 0;
+      cards.forEach(cardNode => {
+        const matches = !query || cardNode.textContent.toLocaleLowerCase("ar").includes(query);
+        cardNode.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      const count = app.querySelector("[data-catalog-count]");
+      if (count) count.textContent = visible + (app.querySelector("[data-category-grid]") ? " تخصص" : " فرصة");
+      const empty = app.querySelector("[data-catalog-empty]");
+      if (empty) empty.hidden = !query || visible !== 0;
+    });
     document.querySelectorAll(".navitem").forEach(button => button.classList.toggle("active",button.dataset.cat===path[0]));
   }
   function enhanceHome() {
