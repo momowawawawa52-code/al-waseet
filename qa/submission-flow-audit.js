@@ -26,8 +26,8 @@ assert.ok(submit.includes("remove_private_contact_or_direct_payment_details"), "
 assert.ok(submit.includes("category_not_available"), "The category must be verified as active");
 assert.ok(!submit.includes("SUPABASE_SERVICE_ROLE_KEY ="), "Service credentials must not be hardcoded");
 assert.ok(migration.includes("attributes jsonb not null default '{}'::jsonb"), "Specialty-specific attributes must be stored as JSON");
-assert.equal((migration.match(/\\bdo \\$\\$/g) || []).length, (migration.match(/\\n\\$\\$;/g) || []).length, "Every SQL DO block must use a balanced $ delimiter");
-assert.ok(!/\\bdo \\$\\n/.test(migration), "SQL DO blocks must not use an incomplete dollar-quote delimiter");
+assert.equal((migration.match(/\bdo \$\$/gi) || []).length, (migration.match(/\n\$\$;/g) || []).length, "Every SQL DO block must use a balanced $$ delimiter");
+assert.ok(!/\bdo \$(?!\$|[a-zA-Z_][\w]*\$)/i.test(migration), "SQL DO blocks must not use an incomplete dollar-quote delimiter");
 assert.ok(migration.includes("private.kom_submission_usage"), "Submission rate counters must be private");
 assert.ok(migration.includes("revoke all on table private.kom_submission_usage from public, anon, authenticated"), "Client roles must not read or alter quota counters");
 assert.ok(migration.includes("grant execute on function public.consume_kom_submission_quota"), "Only the server role receives quota RPC execution");
@@ -56,6 +56,11 @@ assert.ok(auth.includes('description.textContent = value'), "Specialty values mu
 assert.ok(auth.includes("#a52e32") && auth.includes("#fffdf9") && auth.includes("#78372f"), "Owner dashboard must follow the approved red, vanilla and brown palette");
 assert.ok(!auth.includes("background:rgba(5,20,48,.82)!important") && !auth.includes("background:#f4f7fc!important"), "Late owner-dashboard overrides must not reintroduce the rejected navy/blue palette");
 assert.ok(auth.includes("background:rgba(55,20,17,.76)!important") && auth.includes("background:#fffdf9!important"), "Owner dashboard overlay and card must retain the approved warm palette");
+const finalOwnerStyles = auth.slice(auth.indexOf("/* Unified owner console styling */"));
+assert.ok(!/#102b55|#1746a2|#2d6bd0|#f4f7fd|rgba\(8,24,53|rgba\(16,43,85/i.test(finalOwnerStyles), "Final owner-console overrides must not reintroduce the navy/blue palette");
+assert.ok(finalOwnerStyles.includes("linear-gradient(118deg,#78252b,#a52e32 62%,#c34a43)"), "Final owner-console hero must use the approved royal red palette");
+assert.equal((migration.match(/\bdo \$\$/gi) || []).length, 2, "The migration must contain both correctly quoted DO blocks");
+assert.ok(!/\bdo \$(?!\$|[a-zA-Z_][\w]*\$)/i.test(migration), "No malformed single-dollar DO delimiter may remain");
 assert.ok(auth.includes("role !== \"admin\""), "Dashboard access must verify the current profile role before opening");
 assert.ok(workflow.includes("deno check supabase/functions/kom-submit-opportunity/index.ts"), "Submission Edge Function must be type checked in CI");
 assert.ok(index.includes("window.KOM_PREVIEW_MODE=true"), "Preview must remain isolated from production data");
