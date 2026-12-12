@@ -171,7 +171,7 @@
     try {
       const [categoryResponse, opportunityResponse] = await Promise.all([
         fetch(KOM_SUPABASE_URL + "/rest/v1/categories?select=id,parent_id,name,icon_key,sort_order,is_active&is_active=eq.true&order=sort_order.asc", {headers}),
-        fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at,vehicle_type,vehicle_make,vehicle_model,vehicle_class,manufacture_year,vehicle_condition,asking_price,odometer_km,payload_tons,axles,passenger_capacity,transmission,fuel_type,usage_type&status=eq.approved&order=created_at.desc", {headers})
+        fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at,vehicle_type,vehicle_make,vehicle_model,vehicle_class,manufacture_year,vehicle_condition,asking_price,odometer_km,payload_tons,axles,passenger_capacity,transmission,fuel_type,usage_type&status=eq.approved&order=created_at.desc", {headers}).then(response => response.ok ? response : fetch(KOM_SUPABASE_URL + "/rest/v1/opportunities?select=id,category_id,title,description,governorate,city,site_address,work_scope,payment_terms,status,created_at&status=eq.approved&order=created_at.desc", {headers}))
       ]);
       if (!categoryResponse.ok) throw new Error("تعذر تحميل الأقسام: " + categoryResponse.status);
       if (!opportunityResponse.ok) throw new Error("تعذر تحميل الفرص المعتمدة: " + opportunityResponse.status);
