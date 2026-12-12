@@ -35,3 +35,10 @@ Status: review in progress; no production changes made.
 8. Submission rate limits fail closed if the quota service is unavailable.
 
 No migrations were applied, no Auth settings were changed, no Edge Function was deployed, and no branch was merged or published.
+
+
+## Owner moderation resilience follow-up — 2026-12-12
+- Wrapped the approval/rejection update in a guarded error path. If the request throws due to a network failure, the dashboard logs the error, shows that the result is unconfirmed, and re-enables the controls so the owner can refresh before retrying.
+- Extended `qa/submission-flow-audit.js` to guard the recovery message, control re-enablement, and separation between public opportunity fields and the protected private-contact query.
+- Re-audited the owner dashboard styles and removed late navy/blue overrides from the admin overlay and card; both now retain the approved warm red/vanilla/brown identity. Added regression assertions for those overrides.
+- These changes are staged on the development branch only. No live account session or database integration test has been performed. No CI run was returned for the newest commits at checkpoint time; do not mark these changes CI-verified until a run is observed.
