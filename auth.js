@@ -34,7 +34,8 @@
     .kom-auth-note{font-size:12px;color:#786b62;margin-top:12px}
     .kom-account-chip{font-size:12px;color:#684632;background:#f4e9dc;border:1px solid #eadfd1;border-radius:20px;padding:7px 12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
     .kom-account-chip:hover{background:#ead8c3}
-    .kom-admin-overlay{position:fixed;inset:0;background:#21150f99;z-index:1100;display:grid;place-items:center;padding:16px}\n    .kom-admin-overlay[hidden]{display:none!important}
+    .kom-admin-overlay{position:fixed;inset:0;background:#21150f99;z-index:1100;display:grid;place-items:center;padding:16px}
+    .kom-admin-overlay[hidden]{display:none!important}
     .kom-admin-card{width:min(100%,620px);max-height:90vh;overflow:auto;background:#fffdf9;border:1px solid #eadfd1;border-radius:22px;padding:24px;box-shadow:0 24px 70px #1d100b55;color:#30251f}
     .kom-admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
     .kom-admin-head h2{margin:0;color:#684632}
