@@ -8,8 +8,8 @@ const staffRoster = fs.readFileSync("supabase/migrations/202612120005_staff_rost
 
 assert.ok(migration.includes("private.kom_platform_owner_identity"), "A private owner identity anchor must exist");
 assert.ok(migration.includes("check (singleton)"), "The owner identity table must enforce one singleton row");
-assert.ok(!/\\b[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\b/i.test(migration), "No account UUID may be committed to the public migration");
-assert.ok(!/insert\\s+into\\s+private\\.kom_platform_owner_identity/i.test(migration), "Owner identity must be bootstrapped outside the public repository");
+assert.ok(!/\b[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/i.test(migration), "No account UUID may be committed to the public migration");
+assert.ok(!/insert\s+into\s+private\.kom_platform_owner_identity/i.test(migration), "Owner identity must be bootstrapped outside the public repository");
 assert.ok(migration.includes("revoke all on table private.kom_platform_owner_identity from public, anon, authenticated, service_role"), "No API role may mutate or read the owner identity table directly");
 assert.ok(migration.includes("oi.owner_user_id = (select auth.uid())"), "Owner checks must compare the authenticated user to the immutable owner identity");
 assert.ok(migration.includes("p.role = 'admin'"), "The designated owner must retain the admin role");
@@ -21,7 +21,7 @@ assert.ok(!/set role\s*=\s*'admin'|values\s*\([^)]*'admin'/i.test(staffRoster), 
 
 console.log("KOM immutable owner identity audit passed");
 console.log(JSON.stringify({
-  ownerIdentity: "single private UUID anchor",
+  ownerIdentity: "single private UUID anchor, securely bootstrapped",
   staffCanBecomeOwner: false,
   staffCanManagePayments: false,
   directClientOwnerTableAccess: false,
