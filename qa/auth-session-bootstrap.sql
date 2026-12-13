@@ -87,7 +87,9 @@ create or replace function private.guard_profile_role()
 returns trigger language plpgsql security definer set search_path = ''
 as $function$
 begin
-  if new.role is distinct from old.role and not private.is_platform_admin() then
+  if (select auth.uid()) is not null
+     and new.role is distinct from old.role
+     and not private.is_platform_admin() then
     raise insufficient_privilege using message = 'legacy profile role guard';
   end if;
   new.updated_at := now();
