@@ -20,5 +20,9 @@ for (const category of categories) {
 const finalGuardrail = css.slice(css.lastIndexOf("/* Final brand guardrail"));
 for (const color of ["#2367a8","#087f83","#39783d","#315a91","#76518a"]) assert.ok(!finalGuardrail.includes(color), "Cool accent reintroduced: " + color);
 for (const layout of ["grid-template-columns:1.12fr .88fr","grid-template-columns:.88fr 1.12fr","grid-template-columns:.78fr 1.22fr"]) assert.ok(css.includes(layout), "A specialist page layout was lost: " + layout);
+const theme = fs.readFileSync("kom-theme.css", "utf8");
+assert.match(theme, /\.kom-listing-shortcut\.is-request\{border-top-color:#8a949e\}/, "Request shortcut must use restrained silver accent");
+assert.match(theme, /\.kom-listing-intent-request\{background:#f0f2f4;color:#46515b;border-color:#c9d0d6\}/, "Request intent badge must use readable silver palette");
+assert.ok(!/\.kom-listing-shortcut\.is-request\{border-top:4px solid #(?:315b82|[0-9a-f]{6})\}/i.test(theme), "Request shortcut must not reintroduce a blue accent");
 console.log("KOM section brand palette audit passed");
 console.log(JSON.stringify({sectionIdentitiesChecked:categories.length,semanticTokensChecked:vars.length,allowedBrandColors:allowed.size,layoutsRetained:true,coolSectionAccentsBlocked:true},null,2));
