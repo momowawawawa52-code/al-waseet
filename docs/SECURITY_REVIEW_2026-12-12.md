@@ -65,3 +65,12 @@ This review is documentation only. It does not apply migrations, modify database
 - The active project has no support-request/ticket table and no reports table. Therefore `member_support` and `reports_view` cannot be safely wired to real operations yet; do not expose these capabilities as functional toggles.
 - Safe design boundary for `content_review`: if enabled later, it may provide read-only access to a narrow pending-review queue through an explicitly authorized server function returning only approved non-contact metadata. It must not grant direct table-wide SELECT, private-contact access, audit/moderation-log access, or approve/reject/update rights. Approval and publication remain owner-only.
 - Next work is to design and test that narrow read-only queue against a disposable PostgreSQL fixture, then define real data models before implementing member-support or reporting capabilities. No active-project SQL, migration, profile, policy, Auth setting, or deployment was changed during this inspection.
+
+
+## Owner dashboard verification and staff content-review grant UI — 2026-12-13
+
+- Owner dashboard entry now requires the authenticated backend RPC `public.is_kom_platform_owner()`, which uses SECURITY INVOKER and delegates to the immutable private owner identity predicate. Frontend profile role alone is no longer sufficient to open the owner console.
+- The owner roster UI can grant/revoke only `content_review`. It reads the current grant list from the owner-only RPC and writes changes through the owner-only audited permission RPC.
+- The capability is read-only triage. It does not grant approval/rejection/publishing, private contact access, exact address access, or audit/moderation log access.
+- `member_support` and `reports_view` remain intentionally unavailable until real support/report modules and data exist.
+- These are staged code and migration changes, not active production changes. The live Supabase project has not received the owner identity migration or staff permission migrations.
