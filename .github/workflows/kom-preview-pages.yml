@@ -223,6 +223,7 @@ jobs:
 
   deploy-live:
     name: Publish connected KOM production site after all checks pass
+    if: false
     needs: package-preview
     permissions:
       pages: write
