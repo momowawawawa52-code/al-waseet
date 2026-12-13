@@ -28,7 +28,10 @@ create table public.opportunities (
   created_at timestamptz not null default now()
 );
 insert into auth.users(id) values
-  ('00000000-0000-4000-8000-000000000002');
+  ('00000000-0000-4000-8000-000000000001'),
+  ('00000000-0000-4000-8000-000000000002'),
+  ('00000000-0000-4000-8000-000000000003'),
+  ('00000000-0000-4000-8000-000000000004');
 
 create or replace function auth.uid()
 returns uuid
@@ -58,11 +61,23 @@ create table public.audit_logs (
   created_at timestamptz not null default now()
 );
 
+-- Model the currently deployed admin-role check until the explicit lock migration.
 create or replace function private.is_platform_admin()
 returns boolean
 language sql
 stable
-as $$ select false $$;
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1 from public.profiles p
+    where p.id = (select auth.uid()) and p.role = 'admin'
+  );
+$;
+
+create trigger profiles_guard_role
+before update on public.profiles
+for each row execute function private.guard_profile_role();
 
 insert into public.profiles(id, display_name, role) values
   ('00000000-0000-4000-8000-000000000001', 'Owner test', 'admin'),
@@ -76,10 +91,8 @@ insert into public.profiles(id, display_name, role) values
 \ir ../../supabase/migrations/202612120004_staff_permission_foundation.sql
 \ir ../../supabase/migrations/202612120005_staff_roster_management.sql
 \ir ../../supabase/migrations/202612120006_owner_identity_lock.sql
--- The owner-identity migration must never guess or auto-seed a production owner.
--- Before the explicit disposable fixture bootstrap, even the admin-profile test account
--- must fail the owner predicate, and client/service roles must not insert an owner row.
--- Use a DO block because the shared test_assert helper is declared later in this file.
+-- Migration 006 creates the locked-down identity table but preserves current admin
+-- authorization until the explicit owner row is installed and migration 010 succeeds.
 do $owner_bootstrap_boundary$
 begin
   if exists (select 1 from private.kom_platform_owner_identity) then
@@ -87,8 +100,8 @@ begin
   end if;
 
   perform set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
-  if private.is_platform_admin() then
-    raise exception 'ASSERTION FAILED: admin profile became owner before explicit bootstrap';
+  if not private.is_platform_admin() then
+    raise exception 'ASSERTION FAILED: existing owner admin access was lost before bootstrap';
   end if;
 
   if has_table_privilege('anon', 'private.kom_platform_owner_identity', 'INSERT')
@@ -101,11 +114,19 @@ begin
 end
 $owner_bootstrap_boundary$;
 
--- Disposable CI fixture: explicitly designate the known owner test UUID after the migration.
--- Production owner bootstrap remains a separate private administrative operation.
+\ir ../../supabase/migrations/202612120007_private_opportunity_contacts.sql
+\ir ../../supabase/migrations/202612120008_quota_denial_no_consumption.sql
+\ir ../../supabase/migrations/202612120009_atomic_opportunity_submission.sql
+
+-- Disposable CI fixture only: explicitly designate the known owner test UUID.
+-- The production equivalent is a separate, manually verified private SQL step.
 insert into private.kom_platform_owner_identity(singleton, owner_user_id)
 values (true, '00000000-0000-4000-8000-000000000001');
--- Add a second admin only after the test fixture has explicitly designated the owner.
+
+\ir ../../supabase/migrations/202612130001_finalize_owner_identity_lock.sql
+
+-- The designated owner can now manage roles; the unrelated admin is not anchored.
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
 update public.profiles set role = 'admin' where id = '00000000-0000-4000-8000-000000000004';
 \ir ../../supabase/migrations/202612120007_private_opportunity_contacts.sql
 \ir ../../supabase/migrations/202612120008_quota_denial_no_consumption.sql
