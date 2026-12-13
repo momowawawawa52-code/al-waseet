@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 
 const sql = fs.readFileSync("supabase/migrations/202612120004_staff_permission_foundation.sql", "utf8");
 const roster = fs.readFileSync("supabase/migrations/202612120005_staff_roster_management.sql", "utf8");
-const ownerIdentity = fs.readFileSync("supabase/migrations/202612120006_owner_identity_lock.sql", "utf8");
+const ownerIdentity = fs.readFileSync("supabase/migrations/202612130001_finalize_owner_identity_lock.sql", "utf8");
 const auth = fs.readFileSync("auth.js", "utf8");
 
 assert.ok(sql.includes("create table if not exists private.kom_staff_permissions"), "Staff grants must live in a private table");
