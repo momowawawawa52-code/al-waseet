@@ -155,6 +155,15 @@ jobs:
             docs/CATEGORY_SEARCH_STANDARD.md
             docs/PHASE_13_PREVIEW_CHECKLIST.md
             supabase/migrations/202612120002_vehicle_search_fields.sql
+            supabase/migrations/202612120001_kom_ai_usage_quota.sql
+            supabase/migrations/202612120007_private_opportunity_contacts.sql
+            supabase/migrations/202612120008_quota_denial_no_consumption.sql
+            supabase/migrations/202612120009_atomic_opportunity_submission.sql
+            supabase/migrations/202612130001_finalize_owner_identity_lock.sql
+            supabase/functions/kom-opportunity-assistant/
+            supabase/functions/kom-submit-opportunity/
+            docs/OWNER_IDENTITY_BOOTSTRAP_RUNBOOK.md
+            docs/RELEASE_GATES_2026-12-13.md
             supabase/migrations/202612120003_listing_intent.sql
             supabase/migrations/202612120004_staff_permission_foundation.sql
             supabase/migrations/202612120005_staff_roster_management.sql
