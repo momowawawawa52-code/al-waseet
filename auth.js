@@ -3,7 +3,7 @@
   const PROJECT_URL = "https://zdjkjixxgsgzcxoyepss.supabase.co";
   const PUBLISHABLE_KEY = "sb_publishable_ld_ZfDSV9zSmOwuETSRQ3A_yQo5-Nxv";
   const OWNER_EMAIL = "momowawawawa52@gmail.com";
-  const SITE_URL = "https://momowawawawa52-code.github.io/al-waseet/";
+  const SITE_URL = new URL("./", window.location.href).toString();
   if (!window.supabase || typeof window.supabase.createClient !== "function") {
     console.error("Supabase Auth library did not load.");
     return;
