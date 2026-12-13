@@ -1,9 +1,9 @@
 name: Publish KOM public preview
 
+# Manual-only until the full authenticated production release is approved.
+# The current preview-only page intentionally disables sign-in and must not
+# overwrite the active public site on every source push.
 on:
-  push:
-    branches:
-      - work/kom-offer-request-foundation
   workflow_dispatch:
 
 permissions:
