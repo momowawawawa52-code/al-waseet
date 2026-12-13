@@ -143,6 +143,17 @@ values (true, '00000000-0000-4000-8000-000000000001');
 -- The designated owner can now manage roles; the unrelated admin is not anchored.
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
+do $owner_self_demotion$
+begin
+  begin
+    update public.profiles set role = 'member'
+    where id = '00000000-0000-4000-8000-000000000001';
+    raise exception 'ASSERTION FAILED: designated owner demoted their own profile';
+  exception when others then
+    if sqlerrm = 'ASSERTION FAILED: designated owner demoted their own profile' then raise; end if;
+  end;
+end
+$owner_self_demotion$;
 update public.profiles set role = 'admin' where id = '00000000-0000-4000-8000-000000000004';
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000004', false);
 do $unanchored_role_change$
