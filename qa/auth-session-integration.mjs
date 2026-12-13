@@ -92,7 +92,10 @@ psql(["--command", `
     ('${ids[1]}', 'Local member', 'member'),
     ('${ids[2]}', 'Local staff candidate', 'member'),
     ('${ids[3]}', 'Local unanchored admin', 'admin')
-  on conflict (id) do update set display_name = excluded.display_name, role = excluded.role;
+  on conflict (id) do update set
+    display_name = case when public.profiles.id = '${ids[1]}'
+      then public.profiles.display_name else excluded.display_name end,
+    role = excluded.role;
   insert into private.kom_platform_owner_identity(singleton, owner_user_id)
   values (true, '${ids[0]}');
 `]);
