@@ -73,4 +73,11 @@ insert into public.opportunities(
   'A sufficiently detailed pending opportunity used only for isolated authorization tests.',
   'pending'
 );
+insert into public.opportunity_private_contacts(
+  opportunity_id, contact_name, contact_phone
+) values (
+  '90000000-0000-4000-8000-000000000001',
+  'Private CI contact',
+  '01000000000'
+);
 
