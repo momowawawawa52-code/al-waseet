@@ -3,10 +3,10 @@
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
 
-const contacts = fs.readFileSync("supabase/migrations/202612120007_private_opportunity_contacts.sql", "utf8");
-const quota = fs.readFileSync("supabase/migrations/202612120008_quota_denial_no_consumption.sql", "utf8");
-const atomic = fs.readFileSync("supabase/migrations/202612120009_atomic_opportunity_submission.sql", "utf8");
-const integration = fs.readFileSync("qa/rls/staff-permissions.integration.sql", "utf8");
+const contacts = fs.readFileSync("supabase/migrations/202612120007_private_opportunity_contacts.sql", "utf8").toLowerCase();
+const quota = fs.readFileSync("supabase/migrations/202612120008_quota_denial_no_consumption.sql", "utf8").toLowerCase();
+const atomic = fs.readFileSync("supabase/migrations/202612120009_atomic_opportunity_submission.sql", "utf8").toLowerCase();
+const integration = fs.readFileSync("qa/rls/staff-permissions.integration.sql", "utf8").toLowerCase();
 const workflow = fs.readFileSync(".github/workflows/kom-preview-pages.yml", "utf8");
 
 // 007: contact data is isolated and only the immutable owner predicate can read it.
