@@ -82,6 +82,7 @@ jobs:
           test -f qa/auth-session-policies.sql
           test -f qa/auth-session-integration.mjs
           test -f qa/migration-version-audit.js
+          test -f qa/backup-runbook-audit.js
           test -f qa/category-migration.integration.sql
           test -f qa/submission-transaction.integration.sql
           test -f qa/owner-identity-lock-audit.js
@@ -97,6 +98,7 @@ jobs:
       - name: Run structure, mobile responsiveness, and practical-tools audit
         run: |
           node qa/migration-version-audit.js
+          node qa/backup-runbook-audit.js
           node qa/audit.js
           node qa/pwa-offline-icon-audit.js
           node qa/navigation-history-audit.js
