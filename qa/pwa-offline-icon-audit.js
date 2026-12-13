@@ -17,7 +17,7 @@ assert.equal(validAssets.length, 601, "Every approved icon must point to a safe 
 assert.equal(new Set(validAssets).size, 601, "Offline icon paths must be unique");
 const missingAssets = validAssets.filter((assetPath) => !fs.existsSync(assetPath));
 assert.deepEqual(missingAssets, [], "Every registered offline icon must exist in the repository");
-assert.ok(worker.includes('const CACHE_NAME = "kom-pwa-v9-live-auth";'), "Offline asset changes must activate a fresh cache version");
+assert.ok(worker.includes('const CACHE_NAME = "kom-pwa-v10-public-signup";'), "Offline asset changes must activate a fresh cache version");
 assert.ok(worker.includes('BASE_PATH + "icons/kom-icon-registry.json"'), "Service worker must precache the icon registry");
 assert.ok(worker.includes("const registry = await registryResponse.json()"), "Service worker must parse the approved icon registry");
 assert.ok(worker.includes("index += 24"), "Icon downloads must be bounded in batches");
