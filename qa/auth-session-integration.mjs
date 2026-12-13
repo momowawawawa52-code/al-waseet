@@ -101,8 +101,8 @@ const ownerContacts = await contactRows(owner.token);
 const memberContacts = await contactRows(member.token);
 const staffContacts = await contactRows(staff.token);
 const adminContacts = await contactRows(unanchoredAdmin.token);
-assert(ownerContacts.ok && Array.isArray(ownerContacts.data) && ownerContacts.data.length === 0,
-  "owner contact query is accessible (no contacts seeded in this test)");
+assert(ownerContacts.ok && Array.isArray(ownerContacts.data) && ownerContacts.data.length === 1,
+  "anchored owner JWT can read the private contact fixture");
 assert(memberContacts.ok && Array.isArray(memberContacts.data) && memberContacts.data.length === 0,
   "member JWT cannot read private contact details");
 assert(staffContacts.ok && Array.isArray(staffContacts.data) && staffContacts.data.length === 0,
