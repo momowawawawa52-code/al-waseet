@@ -1,0 +1,70 @@
+name: Publish KOM public preview
+
+# Manual-only until the full authenticated production release is approved.
+# The current preview-only page intentionally disables sign-in and must not
+# overwrite the active public site on every source push.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kom-public-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Prepare safe static preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Check out the approved preview branch
+        uses: actions/checkout@v4
+
+      - name: Enforce preview-only mode
+        run: |
+          grep -Fq 'window.KOM_PREVIEW_MODE=true' index.html
+          grep -Fq 'id="loginBtn" disabled' index.html
+          grep -Fq 'id="joinBtn" disabled' index.html
+          test -f navigation.js
+          test -d icons
+
+      - name: Assemble public static files only
+        run: |
+          mkdir -p dist
+          cp index.html app-install.js navigation.js kom-vehicle-catalog.js kom-ai-client.js kom-practical-tools.js service-worker.js *.css manifest.webmanifest dist/
+          cp -R icons dist/icons
+          touch dist/.nojekyll
+          if find dist -type f \( -name '*.sql' -o -name '*.env' -o -name '*secret*' \) | grep -q .; then
+            echo "Unexpected private/configuration file in public artifact"
+            exit 1
+          fi
+          test -f dist/index.html
+          test -f dist/service-worker.js
+
+      - name: Configure GitHub Pages metadata
+        uses: actions/configure-pages@v5
+
+      - name: Upload static preview artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    name: Publish public preview
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy preview to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

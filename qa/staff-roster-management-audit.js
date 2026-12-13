@@ -1,0 +1,31 @@
+"use strict";
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+const migration = fs.readFileSync("supabase/migrations/202612120005_staff_roster_management.sql", "utf8");
+
+assert.ok(migration.includes("public.get_kom_staff_roster()"), "Owner-only staff roster RPC must exist");
+const rosterStart = migration.indexOf("create or replace function public.get_kom_staff_roster()");
+const rosterEnd = migration.indexOf("$function$;", rosterStart);
+assert.ok(rosterStart >= 0 && rosterEnd > rosterStart, "Roster RPC must have a bounded function body");
+const rosterFunction = migration.slice(rosterStart, rosterEnd);
+assert.ok(rosterFunction.indexOf("if not private.is_platform_admin()") < rosterFunction.indexOf("return query"), "Roster authorization must run before any account rows are queried");
+assert.ok(rosterFunction.indexOf("if not private.is_platform_admin()") < rosterFunction.indexOf("select p.id"), "No roster fields may be read before the owner check");
+assert.ok(rosterFunction.includes("where p.role in ('member', 'moderator')") && rosterFunction.includes("limit 200"), "Roster query must be limited to ordinary members and moderators, with a hard row cap");
+assert.ok(migration.includes("revoke all on function public.get_kom_staff_roster() from public, anon"), "Anonymous callers must not execute the roster RPC");
+assert.ok(migration.includes("grant execute on function public.get_kom_staff_roster() to authenticated"), "Authenticated callers must still pass the owner check");
+
+assert.ok(migration.includes("Only the platform owner can view the staff roster"), "Only owner may list accounts");
+assert.ok(migration.includes("where p.role in ('member', 'moderator')"), "Roster must exclude owner/admin accounts");
+assert.ok(migration.includes("limit 200"), "Roster must be bounded");
+assert.ok(migration.includes("public.set_kom_staff_role("), "Owner-only staff role management RPC must exist");
+assert.ok(migration.includes("Only the platform owner can change staff roles"), "Only owner may change staff role");
+assert.ok(migration.includes("p_staff_user_id = (select auth.uid())"), "Owner cannot change their own role");
+assert.ok(migration.includes("v_target_role not in ('member', 'moderator')"), "RPC must refuse to demote or promote an admin");
+assert.ok(migration.includes("for update"), "Role changes must lock the target profile against concurrent updates");
+assert.ok(migration.includes("delete from private.kom_staff_permissions"), "Demoting a staff member must remove every granted capability");
+assert.ok(migration.includes("get diagnostics v_removed_permissions = row_count"), "Demotion audit must record how many capabilities were removed");
+assert.ok(migration.includes("staff_role_granted") && migration.includes("staff_role_revoked"), "Role changes must be audited");
+assert.ok(migration.includes("revoke all on function public.set_kom_staff_role(uuid, boolean) from public, anon"), "Anonymous users must not change staff roles");
+assert.ok(migration.includes("grant execute on function public.set_kom_staff_role(uuid, boolean) to authenticated"), "Authenticated callers must still pass the owner check");
+console.log("KOM staff roster management audit passed");
+console.log(JSON.stringify({rosterLimit:200,roleChoices:["member","moderator"],adminSelfChange:false,demotionRevokesAllCapabilities:true,ownerOnly:true},null,2));

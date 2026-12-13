@@ -7,10 +7,10 @@
   "dir": "rtl",
   "start_url": "/al-waseet/",
   "scope": "/al-waseet/",
-  "display": "browser",
+  "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#1746a2",
+  "background_color": "#FFF8ED",
+  "theme_color": "#B51F2A",
   "icons": [
     {
       "src": "/al-waseet/icons/icon-192.png",

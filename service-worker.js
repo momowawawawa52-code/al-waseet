@@ -1,18 +1,26 @@
 "use strict";
 
 // منصة كوم — resilient PWA cache
-const CACHE_NAME = "kom-pwa-v4";
+const CACHE_NAME = "kom-pwa-v8-live-auth";
 const BASE_PATH = new URL("./", self.location).pathname;
 const CORE_FILES = [
   BASE_PATH,
   BASE_PATH + "index.html",
   BASE_PATH + "kom-theme.css",
+  BASE_PATH + "kom-home-palette.css",
+  BASE_PATH + "kom-page-identities.css",
+  BASE_PATH + "kom-brand-tokens.css",
+  BASE_PATH + "kom-practical-tools.css",
   BASE_PATH + "manifest.webmanifest",
+  BASE_PATH + "icons/kom-icon-registry.json",
   BASE_PATH + "icons/app-icon.svg",
   BASE_PATH + "icons/icon-192.png",
   BASE_PATH + "icons/icon-512.png",
   BASE_PATH + "auth.js",
   BASE_PATH + "navigation.js",
+  BASE_PATH + "kom-vehicle-catalog.js",
+  BASE_PATH + "kom-ai-client.js",
+  BASE_PATH + "kom-practical-tools.js",
   BASE_PATH + "app-install.js"
 ];
 
@@ -32,6 +40,33 @@ self.addEventListener("install", (event) => {
         console.warn("KOM: precache skipped", path, error);
       }
     }));
+
+    // The category and specialty UI references the 601 approved SVG assets.
+    // Cache them in small batches so offline navigation can render the same
+    // icon library without creating an unbounded burst of requests.
+    try {
+      const registryResponse = await cache.match(BASE_PATH + "icons/kom-icon-registry.json");
+      if (registryResponse) {
+        const registry = await registryResponse.json();
+        const iconPaths = [...new Set((registry.items || [])
+          .map((item) => item && item.assetPath)
+          .filter((path) => typeof path === "string" && /^icons\/library\/[a-z0-9-]+\.svg$/.test(path)))];
+        for (let index = 0; index < iconPaths.length; index += 24) {
+          const batch = iconPaths.slice(index, index + 24);
+          await Promise.all(batch.map(async (assetPath) => {
+            const url = BASE_PATH + assetPath;
+            try {
+              const response = await fetch(url, { cache: "reload" });
+              if (response && response.ok) await cache.put(url, response);
+            } catch (error) {
+              console.warn("KOM: offline icon precache skipped", assetPath, error);
+            }
+          }));
+        }
+      }
+    } catch (error) {
+      console.warn("KOM: icon registry unavailable for offline precache", error);
+    }
 
     await self.skipWaiting();
   })());
