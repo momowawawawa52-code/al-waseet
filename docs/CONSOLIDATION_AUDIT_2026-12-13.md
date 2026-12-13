@@ -20,7 +20,7 @@
 
 ## جرد قاعدة البيانات
 - `manasakom` / ref `zdjkjixxgsgzcxoyepss`: ACTIVE_HEALTHY؛ الكود الحالي يشير إليه. يحتوي public.profiles (صف واحد)، public.categories (651)، public.opportunities (0)، moderation_events (0)، audit_logs (0)، opportunity_private_contacts (0)، وجدول حصة المساعد الخاص؛ Edge Function واحدة نشطة باسم kom-opportunity-assistant. هذه قاعدة التشغيل المرشحة، لكنها لا تحتوي حتى الآن كل الجداول التشغيلية التي ظهرت في قاعدة al-waseet القديمة.
-- `al-waseet` / ref `geyojkuacyjjiylzvlft`: ACTIVE_HEALTHY؛ لا يوجد مستخدم auth في الجدول، لكن لديها schema أوسع (company_profiles, company_members, opportunity_contacts, opportunity_media, inquiries, offers, favorites, commission_agreements, commission_payments, reports, notifications وغيرها) ودالتان Edge نشطتان. جميع جداول المجال الظاهرة أعدادها صفر. لا تحذف قبل نقل/إعادة بناء ما يلزم منها والتحقق من RLS والدوال.
+- `al-waseet` / ref `geyojkuacyjjiylzvlft`: ACTIVE_HEALTHY؛ يحتوي مستخدم Auth واحدًا وملف profile واحدًا و67 تصنيفًا نشطًا وفرصة واحدة معلقة (من 2026-12-04)، بالإضافة إلى schema أوسع (company_profiles, company_members, opportunity_contacts, opportunity_media, inquiries, offers, favorites, commission_agreements, commission_payments, reports, notifications وغيرها) ودالتين Edge نشطتين. لا تحذف قبل مراجعة الفرصة المعلقة، وعمل نسخة احتياطية، ومطابقة هوية المستخدم والتصنيفات.
 - `just-one-cent` / ref `zqvvklfbniznjjxbkgjz`: INACTIVE؛ محاولة قراءة الجداول أعادت خطأ عدم إتاحة قاعدة البيانات مؤقتًا. لا يمكن اعتماد حذفها قبل تأكيد حالتها ومحتواها.
 - لا يوجد مشروع Supabase development branch ظاهر في المشروع المرشح عند آخر فحص.
 - لا توجد أداة حذف مشروع Supabase في الاتصال الحالي؛ لا يمكن تنفيذ حذف المشاريع من هنا.
