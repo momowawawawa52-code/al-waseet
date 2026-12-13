@@ -38,3 +38,10 @@ This review is documentation only. It does not apply migrations, modify database
 - The owner identity migration deliberately creates no owner row. The disposable CI fixture inserts a test-only owner UUID; production owner bootstrap remains a separate controlled administrative operation and has not been performed.
 - Supabase Auth leaked-password protection remains disabled according to the prior live read-only review. No setting change was made. The live RLS matrix with separate real sessions and physical-device browser checks remain unverified.
 - No production migration, Auth setting, database row, role, deployment, or Pages publication was changed by this follow-up.
+
+## Owner-dashboard code review — 2026-12-13
+
+- Read-only inspection of `auth.js` confirms the current owner dashboard can load the staff roster and add/remove the moderator role through owner-only RPCs.
+- The UI explicitly tells the owner that adding a moderator does not grant operational permissions. It does not yet expose grant/revoke controls for `content_review`, `member_support`, or `reports_view`.
+- No permission grant UI was found in the inspected owner-dashboard code. This is consistent with the staged migration boundary: do not enable staff actions until each capability is connected to a server-side/RLS authorization check and tested with separate identities.
+- This review made no code or database changes; it prevents a misleading claim that granular staff delegation is already available in the product.
