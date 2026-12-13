@@ -55,6 +55,10 @@ jobs:
           test -f supabase/functions/kom-opportunity-assistant/logic.ts
           test -f supabase/migrations/202612120001_kom_ai_usage_quota.sql
           test -f qa/backend-audit.js
+          test -f supabase/config.toml
+          test -f qa/auth-session-bootstrap.sql
+          test -f qa/auth-session-policies.sql
+          test -f qa/auth-session-integration.mjs
           test -f qa/audit.js
           test -f qa/pwa-offline-icon-audit.js
           test -f qa/navigation-history-audit.js
@@ -134,6 +138,27 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes postgresql-client
           psql --host 127.0.0.1 --username postgres --dbname kom_test --set ON_ERROR_STOP=1 --file qa/rls/staff-permissions.integration.sql
+      - name: Set up pinned Supabase CLI for local-only Auth tests
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.4.0
+      - name: Start isolated local Supabase Auth and PostgREST
+        run: |
+          test ! -f supabase/.temp/project-ref
+          supabase start -x storage-api,imgproxy,realtime,studio,postgres-meta,edge-runtime,logflare,vector,supavisor,mailpit
+          supabase status -o env | tee /tmp/kom-supabase.env
+      - name: Run real Auth JWT and PostgREST RLS integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          set -a
+          source /tmp/kom-supabase.env
+          set +a
+          psql "$DB_URL" --set=ON_ERROR_STOP=1 --file qa/auth-session-bootstrap.sql
+          node qa/auth-session-integration.mjs
+      - name: Stop isolated Supabase stack
+        if: always()
+        run: supabase stop --no-backup || true
       - name: Upload preview as downloadable artifact
         uses: actions/upload-artifact@v4
         with:
