@@ -271,6 +271,8 @@ select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001
 select public.test_assert(private.is_platform_admin(), 'designated owner must be admin');
 select public.test_assert(private.has_kom_staff_permission('content_review'),
   'owner must pass the staff helper through owner authority');
+select public.test_assert(not private.has_kom_staff_permission('unknown_capability'),
+  'unknown capability keys must fail closed even for the owner');
 
 select public.test_assert(
   (select owner_user_id = '00000000-0000-4000-8000-000000000001'
