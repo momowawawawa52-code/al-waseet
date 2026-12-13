@@ -171,7 +171,7 @@ jobs:
           cp index.html app-install.js auth.js navigation.js kom-vehicle-catalog.js kom-ai-client.js kom-practical-tools.js service-worker.js *.css manifest.webmanifest dist/
           cp -R icons dist/icons
           touch dist/.nojekyll
-          if find dist -type f \\( -name '*.sql' -o -name '*.env' -o -name '*secret*' \\) | grep -q .; then
+          if find dist -type f \( -name '*.sql' -o -name '*.env' -o -name '*secret*' \) | grep -q .; then
             echo "Unexpected private/configuration file in public package"
             exit 1
           fi
