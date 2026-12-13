@@ -59,7 +59,7 @@ for (const scenario of [
   "quota counter rolls back with failed submission",
   "opportunity row rolls back after audit failure",
   "private contact row rolls back after audit failure"
-]) assert.ok(integration.includes(scenario), "PostgreSQL integration suite must cover: " + scenario);
+]) assert.ok(integration.includes(scenario.toLowerCase()), "PostgreSQL integration suite must cover: " + scenario);
 
 assert.ok(workflow.includes("qa/rls/staff-permissions.integration.sql"), "CI must execute the disposable PostgreSQL integration suite");
 console.log("KOM migrations 007–009 security and integration-coverage audit passed");
