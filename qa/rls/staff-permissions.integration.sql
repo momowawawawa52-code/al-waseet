@@ -184,7 +184,7 @@ insert into public.opportunities(
   id, manufacture_year, vehicle_condition, asking_price, odometer_km,
   payload_tons, axles, passenger_capacity, listing_type, attributes
 ) values
-  ('00000000-0000-4000-8000-000000000101', 1950, 'new', 0, 0, 0, 1, 1, 'request', '{}'::jsonb),
+  ('00000000-0000-4000-8000-000000000201', 1950, 'new', 0, 0, 0, 1, 1, 'request', '{}'::jsonb),
   ('00000000-0000-4000-8000-000000000102', 2100, 'used', 0, 0, 0, 12, 500, 'offer', '{}'::jsonb);
 
 insert into public.opportunity_private_contacts(opportunity_id, contact_name, contact_phone)
@@ -211,7 +211,7 @@ do $boundary$
 begin
   begin
     update public.opportunities set manufacture_year = 1949
-    where id = '00000000-0000-4000-8000-000000000101';
+    where id = '00000000-0000-4000-8000-000000000201';
     raise exception 'ASSERTION FAILED: invalid vehicle year update accepted';
   exception when check_violation then null;
   end;
@@ -352,7 +352,7 @@ insert into public.opportunities(
   id, owner_id, category_id, title, description, status, governorate, city,
   site_address, work_scope, quantity, payment_terms
 ) values (
-  '00000000-0000-4000-8000-000000000101',
+  '00000000-0000-4000-8000-000000000201',
   '00000000-0000-4000-8000-000000000002',
   1, 'Staff-safe pending fixture',
   'A pending opportunity with general scope details for read-only staff triage.',
@@ -360,7 +360,7 @@ insert into public.opportunities(
   'General finishing works', '1200 square meters', 'Monthly statements'
 );
 insert into public.opportunity_private_contacts(opportunity_id, contact_name, contact_phone)
-values ('00000000-0000-4000-8000-000000000101', 'Private contact fixture', '01012345678');
+values ('00000000-0000-4000-8000-000000000201', 'Private contact fixture', '01012345678');
 select public.test_assert(
   (select count(*) = 1 from public.get_kom_staff_review_queue()
    where title = 'Staff-safe pending fixture'),
