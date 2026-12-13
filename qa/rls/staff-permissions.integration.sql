@@ -305,6 +305,12 @@ begin
   exception when others then
     if sqlerrm = 'ASSERTION FAILED: unanchored admin unexpectedly changed staff permissions' then raise; end if;
   end;
+  begin
+    perform * from public.get_kom_staff_review_queue();
+    raise exception 'ASSERTION FAILED: unanchored admin unexpectedly read staff review queue';
+  exception when others then
+    if sqlerrm = 'ASSERTION FAILED: unanchored admin unexpectedly read staff review queue' then raise; end if;
+  end;
 end $unanchored_admin$;
 reset role;
 
@@ -326,6 +332,12 @@ begin
   exception when others then
     if sqlerrm = 'ASSERTION FAILED: ordinary member unexpectedly changed staff role' then raise; end if;
   end;
+  begin
+    perform * from public.get_kom_staff_review_queue();
+    raise exception 'ASSERTION FAILED: ordinary member unexpectedly read staff review queue';
+  exception when others then
+    if sqlerrm = 'ASSERTION FAILED: ordinary member unexpectedly read staff review queue' then raise; end if;
+  end;
 end $$;
 reset role;
 
@@ -336,6 +348,28 @@ select public.test_assert(public.set_kom_staff_role('00000000-0000-4000-8000-000
 select public.test_assert(public.set_kom_staff_permission(
   '00000000-0000-4000-8000-000000000003', 'content_review', true
 ), 'owner can grant an allowlisted capability to a moderator');
+insert into public.opportunities(
+  id, owner_id, category_id, title, description, status, governorate, city,
+  site_address, work_scope, quantity, payment_terms
+) values (
+  '00000000-0000-4000-8000-000000000101',
+  '00000000-0000-4000-8000-000000000002',
+  1, 'Staff-safe pending fixture',
+  'A pending opportunity with general scope details for read-only staff triage.',
+  'pending', 'Giza', '6 October', 'PRIVATE EXACT SITE ADDRESS',
+  'General finishing works', '1200 square meters', 'Monthly statements'
+);
+select public.test_assert(
+  (select count(*) = 1 from public.get_kom_staff_review_queue()
+   where title = 'Staff-safe pending fixture'),
+  'designated owner can read the narrow pending review queue');
+select public.test_assert(
+  position('site_address' in pg_get_function_result('public.get_kom_staff_review_queue()'::regprocedure)) = 0
+  and position('owner_id' in pg_get_function_result('public.get_kom_staff_review_queue()'::regprocedure)) = 0,
+  'staff review queue return type must omit exact address and owner identity');
+select public.test_assert(
+  not has_function_privilege('anon', 'public.get_kom_staff_review_queue()', 'EXECUTE'),
+  'anonymous users must not execute the staff review queue');
 
 -- Staff can pass only the granted capability; it cannot access owner RPCs or private rows.
 set role authenticated;
@@ -344,6 +378,13 @@ select public.test_assert(private.has_kom_staff_permission('content_review'),
   'moderator with explicit grant must pass the matching capability');
 select public.test_assert(not private.has_kom_staff_permission('member_support'),
   'moderator must not inherit ungranted capabilities');
+select public.test_assert(
+  (select count(*) = 1 from public.get_kom_staff_review_queue()
+   where title = 'Staff-safe pending fixture'),
+  'moderator with content_review can read only the narrow pending queue');
+select public.test_assert(
+  not has_table_privilege('authenticated', 'public.opportunity_private_contacts', 'SELECT'),
+  'staff session has no direct private-contact table access');
 do $$
 begin
   begin
