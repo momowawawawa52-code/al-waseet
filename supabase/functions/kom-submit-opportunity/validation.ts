@@ -60,5 +60,8 @@ export function isAllowedListingCategoryPath(path: string[]): boolean {
   if (path[0] === "التنمية الزراعية" && path[1] !== "الأراضي والاستصلاح الزراعي") {
     return false;
   }
+  if (path[0] === "المقاولات" && path[1] === "التوريدات والمعدات") {
+    return false;
+  }
   return path.every(part => typeof part === "string" && part.trim().length > 0);
 }
