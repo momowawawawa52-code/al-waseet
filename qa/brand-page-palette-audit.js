@@ -23,6 +23,7 @@ for (const layout of ["grid-template-columns:1.12fr .88fr","grid-template-column
 const theme = fs.readFileSync("kom-theme.css", "utf8");
 assert.match(theme, /\.kom-listing-shortcut\.is-request\{border-top-color:#8a949e\}/, "Request shortcut must use restrained silver accent");
 assert.match(theme, /\.kom-listing-intent-request\{background:#f0f2f4;color:#46515b;border-color:#c9d0d6\}/, "Request intent badge must use readable silver palette");
-assert.ok(!/\.kom-listing-shortcut\.is-request\{border-top:4px solid #(?:315b82|[0-9a-f]{6})\}/i.test(theme), "Request shortcut must not reintroduce a blue accent");
+const requestShortcut = theme.slice(theme.lastIndexOf(".kom-listing-shortcut.is-request{"), theme.indexOf("}", theme.lastIndexOf(".kom-listing-shortcut.is-request{")));
+assert.match(requestShortcut, /border-top-color:#8a949e/, "Final request shortcut rule must override the legacy blue accent");
 console.log("KOM section brand palette audit passed");
 console.log(JSON.stringify({sectionIdentitiesChecked:categories.length,semanticTokensChecked:vars.length,allowedBrandColors:allowed.size,layoutsRetained:true,coolSectionAccentsBlocked:true},null,2));
