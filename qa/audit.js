@@ -119,8 +119,8 @@ const pwaCore = serviceWorker.slice(pwaCoreStart, pwaCoreEnd);
 for (const asset of ["index.html","kom-theme.css","kom-home-palette.css","kom-page-identities.css","kom-brand-tokens.css","kom-practical-tools.css","manifest.webmanifest","icons/kom-icon-registry.json","icons/app-icon.svg","icons/icon-192.png","icons/icon-512.png","navigation.js","kom-vehicle-catalog.js","kom-ai-client.js","kom-practical-tools.js","app-install.js"]) { assert.ok(pwaCore.includes(JSON.stringify(asset)), "PWA offline core is missing " + asset); }
 assert.ok(serviceWorker.includes("cache.match(request, { ignoreSearch: true })"), "Offline lookup must ignore cache-busting query strings");
 assert.ok(serviceWorker.includes('cache.match(BASE_PATH + "index.html")'), "Offline navigation must fall back to cached home");
-assert.equal(appManifest.start_url, "/al-waseet/", "PWA start URL must match the GitHub Pages project path");
-assert.equal(appManifest.scope, "/al-waseet/", "PWA scope must match the GitHub Pages project path");
+assert.equal(appManifest.start_url, "./", "PWA start URL must be relative to the GitHub Pages project path");
+assert.equal(appManifest.scope, "./", "PWA scope must be relative to the GitHub Pages project path");
 
 console.log("KOM audit passed");
 console.log(JSON.stringify({
