@@ -7,7 +7,8 @@
   // Public catalogue scope: keep the platform focused on its safe core business areas.
   const SAFE_PUBLIC_ROOTS = new Set(["المقاولات","العقارات","التنمية الزراعية","الوظائف","السيارات والنقل","التعليم والتدريب","الأثاث والتجهيزات"]);
   const isSafeCategoryPath = path => Array.isArray(path) && SAFE_PUBLIC_ROOTS.has(path[0]) &&
-    (path[0] !== "التنمية الزراعية" || path[1] === "الأراضي والاستصلاح الزراعي");
+    (path[0] !== "التنمية الزراعية" || path[1] === "الأراضي والاستصلاح الزراعي") &&
+    (path[0] !== "المقاولات" || path[1] !== "التوريدات والمعدات");
 
   // Each level contains its real next level; leaves lead to the approved-opportunities list.
   let tree = {
@@ -173,6 +174,8 @@
   }
   tree["التنمية الزراعية"] = (tree["التنمية الزراعية"] || [])
     .filter(node => node.name === "الأراضي والاستصلاح الزراعي");
+  tree["المقاولات"] = (tree["المقاولات"] || [])
+    .filter(node => node.name !== "التوريدات والمعدات");
 
   // Public Supabase client configuration. Only the publishable key is used here.
   const KOM_SUPABASE_URL = "https://zdjkjixxgsgzcxoyepss.supabase.co";
@@ -202,6 +205,9 @@
       for (const root of safeRoots) {
         if (root.name === "التنمية الزراعية") {
           root.children = root.children.filter(node => node.name === "الأراضي والاستصلاح الزراعي");
+        }
+        if (root.name === "المقاولات") {
+          root.children = root.children.filter(node => node.name !== "التوريدات والمعدات");
         }
       }
       sortNodes(safeRoots);
