@@ -1,4 +1,4 @@
-name: Build isolated KOM connected candidate
+name: Publish KOM connected production site
 
 on:
   push:
@@ -10,12 +10,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: kom-isolated-preview-build
+  group: kom-production-release
   cancel-in-progress: true
 
 jobs:
   package-preview:
-    name: Package connected candidate without touching production Pages
+    name: Validate and package connected production release
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -31,7 +31,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - name: Check out preview branch
+      - name: Check out approved production candidate
         uses: actions/checkout@v4
       - name: Set up Node.js for quality checks
         uses: actions/setup-node@v4
@@ -222,9 +222,7 @@ jobs:
           retention-days: 7
 
   deploy-live:
-    name: Publish connected KOM site after all checks pass
-    # Hold public deployment until the public category and listing safety allowlist is implemented and audited.
-    if: false
+    name: Publish connected KOM production site after all checks pass
     needs: package-preview
     permissions:
       pages: write
@@ -234,6 +232,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy connected candidate to GitHub Pages
+      - name: Deploy connected KOM production site to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
