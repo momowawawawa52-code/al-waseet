@@ -348,19 +348,21 @@ select public.test_assert(public.set_kom_staff_role('00000000-0000-4000-8000-000
 select public.test_assert(public.set_kom_staff_permission(
   '00000000-0000-4000-8000-000000000003', 'content_review', true
 ), 'owner can grant an allowlisted capability to a moderator');
-insert into public.opportunities(
-  id, owner_id, category_id, title, description, status, governorate, city,
-  site_address, work_scope, quantity, payment_terms
-) values (
-  '00000000-0000-4000-8000-000000000201',
-  '00000000-0000-4000-8000-000000000002',
-  1, 'Staff-safe pending fixture',
-  'A pending opportunity with general scope details for read-only staff triage.',
-  'pending', 'Giza', '6 October', 'PRIVATE EXACT SITE ADDRESS',
-  'General finishing works', '1200 square meters', 'Monthly statements'
-);
+with inserted_review_fixture as (
+  insert into public.opportunities(
+    owner_id, category_id, title, description, status, governorate, city,
+    site_address, work_scope, quantity, payment_terms
+  ) values (
+    '00000000-0000-4000-8000-000000000002',
+    1, 'Staff-safe pending fixture',
+    'A pending opportunity with general scope details for read-only staff triage.',
+    'pending', 'Giza', '6 October', 'PRIVATE EXACT SITE ADDRESS',
+    'General finishing works', '1200 square meters', 'Monthly statements'
+  )
+  returning id
+)
 insert into public.opportunity_private_contacts(opportunity_id, contact_name, contact_phone)
-values ('00000000-0000-4000-8000-000000000201', 'Private contact fixture', '01012345678');
+select id, 'Private contact fixture', '01012345678' from inserted_review_fixture;
 select public.test_assert(
   (select count(*) = 1 from public.get_kom_staff_review_queue()
    where title = 'Staff-safe pending fixture'),
