@@ -223,7 +223,8 @@ jobs:
 
   deploy-live:
     name: Publish connected KOM site after all checks pass
-    if: github.event_name == 'push'
+    # Hold public deployment until the public category and listing safety allowlist is implemented and audited.
+    if: false
     needs: package-preview
     permissions:
       pages: write
