@@ -101,7 +101,7 @@ Deno.test("atomic authenticated opportunity submission contract",async(t)=>{
     await withHarness(call=>{
       if(call.url.endsWith("/auth/v1/user"))return jsonResponse({id:"verified-member-id"});
       if(call.url.includes("/rest/v1/profiles?"))return jsonResponse([{id:"verified-member-id"}]);
-      if(call.url.includes("/rest/v1/categories?"))return jsonResponse([{id:1}]);
+      if(call.url.includes("/rest/v1/categories?"))return jsonResponse([{id:1,parent_id:2,name:"التشطيبات"},{id:2,parent_id:null,name:"المقاولات"}]);
       if(call.url.endsWith("/rest/v1/rpc/submit_kom_opportunity"))return jsonResponse({code:"P0001",message:"submission_rate_limit"},400);
       return new Response("unexpected",{status:404});
     },async()=>{
@@ -113,7 +113,7 @@ Deno.test("atomic authenticated opportunity submission contract",async(t)=>{
     await withHarness(call=>{
       if(call.url.endsWith("/auth/v1/user"))return jsonResponse({id:"verified-member-id"});
       if(call.url.includes("/rest/v1/profiles?"))return jsonResponse([{id:"verified-member-id"}]);
-      if(call.url.includes("/rest/v1/categories?"))return jsonResponse([{id:1}]);
+      if(call.url.includes("/rest/v1/categories?"))return jsonResponse([{id:1,parent_id:2,name:"التشطيبات"},{id:2,parent_id:null,name:"المقاولات"}]);
       if(call.url.endsWith("/rest/v1/rpc/submit_kom_opportunity"))return jsonResponse({code:"23514",message:"audit insert failed"},500);
       return new Response("unexpected",{status:404});
     },async(calls)=>{
