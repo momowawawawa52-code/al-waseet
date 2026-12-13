@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: kom-isolated-preview-build
+  cancel-in-progress: true
+
 jobs:
   package-preview:
     name: Package preview without touching production Pages
