@@ -359,6 +359,8 @@ insert into public.opportunities(
   'pending', 'Giza', '6 October', 'PRIVATE EXACT SITE ADDRESS',
   'General finishing works', '1200 square meters', 'Monthly statements'
 );
+insert into public.opportunity_private_contacts(opportunity_id, contact_name, contact_phone)
+values ('00000000-0000-4000-8000-000000000101', 'Private contact fixture', '01012345678');
 select public.test_assert(
   (select count(*) = 1 from public.get_kom_staff_review_queue()
    where title = 'Staff-safe pending fixture'),
@@ -383,8 +385,8 @@ select public.test_assert(
    where title = 'Staff-safe pending fixture'),
   'moderator with content_review can read only the narrow pending queue');
 select public.test_assert(
-  not has_table_privilege('authenticated', 'public.opportunity_private_contacts', 'SELECT'),
-  'staff session has no direct private-contact table access');
+  (select count(*) = 0 from public.opportunity_private_contacts),
+  'moderator with content_review cannot read owner-only private contacts');
 do $$
 begin
   begin
