@@ -1,5 +1,5 @@
 import { assertEquals, assertThrows } from "jsr:@std/assert";
-import { boundedText, containsPrivateOrPaymentData, isValidPrivateContactPhone, normalizeArabicDigits, parseExpectedStartDate } from "./validation.ts";
+import { boundedText, containsPrivateOrPaymentData, isValidPrivateContactPhone, isAllowedListingCategoryPath, normalizeArabicDigits, parseExpectedStartDate } from "./validation.ts";
 
 Deno.test("normalizes Arabic-Indic digits without changing other characters", () => {
   assertEquals(normalizeArabicDigits("٠١٢٣٤٥٦٧٨٩"), "0123456789");
@@ -59,4 +59,15 @@ Deno.test("validates private contact phones by allowed characters and digit coun
   assertEquals(isValidPrivateContactPhone("----------"), false);
   assertEquals(isValidPrivateContactPhone("+()"), false);
   assertEquals(isValidPrivateContactPhone("01012abc678"), false);
+});
+
+Deno.test("limits public opportunity submissions to the platform's safe core categories", () => {
+  assertEquals(isAllowedListingCategoryPath(["المقاولات", "التشطيبات", "الرخام والجرانيت"]), true);
+  assertEquals(isAllowedListingCategoryPath(["العقارات", "بيع العقارات"]), true);
+  assertEquals(isAllowedListingCategoryPath(["التنمية الزراعية", "الأراضي والاستصلاح الزراعي"]), true);
+  assertEquals(isAllowedListingCategoryPath(["التنمية الزراعية", "المحاصيل والإنتاج النباتي"]), false);
+  assertEquals(isAllowedListingCategoryPath(["التجارة", "منتجات عامة"]), false);
+  assertEquals(isAllowedListingCategoryPath(["الخدمات", "خدمات عامة"]), false);
+  assertEquals(isAllowedListingCategoryPath(["المقاولات"]), false);
+  assertEquals(isAllowedListingCategoryPath([]), false);
 });
