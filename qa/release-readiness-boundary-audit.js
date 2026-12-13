@@ -24,8 +24,10 @@ assert.equal(permissionConstraint, "'content_review', 'member_support', 'reports
 assert.ok(staffRoster.includes("v_target_role not in ('member', 'moderator')"), "Roster management must never promote staff to admin");
 assert.ok(staffPermissions.includes("create or replace function private.has_kom_staff_permission"), "Granular staff permission helper must be defined");
 assert.ok(staffRoster.includes("if not private.is_platform_admin()"), "Staff roster and role management must remain owner-only");
-assert.ok(auth.includes("صلاحيات الوظائف ما زالت متوقفة"), "Owner UI must clearly disclose that staff capabilities are not operational yet");
-assert.ok(!auth.includes('client.rpc("set_kom_staff_permission"'), "Owner UI must not grant inactive staff capabilities before access-control integration");
+assert.ok(auth.includes("المتاح حاليًا صلاحية مراجعة المحتوى للقراءة والفرز فقط"), "Owner UI must disclose the sole scoped staff capability");
+assert.ok(auth.includes('client.rpc("is_kom_platform_owner")'), "Owner dashboard must verify immutable owner identity through the backend");
+assert.ok(auth.includes('client.rpc("set_kom_staff_permission"') && auth.includes('p_permission_key: "content_review"'), "Owner UI must manage only the wired content-review capability through its guarded RPC");
+assert.ok(!auth.includes('p_permission_key: "member_support"') && !auth.includes('p_permission_key: "reports_view"'), "Unimplemented support and reports capabilities must remain unavailable");
 
 console.log("KOM release boundary audit passed");
 console.log(JSON.stringify({
