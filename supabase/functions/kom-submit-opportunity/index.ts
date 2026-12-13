@@ -1,5 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { boundedText, containsPrivateOrPaymentData, isValidPrivateContactPhone, parseExpectedStartDate } from "./validation.ts";
+import { boundedText, containsPrivateOrPaymentData, isValidPrivateContactPhone, isAllowedListingCategoryPath, parseExpectedStartDate } from "./validation.ts";
 
 const ALLOWED_ORIGIN = "https://momowawawawa52-code.github.io";
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Vary": "Origin" };
@@ -135,13 +135,29 @@ export async function handleSubmitOpportunity(req: Request): Promise<Response> {
     const profiles = await profileResponse.json();
     if (!Array.isArray(profiles) || profiles.length !== 1) return reply({ error: "profile_required" }, 403, origin);
 
-    const categoryResponse = await fetch(supabaseUrl + "/rest/v1/categories?select=id&id=eq." + categoryId + "&is_active=eq.true", {
+    const categoryResponse = await fetch(supabaseUrl + "/rest/v1/categories?select=id,parent_id,name&is_active=eq.true&limit=1000", {
       headers: { apikey: publishableKey },
       signal: AbortSignal.timeout(8000),
     });
     if (!categoryResponse.ok) return reply({ error: "category_verification_failed" }, 503, origin);
-    const categories = await categoryResponse.json();
-    if (!Array.isArray(categories) || categories.length !== 1) return reply({ error: "category_not_available" }, 400, origin);
+    const categoryRows = await categoryResponse.json();
+    if (!Array.isArray(categoryRows)) return reply({ error: "category_verification_failed" }, 503, origin);
+    const categoriesById = new Map(categoryRows.map((row: Record<string, unknown>) => [Number(row.id), row]));
+    const categoryPath: string[] = [];
+    let currentCategory = categoriesById.get(categoryId);
+    let reachedCategoryRoot = false;
+    for (let depth = 0; currentCategory && depth < 12; depth++) {
+      if (typeof currentCategory.name !== "string") break;
+      categoryPath.unshift(currentCategory.name);
+      if (currentCategory.parent_id === null) {
+        reachedCategoryRoot = true;
+        break;
+      }
+      currentCategory = categoriesById.get(Number(currentCategory.parent_id));
+    }
+    if (!reachedCategoryRoot || !isAllowedListingCategoryPath(categoryPath)) {
+      return reply({ error: "category_not_available" }, 400, origin);
+    }
 
     const opportunity: Record<string, unknown> = {
       category_id: categoryId,
