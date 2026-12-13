@@ -53,3 +53,21 @@ $function$;
 
 comment on table private.kom_platform_owner_identity is
   'Single immutable platform-owner identity anchor. Only the designated owner UUID can pass private.is_platform_admin(); staff permissions never confer owner authority.';
+
+
+-- Narrow authenticated owner-verification RPC for the browser dashboard.
+-- Invoker security keeps the private owner predicate as the authorization source.
+create or replace function public.is_kom_platform_owner()
+returns boolean
+language sql
+stable
+security invoker
+set search_path = ''
+as $function$
+  select private.is_platform_admin();
+$function$;
+
+revoke all on function public.is_kom_platform_owner() from public, anon;
+grant usage on schema private to authenticated;
+grant execute on function private.is_platform_admin() to authenticated;
+grant execute on function public.is_kom_platform_owner() to authenticated;
