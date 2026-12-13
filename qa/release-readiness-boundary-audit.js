@@ -18,9 +18,7 @@ assert.ok(!/supabase\s+(db\s+push|migration\s+up)|supabase.com\/dashboard|peacei
   "Connected deployment must not mutate the production database or use an alternate Pages publisher");
 assert.ok(workflow.includes("deploy-live:"), "A dedicated live Pages deployment job must exist");
 assert.ok(workflow.includes("needs: package-preview"), "Live deployment must wait for the full validation and packaging job");
-assert.ok(!workflow.includes("if: false"), "Production deployment must be enabled after the approved catalogue and release checks are in place");
-assert.ok(workflow.includes("needs: package-preview"), "Production deployment must remain strictly dependent on the complete validation job");
-assert.ok(workflow.includes("uses: actions/deploy-pages@v4"), "Production deployment must use the official Pages deployment action");
+assert.ok(workflow.includes("if: false"), "Public deployment must remain held until the age-appropriate public access safeguards and manual release checks are complete");
 assert.ok(workflow.includes("uses: actions/deploy-pages@v4"), "Live deployment must use the official GitHub Pages deploy action");
 assert.ok(!/OPENAI_API_KEY\s*[:=]/i.test(workflow), "Workflow must not inject an external model secret");
 assert.ok(backend.includes('Deno.env.get("KOM_AI_ENABLED") === "true"'), "External AI must remain explicitly opt-in");
@@ -44,7 +42,7 @@ console.log(JSON.stringify({
   ownerConsoleStylesheetBoundary: "verified",
   connectedCandidate: true,
   productionDatabaseMutation: false,
-  productionPagesDeployment: true,
+  productionPagesDeployment: false,
   liveAuthEnabledInCandidate: true,
   externalAiDefault: "disabled",
   ownerIdentityBootstrap: "separate verified step",
