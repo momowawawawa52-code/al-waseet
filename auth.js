@@ -448,9 +448,18 @@
       return;
     }
 
+    const { data: permissionData, error: permissionError } = await client.rpc("get_kom_staff_permissions");
+    if (permissionError) {
+      console.error("KOM staff permissions load failed:", permissionError);
+      status.textContent = "تعذر تحميل صلاحيات الفريق بأمان. لم نعرض مفاتيح صلاحيات غير مؤكدة.";
+      return;
+    }
+    const grantedContentReview = new Set((permissionData || [])
+      .filter(item => item.permission_key === "content_review")
+      .map(item => item.staff_user_id));
     const roster = rosterData || [];
     status.textContent = "الحسابات المعروضة: " + roster.length +
-      " — تعيين صفة الموظف لا يمنحه صلاحيات تشغيلية؛ صلاحيات الوظائف ما زالت متوقفة لحين ربطها واختبارها أمنيًا.";
+      " — المتاح حاليًا صلاحية مراجعة المحتوى للقراءة والفرز فقط؛ الاعتماد والنشر والبيانات الخاصة للمالك وحده.";
     if (!roster.length) {
       const empty = document.createElement("p");
       empty.className = "kom-staff-empty";
@@ -503,9 +512,44 @@
       const note = document.createElement("p");
       note.className = "kom-staff-empty";
       note.textContent = member.role === "moderator"
-        ? "صلاحيات مراجعة المحتوى وخدمة الأعضاء والتقارير غير مفعّلة بعد. لن نعرض مفاتيح صلاحيات قبل ربطها فعليًا بسياسات الوصول واختبارها."
+        ? "الموظف لا يملك اعتماد أو رفض أو نشر الفرص، ولا يرى بيانات التواصل أو سجلات الإدارة."
         : "عضو عادي — لا توجد له صلاحيات إدارية.";
       card.append(note);
+      if (member.role === "moderator") {
+        const permissionLabel = document.createElement("label");
+        permissionLabel.className = "kom-staff-permission";
+        const permissionToggle = document.createElement("input");
+        permissionToggle.type = "checkbox";
+        permissionToggle.checked = grantedContentReview.has(member.staff_user_id);
+        permissionToggle.setAttribute("aria-label", "صلاحية مراجعة المحتوى للقراءة فقط");
+        const permissionText = document.createElement("span");
+        permissionText.textContent = "مراجعة المحتوى — قراءة وفرز فقط";
+        permissionLabel.append(permissionToggle, permissionText);
+        const permissionRow = document.createElement("div");
+        permissionRow.className = "kom-staff-permissions";
+        permissionRow.append(permissionLabel);
+        card.append(permissionRow);
+        permissionToggle.addEventListener("change", async () => {
+          const enabled = permissionToggle.checked;
+          permissionToggle.disabled = true;
+          const { error: grantError } = await client.rpc("set_kom_staff_permission", {
+            p_staff_user_id: member.staff_user_id,
+            p_permission_key: "content_review",
+            p_enabled: enabled
+          });
+          if (grantError) {
+            console.error("KOM content review permission update failed:", grantError);
+            permissionToggle.checked = !enabled;
+            status.textContent = "لم يتم تأكيد تغيير الصلاحية. أعد تحميل القائمة للتحقق من الحالة الفعلية.";
+            permissionToggle.disabled = false;
+            return;
+          }
+          status.textContent = enabled
+            ? "تم منح صلاحية مراجعة المحتوى للقراءة والفرز فقط."
+            : "تم سحب صلاحية مراجعة المحتوى.";
+          permissionToggle.disabled = false;
+        });
+      }
       list.append(card);
     });
   }
@@ -514,11 +558,17 @@
     const { data: sessionData } = await client.auth.getSession();
     const user = sessionData.session?.user;
     if (!user) { open("login"); showMessage("سجّل الدخول بحساب المالك أولًا.", true); return; }
-    const { data: profile, error } = await client.from("profiles")
-      .select("role,display_name").eq("id", user.id).maybeSingle();
-    if (error || profile?.role !== "admin") {
+    const { data: ownerVerified, error: ownerCheckError } = await client.rpc("is_kom_platform_owner");
+    if (ownerCheckError || ownerVerified !== true) {
       adminOverlay.hidden = true;
-      alert("تعذر التحقق من صلاحية المالك. لم يتم فتح لوحة الإدارة.");
+      alert("تعذر التحقق من هوية مالك المنصة من الخادم. لم يتم فتح لوحة الإدارة.");
+      return;
+    }
+    const { data: profile, error } = await client.from("profiles")
+      .select("display_name").eq("id", user.id).maybeSingle();
+    if (error || !profile) {
+      adminOverlay.hidden = true;
+      alert("تعذر تحميل بيانات حساب المالك. لم يتم فتح لوحة الإدارة.");
       return;
     }
     adminOverlay.querySelector("#komAdminWelcome").textContent =
