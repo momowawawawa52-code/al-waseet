@@ -95,6 +95,9 @@ psqlFile("supabase/migrations/20261212000750_private_opportunity_contacts.sql");
 psqlFile("supabase/migrations/202612120008_quota_denial_no_consumption.sql");
 psqlFile("supabase/migrations/202612120009_atomic_opportunity_submission.sql");
 psqlFile("qa/auth-session-policies.sql", ["--set", `member_user_id=${ids[1]}`]);
+// Tables and policies are added after PostgREST starts; refresh its schema cache.
+psql(["--command", "notify pgrst, 'reload schema';"]);
+await new Promise(resolve => setTimeout(resolve, 500));
 
 const grantStaff = await request("/rest/v1/rpc/set_kom_staff_role", {
   method: "POST", token: owner.token,
@@ -115,7 +118,7 @@ const memberContacts = await contactRows(member.token);
 const staffContacts = await contactRows(staff.token);
 const adminContacts = await contactRows(unanchoredAdmin.token);
 assert(ownerContacts.ok && Array.isArray(ownerContacts.data) && ownerContacts.data.length === 1,
-  "only the anchored owner JWT can read private contact details");
+  `only the anchored owner JWT can read private contact details (HTTP ${ownerContacts.status}; ${JSON.stringify(ownerContacts.data).slice(0, 500)})`);
 assert(memberContacts.ok && Array.isArray(memberContacts.data) && memberContacts.data.length === 0,
   "member JWT cannot read private contact details");
 assert(staffContacts.ok && Array.isArray(staffContacts.data) && staffContacts.data.length === 0,
