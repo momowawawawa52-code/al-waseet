@@ -106,8 +106,11 @@ assert.equal((migration.match(/\bdo \$\$/gi) || []).length, 2, "The migration mu
 assert.ok(!/\bdo \$(?!\$|[a-zA-Z_][\w]*\$)/i.test(migration), "No malformed single-dollar DO delimiter may remain");
 assert.ok(auth.includes("ownerVerified !== true"), "Dashboard access must fail closed unless the backend confirms immutable owner identity");
 assert.ok(workflow.includes("deno check supabase/functions/kom-submit-opportunity/index.ts"), "Submission Edge Function must be type checked in CI");
-assert.ok(index.includes("window.KOM_PREVIEW_MODE=true"), "Preview must remain isolated from production data");
-assert.ok(!index.includes("auth.js"), "Preview must not load the production authentication client");
+assert.ok(index.includes("window.KOM_PREVIEW_MODE=false"), "Connected candidate must enable the guarded live submission path");
+assert.ok(index.includes("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"), "Connected candidate must load the supported Supabase browser client");
+assert.ok(index.includes('./auth.js?v=kom-live-auth-1'), "Connected candidate must load the owner authentication and moderation client");
+assert.ok(!/id="loginBtn"[^>]*disabled/.test(index), "Owner login must be available in the connected candidate");
+assert.ok(!/id="joinBtn"[^>]*disabled/.test(index), "Owner account entry must be available in the connected candidate");
 const ownerGateStart = auth.indexOf("async function openOwnerDashboard()");
 const ownerGateEnd = auth.indexOf("async function refreshAccount", ownerGateStart);
 const ownerGate = auth.slice(ownerGateStart, ownerGateEnd);
