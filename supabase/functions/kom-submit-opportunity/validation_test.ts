@@ -66,6 +66,7 @@ Deno.test("limits public opportunity submissions to the platform's safe core cat
   assertEquals(isAllowedListingCategoryPath(["العقارات", "بيع العقارات"]), true);
   assertEquals(isAllowedListingCategoryPath(["التنمية الزراعية", "الأراضي والاستصلاح الزراعي"]), true);
   assertEquals(isAllowedListingCategoryPath(["التنمية الزراعية", "المحاصيل والإنتاج النباتي"]), false);
+  assertEquals(isAllowedListingCategoryPath(["المقاولات", "التوريدات والمعدات", "معدات موقع"]), false);
   assertEquals(isAllowedListingCategoryPath(["التجارة", "منتجات عامة"]), false);
   assertEquals(isAllowedListingCategoryPath(["الخدمات", "خدمات عامة"]), false);
   assertEquals(isAllowedListingCategoryPath(["المقاولات"]), false);
