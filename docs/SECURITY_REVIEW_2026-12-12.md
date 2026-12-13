@@ -74,3 +74,13 @@ This review is documentation only. It does not apply migrations, modify database
 - The capability is read-only triage. It does not grant approval/rejection/publishing, private contact access, exact address access, or audit/moderation log access.
 - `member_support` and `reports_view` remain intentionally unavailable until real support/report modules and data exist.
 - These are staged code and migration changes, not active production changes. The live Supabase project has not received the owner identity migration or staff permission migrations.
+
+
+## نتيجة CI النهائية — 2026-12-13
+
+- اجتاز الالتزام `bcd034563a412e887dd5f0bc8f6617f61596af72` تشغيل GitHub Actions #1063 بنجاح كامل، بما في ذلك تدقيق الواجهة، فحص Edge Function، واختبارات PostgreSQL المعزولة لحدود المالك والموظفين.
+- لوحة المالك تعتمد الآن على `public.is_kom_platform_owner()` للتحقق من هوية المالك المثبتة في جدول خاص؛ صفة admin وحدها لا تكفي.
+- يمكن للمالك إدارة `content_review` فقط من واجهة الفريق، وتُدار المنحة/السحب عبر RPCs محمية ومسجلة في audit log. هذه القدرة تمنح قراءة قائمة انتظار محدودة فقط، ولا تسمح بالنشر أو الاعتماد أو الرفض أو قراءة جهات الاتصال الخاصة.
+- تظل `member_support` و`reports_view` غير متاحتين حتى بناء وحدات دعم وتقارير حقيقية.
+- هذه التعديلات لا تزال staged في GitHub. لا توجد migrations مطبقة على Supabase الحية، ولا تغييرات على Auth أو النشر.
+- حزمة المعاينة: artifact `16649752901`، صالحة حتى 2026-12-20؛ ليست إصدارًا منشورًا.
