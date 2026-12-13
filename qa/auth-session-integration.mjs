@@ -91,6 +91,14 @@ psql(["--command", `
 `]);
 
 psqlFile("supabase/migrations/202612130001_activate_owner_identity.sql");
+psql([
+  "--command",
+  "do $trigger_check$ declare v_count integer; v_update_trigger boolean; begin " +
+    "select count(*), coalesce(bool_or((tgtype & 16) = 16), false) into v_count, v_update_trigger " +
+    "from pg_trigger where tgrelid = 'public.profiles'::regclass and not tgisinternal and tgname = 'profiles_guard_role'; " +
+    "if v_count <> 1 or not v_update_trigger then raise exception 'expected exactly one all-column profiles_guard_role trigger'; end if; " +
+  "end $trigger_check$;"
+]);
 psqlFile("supabase/migrations/20261212000750_private_opportunity_contacts.sql");
 psqlFile("supabase/migrations/202612120008_quota_denial_no_consumption.sql");
 psqlFile("supabase/migrations/202612120009_atomic_opportunity_submission.sql");
@@ -147,6 +155,15 @@ const ownerApproval = await tryApproval(owner.token);
 assert(ownerApproval.ok && Array.isArray(ownerApproval.data) && ownerApproval.data.length === 1
   && ownerApproval.data[0].status === "approved",
   "anchored owner JWT can approve an opportunity");
+
+const displayNameUpdate = await request(`/rest/v1/profiles?id=eq.${ids[1]}`, {
+  method: "PATCH", token: member.token,
+  body: { display_name: "Updated member display name" }, prefer: "return=representation",
+});
+assert(displayNameUpdate.ok && Array.isArray(displayNameUpdate.data)
+  && displayNameUpdate.data.length === 1
+  && displayNameUpdate.data[0].display_name === "Updated member display name",
+  "ordinary member display-name update remains allowed by the single profile trigger");
 
 const escalation = await request(`/rest/v1/profiles?id=eq.${ids[1]}`, {
   method: "PATCH", token: member.token,
