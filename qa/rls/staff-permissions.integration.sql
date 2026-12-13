@@ -68,12 +68,24 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $legacy$
   select exists (
     select 1 from public.profiles p
     where p.id = (select auth.uid()) and p.role = 'admin'
   );
-$;
+$legacy$;
+
+create or replace function private.guard_profile_role()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $guard$
+begin
+  new.updated_at := now();
+  return new;
+end;
+$guard$;
 
 create trigger profiles_guard_role
 before update on public.profiles
