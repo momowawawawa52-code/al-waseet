@@ -111,7 +111,7 @@ const appInstaller = fs.readFileSync("app-install.js", "utf8");
 const appManifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
 assert.ok(html.includes('<script src="./app-install.js?v=kom-pwa-boot-1" defer></script>'), "Home page must load the PWA installer");
 assert.ok(appInstaller.includes('navigator.serviceWorker.register("./service-worker.js")'), "PWA installer must register the service worker");
-assert.ok(serviceWorker.includes('const CACHE_NAME = "kom-pwa-v9-live-auth";'), "PWA cache version must match the current release");
+assert.ok(serviceWorker.includes('const CACHE_NAME = "kom-pwa-v10-public-signup";'), "PWA cache version must match the current release");
 const pwaCoreStart = serviceWorker.indexOf("const CORE_FILES = [");
 const pwaCoreEnd = serviceWorker.indexOf("\n];", pwaCoreStart);
 assert.ok(pwaCoreStart >= 0 && pwaCoreEnd > pwaCoreStart, "Service worker must define core offline assets");
