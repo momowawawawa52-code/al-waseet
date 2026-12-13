@@ -4,7 +4,9 @@ const assert = require("node:assert/strict");
 
 const permissionSql = fs.readFileSync("supabase/migrations/202612120004_staff_permission_foundation.sql", "utf8");
 const rosterSql = fs.readFileSync("supabase/migrations/202612120005_staff_roster_management.sql", "utf8");
-const ownerSql = fs.readFileSync("supabase/migrations/202612120006_owner_identity_lock.sql", "utf8");
+const stagedOwnerSql = fs.readFileSync("supabase/migrations/202612120006_owner_identity_lock.sql", "utf8");
+const ownerSql = fs.readFileSync("supabase/migrations/202612130001_finalize_owner_identity_lock.sql", "utf8");
+const ownerBootstrap = fs.readFileSync("docs/OWNER_IDENTITY_BOOTSTRAP_RUNBOOK.md", "utf8");
 const dashboard = fs.readFileSync("auth.js", "utf8");
 
 const staffSql = permissionSql + "\n" + rosterSql;
@@ -56,7 +58,9 @@ assert.ok(ownerSql.includes("oi.owner_user_id = (select auth.uid())"), "Owner au
 const ownerBootstrapPattern = /\binsert\s+into\s+private\.kom_platform_owner_identity\b/i;
 assert.ok(ownerBootstrapPattern.test("insert into private.kom_platform_owner_identity (owner_user_id) values ('verified-at-runtime')"), "Owner bootstrap matcher must detect an embedded identity insert");
 assert.ok(!ownerBootstrapPattern.test(ownerSql), "Owner identity migration must not automatically select or seed an admin account");
-assert.ok(ownerSql.includes("Bootstrap the singleton owner row separately"), "Owner identity bootstrap must remain a separate controlled step");
+assert.ok(ownerBootstrap.includes("كتلة bootstrap اليدوية"), "Owner identity bootstrap must remain a separate controlled step");
+assert.ok(!/create or replace function private\\.is_platform_admin/i.test(stagedOwnerSql), "Staging the owner table must preserve current admin authorization until bootstrap");
+assert.ok(ownerSql.includes("owner_bootstrap_preflight"), "Final owner lock must fail closed until bootstrap is complete");
 assert.ok(!ownerSql.includes("count(*) from public.profiles where role = 'admin') = 1"), "Owner identity migration must not infer ownership from the admin count");
 assert.ok(!/values\s*\(\s*true\s*,\s*['"][0-9a-f-]{36}/i.test(ownerSql), "Owner identity migration must not hard-code a user UUID");
 assert.ok(ownerSql.includes("private.is_platform_admin()"), "Owner identity migration must provide the single database authorization predicate");
