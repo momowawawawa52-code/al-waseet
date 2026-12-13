@@ -42,3 +42,23 @@ export function isValidPrivateContactPhone(value: string): boolean {
   const digitCount = normalized.replace(/\D/g, "").length;
   return digitCount >= 8 && digitCount <= 15;
 }
+
+export function isAllowedListingCategoryPath(path: string[]): boolean {
+  const safeRoots = new Set([
+    "المقاولات",
+    "العقارات",
+    "التنمية الزراعية",
+    "الوظائف",
+    "السيارات والنقل",
+    "التعليم والتدريب",
+    "الأثاث والتجهيزات",
+  ]);
+  if (!Array.isArray(path) || path.length < 2 || path.length > 12 || !safeRoots.has(path[0])) {
+    return false;
+  }
+  // Agricultural listings are limited to land and reclamation opportunities.
+  if (path[0] === "التنمية الزراعية" && path[1] !== "الأراضي والاستصلاح الزراعي") {
+    return false;
+  }
+  return path.every(part => typeof part === "string" && part.trim().length > 0);
+}
