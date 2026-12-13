@@ -185,6 +185,44 @@ BEGIN
   END IF;
 END
 $invalid_start_date$;
+
+-- Missing or unsupported listing directions must be rejected as validation
+-- errors before consuming quota or attempting an insert.
+DO $invalid_listing_type$
+DECLARE
+  v_payload jsonb;
+  v_case text;
+BEGIN
+  FOREACH v_case IN ARRAY ARRAY['missing', 'unsupported'] LOOP
+    v_payload := jsonb_build_object(
+      'category_id', 10,
+      'title', 'اختبار اتجاه الإعلان',
+      'description', 'وصف كافٍ لاختبار رفض اتجاه الإعلان غير المحدد أو غير المدعوم.'
+    );
+    IF v_case = 'unsupported' THEN
+      v_payload := v_payload || jsonb_build_object('listing_type', 'publish');
+    END IF;
+
+    BEGIN
+      PERFORM public.submit_kom_opportunity(
+        '11111111-1111-4111-8111-111111111111',
+        v_payload,
+        '{}'::jsonb
+      );
+      RAISE EXCEPTION 'expected_listing_type_rejection_was_not_raised: %', v_case;
+    EXCEPTION WHEN SQLSTATE '22023' THEN
+      IF SQLERRM <> 'invalid_submission_fields' THEN RAISE; END IF;
+    END;
+  END LOOP;
+
+  IF (SELECT count(*) FROM private.kom_submission_usage) <> 0 THEN
+    RAISE EXCEPTION 'Invalid listing type consumed submission quota';
+  END IF;
+  IF (SELECT count(*) FROM public.opportunities) <> 0 THEN
+    RAISE EXCEPTION 'Invalid listing type created an opportunity';
+  END IF;
+END
+$invalid_listing_type$;
 RESET ROLE;
 
 -- Force an audit failure after quota, listing, and private-contact inserts.
