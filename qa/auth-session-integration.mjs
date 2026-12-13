@@ -55,9 +55,10 @@ async function createPublicAccount(label) {
     method: "POST",
     body: { email, password, data: { display_name: `Local ${label}` } },
   });
-  if (!signedUp.ok || !signedUp.data?.user?.id)
+  const signedUpUser = signedUp.data?.user || (signedUp.data?.id ? signedUp.data : null);
+  if (!signedUp.ok || !signedUpUser?.id)
     throw new Error(`Public Auth signup failed for ${label}: ${signedUp.status} ${signedUp.raw}`);
-  let accessToken = signedUp.data.access_token;
+  let accessToken = signedUp.data?.access_token || signedUp.data?.session?.access_token || null;
   if (!accessToken) {
     const signedIn = await request("/auth/v1/token?grant_type=password", {
       method: "POST", body: { email, password },
@@ -66,7 +67,7 @@ async function createPublicAccount(label) {
       throw new Error(`Post-signup sign-in failed for ${label}: ${signedIn.status} ${signedIn.raw}`);
     accessToken = signedIn.data.access_token;
   }
-  return { id: signedUp.data.user.id, token: accessToken };
+  return { id: signedUpUser.id, token: accessToken };
 }
 
 function assert(condition, message) {
