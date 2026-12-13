@@ -49,7 +49,7 @@ jobs:
           test -f auth.js
           grep -Fq 'window.KOM_PREVIEW_MODE=false' index.html
           grep -Fq 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2' index.html
-          grep -Fq './auth.js?v=kom-live-auth-1' index.html
+          grep -Fq './auth.js?v=kom-live-auth-2' index.html
           test -f navigation.js
           test -f kom-theme.css
           test -f kom-home-palette.css
