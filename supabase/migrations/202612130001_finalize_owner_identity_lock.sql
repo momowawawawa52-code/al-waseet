@@ -48,7 +48,18 @@ language plpgsql
 security definer
 set search_path = ''
 as $function$
+declare
+  v_owner_user_id uuid;
 begin
+  select owner_user_id
+    into v_owner_user_id
+  from private.kom_platform_owner_identity
+  where singleton = true;
+
+  if new.id = v_owner_user_id and new.role is distinct from 'admin' then
+    raise exception 'The designated platform owner profile must remain admin';
+  end if;
+
   if (select auth.uid()) is not null
      and new.role is distinct from old.role
      and not private.is_platform_admin() then
