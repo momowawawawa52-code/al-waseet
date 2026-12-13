@@ -495,7 +495,7 @@
       if (details.length) {
         const detailBox = document.createElement("p");
         detailBox.className = "kom-pending-description";
-        detailBox.textContent = details.map(([label, value]) => label + ": " + value).join("\\n");
+        detailBox.textContent = details.map(([label, value]) => label + ": " + value).join("\n");
         card.append(detailBox);
       }
       const readOnlyNote = document.createElement("p");
