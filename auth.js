@@ -228,6 +228,27 @@
       </div>
     </section>`;
   document.body.appendChild(adminOverlay);
+
+  const staffReviewOverlay = document.createElement("div");
+  staffReviewOverlay.className = "kom-admin-overlay";
+  staffReviewOverlay.hidden = true;
+  staffReviewOverlay.innerHTML = `
+    <section class="kom-admin-card kom-staff-review-card" role="dialog" aria-modal="true" aria-labelledby="komStaffReviewTitle">
+      <header class="kom-admin-hero">
+        <div class="kom-admin-brand"><span class="kom-admin-crown">✓</span><span>منصة كوم <small>مراجعة المحتوى</small></span></div>
+        <button type="button" class="kom-admin-close" id="komStaffReviewClose" aria-label="إغلاق قائمة المراجعة">✕</button>
+        <div class="kom-admin-hero-copy"><span class="kom-admin-eyebrow">READ-ONLY CONTENT TRIAGE</span><h2 id="komStaffReviewTitle">قائمة مراجعة المحتوى</h2><p>عرض محدود للفرص المنتظرة — دون اعتماد أو رفض أو نشر.</p></div>
+      </header>
+      <div class="kom-admin-body">
+        <p class="kom-pending-status" id="komStaffReviewStatus" role="status">جارٍ التحقق من صلاحية مراجعة المحتوى...</p>
+        <div id="komStaffReviewList" class="kom-pending-list"></div>
+        <div class="kom-admin-security"><span>🛡️</span><p><strong>صلاحية قراءة وفرز فقط</strong><small>لا تظهر بيانات التواصل الخاصة أو العنوان التفصيلي أو هوية صاحب الفرصة. قرار الاعتماد والنشر للمالك وحده.</small></p></div>
+      </div>
+    </section>`;
+  document.body.appendChild(staffReviewOverlay);
+  staffReviewOverlay.querySelector("#komStaffReviewClose").addEventListener("click", () => { staffReviewOverlay.hidden = true; });
+  staffReviewOverlay.addEventListener("click", event => { if (event.target === staffReviewOverlay) staffReviewOverlay.hidden = true; });
+
   const moderationStyle = document.createElement("style");
   moderationStyle.textContent = `
     .kom-admin-moderation{margin-top:24px;padding:18px;border:1px solid #ead7c4;border-radius:18px;background:#fffaf2}
@@ -435,6 +456,56 @@
     });
   }
 
+  async function openStaffReviewQueue() {
+    const status = staffReviewOverlay.querySelector("#komStaffReviewStatus");
+    const list = staffReviewOverlay.querySelector("#komStaffReviewList");
+    staffReviewOverlay.hidden = false;
+    status.textContent = "جارٍ التحقق من صلاحية مراجعة المحتوى وتحميل القائمة المحدودة...";
+    list.replaceChildren();
+
+    const { data: rows, error } = await client.rpc("get_kom_staff_review_queue");
+    if (error) {
+      console.warn("KOM staff review queue access denied:", error);
+      status.textContent = "لا توجد صلاحية مراجعة محتوى مفعّلة لهذا الحساب، أو أن إعدادات الوصول لم تُفعّل بعد. تواصل مع مالك المنصة.";
+      return;
+    }
+    if (!rows || !rows.length) {
+      status.textContent = "تم التحقق من الصلاحية. لا توجد فرص معلقة للمراجعة حاليًا.";
+      return;
+    }
+    status.textContent = "فرص معلقة للفرز: " + rows.length + ". هذه القائمة للقراءة فقط ولا تتضمن بيانات خاصة.";
+    rows.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "kom-pending-card";
+      const title = document.createElement("h3");
+      title.textContent = item.title || "فرصة بلا عنوان";
+      card.append(title);
+
+      const description = document.createElement("p");
+      description.className = "kom-pending-description";
+      description.textContent = item.description || "لا يوجد وصف.";
+      card.append(description);
+
+      const details = [
+        ["المحافظة", item.governorate], ["المدينة", item.city],
+        ["نطاق العمل", item.work_scope], ["الكمية", item.quantity],
+        ["شروط الدفع", item.payment_terms],
+        ["تاريخ الإضافة", item.created_at ? new Date(item.created_at).toLocaleString("ar-EG") : null]
+      ].filter(([, value]) => value);
+      if (details.length) {
+        const detailBox = document.createElement("p");
+        detailBox.className = "kom-pending-description";
+        detailBox.textContent = details.map(([label, value]) => label + ": " + value).join("\\n");
+        card.append(detailBox);
+      }
+      const readOnlyNote = document.createElement("p");
+      readOnlyNote.className = "kom-staff-empty";
+      readOnlyNote.textContent = "للفرز والمراجعة الأولية فقط — لا تتوفر أزرار اعتماد أو رفض أو نشر.";
+      card.append(readOnlyNote);
+      list.append(card);
+    });
+  }
+
   async function loadStaffRoster() {
     const status = adminOverlay.querySelector("#komStaffStatus");
     const list = adminOverlay.querySelector("#komStaffList");
@@ -585,14 +656,19 @@
     chip.type = "button";
     chip.className = "kom-account-chip";
     chip.textContent = "حساب متصل";
-    chip.addEventListener("click", openOwnerDashboard);
+    chip.addEventListener("click", () => {
+      if (chip.dataset.accountRole === "moderator") openStaffReviewQueue();
+      else openOwnerDashboard();
+    });
     document.querySelector(".top-actions")?.prepend(chip);
     try {
       const { data: profile, error } = await client.from("profiles")
         .select("role,display_name").eq("id", user.id).maybeSingle();
       if (error) throw error;
       const isAdmin = profile?.role === "admin";
-      chip.textContent = isAdmin ? "لوحة المالك" : "حساب عضو";
+      const isModerator = profile?.role === "moderator";
+      chip.dataset.accountRole = isAdmin ? "admin" : isModerator ? "moderator" : "member";
+      chip.textContent = isAdmin ? "لوحة المالك" : isModerator ? "مراجعة المحتوى" : "حساب عضو";
       if ($("loginBtn")) $("loginBtn").hidden = isAdmin;
       if ($("joinBtn")) $("joinBtn").hidden = isAdmin;
       if ($("komSignupTab")) $("komSignupTab").hidden = isAdmin;
