@@ -5,7 +5,7 @@
   if (!app) return;
   const homeMarkup = app.innerHTML;
   // Public catalogue scope: keep the platform focused on its safe core business areas.
-  const SAFE_PUBLIC_ROOTS = new Set(["المقاولات","العقارات","التنمية الزراعية","الوظائف","السيارات والنقل","التعليم والتدريب","الأثاث والتجهيزات"]);
+  const SAFE_PUBLIC_ROOTS = new Set(["المقاولات","العقارات","التجارة","الخدمات","التنمية الزراعية","الوظائف","الإعلانات","السيارات والنقل","الصناعة والتوريدات","التعليم والتدريب","الأثاث والتجهيزات","السياحة والضيافة"]);
   const isSafeCategoryPath = path => Array.isArray(path) && SAFE_PUBLIC_ROOTS.has(path[0]) &&
     (path[0] !== "التنمية الزراعية" || path[1] === "الأراضي والاستصلاح الزراعي") &&
     (path[0] !== "المقاولات" || path[1] !== "التوريدات والمعدات");
