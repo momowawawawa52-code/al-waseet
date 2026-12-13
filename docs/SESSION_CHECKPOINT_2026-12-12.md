@@ -563,3 +563,15 @@
 - لا توجد حاليًا جداول طلبات دعم أو تقارير في المشروع النشط؛ لذلك لا يمكن تفعيل `member_support` أو `reports_view` بأمان قبل وجود وظائف وبيانات حقيقية لها.
 - التصميم الآمن المقترح لقدرة `content_review`: قراءة فقط لقائمة انتظار ضيقة عبر دالة خادم مصرح بها، تعيد حقولًا غير حساسة محددة؛ لا تمنح SELECT مباشرًا على جدول الفرص، ولا بيانات التواصل أو سجلات التدقيق/المراجعة، ولا الموافقة أو الرفض. اعتماد ونشر الفرص يظلان للمالك وحده.
 - الخطوة التالية: تصميم واختبار دالة قائمة المراجعة المحدودة على PostgreSQL معزول، ثم تحديد نماذج الدعم والتقارير قبل ربط الصلاحيتين الأخريين. لم يحدث أي تعديل في مشروع Supabase الحي أو السياسات أو المستخدمين أو Auth أو النشر.
+
+
+## Owner verification and scoped staff review controls — 2026-12-13
+
+- CI run #1051 succeeded in full, including the isolated PostgreSQL owner/staff authorization suite and preview artifact packaging: https://github.com/momowawawawa52-code/al-waseet/actions/runs/49051089007
+- On branch `work/kom-offer-request-foundation`, the browser owner dashboard now calls the backend `public.is_kom_platform_owner()` RPC before opening. The RPC is SECURITY INVOKER and delegates to the private immutable owner-identity predicate; an ordinary admin profile is not enough.
+- The owner staff roster now loads permission grants and exposes only one operational checkbox: `content_review` (read/triage only). Support and reports permissions remain unavailable because their modules/data tables do not exist. Staff still cannot approve/reject/publish, see private contacts, exact site addresses, or audit/moderation logs.
+- The owner identity migration and PostgreSQL integration tests now cover positive owner verification, denial for an unanchored admin, and no anonymous execute permission.
+- Commits for this work: `85fbfbbf5ce3610dfae3dd9f512f8615da7f8ab2` (auth UI), `1b5488bece23fcdd8295d03074328b8fc49dfd58` (owner RPC migration), `1cb6648543dfbbdefe83a0129d093ffb0dec5283` (integration tests). Static boundary-audit and checkpoint updates are being added after these changes.
+- Latest relevant Actions runs #1053 and #1054 were triggered for the owner RPC migration and integration tests and were still running at the time of this checkpoint. Do not mark these changes verified until the final branch-head CI run passes.
+- These changes are staged in GitHub only. No migration has been applied to live Supabase `manasakom`; no Pages publish, merge to `main`, or production settings changes occurred.
+- Mobile/desktop manual testing and visual preview remain deferred per owner instruction.
