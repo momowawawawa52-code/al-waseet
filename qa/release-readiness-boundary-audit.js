@@ -14,8 +14,12 @@ const staffRoster = fs.readFileSync("supabase/migrations/202612120005_staff_rost
 
 assert.ok(workflow.includes("Upload connected candidate as downloadable artifact"), "Workflow must produce an isolated connected review artifact");
 assert.ok(!auth.includes(String.raw`}\n    .kom-admin-overlay[hidden]`), "Owner console CSS must use a real line break between rules");
-assert.ok(!/supabase\s+(db\s+push|migration\s+up)|supabase.com\/dashboard|pages\/deploy@|peaceiris\/actions-gh-pages/i.test(workflow),
-  "Preview workflow must not mutate Supabase or publish production Pages");
+assert.ok(!/supabase\s+(db\s+push|migration\s+up)|supabase.com\/dashboard|peaceiris\/actions-gh-pages/i.test(workflow),
+  "Connected deployment must not mutate the production database or use an alternate Pages publisher");
+assert.ok(workflow.includes("deploy-live:"), "A dedicated live Pages deployment job must exist");
+assert.ok(workflow.includes("needs: package-preview"), "Live deployment must wait for the full validation and packaging job");
+assert.ok(workflow.includes("if: github.event_name == 'push'"), "Manual review runs must never publish automatically");
+assert.ok(workflow.includes("uses: actions/deploy-pages@v4"), "Live deployment must use the official GitHub Pages deploy action");
 assert.ok(!/OPENAI_API_KEY\s*[:=]/i.test(workflow), "Workflow must not inject an external model secret");
 assert.ok(backend.includes('Deno.env.get("KOM_AI_ENABLED") === "true"'), "External AI must remain explicitly opt-in");
 assert.ok(ownerBootstrap.includes("كتلة bootstrap اليدوية"), "Owner identity bootstrap must remain a separate controlled step");
@@ -38,7 +42,7 @@ console.log(JSON.stringify({
   ownerConsoleStylesheetBoundary: "verified",
   connectedCandidate: true,
   productionDatabaseMutation: false,
-  productionPagesDeployment: false,
+  productionPagesDeployment: "gated behind successful validation on the approved development branch",
   liveAuthEnabledInCandidate: true,
   externalAiDefault: "disabled",
   ownerIdentityBootstrap: "separate verified step",
