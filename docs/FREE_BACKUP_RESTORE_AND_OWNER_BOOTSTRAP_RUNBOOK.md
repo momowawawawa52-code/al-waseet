@@ -12,14 +12,17 @@ Run from a trusted local computer with Docker and the Supabase CLI installed. Ob
 ```sh
 export DB_URL='postgresql://...'
 supabase db dump --db-url "$DB_URL" -f roles.sql --role-only
-supabase db dump --db-url "$DB_URL" --schema public,private -f schema.sql
-supabase db dump --db-url "$DB_URL" -f data.sql --use-copy --data-only
+supabase db dump --db-url "$DB_URL" -f schema.sql
+supabase db dump --db-url "$DB_URL" -f data.sql --use-copy --data-only -x "storage.buckets_vectors" -x "storage.vector_indexes"
 ```
 
 - Store the three files in an encrypted local folder and a second private off-site location.
 - Record the export date, project ref, CLI version, and file checksums.
 - Do not upload dumps to this public Git repository or any public artifact.
-- This logical export is not a full platform snapshot: Auth-managed data/configuration, Storage file objects, Edge Function source/configuration, secrets, and DNS are not all contained in it. Preserve these separately through their respective controlled exports/configuration records. Validate whether any required Auth data needs a separate supported export before treating the backup as complete.
+- The full schema/data dump includes database-resident Auth records such as `auth.users` and `auth.identities`, plus database schemas, RLS, functions, triggers, and Storage metadata. Do not narrow the dump to only `public,private` if the intent is to preserve Auth database records.
+- Database dumps do **not** include the actual bytes of Storage objects. Back up bucket files separately using the Storage API/S3-compatible export path, then verify file counts and checksums. The current production read-only check found 0 buckets and 0 objects, but recheck immediately before any release backup.
+- Auth provider configuration, SMTP settings, JWT/API secrets, Edge Function source/configuration, function secrets, custom domains, and DNS require separate controlled exports/records. Do not put secrets in GitHub or chat. The `auth.users` and `auth.identities` records currently each contain one row; no passwords or credential values were read.
+- The commands above follow Supabase documented full logical-dump guidance. Supabase CLI filters internal platform schemas; do not substitute raw `pg_dump` without a separately reviewed compatibility plan.
 - Supabase's managed daily backups and PITR are not assumed available on the Free plan.
 
 ## 2. Restore drill (must happen before production migrations)
@@ -78,3 +81,12 @@ Do not combine steps 1 and 4 into an unreviewed bulk deployment. Never guess the
 - Supabase database backups: https://supabase.com/docs/guides/platform/backups
 - Supabase CLI database dump: https://supabase.com/docs/reference/cli/supabase-db-dump
 - Supabase backup and restore: https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore
+
+
+## Verified production inventory — read-only check, 2026-12-13
+
+- Project `manasakom` is `ACTIVE_HEALTHY`, PostgreSQL 17.
+- Read-only counts at check time: `auth.users=1`, `auth.identities=1`, `storage.buckets=0`, `storage.objects=0`.
+- The prior partial schema selection (`public,private`) would not be suitable as a complete database backup because it excludes Auth schema records. The commands in section 1 have been corrected to use the documented full schema/data dump.
+- No backup was initiated: a production database connection string/password was not supplied to this workspace. Do not claim a backup exists until files are exported, checksummed, stored privately, and restored in an isolated environment.
+- Supabase documentation distinguishes database backups from Storage object bytes and states Free-plan projects should regularly export via CLI. References: https://supabase.com/docs/guides/platform/backups and https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore
