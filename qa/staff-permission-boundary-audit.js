@@ -50,6 +50,19 @@ assert.ok(setter.includes("'staff_permission_granted'") && setter.includes("'sta
 assert.ok(sql.includes("revoke all on function public.set_kom_staff_permission(uuid, text, boolean) from public, anon"), "Anonymous users must not alter staff permissions");
 assert.ok(sql.includes("grant execute on function public.set_kom_staff_permission(uuid, text, boolean) to authenticated"), "Signed-in callers must still pass the internal owner gate");
 
+const queue = bodyOf(sql, "create or replace function private.get_kom_staff_review_queue()", "Staff review queue");
+assert.ok(queue.includes("security definer") && queue.includes("set search_path = ''"), "Private queue function must use a fixed search path");
+assert.ok(queue.includes("(select auth.uid()) is null"), "Anonymous queue access must fail closed");
+assert.ok(queue.includes("private.has_kom_staff_permission('content_review')"), "Queue access must require the explicit content_review capability");
+assert.ok(queue.includes("where o.status = 'pending'") && queue.includes("limit 100"), "Queue must be limited to pending rows and a bounded result set");
+assert.ok(!queue.includes("site_address") && !queue.includes("owner_id") && !queue.includes("opportunity_private_contacts"), "Queue must omit exact addresses, owner identity, and private contacts");
+assert.ok(!/\\b(insert|update|delete)\\b/i.test(queue), "Queue capability must remain read-only");
+
+const publicQueue = bodyOf(sql, "create or replace function public.get_kom_staff_review_queue()", "Public queue wrapper");
+assert.ok(publicQueue.includes("security invoker"), "Public RPC wrapper must not be SECURITY DEFINER");
+assert.ok(sql.includes("revoke all on function public.get_kom_staff_review_queue() from public, anon"), "Anonymous callers must not execute the queue RPC");
+assert.ok(sql.includes("grant execute on function public.get_kom_staff_review_queue() to authenticated"), "Only signed-in callers may invoke the queue RPC");
+
 const demotion = bodyOf(roster, "create or replace function public.set_kom_staff_role(", "Staff-role RPC");
 assert.ok(demotion.includes("delete from private.kom_staff_permissions") && demotion.includes("get diagnostics v_removed_permissions = row_count"), "Removing staff status must revoke and count every capability");
 assert.ok(demotion.includes("'staff_role_revoked'"), "Staff demotion must be recorded in the audit log");
