@@ -33,6 +33,9 @@ assert.ok(submit.indexOf('for (const field of ["governorate"') < submit.indexOf(
 assert.ok(atomicMigration.includes("opportunity_private_contacts"), "Private contact details must be stored separately inside the transaction");
 assert.ok(submit.includes("remove_private_contact_or_direct_payment_details"), "Public content must reject contact/payment bypass details");
 assert.ok(submit.includes("category_not_available") && atomicMigration.includes("c.is_active = true"), "The category must be verified as active");
+assert.ok(submissionValidation.includes("isAllowedListingCategoryPath"), "The server must enforce the approved public category scope");
+assert.ok(submit.includes("isAllowedListingCategoryPath(categoryPath)"), "The Edge Function must reject out-of-scope categories before the transaction");
+assert.ok(navigation.includes("SAFE_PUBLIC_ROOTS") && navigation.includes("isSafeCategoryPath"), "The public UI must expose only the approved core category paths");
 assert.ok(!submit.includes("SUPABASE_SERVICE_ROLE_KEY ="), "Service credentials must not be hardcoded");
 assert.ok(migration.includes("attributes jsonb not null default '{}'::jsonb"), "Specialty-specific attributes must be stored as JSON");
 assert.equal((migration.match(/\bdo \$\$/gi) || []).length, (migration.match(/\n\$\$;/g) || []).length, "Every SQL DO block must use a balanced $$ delimiter");
