@@ -45,3 +45,11 @@ This review is documentation only. It does not apply migrations, modify database
 - The UI explicitly tells the owner that adding a moderator does not grant operational permissions. It does not yet expose grant/revoke controls for `content_review`, `member_support`, or `reports_view`.
 - No permission grant UI was found in the inspected owner-dashboard code. This is consistent with the staged migration boundary: do not enable staff actions until each capability is connected to a server-side/RLS authorization check and tested with separate identities.
 - This review made no code or database changes; it prevents a misleading claim that granular staff delegation is already available in the product.
+
+## Staff capability fail-closed hardening — 2026-12-13
+
+- CI run #1038 exposed a malformed dollar-quote delimiter in the newly added isolated SQL test; the delimiter was corrected in commit `06a6335ca76261b02a0f9e9c301b3d8451f3a71d`. The corrected PostgreSQL integration suite passed in run #1039.
+- A follow-up review found the capability helper checked the owner bypass before validating the requested capability key. The order is now reversed so unknown keys fail closed for every identity, including the owner. The isolated SQL suite explicitly asserts this behavior.
+- Latest code commit: `24a0ca132b03a5f83206d3c104f1a1e1060587ac`. CI run #1041 passed all structure, navigation, practical-tools, Deno, and isolated PostgreSQL checks: https://github.com/momowawawawa52-code/al-waseet/actions/runs/49050612162
+- Preview artifact `kom-preview-2026-12-11`, ID `16649081677`, size 570,958 bytes, expires 2026-12-20. It remains a downloadable preview package, not a live deployment.
+- This is still a development-branch result only. Capability keys remain inert until each one is connected to reviewed RLS/server-side authorization for its actual operations; no production migration, owner bootstrap, staff grant, Auth change, or deployment occurred.
