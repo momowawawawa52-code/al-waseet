@@ -79,19 +79,27 @@ insert into public.profiles(id, display_name, role) values
 -- The owner-identity migration must never guess or auto-seed a production owner.
 -- Before the explicit disposable fixture bootstrap, even the admin-profile test account
 -- must fail the owner predicate, and client/service roles must not insert an owner row.
-select public.test_assert(
-  not exists (select 1 from private.kom_platform_owner_identity),
-  'owner identity migration must leave the singleton empty until explicit bootstrap');
-select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
-select public.test_assert(
-  not private.is_platform_admin(),
-  'an admin profile must not become owner before explicit identity bootstrap');
-select public.test_assert(
-  not has_table_privilege('anon', 'private.kom_platform_owner_identity', 'INSERT')
-  and not has_table_privilege('authenticated', 'private.kom_platform_owner_identity', 'INSERT')
-  and not has_table_privilege('service_role', 'private.kom_platform_owner_identity', 'INSERT'),
-  'client and service roles must not bootstrap the owner identity table');
-select set_config('request.jwt.claim.sub', '', false);
+-- Use a DO block because the shared test_assert helper is declared later in this file.
+do $owner_bootstrap_boundary$
+begin
+  if exists (select 1 from private.kom_platform_owner_identity) then
+    raise exception 'ASSERTION FAILED: owner identity migration auto-seeded the singleton';
+  end if;
+
+  perform set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
+  if private.is_platform_admin() then
+    raise exception 'ASSERTION FAILED: admin profile became owner before explicit bootstrap';
+  end if;
+
+  if has_table_privilege('anon', 'private.kom_platform_owner_identity', 'INSERT')
+     or has_table_privilege('authenticated', 'private.kom_platform_owner_identity', 'INSERT')
+     or has_table_privilege('service_role', 'private.kom_platform_owner_identity', 'INSERT') then
+    raise exception 'ASSERTION FAILED: client or service role can insert the owner identity';
+  end if;
+
+  perform set_config('request.jwt.claim.sub', '', false);
+end
+$owner_bootstrap_boundary$;
 
 -- Disposable CI fixture: explicitly designate the known owner test UUID after the migration.
 -- Production owner bootstrap remains a separate private administrative operation.
