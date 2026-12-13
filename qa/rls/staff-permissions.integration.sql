@@ -257,6 +257,9 @@ select public.test_assert((select count(*) from public.opportunity_private_conta
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000003', false);
 select public.test_assert((select count(*) from public.opportunity_private_contacts) = 0,
   'moderator must not read private contacts');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000004', false);
+select public.test_assert((select count(*) from public.opportunity_private_contacts) = 0,
+  'an unrelated admin profile cannot read private contacts without the owner identity anchor');
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
 select public.test_assert((select count(*) from public.opportunity_private_contacts) = 1,
   'designated owner can read private contacts');
