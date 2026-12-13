@@ -71,6 +71,10 @@ jobs:
           test -f supabase/migrations/202612120005_staff_roster_management.sql
           test -f qa/staff-roster-management-audit.js
           test -f supabase/migrations/202612120006_owner_identity_lock.sql
+          test -f supabase/migrations/202612120007_private_opportunity_contacts.sql
+          test -f supabase/migrations/202612120008_quota_denial_no_consumption.sql
+          test -f supabase/migrations/202612120009_atomic_opportunity_submission.sql
+          test -f qa/migration-007-009-audit.js
           test -f qa/owner-identity-lock-audit.js
           test -f qa/staff-access-isolation-audit.js
           test -f qa/rls/staff-permissions.integration.sql
@@ -112,6 +116,7 @@ jobs:
           node qa/offer-request-sample-coverage-audit.js
           node qa/photo-assignment-audit.js
           node qa/backend-audit.js
+          node qa/migration-007-009-audit.js
       - name: Set up Deno for Edge Function checks
         uses: denoland/setup-deno@v2
         with:
