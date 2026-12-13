@@ -18,7 +18,7 @@ assert.ok(staff.includes("roleButton.disabled = false"), "Failed role changes mu
 assert.ok(staff.includes("المتاح حاليًا صلاحية مراجعة المحتوى للقراءة والفرز فقط"), "Owner UI must disclose the sole operational staff capability");
 assert.ok(staff.includes("الموظف لا يملك اعتماد أو رفض أو نشر الفرص"), "Staff cards must explicitly deny approval and publishing powers");
 assert.ok(staff.includes('p_permission_key: "content_review"'), "Only read-only content review may be granted through the owner UI");
-assert.ok(staff.includes('client.rpc("get_kom_staff_permissions")') && staff.includes('client.rpc("set_kom_staff_permission")'), "Owner UI must read and change grants through owner-checked permission RPCs");
+assert.ok(staff.includes('client.rpc("get_kom_staff_permissions")') && staff.includes('client.rpc("set_kom_staff_permission",'), "Owner UI must read and change grants through owner-checked permission RPCs");
 assert.ok(!staff.includes('p_permission_key: "member_support"') && !staff.includes('p_permission_key: "reports_view"'), "Unimplemented support and reports capabilities must remain unavailable");
 assert.ok(!staff.includes("innerHTML"), "Roster data must never be injected as HTML");
 assert.ok(!staff.includes("contact_phone") && !staff.includes("contact_email") && !staff.includes("payment"), "Staff roster must not expose private contact or payment information");
