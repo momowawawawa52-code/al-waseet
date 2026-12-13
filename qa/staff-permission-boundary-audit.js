@@ -4,6 +4,8 @@ const assert = require("node:assert/strict");
 
 const sql = fs.readFileSync("supabase/migrations/202612120004_staff_permission_foundation.sql", "utf8");
 const roster = fs.readFileSync("supabase/migrations/202612120005_staff_roster_management.sql", "utf8");
+const ownerIdentity = fs.readFileSync("supabase/migrations/202612120006_owner_identity_lock.sql", "utf8");
+const auth = fs.readFileSync("auth.js", "utf8");
 
 assert.ok(sql.includes("create table if not exists private.kom_staff_permissions"), "Staff grants must live in a private table");
 assert.ok(sql.includes("alter table private.kom_staff_permissions enable row level security"), "Staff grants table must have RLS enabled");
@@ -62,6 +64,14 @@ const publicQueue = bodyOf(sql, "create or replace function public.get_kom_staff
 assert.ok(publicQueue.includes("security invoker"), "Public RPC wrapper must not be SECURITY DEFINER");
 assert.ok(sql.includes("revoke all on function public.get_kom_staff_review_queue() from public, anon"), "Anonymous callers must not execute the queue RPC");
 assert.ok(sql.includes("grant execute on function public.get_kom_staff_review_queue() to authenticated"), "Only signed-in callers may invoke the queue RPC");
+
+const ownerCheck = bodyOf(ownerIdentity, "create or replace function public.is_kom_platform_owner()", "Owner verification RPC");
+assert.ok(ownerCheck.includes("security invoker") && ownerCheck.includes("private.is_platform_admin()"), "Browser owner verification must delegate to the immutable private owner predicate without SECURITY DEFINER");
+assert.ok(ownerIdentity.includes("revoke all on function public.is_kom_platform_owner() from public, anon"), "Anonymous callers must not execute owner verification");
+assert.ok(ownerIdentity.includes("grant execute on function public.is_kom_platform_owner() to authenticated"), "Only authenticated callers may request owner verification");
+assert.ok(auth.includes('client.rpc("is_kom_platform_owner")'), "Owner dashboard must verify owner identity through the backend RPC");
+assert.ok(auth.includes('p_permission_key: "content_review"'), "Owner UI may grant only the wired read-only content-review capability");
+assert.ok(!auth.includes('p_permission_key: "member_support"') && !auth.includes('p_permission_key: "reports_view"'), "Unimplemented support and reports capabilities must remain unavailable");
 
 const demotion = bodyOf(roster, "create or replace function public.set_kom_staff_role(", "Staff-role RPC");
 assert.ok(demotion.includes("delete from private.kom_staff_permissions") && demotion.includes("get diagnostics v_removed_permissions = row_count"), "Removing staff status must revoke and count every capability");
