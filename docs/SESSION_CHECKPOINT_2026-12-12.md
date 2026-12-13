@@ -575,3 +575,15 @@
 - Latest relevant Actions runs #1053 and #1054 were triggered for the owner RPC migration and integration tests and were still running at the time of this checkpoint. Do not mark these changes verified until the final branch-head CI run passes.
 - These changes are staged in GitHub only. No migration has been applied to live Supabase `manasakom`; no Pages publish, merge to `main`, or production settings changes occurred.
 - Mobile/desktop manual testing and visual preview remain deferred per owner instruction.
+
+
+## نتيجة التحقق النهائي لبوابة المالك وصلاحية مراجعة المحتوى — 2026-12-13
+
+- أحدث التزام كود/اختبارات اجتاز CI: `bcd034563a412e887dd5f0bc8f6617f61596af72`.
+- GitHub Actions run #1063 اكتمل بنجاح: جميع الخطوات، بما فيها تدقيق الواجهة والبنية، وفحص TypeScript/Deno، واختبارات PostgreSQL المعزولة لصلاحيات المالك والموظفين: https://github.com/momowawawawa52-code/al-waseet/actions/runs/49051795383
+- حزمة المعاينة الجديدة: `kom-preview-2026-12-11`، artifact ID `16649752901`، الحجم 572,092 بايت، صالحة حتى 2026-12-20. هذه حزمة مراجعة/تنزيل وليست نشرًا حيًا.
+- شملت التغييرات: تحقق خلفي من هوية المالك عبر RPC آمن من نوع SECURITY INVOKER، تحكم المالك في منح/سحب `content_review` فقط، واختبارات رفض حساب admin غير المرتبط بهوية المالك، وتحديث تدقيقات الحدود القديمة التي كانت تتوقع فحص الدور مباشرة.
+- تعثرات CI بين #1052 و#1062 كانت بسبب تدقيقات ثابتة قديمة لم تُحدّث بعد تغيير بوابة المالك؛ تم تحديثها، وأثبت #1063 نجاح جميع الخطوات. لم تكن هذه التعثرات تغييرات على قاعدة البيانات الحية.
+- لا تزال migrations وهوية المالك غير مطبقة على Supabase الحية `manasakom`. لم يحدث دمج إلى `main` أو نشر GitHub Pages أو تعديل إعدادات Auth/قاعدة البيانات الحية.
+- الخطوة التالية: تدقيق مسار ظهور قائمة مراجعة المحتوى للموظف داخل الواجهة (دون أي أدوات اعتماد/رفض)، ثم إعداد خطة النسخ الاحتياطي والاسترجاع والـ rollback ومراجعة bootstrap المالك قبل طلب موافقة منفصلة لأي تطبيق إنتاجي.
+- اختبارات الهاتف/الكمبيوتر والمعاينة البصرية تظل مؤجلة حسب توجيه المالك.
