@@ -12,7 +12,8 @@ assert.ok(topNavStart >= 0, "Primary category navigation must exist");
 const topNavEnd = html.indexOf("</div>", topNavStart);
 const topNavMarkup = html.slice(topNavStart, topNavEnd);
 const categories = [...topNavMarkup.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
-assert.ok(categories.length >= 12, "Primary navigation must expose the complete category catalogue");
+assert.equal(categories.length, 7, "Primary navigation must expose only the approved safe core categories");
+assert.deepEqual(new Set(categories), new Set(["العقارات","المقاولات","التنمية الزراعية","الوظائف","السيارات والنقل","التعليم والتدريب","الأثاث والتجهيزات"]), "Primary navigation must match the approved core category allowlist");
 assert.equal(new Set(categories).size, categories.length, "Primary category links must be unique");
 
 const treeStart = navigation.indexOf("let tree = {");
@@ -30,8 +31,8 @@ const extendedSource = navigation.slice(extendedStart, navigation.indexOf("};", 
 const overviewSource = navigation.slice(overviewStart, overviewEnd);
 const guideSource = navigation.slice(guideStart, guideEnd);
 const coreCategories = categories.filter(name => name !== "المزيد");
-assert.ok(categories.includes("المنزل والمطبخ والأجهزة"), "Home and kitchen category must be visible in primary navigation");
-assert.ok(extendedSource.includes('"المنزل والمطبخ والأجهزة":['), "Home and kitchen taxonomy root must exist");
+assert.ok(navigation.includes("SAFE_PUBLIC_ROOTS"), "Public category filtering must be enforced at the navigation layer");
+assert.ok(navigation.includes('path[1] === "الأراضي والاستصلاح الزراعي"'), "Agricultural listings must remain limited to land and reclamation paths");
 
 const mainPhotosStart = navigation.indexOf("const mainSectionPhotos = {");
 const mainPhotosEnd = navigation.indexOf("};", mainPhotosStart);
