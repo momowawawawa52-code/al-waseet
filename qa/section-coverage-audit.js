@@ -12,6 +12,7 @@ assert.ok(topNavStart >= 0, "Primary category navigation must exist");
 const topNavEnd = html.indexOf("</div>", topNavStart);
 const topNavMarkup = html.slice(topNavStart, topNavEnd);
 const categories = [...topNavMarkup.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+// The live catalogue intentionally exposes only the approved safe core roots.
 assert.equal(categories.length, 7, "Primary navigation must expose only the approved safe core categories");
 assert.deepEqual(new Set(categories), new Set(["العقارات","المقاولات","التنمية الزراعية","الوظائف","السيارات والنقل","التعليم والتدريب","الأثاث والتجهيزات"]), "Primary navigation must match the approved core category allowlist");
 assert.equal(new Set(categories).size, categories.length, "Primary category links must be unique");
