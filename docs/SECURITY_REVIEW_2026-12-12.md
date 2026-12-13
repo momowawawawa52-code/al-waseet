@@ -53,3 +53,15 @@ This review is documentation only. It does not apply migrations, modify database
 - Latest code commit: `24a0ca132b03a5f83206d3c104f1a1e1060587ac`. CI run #1041 passed all structure, navigation, practical-tools, Deno, and isolated PostgreSQL checks: https://github.com/momowawawawa52-code/al-waseet/actions/runs/49050612162
 - Preview artifact `kom-preview-2026-12-11`, ID `16649081677`, size 570,958 bytes, expires 2026-12-20. It remains a downloadable preview package, not a live deployment.
 - This is still a development-branch result only. Capability keys remain inert until each one is connected to reviewed RLS/server-side authorization for its actual operations; no production migration, owner bootstrap, staff grant, Auth change, or deployment occurred.
+
+
+## Active Supabase project and capability-scope inventory — 2026-12-13
+
+- The deployed frontend configuration in `auth.js` points to the Supabase project named `manasakom`; the older project named `al-waseet` is not the active project used by this branch.
+- Read-only inspection of the active `manasakom` project confirms the current live schema has six public tables: `profiles`, `categories`, `opportunities`, `opportunity_private_contacts`, `moderation_events`, and `audit_logs`. RLS is enabled on all six.
+- Live migration history currently contains the initial platform schema, RLS tightening, account security, signup guard, private-function defaults, and the AI quota migration. The staged staff permission and owner identity migrations from this repository are not applied to the active project.
+- Live database inspection confirms `private.kom_platform_owner_identity` and `private.kom_staff_permissions` do not yet exist; there is currently one admin profile and zero moderator profiles. The live `private.is_platform_admin()` predicate is still role-based (`profiles.role = 'admin'`), and the existing profile-role trigger calls that predicate. This is not yet the immutable owner-identity model staged in migration 006.
+- Existing live RLS remains owner/admin based: pending opportunity metadata is visible to the owner/admin path and the opportunity owner; private contacts, moderation events, and audit-log reads are admin-only. No staff access was added.
+- The active project has no support-request/ticket table and no reports table. Therefore `member_support` and `reports_view` cannot be safely wired to real operations yet; do not expose these capabilities as functional toggles.
+- Safe design boundary for `content_review`: if enabled later, it may provide read-only access to a narrow pending-review queue through an explicitly authorized server function returning only approved non-contact metadata. It must not grant direct table-wide SELECT, private-contact access, audit/moderation-log access, or approve/reject/update rights. Approval and publication remain owner-only.
+- Next work is to design and test that narrow read-only queue against a disposable PostgreSQL fixture, then define real data models before implementing member-support or reporting capabilities. No active-project SQL, migration, profile, policy, Auth setting, or deployment was changed during this inspection.
