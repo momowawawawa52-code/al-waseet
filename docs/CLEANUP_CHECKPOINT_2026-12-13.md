@@ -36,7 +36,7 @@
 - Verified post-migration: 651 categories remain; 1 profile remains; 0 opportunities; required listing, vehicle, staff, owner, quota, and submission RPCs exist; RLS remains enabled.
 - Deployed Edge Function `kom-submit-opportunity` version 1 with JWT verification enabled. Existing `kom-opportunity-assistant` remains active.
 - Updated `.github/workflows/kom-public-preview.yml` to manual-only. The current preview build disables sign-in and must not automatically overwrite the public site on every push.
-- Updated the isolated preview workflow to run only on the active work branch.
+- Updated the isolated preview workflow to run only on the active work branch and cancel overlapping older builds.
 
 ## Important legacy-data finding
 - Rechecked the old `al-waseet` Supabase project: it contains 1 Auth user, 1 profile, 67 active categories, and 1 pending opportunity created 2026-12-04. Its domain schema also includes companies, media, inquiries, offers, favorites, commissions, reports, and notifications.
