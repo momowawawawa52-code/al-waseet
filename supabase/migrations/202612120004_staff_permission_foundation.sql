@@ -144,3 +144,77 @@ $function$;
 
 revoke all on function public.set_kom_staff_permission(uuid, text, boolean) from public, anon;
 grant execute on function public.set_kom_staff_permission(uuid, text, boolean) to authenticated;
+
+
+-- Read-only staff triage: return a narrow pending queue without private contact
+-- details, exact site addresses, owner identity, audit data, or moderation powers.
+create or replace function private.get_kom_staff_review_queue()
+returns table (
+  opportunity_id uuid,
+  title text,
+  description text,
+  category_id bigint,
+  governorate text,
+  city text,
+  work_scope text,
+  quantity text,
+  payment_terms text,
+  created_at timestamptz
+)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $function$
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Authentication required';
+  end if;
+
+  if not private.has_kom_staff_permission('content_review') then
+    raise exception 'Insufficient permission to view the staff review queue';
+  end if;
+
+  return query
+  select o.id, o.title, o.description, o.category_id,
+         o.governorate, o.city, o.work_scope, o.quantity,
+         o.payment_terms, o.created_at
+  from public.opportunities o
+  where o.status = 'pending'
+  order by o.created_at asc
+  limit 100;
+end;
+$function$;
+
+revoke all on function private.get_kom_staff_review_queue() from public, anon;
+grant usage on schema private to authenticated;
+grant execute on function private.get_kom_staff_review_queue() to authenticated;
+
+-- Public Data API entry point is invoker-security only; privileged access is
+-- contained in the private function above, which validates the caller's grant.
+create or replace function public.get_kom_staff_review_queue()
+returns table (
+  opportunity_id uuid,
+  title text,
+  description text,
+  category_id bigint,
+  governorate text,
+  city text,
+  work_scope text,
+  quantity text,
+  payment_terms text,
+  created_at timestamptz
+)
+language sql
+stable
+security invoker
+set search_path = ''
+as $function$
+  select * from private.get_kom_staff_review_queue();
+$function$;
+
+revoke all on function public.get_kom_staff_review_queue() from public, anon;
+grant execute on function public.get_kom_staff_review_queue() to authenticated;
+
+comment on function public.get_kom_staff_review_queue() is
+  'Read-only, least-privilege staff triage queue. Does not grant approval, rejection, private contacts, exact site address, or audit-log access.';
