@@ -269,6 +269,10 @@ $boundary$;
 -- The owner is recognized only through the fixed owner identity anchor.
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
 select public.test_assert(private.is_platform_admin(), 'designated owner must be admin');
+select public.test_assert(public.is_kom_platform_owner(), 'owner verification RPC must confirm the designated owner');
+select public.test_assert(
+  not has_function_privilege('anon', 'public.is_kom_platform_owner()', 'EXECUTE'),
+  'anonymous callers must not execute the owner verification RPC');
 select public.test_assert(private.has_kom_staff_permission('content_review'),
   'owner must pass the staff helper through owner authority');
 select public.test_assert(not private.has_kom_staff_permission('unknown_capability'),
@@ -282,6 +286,7 @@ select public.test_assert(
 -- A different account with an admin profile must not inherit owner authority.
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000004', false);
 select public.test_assert(not private.is_platform_admin(), 'unanchored admin profile must not be platform owner');
+select public.test_assert(not public.is_kom_platform_owner(), 'unanchored admin profile must fail the owner verification RPC');
 
 -- An admin profile without the immutable owner identity must not inherit
 -- owner-only staff management or implicit staff capabilities.
