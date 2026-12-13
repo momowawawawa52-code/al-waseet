@@ -41,7 +41,7 @@ function jsonResponse(value:unknown,status=200){return new Response(JSON.stringi
 function verifiedRoute(call:Call){
   if(call.url.endsWith("/auth/v1/user"))return jsonResponse({id:"verified-member-id"});
   if(call.url.includes("/rest/v1/profiles?"))return jsonResponse([{id:"verified-member-id"}]);
-  if(call.url.includes("/rest/v1/categories?"))return jsonResponse([{id:1}]);
+  if(call.url.includes("/rest/v1/categories?"))return jsonResponse([{id:1,parent_id:2,name:"التشطيبات"},{id:2,parent_id:null,name:"المقاولات"}]);
   if(call.url.endsWith("/rest/v1/rpc/submit_kom_opportunity"))return jsonResponse("00000000-0000-4000-8000-000000000077");
   return new Response("unexpected request",{status:404});
 }
@@ -128,6 +128,13 @@ Deno.test("atomic authenticated opportunity submission contract",async(t)=>{
       const response=await handleSubmitOpportunity(submissionRequest(validPayload()));
       assertEquals(response.status,403);assertEquals((await response.json()).error,"profile_required");
       assertEquals(calls.some(call=>call.url.includes("/rest/v1/categories?")),false);
+      assertEquals(calls.some(call=>call.url.endsWith("/rest/v1/rpc/submit_kom_opportunity")),false);
+    });
+  });
+  await t.step("rejects categories outside the approved public scope",async()=>{
+    await withHarness(call=>call.url.endsWith("/auth/v1/user")?jsonResponse({id:"verified-member-id"}):call.url.includes("/rest/v1/profiles?")?jsonResponse([{id:"verified-member-id"}]):call.url.includes("/rest/v1/categories?")?jsonResponse([{id:1,parent_id:2,name:"منتج"},{id:2,parent_id:null,name:"التجارة"}]):new Response("unexpected",{status:404}),async(calls)=>{
+      const response=await handleSubmitOpportunity(submissionRequest(validPayload()));
+      assertEquals(response.status,400);assertEquals((await response.json()).error,"category_not_available");
       assertEquals(calls.some(call=>call.url.endsWith("/rest/v1/rpc/submit_kom_opportunity")),false);
     });
   });
