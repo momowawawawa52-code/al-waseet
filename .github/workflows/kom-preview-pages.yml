@@ -225,7 +225,7 @@ jobs:
   deploy-live:
     name: Publish connected KOM production site after all checks pass
     needs: package-preview
-    if: success()
+    if: success() && github.ref == 'refs/heads/main'
     permissions:
       pages: write
       id-token: write
