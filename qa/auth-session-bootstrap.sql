@@ -153,6 +153,41 @@ for each row execute function private.record_opportunity_moderation();
 grant usage on schema private to authenticated;
 grant execute on function private.is_platform_admin() to authenticated;
 
+
+-- Recreate the production signup allowlist trigger in this disposable stack,
+-- then apply the reviewed migration below to prove it becomes public-member signup.
+create or replace function private.guard_auth_signup()
+returns trigger language plpgsql security definer set search_path = ''
+as $function$
+begin
+  if lower(coalesce(new.email, '')) <> 'momowawawawa52@gmail.com' then
+    raise exception 'temporary owner-only signup';
+  end if;
+  return new;
+end;
+$function$;
+drop trigger if exists kom_signup_allowlist on auth.users;
+create trigger kom_signup_allowlist before insert on auth.users
+for each row execute function private.guard_auth_signup();
+
+create or replace function private.create_profile_for_new_user()
+returns trigger language plpgsql security definer set search_path = ''
+as $function$
+declare safe_display_name text;
+begin
+  safe_display_name := left(nullif(btrim(coalesce(new.raw_user_meta_data ->> 'display_name', '')), ''), 80);
+  insert into public.profiles(id, display_name, role)
+  values(new.id, safe_display_name, 'member')
+  on conflict(id) do nothing;
+  return new;
+end;
+$function$;
+drop trigger if exists on_auth_user_created_profile on auth.users;
+create trigger on_auth_user_created_profile after insert on auth.users
+for each row execute function private.create_profile_for_new_user();
+
+\ir ../supabase/migrations/202612140001_allow_public_member_signup.sql
+
 -- Apply only the staged incremental migrations, to this local disposable database.
 \ir ../supabase/migrations/202612120001_kom_ai_usage_quota.sql
 \ir ../supabase/migrations/202612120002_vehicle_search_fields.sql

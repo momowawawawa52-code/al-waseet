@@ -48,6 +48,27 @@ async function createAndSignIn(label) {
     throw new Error(`Password sign-in failed for ${label}: ${signedIn.status} ${signedIn.raw}`);
   return { id: created.data.id, token: signedIn.data.access_token };
 }
+async function createPublicAccount(label) {
+  const email = `${label}@kom-auth-ci.invalid`;
+  const password = "K0m-Local-CI-Only-2026!";
+  const signedUp = await request("/auth/v1/signup", {
+    method: "POST",
+    body: { email, password, data: { display_name: `Local ${label}` } },
+  });
+  if (!signedUp.ok || !signedUp.data?.user?.id)
+    throw new Error(`Public Auth signup failed for ${label}: ${signedUp.status} ${signedUp.raw}`);
+  let accessToken = signedUp.data.access_token;
+  if (!accessToken) {
+    const signedIn = await request("/auth/v1/token?grant_type=password", {
+      method: "POST", body: { email, password },
+    });
+    if (!signedIn.ok || !signedIn.data?.access_token)
+      throw new Error(`Post-signup sign-in failed for ${label}: ${signedIn.status} ${signedIn.raw}`);
+    accessToken = signedIn.data.access_token;
+  }
+  return { id: signedUp.data.user.id, token: accessToken };
+}
+
 function assert(condition, message) {
   if (!condition) throw new Error(`ASSERTION FAILED: ${message}`);
   console.log(`PASS: ${message}`);
@@ -59,7 +80,7 @@ function uuid(value) {
 }
 
 const owner = await createAndSignIn("owner");
-const member = await createAndSignIn("member");
+const member = await createPublicAccount("public-member");
 const staff = await createAndSignIn("staff");
 const unanchoredAdmin = await createAndSignIn("unanchored-admin");
 const ids = [owner.id, member.id, staff.id, unanchoredAdmin.id].map(uuid);
@@ -69,7 +90,8 @@ psql(["--command", `
     ('${ids[0]}', 'Local owner', 'admin'),
     ('${ids[1]}', 'Local member', 'member'),
     ('${ids[2]}', 'Local staff candidate', 'member'),
-    ('${ids[3]}', 'Local unanchored admin', 'admin');
+    ('${ids[3]}', 'Local unanchored admin', 'admin')
+  on conflict (id) do update set display_name = excluded.display_name, role = excluded.role;
   insert into private.kom_platform_owner_identity(singleton, owner_user_id)
   values (true, '${ids[0]}');
 `]);
@@ -82,6 +104,14 @@ psqlFile("qa/auth-session-policies.sql", ["--set", `member_user_id=${ids[1]}`]);
 psql(["--command", "notify pgrst, 'reload schema';"]);
 
 await new Promise(resolve => setTimeout(resolve, 750));
+
+
+const newMemberProfile = await request(`/rest/v1/profiles?id=eq.${ids[1]}&select=id,role,display_name`, { token: member.token });
+assert(newMemberProfile.ok && Array.isArray(newMemberProfile.data)
+  && newMemberProfile.data.length === 1
+  && newMemberProfile.data[0].role === "member"
+  && newMemberProfile.data[0].display_name === "Local public-member",
+  "public signup creates a profile with member role and never admin privileges");
 
 const grantStaff = await request("/rest/v1/rpc/set_kom_staff_role", {
   method: "POST", token: owner.token,

@@ -67,6 +67,8 @@ jobs:
           test -f qa/backend-audit.js
           test -f supabase/config.toml
           test -f qa/auth-session-bootstrap.sql
+          test -f supabase/migrations/202612140001_allow_public_member_signup.sql
+          test -f qa/public-signup-audit.js
           test -f qa/auth-session-policies.sql
           test -f qa/auth-session-integration.mjs
           test -f qa/audit.js
@@ -130,6 +132,7 @@ jobs:
           node qa/offer-request-sample-coverage-audit.js
           node qa/photo-assignment-audit.js
           node qa/backend-audit.js
+          node qa/public-signup-audit.js
           node qa/migration-007-009-audit.js
       - name: Set up Deno for Edge Function checks
         uses: denoland/setup-deno@v2
@@ -211,6 +214,8 @@ jobs:
             supabase/migrations/202612120007_private_opportunity_contacts.sql
             supabase/migrations/202612120008_quota_denial_no_consumption.sql
             supabase/migrations/202612120009_atomic_opportunity_submission.sql
+            supabase/migrations/202612140001_allow_public_member_signup.sql
+            qa/public-signup-audit.js
             supabase/migrations/202612130001_finalize_owner_identity_lock.sql
             supabase/functions/kom-opportunity-assistant/
             supabase/functions/kom-submit-opportunity/

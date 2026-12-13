@@ -2,7 +2,6 @@
   "use strict";
   const PROJECT_URL = "https://zdjkjixxgsgzcxoyepss.supabase.co";
   const PUBLISHABLE_KEY = "sb_publishable_ld_ZfDSV9zSmOwuETSRQ3A_yQo5-Nxv";
-  const OWNER_EMAIL = "momowawawawa52@gmail.com";
   const SITE_URL = new URL("./", window.location.href).toString();
   if (!window.supabase || typeof window.supabase.createClient !== "function") {
     console.error("Supabase Auth library did not load.");
@@ -135,7 +134,7 @@
       <p class="kom-auth-sub">تسجيل آمن مرتبط بقاعدة بيانات المنصة.</p>
       <div class="kom-auth-tabs">
         <button type="button" id="komLoginTab" class="active">تسجيل الدخول</button>
-        <button type="button" id="komSignupTab">إنشاء حساب المالك</button>
+        <button type="button" id="komSignupTab">إنشاء حساب</button>
       </div>
       <form id="komAuthForm">
         <div id="komDisplayNameWrap" hidden>
@@ -174,10 +173,10 @@
     $("komLoginTab").classList.toggle("active", mode === "login");
     $("komSignupTab").classList.toggle("active", mode === "signup");
     $("komDisplayNameWrap").hidden = mode !== "signup";
-    $("komAuthSubmit").textContent = mode === "login" ? "دخول" : "إنشاء حساب المالك";
+    $("komAuthSubmit").textContent = mode === "login" ? "دخول" : "إنشاء حساب";
     $("komPassword").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
     $("komAuthNote").textContent = mode === "signup"
-      ? "التسجيل متاح حاليًا لبريد مالك المنصة فقط. التسجيل العام سيظل مغلقًا حتى اكتمال اختبارات الأمان."
+      ? "حسابك يبدأ بعضوية عادية. لا تُنشر أي فرصة للعامة إلا بعد مراجعة المالك واعتمادها."
       : "لا تشارك كلمة المرور أو رموز التأكيد مع أي شخص.";
   }
   function open(modeToOpen) {
@@ -692,9 +691,6 @@
     submit.textContent = "جارٍ التنفيذ...";
     try {
       if (mode === "signup") {
-        if (email !== OWNER_EMAIL) {
-          throw new Error("إنشاء الحساب متاح حاليًا لبريد مالك المنصة فقط. التسجيل العام مغلق مؤقتًا.");
-        }
         if (password.length < 10) throw new Error("استخدم كلمة مرور لا تقل عن 10 أحرف.");
         const displayName = $("komDisplayName").value.trim();
         const { data, error } = await client.auth.signUp({
@@ -708,7 +704,7 @@
         if (error) throw error;
         if (data.session) {
           await refreshAccount(data.user);
-          showMessage("تم إنشاء الحساب وتسجيل الدخول. صلاحية المدير لا تُمنح إلا بعد التحقق الإداري.");
+          showMessage("تم إنشاء حسابك كعضو عادي. نشر أي فرصة يتطلب مراجعة المالك واعتمادها.");
         } else {
           showMessage("تم إرسال طلب إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع إلى الموقع وسجّل الدخول. إذا لم تصلك الرسالة، راجع البريد غير الهام.");
         }
@@ -729,7 +725,7 @@
       }
     } finally {
       submit.disabled = false;
-      submit.textContent = mode === "login" ? "دخول" : "إنشاء حساب المالك";
+      submit.textContent = mode === "login" ? "دخول" : "إنشاء حساب";
     }
   });
 

@@ -1,7 +1,7 @@
 "use strict";
 
 // منصة كوم — resilient PWA cache
-const CACHE_NAME = "kom-pwa-v9-live-auth";
+const CACHE_NAME = "kom-pwa-v10-public-signup";
 const BASE_PATH = new URL("./", self.location).pathname;
 const CORE_FILES = [
   BASE_PATH,
