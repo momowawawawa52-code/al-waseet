@@ -91,6 +91,9 @@ create trigger profiles_guard_role
 before update on public.profiles
 for each row execute function private.guard_profile_role();
 
+-- Minimal grants to exercise the profile role guard as an authenticated caller.
+grant select, update on public.profiles to authenticated;
+
 insert into public.profiles(id, display_name, role) values
   ('00000000-0000-4000-8000-000000000001', 'Owner test', 'admin'),
   ('00000000-0000-4000-8000-000000000002', 'Member test', 'member'),
@@ -138,10 +141,22 @@ values (true, '00000000-0000-4000-8000-000000000001');
 \ir ../../supabase/migrations/202612130001_finalize_owner_identity_lock.sql
 
 -- The designated owner can now manage roles; the unrelated admin is not anchored.
+set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
 update public.profiles set role = 'admin' where id = '00000000-0000-4000-8000-000000000004';
-
-
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000004', false);
+do $unanchored_role_change$
+begin
+  begin
+    update public.profiles set role = 'moderator'
+    where id = '00000000-0000-4000-8000-000000000002';
+    raise exception 'ASSERTION FAILED: unanchored admin changed a profile role';
+  exception when others then
+    if sqlerrm = 'ASSERTION FAILED: unanchored admin changed a profile role' then raise; end if;
+  end;
+end
+$unanchored_role_change$;
+reset role;
 
 create or replace function public.test_assert(p_ok boolean, p_message text)
 returns void
