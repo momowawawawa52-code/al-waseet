@@ -165,6 +165,23 @@ jobs:
       - name: Stop isolated Supabase stack
         if: always()
         run: supabase stop --no-backup || true
+      - name: Assemble public Pages package
+        run: |
+          mkdir -p dist
+          cp index.html app-install.js auth.js navigation.js kom-vehicle-catalog.js kom-ai-client.js kom-practical-tools.js service-worker.js *.css manifest.webmanifest dist/
+          cp -R icons dist/icons
+          touch dist/.nojekyll
+          if find dist -type f \\( -name '*.sql' -o -name '*.env' -o -name '*secret*' \\) | grep -q .; then
+            echo "Unexpected private/configuration file in public package"
+            exit 1
+          fi
+          test -f dist/index.html
+          test -f dist/auth.js
+          test -f dist/manifest.webmanifest
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
       - name: Upload connected candidate as downloadable artifact
         uses: actions/upload-artifact@v4
         with:
@@ -203,3 +220,19 @@ jobs:
             icons/
           if-no-files-found: error
           retention-days: 7
+
+  deploy-live:
+    name: Publish connected KOM site after all checks pass
+    if: github.event_name == 'push'
+    needs: package-preview
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy connected candidate to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
