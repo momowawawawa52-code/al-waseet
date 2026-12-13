@@ -41,7 +41,7 @@ assert.ok(mainPhotosStart >= 0 && mainPhotosEnd > mainPhotosStart,
   "Main-section image assignments must exist");
 const mainPhotoSource = navigation.slice(mainPhotosStart, mainPhotosEnd);
 const mainPhotoPairs = [...mainPhotoSource.matchAll(/"([^"]+)":"(photo-[^"]+)"/g)];
-const mainPhotoMap = new Map(mainPhotoPairs.map(match => [match[1], match[2]]));
+const mainPhotoMap = new Map(mainPhotoPairs.filter(match => categories.includes(match[1])).map(match => [match[1], match[2]]));
 for (const category of categories) {
   assert.ok(mainPhotoMap.has(category), "Every main section must have an assigned reference image: " + category);
 }
