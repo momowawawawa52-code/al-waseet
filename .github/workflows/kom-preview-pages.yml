@@ -3,8 +3,6 @@ name: Build isolated KOM preview artifact
 on:
   push:
     branches:
-      - preview/kom-review-2026-12-11
-      - work/kom-distinct-section-designs
       - work/kom-offer-request-foundation
   workflow_dispatch:
 
