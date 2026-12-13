@@ -1,4 +1,4 @@
-name: Build isolated KOM preview artifact
+name: Build isolated KOM connected candidate
 
 on:
   push:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   package-preview:
-    name: Package preview without touching production Pages
+    name: Package connected candidate without touching production Pages
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -37,11 +37,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Verify preview entry point and practical tools
+      - name: Verify connected runtime entry point and practical tools
         run: |
           test -f index.html
           test -f service-worker.js
           test -f app-install.js
+          test -f auth.js
+          grep -Fq 'window.KOM_PREVIEW_MODE=false' index.html
+          grep -Fq 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2' index.html
+          grep -Fq './auth.js?v=kom-live-auth-1' index.html
           test -f navigation.js
           test -f kom-theme.css
           test -f kom-home-palette.css
@@ -161,10 +165,10 @@ jobs:
       - name: Stop isolated Supabase stack
         if: always()
         run: supabase stop --no-backup || true
-      - name: Upload preview as downloadable artifact
+      - name: Upload connected candidate as downloadable artifact
         uses: actions/upload-artifact@v4
         with:
-          name: kom-preview-2026-12-11
+          name: kom-connected-candidate-2026-12-13
           path: |
             index.html
             service-worker.js
