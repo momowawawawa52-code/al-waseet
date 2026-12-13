@@ -28,3 +28,13 @@ Scope: read-only inspection of the connected Supabase project used by the curren
 ## Change boundary
 
 This review is documentation only. It does not apply migrations, modify database policies, change Auth settings, assign roles, or deploy the site.
+
+
+## Follow-up clarification after CI 1031 — 2026-12-13
+
+- The active development branch contains staged migrations for an allowlisted staff capability foundation: `content_review`, `member_support`, and `reports_view`. Owner-only RPCs manage the roster and grants; demotion removes all grants and audit events are written. These migrations are not evidence that the same schema is installed in the live Supabase project.
+- The capability helper and owner-only management RPCs are covered by the disposable PostgreSQL integration suite. CI run `49049943475` passed, including checks that a member and moderator cannot read private contacts, an unrelated admin profile cannot read them, and only the designated owner identity can.
+- Important boundary: the migration comments explicitly state that permission keys remain inert until wired into reviewed RLS policies or server-side authorization checks. Do not describe staff delegation as production-ready or grant staff access yet.
+- The owner identity migration deliberately creates no owner row. The disposable CI fixture inserts a test-only owner UUID; production owner bootstrap remains a separate controlled administrative operation and has not been performed.
+- Supabase Auth leaked-password protection remains disabled according to the prior live read-only review. No setting change was made. The live RLS matrix with separate real sessions and physical-device browser checks remain unverified.
+- No production migration, Auth setting, database row, role, deployment, or Pages publication was changed by this follow-up.
