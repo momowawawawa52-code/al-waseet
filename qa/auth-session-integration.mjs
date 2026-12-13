@@ -94,7 +94,7 @@ psqlFile("supabase/migrations/202612130001_activate_owner_identity.sql");
 psql([
   "--command",
   "do $trigger_check$ declare v_count integer; v_update_trigger boolean; begin " +
-    "select count(*), coalesce(bool_or((tgtype & 16) = 16), false) into v_count, v_update_trigger " +
+    "select count(*), coalesce(bool_or((tgtype & 16) = 16 and coalesce(array_length(tgattr, 1), 0) = 0), false) into v_count, v_update_trigger " +
     "from pg_trigger where tgrelid = 'public.profiles'::regclass and not tgisinternal and tgname = 'profiles_guard_role'; " +
     "if v_count <> 1 or not v_update_trigger then raise exception 'expected exactly one all-column profiles_guard_role trigger'; end if; " +
   "end $trigger_check$;"
