@@ -4,6 +4,10 @@
   const app = document.getElementById("app");
   if (!app) return;
   const homeMarkup = app.innerHTML;
+  // Public catalogue scope: keep the platform focused on its safe core business areas.
+  const SAFE_PUBLIC_ROOTS = new Set(["المقاولات","العقارات","التنمية الزراعية","الوظائف","السيارات والنقل","التعليم والتدريب","الأثاث والتجهيزات"]);
+  const isSafeCategoryPath = path => Array.isArray(path) && SAFE_PUBLIC_ROOTS.has(path[0]) &&
+    (path[0] !== "التنمية الزراعية" || path[1] === "الأراضي والاستصلاح الزراعي");
 
   // Each level contains its real next level; leaves lead to the approved-opportunities list.
   let tree = {
@@ -164,6 +168,11 @@
   for (const [name,nodes] of Object.entries(extendedSections)) {
     if (!tree[name]) tree[name] = nodes;
   }
+  for (const name of Object.keys(tree)) {
+    if (!SAFE_PUBLIC_ROOTS.has(name)) delete tree[name];
+  }
+  tree["التنمية الزراعية"] = (tree["التنمية الزراعية"] || [])
+    .filter(node => node.name === "الأراضي والاستصلاح الزراعي");
 
   // Public Supabase client configuration. Only the publishable key is used here.
   const KOM_SUPABASE_URL = "https://zdjkjixxgsgzcxoyepss.supabase.co";
@@ -189,13 +198,19 @@
         nodes.sort((a,b) => a.sort_order-b.sort_order || a.name.localeCompare(b.name,"ar"));
         nodes.forEach(node => sortNodes(node.children));
       };
-      sortNodes(roots);
+      const safeRoots = roots.filter(root => SAFE_PUBLIC_ROOTS.has(root.name));
+      for (const root of safeRoots) {
+        if (root.name === "التنمية الزراعية") {
+          root.children = root.children.filter(node => node.name === "الأراضي والاستصلاح الزراعي");
+        }
+      }
+      sortNodes(safeRoots);
       const nextTree = {};
-      for (const root of roots) {
+      for (const root of safeRoots) {
         const convert = node => ({name:node.name, icon:node.icon_key || "📂", children:node.children.map(convert)});
         nextTree[root.name] = root.children.map(convert);
       }
-      if (roots.length) {
+      if (safeRoots.length) {
         const mergeNodes = (baseNodes, incomingNodes) => {
           const merged = new Map((baseNodes || []).map(node => [node.name, {...node, children:mergeNodes(node.children, [])}]));
           for (const node of incomingNodes || []) {
@@ -207,7 +222,7 @@
           return Array.from(merged.values());
         };
         const mergedTree = {...tree};
-        for (const root of roots) {
+        for (const root of safeRoots) {
           const databaseNodes = root.children.map(convert);
           mergedTree[root.name] = mergeNodes(tree[root.name] || [], databaseNodes);
         }
@@ -226,10 +241,12 @@
         return path;
       };
       window.KOM_CATEGORY_ID_BY_PATH = Object.fromEntries(
-        categories.map(item => [categoryPath(item.id).join(" › "), item.id])
+        categories.map(item => [categoryPath(item.id), item.id])
+          .filter(([path]) => isSafeCategoryPath(path))
+          .map(([path,id]) => [path.join(" › "), id])
       );
       window.KOM_APPROVED_OPPORTUNITIES = opportunities
-        .filter(item => item.status === "approved")
+        .filter(item => item.status === "approved" && isSafeCategoryPath(categoryPath(item.category_id)))
         .map(item => ({
           id:item.id, title:item.title, description:item.description, listingType:item.listing_type === "request" ? "request" : "offer",
           location:[item.site_address,item.city,item.governorate].filter(Boolean).join("، "),
