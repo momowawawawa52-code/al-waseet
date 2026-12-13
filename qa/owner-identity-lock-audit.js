@@ -13,7 +13,7 @@ assert.ok(migration.includes("check (singleton)"), "The owner identity table mus
 assert.ok(!/\b[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/i.test(migration), "No account UUID may be committed to the public migration");
 assert.ok(!/insert\s+into\s+private\.kom_platform_owner_identity/i.test(migration), "Migration must not guess or automatically seed the platform owner");
 assert.ok(bootstrapRunbook.includes("كتلة bootstrap اليدوية"), "Owner identity bootstrap must remain a separate controlled step");
-assert.ok(!/create or replace function private\\.is_platform_admin/i.test(migration), "Table staging must not replace the live admin predicate before bootstrap");
+assert.ok(!migration.includes("create or replace function private.is_platform_admin"), "Table staging must not replace the live admin predicate before bootstrap");
 assert.ok(finalizeMigration.includes("owner_bootstrap_preflight"), "Final owner lock must require a bootstrap preflight");
 assert.ok(finalizeMigration.includes("private.kom_platform_owner_identity"), "Final owner lock must use the private identity anchor");
 assert.ok(finalizeMigration.includes("raise exception"), "Final owner lock must fail closed when bootstrap is missing");
