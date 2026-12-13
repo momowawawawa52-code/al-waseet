@@ -20,7 +20,7 @@ assert.ok(workflow.includes("deploy-live:"), "A dedicated live Pages deployment 
 assert.ok(workflow.includes("needs: package-preview"), "Live deployment must wait for the full validation and packaging job");
 const deployJob = workflow.slice(workflow.indexOf("  deploy-live:"));
 assert.ok(deployJob.includes("needs: package-preview"), "Live deployment must depend on the complete package and validation job");
-assert.ok(/^    if: success\(\)$/m.test(deployJob), "Live deployment must run only after all required checks succeed");
+assert.ok(/^    if: success\(\) && github\.ref == 'refs\/heads\/main'$/m.test(deployJob), "Live deployment must run only after all required checks succeed and only from main");
 assert.ok(!/^    if: false$/m.test(deployJob), "Live deployment must not be permanently disabled");
 assert.ok(workflow.includes("uses: actions/deploy-pages@v4"), "Live deployment must use the official GitHub Pages deploy action");
 assert.ok(!/OPENAI_API_KEY\s*[:=]/i.test(workflow), "Workflow must not inject an external model secret");
