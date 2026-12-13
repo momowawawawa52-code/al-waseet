@@ -52,6 +52,26 @@ create table public.opportunities (
   updated_at timestamptz not null default now()
 );
 
+-- Mirror the live legacy profile trigger before applying the owner-lock migration.
+-- The migration must replace this exact trigger, not leave a duplicate behind.
+create or replace function private.guard_profile_role()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $legacy_guard$
+begin
+  if new.role is distinct from old.role and not private.is_platform_admin() then
+    raise insufficient_privilege using message = 'legacy profile role guard';
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$legacy_guard$;
+create trigger profiles_guard_role
+  before update on public.profiles
+  for each row execute function private.guard_profile_role();
+
 -- The staged migrations use this predicate; activation replaces it only after
 -- the local test owner is seeded into the singleton identity table.
 create or replace function private.is_platform_admin()
