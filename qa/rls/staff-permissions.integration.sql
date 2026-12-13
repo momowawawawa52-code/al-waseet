@@ -76,6 +76,23 @@ insert into public.profiles(id, display_name, role) values
 \ir ../../supabase/migrations/202612120004_staff_permission_foundation.sql
 \ir ../../supabase/migrations/202612120005_staff_roster_management.sql
 \ir ../../supabase/migrations/202612120006_owner_identity_lock.sql
+-- The owner-identity migration must never guess or auto-seed a production owner.
+-- Before the explicit disposable fixture bootstrap, even the admin-profile test account
+-- must fail the owner predicate, and client/service roles must not insert an owner row.
+select public.test_assert(
+  not exists (select 1 from private.kom_platform_owner_identity),
+  'owner identity migration must leave the singleton empty until explicit bootstrap');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
+select public.test_assert(
+  not private.is_platform_admin(),
+  'an admin profile must not become owner before explicit identity bootstrap');
+select public.test_assert(
+  not has_table_privilege('anon', 'private.kom_platform_owner_identity', 'INSERT')
+  and not has_table_privilege('authenticated', 'private.kom_platform_owner_identity', 'INSERT')
+  and not has_table_privilege('service_role', 'private.kom_platform_owner_identity', 'INSERT'),
+  'client and service roles must not bootstrap the owner identity table');
+select set_config('request.jwt.claim.sub', '', false);
+
 -- Disposable CI fixture: explicitly designate the known owner test UUID after the migration.
 -- Production owner bootstrap remains a separate private administrative operation.
 insert into private.kom_platform_owner_identity(singleton, owner_user_id)
@@ -281,7 +298,7 @@ select public.test_assert(not private.has_kom_staff_permission('unknown_capabili
 select public.test_assert(
   (select owner_user_id = '00000000-0000-4000-8000-000000000001'
    from private.kom_platform_owner_identity where singleton = true),
-  'migration anchors the sole existing admin as platform owner');
+  'the isolated test fixture explicitly anchors its designated owner after migration');
 
 -- A different account with an admin profile must not inherit owner authority.
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000004', false);
