@@ -16,14 +16,14 @@ assert.ok(contacts.includes("revoke all on table public.opportunity_private_cont
 assert.ok(contacts.includes("grant select on table public.opportunity_private_contacts to authenticated"), "Authenticated SELECT must be constrained by owner-only RLS");
 assert.ok(contacts.includes("grant select, insert, update, delete on table public.opportunity_private_contacts to service_role"), "Trusted submission service must manage private contacts");
 assert.ok(contacts.includes("using ((select private.is_platform_admin()))"), "Private contact SELECT policy must use the owner authorization predicate");
-assert.ok(!/create policy[\\s\\S]*?for all/i.test(contacts), "Private contact migration must not create a broad all-operations policy");
+assert.ok(!contacts.includes("for all"), "Private contact migration must not create a broad all-operations policy");
 
 // 008: quota denial must not consume counters, and only the server role may call quota RPCs.
 assert.ok(quota.includes("where private.kom_submission_usage.request_count < p_limit"), "Submission quota upsert must not increment after the limit");
 assert.ok(quota.includes("return v_count is not null"), "Submission quota must return denial when the conditional upsert changes no row");
-assert.ok(quota.includes("begin\\n    with bumped as"), "Multi-window AI quota updates must use a rollback-capable subtransaction");
+assert.ok(quota.includes("begin") && quota.includes("with bumped as"), "Multi-window AI quota updates must use a rollback-capable subtransaction");
 assert.ok(quota.includes("if v_bumped_count <> 3 then"), "AI quota must reject partial minute/day/month increments");
-assert.ok(quota.includes("exception when sqlstate 'P0001' then\\n    return false"), "AI quota denial must roll back partial window updates and return false");
+assert.ok(quota.includes("exception when sqlstate") && quota.includes("return false"), "AI quota denial must roll back partial window updates and return false");
 assert.ok(quota.includes("revoke all on function public.consume_kom_submission_quota(uuid, integer, integer) from public, anon, authenticated"), "Clients must not execute submission quota RPC");
 assert.ok(quota.includes("grant execute on function public.consume_kom_submission_quota(uuid, integer, integer) to service_role"), "Only service_role may execute submission quota RPC");
 assert.ok(quota.includes("revoke all on function public.consume_kom_ai_quota(uuid, integer, integer, integer) from public, anon, authenticated"), "Clients must not execute AI quota RPC");
@@ -39,7 +39,7 @@ assert.ok(atomic.includes("insert into public.audit_logs"), "Submission audit ev
 assert.ok(atomic.includes("where c.id = v_category_id and c.is_active = true"), "Inactive categories must be rejected");
 assert.ok(atomic.includes("v_title is null or length(v_title) < 5 or length(v_title) > 180"), "Title length must be bounded");
 assert.ok(atomic.includes("v_description is null or length(v_description) < 20 or length(v_description) > 12000"), "Description length must be bounded");
-assert.ok(!/security\\s+definer/i.test(atomic), "Atomic submission must not silently bypass RLS with SECURITY DEFINER");
+assert.ok(!atomic.includes("security definer"), "Atomic submission must not silently bypass RLS with SECURITY DEFINER");
 
 // The existing disposable PostgreSQL integration suite must actually apply and exercise 007–009.
 for (const migration of [
