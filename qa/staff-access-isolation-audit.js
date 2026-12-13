@@ -64,8 +64,9 @@ assert.ok(ownerSql.includes("private.is_platform_admin()"), "Owner identity migr
 const openStart = dashboard.indexOf("async function openOwnerDashboard()");
 const openEnd = dashboard.indexOf("async function refreshAccount", openStart);
 const openOwner = dashboard.slice(openStart, openEnd);
-assert.ok(openOwner.indexOf('profile?.role !== "admin"') < openOwner.indexOf("loadPendingOpportunities()"), "Owner moderation data must load only after the owner role gate");
-assert.ok(openOwner.indexOf('profile?.role !== "admin"') < openOwner.indexOf("loadStaffRoster()"), "Staff roster must load only after the owner role gate");
+assert.ok(openOwner.indexOf('client.rpc("is_kom_platform_owner")') < openOwner.indexOf("loadPendingOpportunities()"), "Owner moderation data must load only after backend owner identity verification");
+assert.ok(openOwner.indexOf('client.rpc("is_kom_platform_owner")') < openOwner.indexOf("loadStaffRoster()"), "Staff roster must load only after backend owner identity verification");
+assert.ok(openOwner.includes("ownerVerified !== true"), "Dashboard must fail closed when owner verification is false or unavailable");
 assert.ok(!openOwner.includes("has_kom_staff_permission"), "Staff capabilities must not bypass the owner-only dashboard gate");
 
 console.log("KOM staff access isolation audit passed");
