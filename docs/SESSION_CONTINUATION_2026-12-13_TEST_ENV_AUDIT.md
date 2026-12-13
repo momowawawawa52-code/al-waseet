@@ -28,3 +28,13 @@
 - No SQL writes, migrations, Edge Function deployment, project activation, branch creation, Pages configuration change, PR merge, or production publish occurred.
 - Do not use the legacy `al-waseet` project as a test target without explicit confirmation of its intended role and a verified backup.
 - Next: check run 49038429507; continue static review of submission SQL and test coverage; arrange a genuinely isolated staging target only after cost/identity are clear; then execute owner/member/staff sessions and backup/restore checks. Keep production untouched until a separate explicit approval.
+
+
+## تحديث الاستمرارية — 2026-12-13 (تأكيد CI بعد مراجعة trigger)
+- تم فحص الالتزام الحالي لفرع المصالحة `0c463c140584e013890b1f9fa63528851f15c58a`. التغيير الأخير يضبط اختبار التكامل ليتأكد أن trigger `profiles_guard_role` يعمل على كل أعمدة profiles، وليس على تحديث عمود محدد فقط.
+- اكتمل تشغيل GitHub Actions رقم `49044201486` بالحالة `completed / success` على الالتزام نفسه، بعد نجاح خطوة `Package preview without touching production Pages`.
+- artifact الناتج `kom-preview-2026-12-11`، المعرف `16646985221`، الحجم 595,005 بايت، وبصمة SHA-256 `0133884043d9240875e8b5d7673961328ee00cfbea8b589b90844f74828d508e`، وتاريخ انتهاء الصلاحية 2026-12-20 00:12:19 UTC. هذه حزمة معاينة قابلة للتنزيل وليست نشرًا حيًا.
+- تصحيح لحالة CI السابقة في هذا الملف: التشغيل `49038429507` أصبح الآن مكتملًا وناجحًا، لكن التشغيل الأحدث على رأس الفرع هو `49044201486`.
+- جلسات Auth/JWT الحقيقية عبر Supabase المحلي وPostgREST، واختبارات عزل المالك/العضو/المشرف/admin غير المرتبط/المجهول، واختبار backup/restore لقواعد PostgreSQL المعزولة موثقة كناجحة في سجل المرحلة 12.
+- المتبقي: مراجعة static أعمق لتدفق الإرسال وملفات SQL، تجهيز بيئة staging مجانية ومعزولة إذا أمكن دون إنشاء موارد مدفوعة، ومراجعة حزمة المعاينة. اختبار الهاتف/الكمبيوتر البصري يظل مؤجلًا للمرحلة 13 باتفاق المالك.
+- حدود ثابتة: لا migrations على الإنتاج، لا نشر Edge Function، لا تعديل Auth أو Pages الإنتاجية، لا دمج إلى `main`، ولا نشر نهائي دون موافقة صريحة.
