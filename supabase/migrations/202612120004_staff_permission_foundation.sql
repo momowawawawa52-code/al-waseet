@@ -28,8 +28,8 @@ set search_path = ''
 as $function$
   select case
     when (select auth.uid()) is null then false
-    when private.is_platform_admin() then true
     when p_permission_key not in ('content_review', 'member_support', 'reports_view') then false
+    when private.is_platform_admin() then true
     else exists (
       select 1
       from public.profiles p
