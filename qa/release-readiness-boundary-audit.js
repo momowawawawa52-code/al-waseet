@@ -6,7 +6,9 @@ const assert = require("node:assert/strict");
 const workflow = fs.readFileSync(".github/workflows/kom-preview-pages.yml", "utf8");
 const auth = fs.readFileSync("auth.js", "utf8");
 const backend = fs.readFileSync("supabase/functions/kom-opportunity-assistant/index.ts", "utf8");
-const ownerLock = fs.readFileSync("supabase/migrations/202612120006_owner_identity_lock.sql", "utf8");
+const ownerStage = fs.readFileSync("supabase/migrations/202612120006_owner_identity_lock.sql", "utf8");
+const ownerLock = fs.readFileSync("supabase/migrations/202612130001_finalize_owner_identity_lock.sql", "utf8");
+const ownerBootstrap = fs.readFileSync("docs/OWNER_IDENTITY_BOOTSTRAP_RUNBOOK.md", "utf8");
 const staffPermissions = fs.readFileSync("supabase/migrations/202612120004_staff_permission_foundation.sql", "utf8");
 const staffRoster = fs.readFileSync("supabase/migrations/202612120005_staff_roster_management.sql", "utf8");
 
@@ -16,7 +18,9 @@ assert.ok(!/supabase\s+(db\s+push|migration\s+up)|supabase.com\/dashboard|pages\
   "Preview workflow must not mutate Supabase or publish production Pages");
 assert.ok(!/OPENAI_API_KEY\s*[:=]/i.test(workflow), "Workflow must not inject an external model secret");
 assert.ok(backend.includes('Deno.env.get("KOM_AI_ENABLED") === "true"'), "External AI must remain explicitly opt-in");
-assert.ok(ownerLock.includes("Bootstrap the singleton owner row separately"), "Owner identity bootstrap must remain a separate controlled step");
+assert.ok(ownerBootstrap.includes("كتلة bootstrap اليدوية"), "Owner identity bootstrap must remain a separate controlled step");
+assert.ok(!ownerStage.includes("create or replace function private.is_platform_admin"), "Owner staging must preserve the current admin check until bootstrap");
+assert.ok(ownerLock.includes("owner_bootstrap_preflight"), "Final owner lock must fail closed until explicit bootstrap");
 assert.ok(!/insert\s+into\s+private\.kom_platform_owner_identity/i.test(ownerLock), "No owner identity may be seeded from repository migrations");
 assert.ok(staffPermissions.includes("'content_review', 'member_support', 'reports_view'"), "Staff access must stay within the narrow allowlist");
 const permissionConstraint = staffPermissions.match(/check \(permission_key in \(([^)]*)\)\)/i)?.[1] || "";
