@@ -281,6 +281,32 @@ select public.test_assert(
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000004', false);
 select public.test_assert(not private.is_platform_admin(), 'unanchored admin profile must not be platform owner');
 
+-- An admin profile without the immutable owner identity must not inherit
+-- owner-only staff management or implicit staff capabilities.
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000004', false);
+select public.test_assert(not private.has_kom_staff_permission('content_review'),
+  'unanchored admin profile must not inherit staff capability or owner authority');
+do $
+begin
+  begin
+    perform * from public.get_kom_staff_permissions();
+    raise exception 'ASSERTION FAILED: unanchored admin unexpectedly read staff permissions';
+  exception when others then
+    if sqlerrm = 'ASSERTION FAILED: unanchored admin unexpectedly read staff permissions' then raise; end if;
+  end;
+  begin
+    perform public.set_kom_staff_permission(
+      '00000000-0000-4000-8000-000000000003', 'content_review', true
+    );
+    raise exception 'ASSERTION FAILED: unanchored admin unexpectedly changed staff permissions';
+  exception when others then
+    if sqlerrm = 'ASSERTION FAILED: unanchored admin unexpectedly changed staff permissions' then raise; end if;
+  end;
+end $;
+reset role;
+
+
 -- Ordinary member cannot inspect the roster or grant staff status.
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000002', false);
