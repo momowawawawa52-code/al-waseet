@@ -49,6 +49,7 @@ begin
   if v_category_id is null
      or v_title is null or length(v_title) < 5 or length(v_title) > 180
      or v_description is null or length(v_description) < 20 or length(v_description) > 12000
+     or v_listing_type is null
      or v_listing_type not in ('offer', 'request')
      or jsonb_typeof(v_attributes) is distinct from 'object' then
     raise exception using errcode = '22023', message = 'invalid_submission_fields';
