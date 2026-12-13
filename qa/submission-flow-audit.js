@@ -122,7 +122,7 @@ assert.ok(ownerGate.includes('client.rpc("is_kom_platform_owner")'), "Owner auth
 assert.ok(ownerGate.includes('.select("display_name").eq("id", user.id)'), "Owner dashboard may load display details only after identity verification");
 assert.ok(ownerGate.indexOf('client.rpc("is_kom_platform_owner")') < ownerGate.indexOf("loadPendingOpportunities()"), "Pending listings and private contacts must not be loaded before backend owner verification");
 assert.ok(auth.includes('const isAdmin = profile?.role === "admin"'), "Account UI must distinguish the owner role from ordinary member accounts");
-assert.ok(auth.includes("صلاحية المدير لا تُمنح إلا بعد التحقق الإداري"), "Self-service signup must not claim or grant admin privileges");
+assert.ok(auth.includes("تم إنشاء حسابك كعضو عادي") && auth.includes("لا تُنشر أي فرصة للعامة إلا بعد مراجعة المالك واعتمادها"), "Self-service signup must clearly state member-only status and owner approval");
 assert.ok(!/\.update\(\s*\{\s*role\s*:/i.test(auth), "The browser client must never assign or elevate profile roles");
 console.log("KOM authenticated submission and owner moderation audit passed");
 
