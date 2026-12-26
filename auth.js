@@ -112,6 +112,10 @@
     .kom-admin-section-title{font-size:16px!important;color:#78372f!important}
     .kom-admin-grid{gap:15px!important}
     .kom-admin-tile{min-height:112px!important;border:1px solid #ead7c4!important;border-radius:18px!important;background:linear-gradient(145deg,#fffdf9,#f8eee3)!important;box-shadow:0 8px 19px rgba(85,48,35,.07)!important}
+    button.kom-admin-tile{width:100%;font:inherit;text-align:right;color:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;transition:transform .18s,box-shadow .18s,border-color .18s}
+    button.kom-admin-tile:hover{transform:translateY(-2px);border-color:#c98e79!important;box-shadow:0 12px 24px rgba(85,48,35,.13)!important}
+    button.kom-admin-tile:focus-visible{outline:3px solid #c34a43;outline-offset:3px}
+
     .kom-admin-tile:before{width:5px!important;background:linear-gradient(#c34a43,#a52e32)!important}
     .kom-admin-tile-icon{width:53px!important;height:53px!important;flex-basis:53px!important;border-radius:16px!important;background:linear-gradient(145deg,#fff4e7,#e8c4a8)!important;box-shadow:0 4px 0 #b57b68,0 8px 14px rgba(120,55,47,.15)!important}
     .kom-admin-tile strong{font-size:15px!important}.kom-admin-tile span{font-size:12px!important}
@@ -208,10 +212,10 @@
         <div class="kom-admin-status" id="komAdminStatus"><span>✓</span><div><strong>تم التحقق من صلاحية المدير</strong><small>جلسة إدارة موثّقة وآمنة</small></div></div>
         <div class="kom-admin-section-title"><span>مركز الإدارة</span><small>إدارة ومتابعة المنصة</small></div>
         <div class="kom-admin-grid">
-          <article class="kom-admin-tile"><div class="kom-admin-tile-icon">📋</div><div><strong>مراجعة الفرص والإعلانات</strong><span>مراجعة المحتوى واعتماده قبل النشر</span></div><b>01</b></article>
-          <article class="kom-admin-tile"><div class="kom-admin-tile-icon">👥</div><div><strong>إدارة الأعضاء</strong><span>متابعة الحسابات وطلبات الانضمام</span></div><b>02</b></article>
-          <article class="kom-admin-tile"><div class="kom-admin-tile-icon">⚙️</div><div><strong>إعدادات المنصة</strong><span>إعدادات التشغيل والتحكم</span></div><b>03</b></article>
-          <article class="kom-admin-tile"><div class="kom-admin-tile-icon">💳</div><div><strong>المدفوعات والتقارير</strong><span>تجهيز الإدارة المالية والتقارير</span></div><b>04</b></article>
+          <button type="button" class="kom-admin-tile" data-admin-action="moderation"><div class="kom-admin-tile-icon">📋</div><div><strong>مراجعة الفرص والإعلانات</strong><span>الانتقال إلى قائمة المراجعة واعتماد المحتوى</span></div><b>01</b></button>
+          <button type="button" class="kom-admin-tile" data-admin-action="staff"><div class="kom-admin-tile-icon">👥</div><div><strong>إدارة الأعضاء</strong><span>الانتقال إلى فريق العمل والصلاحيات</span></div><b>02</b></button>
+          <button type="button" class="kom-admin-tile" data-admin-action="settings"><div class="kom-admin-tile-icon">⚙️</div><div><strong>إعدادات المنصة</strong><span>غير مفعّلة بعد — لا توجد إعدادات تشغيل موصولة</span></div><b>03</b></button>
+          <button type="button" class="kom-admin-tile" data-admin-action="reports"><div class="kom-admin-tile-icon">💳</div><div><strong>المدفوعات والتقارير</strong><span>غير مفعّلة بعد — لا توجد منظومة مالية موصولة</span></div><b>04</b></button>
         </div>
         <section class="kom-admin-moderation" aria-labelledby="komPendingTitle">
           <div class="kom-admin-section-title"><span id="komPendingTitle">الإعلانات قيد المراجعة</span><small>المعروض والمطلوب معًا</small></div>
@@ -285,7 +289,25 @@
   `;
   document.head.appendChild(moderationStyle);
   adminOverlay.querySelector("#komAdminClose").addEventListener("click", () => { adminOverlay.hidden = true; });
-  adminOverlay.addEventListener("click", event => { if (event.target === adminOverlay) adminOverlay.hidden = true; });
+  adminOverlay.addEventListener("click", event => {
+    if (event.target === adminOverlay) { adminOverlay.hidden = true; return; }
+    const tile = event.target.closest("[data-admin-action]");
+    if (!tile) return;
+    const targets = {
+      moderation: adminOverlay.querySelector(".kom-admin-moderation"),
+      staff: adminOverlay.querySelector(".kom-admin-staff")
+    };
+    const action = tile.dataset.adminAction;
+    if (targets[action]) {
+      targets[action].scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (action === "settings") {
+      alert("إعدادات المنصة لم تُربط بعد بوظائف فعلية. لم يتم إجراء أي تغيير.");
+    } else if (action === "reports") {
+      alert("المدفوعات والتقارير غير مفعّلة بعد؛ لا توجد منظومة مالية موصولة بالمنصة حاليًا.");
+    }
+  });
 
   async function loadPendingOpportunities() {
     const status = adminOverlay.querySelector("#komPendingStatus");
